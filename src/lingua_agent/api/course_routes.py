@@ -46,6 +46,7 @@ from ..voice import piper
 from ..voice import native as native_voice
 from ..voice.native import native_count, pick_take
 from ..voice.subtitles import parse_transcript
+from .exam_routes import Overview as ExamOverview, overview as exam_overview
 from .identity import charge_model_call, check_guest_storage, identify, require_owner
 from .routes import get_settings
 
@@ -103,6 +104,7 @@ class NextLesson(BaseModel):
 
 
 class CourseOut(CourseSummary):
+    exam: ExamOverview | None = None
     units: list[UnitSummary]
     next_lesson: NextLesson | None
 
@@ -177,6 +179,7 @@ class ScenarioOut(ScenarioSummary):
 
 
 class TodayOut(BaseModel):
+    exam: ExamOverview | None = None
     course: CourseSummary | None
     next_lesson: NextLesson | None
     due_count: int
@@ -431,9 +434,12 @@ def list_courses(target: str | None = None, support: str | None = None,
 
 
 @router.get("/courses/{course_id}", response_model=CourseOut)
-def get_course(course_id: str, s: Settings = Depends(get_settings)) -> CourseOut:
+def get_course(course_id: str, request: Request, s: Settings = Depends(get_settings)) -> CourseOut:
     course = _course_or_404(s, course_id)
-    return _course_out(course, store.load_progress(s, course_id))
+    result = _course_out(course, store.load_progress(s, course_id))
+    if course.exam:
+        result.exam = exam_overview(s, course, identify(request).owner)
+    return result
 
 
 @router.get("/courses/{course_id}/lessons/{lesson_id}", response_model=LessonDetail)
@@ -616,7 +622,7 @@ def _pick_for_unit(entries: list, unit_order: list[str], current: str | None):
 
 
 @router.get("/today", response_model=TodayOut)
-def today(target: str, support: str = "en", s: Settings = Depends(get_settings)) -> TodayOut:
+def today(target: str, request: Request, support: str = "en", s: Settings = Depends(get_settings)) -> TodayOut:
     cards = [c for c in JsonRepository(s.data_dir, "flashcards", Flashcard).list() if c.target_language == target]
     due = len(SM2Scheduler().due(cards))
     days = store.load_activity(s)
@@ -634,7 +640,8 @@ def today(target: str, support: str = "en", s: Settings = Depends(get_settings))
     checkpoint = next(({"unit_id": u.id, "unit_title": u.title} for u in course.units
                        if all(lesson.id in prog.lessons for lesson in u.lessons)
                        and not (u.id in prog.quizzes and prog.quizzes[u.id].best_score >= QUIZ_PASS)), None)
-    return TodayOut(checkpoint=checkpoint, course=_summary(course, prog), next_lesson=_next_lesson(course, prog), due_count=due,
+    return TodayOut(exam=exam_overview(s, course, identify(request).owner) if course.exam else None,
+                    checkpoint=checkpoint, course=_summary(course, prog), next_lesson=_next_lesson(course, prog), due_count=due,
                     learned_count=len(_learned_items(course, prog)),
                     minutes_today=store.minutes_today(days), daily_goal_minutes=goal,
                     streak_days=store.streak(days), story=story, scenario=scen)

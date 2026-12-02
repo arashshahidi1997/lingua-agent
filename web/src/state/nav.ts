@@ -11,6 +11,7 @@ export type PlayerSource =
 /** Screens stacked over the tabs. Each one gets a history entry, so the Android back button closes it. */
 export type Overlay =
   | { kind: 'settings' }
+  | { kind: 'exam'; courseId: string; activityId: string; review?: boolean }
   | { kind: 'lesson-sheet'; courseId: string; lessonId: string; locked: boolean }
   | { kind: 'player'; source: PlayerSource }
   | { kind: 'review' }

@@ -54,6 +54,7 @@ export interface CourseSummary {
 }
 
 export interface Course extends CourseSummary {
+  exam?: ExamOverview | null
   units: UnitSummary[]
   next_lesson: { unit_id: string; lesson_id: string; title: string; unit_title: string } | null
 }
@@ -65,6 +66,71 @@ export interface LessonDetail {
   kind: LessonSummary['kind']
   note: string | null         // markdown, support language
   items: Item[]
+}
+
+export type ExamReview = 'pending' | 'approved'
+
+export interface ExamActivitySummary {
+  id: string
+  version: number
+  kind: 'placement' | 'reading' | 'drill'
+  title: string
+  description: string
+  minutes: number
+  review: ExamReview
+}
+
+export interface ExamSignal {
+  skill: string
+  label: string
+  status: 'unassessed' | 'needs practice' | 'consistent'
+  reason: string
+}
+
+export interface ExamOverview {
+  activities: ExamActivitySummary[]
+  placement: 'unavailable' | 'available' | 'skipped' | 'completed'
+  signals: ExamSignal[]
+  recommendation: { activity_id: string; title: string; reason: string } | null
+}
+
+export interface ExamQuestion {
+  id: string
+  prompt: string
+  choices: { id: string; label: string }[]
+}
+
+export interface ExamSection {
+  id: string
+  title: string
+  instructions: string
+  format: string
+  passages: { id: string; title: string; text: string }[]
+  questions: ExamQuestion[]
+}
+
+export interface ExamKey {
+  answer: string
+  evidence: string
+  explanation: string
+}
+
+export interface ExamActivity extends ExamActivitySummary {
+  sections: ExamSection[]
+  keys: Record<string, ExamKey> | null
+}
+
+export interface ExamSubmission {
+  id: string
+  version: number
+  elapsed_seconds: number
+  answers: Record<string, string>
+}
+
+export interface ExamAttempt {
+  elapsed_seconds: number
+  pacing_seconds: number | null
+  items: (ExamKey & { question_id: string; selected: string | null; correct: boolean })[]
 }
 
 // ---- exercises ------------------------------------------------------------
@@ -121,6 +187,7 @@ export interface CompleteResponse {
 // ---- Today ----------------------------------------------------------------
 
 export interface Today {
+  exam?: ExamOverview | null
   course: CourseSummary | null
   next_lesson: Course['next_lesson']
   due_count: number           // flashcards due for this target language
@@ -355,6 +422,16 @@ export const courseApi = {
   unitQuiz: (courseId: string, unitId: string) => req<ExerciseSession>(`/courses/${courseId}/units/${unitId}/quiz`),
   completeUnitQuiz: (courseId: string, unitId: string, body: CompleteRequest) =>
     post<CompleteResponse>(`/courses/${courseId}/units/${unitId}/quiz/complete`, body),
+
+  examActivity: (courseId: string, activityId: string, review?: boolean) =>
+    req<ExamActivity>(`/courses/${courseId}/exam/${activityId}${review ? '?review=true' : ''}`),
+  skipPlacement: (courseId: string) => post<void>(`/courses/${courseId}/exam/placement/skip`),
+  submitExam: (courseId: string, activityId: string, body: ExamSubmission) =>
+    post<ExamAttempt>(`/courses/${courseId}/exam/${activityId}/submit`, body),
+  setExamReview: (courseId: string, activityId: string, version: number, review: ExamReview) =>
+    req<void>(`/courses/${courseId}/exam/${activityId}/status`, {
+      method: 'PUT', body: JSON.stringify({ version, review }),
+    }),
 
   // practice: mixed exercises from learned items, weakest and due first
   practice: (courseId: string, n = 12) => req<ExerciseSession>(`/courses/${courseId}/practice${q({ n })}`),

@@ -5,7 +5,7 @@ import { dirOf } from '../lib/rtl'
 import { useNav } from '../state/nav'
 import { useSettings } from '../state/settings'
 import { Button, ErrorNote, Loading, Sheet } from '../components/ui'
-import { ItemText } from '../components/Text'
+import { Target } from '../components/Text'
 import { PlayButton } from '../components/PlayButton'
 
 export default function LessonSheet({ courseId, lessonId, locked }: { courseId: string; lessonId: string; locked: boolean }) {
@@ -25,6 +25,7 @@ export default function LessonSheet({ courseId, lessonId, locked }: { courseId: 
     <Sheet
       onClose={nav.close}
       label={data?.title ?? 'Lesson'}
+      className="md:landscape:max-w-3xl"
       footer={
         <div className="flex items-center gap-3">
           {locked && <p className="min-w-0 flex-1 text-[13px] text-ink-3">Finish the lessons before this one to unlock it.</p>}
@@ -43,11 +44,12 @@ export default function LessonSheet({ courseId, lessonId, locked }: { courseId: 
           <h2 className="mt-0.5 text-[1.4rem] font-semibold tracking-tight">{data.title}</h2>
           {data.note && <Markdown text={data.note} rtlLang={dirOf(pair.target) === 'rtl' ? pair.target : 'fa'} className="mt-3 text-[15px] leading-relaxed text-ink-2" />}
 
-          <ul className="mt-6 divide-y divide-line border-t border-line">
+          <ul dir={dirOf(pair.target)} className="mt-6 grid border-t border-line md:landscape:grid-cols-2 md:landscape:gap-x-6">
             {data.items.map((it) => (
-              <li key={it.id} className="flex items-center gap-3 py-3">
-                <div className="min-w-0 flex-1">
-                  <ItemText text={it.text} tr={it.tr} gloss={it.gloss} lang={pair.target} supportLang={pair.support} size="sm" glossMode="show" />
+              <li key={it.id} className="flex items-center gap-2 border-b border-line py-2">
+                <div className="grid min-w-0 flex-1 grid-cols-2 items-center gap-x-3">
+                  <Target text={it.text} tr={it.tr} lang={pair.target} stack className="text-lg leading-snug" />
+                  <span lang={pair.support} dir={dirOf(pair.support)} className="text-sm text-ink-2">{it.gloss}</span>
                 </div>
                 <PlayButton text={it.text} lang={pair.target} size="sm" />
               </li>

@@ -43,6 +43,11 @@ export default defineConfig({
             handler: 'NetworkOnly',
           },
           {
+            // Exam details may contain owner-only drafts or review keys.
+            urlPattern: /\/api\/courses\/[^/]+\/exam\//i,
+            handler: 'NetworkOnly',
+          },
+          {
             // Network-first for API: always prefer fresh data, fall back to
             // cached responses when offline so SRS review keeps working
             // on the train.

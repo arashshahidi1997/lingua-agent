@@ -13,6 +13,7 @@ import PathView from './views/Path'
 import Library from './views/Library'
 import Talk from './views/Talk'
 import Settings from './views/Settings'
+import ExamActivityView from './views/ExamActivity'
 import Player from './views/Player'
 import Review from './views/Review'
 import LessonSheet from './views/LessonSheet'
@@ -96,7 +97,7 @@ function Shell() {
                 </span>
               )}
               <PairChip />
-              <IconButton label="Settings" onClick={() => open({ kind: 'settings' })}>
+              <IconButton size="lg" label="Settings" onClick={() => open({ kind: 'settings' })}>
                 <SettingsIcon size={20} strokeWidth={1.75} />
               </IconButton>
             </div>
@@ -142,6 +143,7 @@ function OverlayView({ overlay }: { overlay: Overlay }) {
   switch (overlay.kind) {
     case 'settings': return <Settings />
     case 'lesson-sheet': return <LessonSheet courseId={overlay.courseId} lessonId={overlay.lessonId} locked={overlay.locked} />
+    case 'exam': return <ExamActivityView courseId={overlay.courseId} activityId={overlay.activityId} review={overlay.review} />
     case 'player': return <Player source={overlay.source} />
     case 'review': return <Review />
     case 'story': return <StoryReader id={overlay.id} />

@@ -31,12 +31,12 @@ export function PairChip() {
         aria-expanded={menu}
         aria-label={`Language pair: ${languageName(pair.source)} to ${languageName(pair.target)}`}
         onClick={() => setMenu((m) => !m)}
-        className="h-9 rounded-full border border-line-strong bg-surface px-3.5 text-[13px] font-medium text-ink transition-colors hover:bg-surface-2"
+        className="min-h-11 rounded-full border border-line-strong bg-surface px-3.5 text-[13px] font-medium text-ink transition-colors hover:bg-surface-2"
       >
         <PairLabel pair={pair} />
       </button>
       {menu && (
-        <div role="menu" className="anim-in absolute end-0 top-11 z-50 w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)]">
+        <div role="menu" className="anim-in absolute end-0 top-full mt-1 z-50 w-60 rounded-2xl border border-line bg-surface p-1.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)]">
           {pairs.map((p) => {
             const active = samePair(p, pair)
             return (

@@ -98,14 +98,14 @@ function Frame({ onClose, progress, children, footer, label }: {
   return (
     <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-40 flex flex-col bg-canvas outline-none">
       <div className="pt-safe shrink-0">
-        <div className="mx-auto flex h-14 w-full max-w-xl items-center gap-3 px-2 sm:px-4">
-          <IconButton label="Close" onClick={onClose}><X size={20} /></IconButton>
+        <div className="mx-auto flex h-14 w-full max-w-xl md:landscape:max-w-2xl items-center gap-3 px-2 sm:px-4">
+          <IconButton size="lg" label="Close" onClick={onClose}><X size={20} /></IconButton>
           <ProgressLine value={progress} className="h-1.5" label="Progress" />
           <span className="w-2" />
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-xl px-4 pb-8">{children}</div>
+        <div className="mx-auto w-full max-w-xl md:landscape:max-w-2xl px-4 pb-8">{children}</div>
       </div>
       {footer}
     </div>
@@ -249,7 +249,7 @@ function Run({ session, source, onRetry }: { session: ExerciseSession; source: P
 
   const footer = (
     <div className={`pb-safe shrink-0 border-t ${phase === 'feedback' ? (correct ? 'border-accent/30 bg-accent-soft' : 'border-danger/30 bg-danger-soft') : 'border-line bg-canvas'}`}>
-      <div className="mx-auto w-full max-w-xl px-4 py-4">
+      <div className="mx-auto w-full max-w-xl md:landscape:max-w-2xl px-4 py-4 md:landscape:py-2.5">
         {phase === 'feedback' && ex && <Feedback ex={ex} correct={correct} lang={lang} trOf={trOf} secondLook={ex.kind === 'match' ? (matchMissed ?? []).length : 0} />}
         {phase === 'answer' ? (
           <Button size="lg" block disabled={!ready} onClick={check}>

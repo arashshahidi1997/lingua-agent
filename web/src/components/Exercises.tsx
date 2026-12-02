@@ -48,7 +48,7 @@ function ChooseGloss({ ex, lang, support, answer, onAnswer, locked }: ExercisePr
   const it = ex.item!
   return (
     <div>
-      <div className="flex flex-col items-center gap-3 pb-8 pt-4">
+      <div className="flex flex-col items-center gap-3 pb-8 pt-4 md:landscape:pb-4 md:landscape:pt-2">
         <ItemText text={it.text} tr={it.tr} lang={lang} size="xl" glossMode="hide" align="center" hideTr={ex.hide_tr} />
         <PlayButton text={it.text} lang={lang} size="sm" />
       </div>
@@ -61,7 +61,7 @@ function ChooseText({ ex, lang, support, answer, onAnswer, locked, trOf }: Exerc
   const it = ex.item!
   return (
     <div>
-      <p lang={support} className="pb-8 pt-4 text-center text-2xl font-medium text-ink">{it.gloss}</p>
+      <p lang={support} className="pb-8 pt-4 md:landscape:pb-4 md:landscape:pt-2 text-center text-2xl font-medium text-ink">{it.gloss}</p>
       <Choices choices={ex.choices} lang={lang} answer={answer} correct={ex.answer} onAnswer={onAnswer} locked={locked}
         target trOf={ex.hide_tr ? undefined : trOf} />
     </div>
@@ -72,7 +72,7 @@ function Listen({ ex, lang, answer, onAnswer, locked, trOf }: ExerciseProps) {
   const it = ex.item!
   return (
     <div>
-      <div className="flex justify-center pb-8 pt-4">
+      <div className="flex justify-center pb-8 pt-4 md:landscape:pb-4 md:landscape:pt-2">
         <PlayButton text={it.text} lang={lang} size="lg" tone="solid" label="Play again" />
       </div>
       <Choices choices={ex.choices} lang={lang} answer={answer} correct={ex.answer} onAnswer={onAnswer} locked={locked}
@@ -93,7 +93,7 @@ function Choices({ choices, lang, answer, correct, onAnswer, locked, target, trO
 }) {
   const dir = dirOf(lang)
   return (
-    <div role="radiogroup" aria-label="Choices" className="grid gap-2.5">
+    <div role="radiogroup" aria-label="Choices" className="grid gap-2.5 md:landscape:grid-cols-2">
       {choices.map((c, i) => {
         const selected = answer === c
         const isRight = locked && c === correct

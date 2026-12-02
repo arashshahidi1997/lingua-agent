@@ -24,6 +24,7 @@ export default function Today() {
     () => courseApi.today(pair.target, pair.support),
   )
 
+  const recommendation = data?.exam?.recommendation
   const now = new Date()
   const day = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })
 
@@ -44,7 +45,22 @@ export default function Today() {
 
       {data?.course && (
         <div className="space-y-8">
-          {data.next_lesson ? (
+          {data.exam ? (
+            recommendation ? (
+              <button
+                type="button"
+                onClick={() => nav.open({ kind: 'exam', courseId: data.course!.id, activityId: recommendation.activity_id })}
+                className="flex w-full items-center gap-4 rounded-3xl bg-accent p-5 text-start text-accent-ink hover:bg-accent-strong sm:p-6"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[13px] opacity-80">Continue · German B1</span>
+                  <span className="mt-1 block text-xl font-semibold">{recommendation.title}</span>
+                  <span className="mt-2 block text-sm opacity-90">{recommendation.reason}</span>
+                </span>
+                <Play size={22} fill="currentColor" aria-hidden />
+              </button>
+            ) : <p className="text-sm text-ink-2">German B1 activities are awaiting review.</p>
+          ) : data.next_lesson ? (
             <button
               type="button"
               // Through the lesson sheet: its note (grammar, culture) comes before the exercises.
@@ -86,7 +102,7 @@ export default function Today() {
             <ProgressLine value={data.minutes_today / settings.dailyGoal} label="Daily goal" />
           </div>
 
-          <List>
+          {!data.exam && <List>
             {data.checkpoint && (
               <Row
                 icon={<Flag size={18} />}
@@ -131,7 +147,7 @@ export default function Today() {
                 onClick={() => nav.open({ kind: 'talk', scenarioId: data.scenario!.id })}
               />
             )}
-          </List>
+          </List>}
         </div>
       )}
     </Page>

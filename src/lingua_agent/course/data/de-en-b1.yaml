@@ -1,0 +1,709 @@
+# Original practice material for lingua-agent, revision 1.
+# Texts, questions and explanations licensed CC BY 4.0 (lingua-agent contributors).
+# https://creativecommons.org/licenses/by/4.0/
+# Official exam format and samples: https://www.goethe.de/ins/de/de/prf/gzb1/ueb.html
+id: de-en-b1
+target: de
+support: en
+level: B1
+title: German B1 · Goethe exam prep
+description: Train for the Lesen module with German tasks and English answer explanations.
+units: []
+exam:
+  - id: placement
+    kind: placement
+    version: 1
+    title: Short placement
+    description: Sample reading and grammar in German.
+    minutes: 8
+    sections:
+      - id: platz-text
+        title: Ein neuer Ort für den Tauschmarkt
+        format: press
+        instructions: Lesen Sie den Text. Wählen Sie jeweils die passende Antwort.
+        passages:
+          - id: markt
+            title: Tauschmarkt zieht um
+            text: Im letzten Frühjahr musste der Tauschmarkt in Lindenau wegen Regen ausfallen. Damit
+              er dieses Jahr bei jedem Wetter stattfinden kann, zieht er in die alte Turnhalle. Wer Kleidung
+              mitbringt, gibt sie am Eingang ab und bekommt dafür Marken. Mit diesen Marken kann man sich
+              an den Ständen etwas aussuchen. Wer selbst nichts mitbringt, bekommt ab 15 Uhr am Eingang
+              zwei Marken kostenlos. Was am Ende übrig bleibt, holt am Montag ein Sozialladen ab.
+            review: pending
+        questions:
+          - id: platz-gist
+            prompt: Was ist das Hauptthema des Textes?
+            skills:
+              - gist
+            choices:
+              - id: a
+                label: Ein Laden bietet Kleidung günstiger an.
+              - id: b
+                label: Ein Markt findet an einem anderen Ort statt.
+              - id: c
+                label: Eine Turnhalle wird für den Sport renoviert.
+            answer: b
+            evidence: Damit er dieses Jahr bei jedem Wetter stattfinden kann, zieht er in die alte Turnhalle.
+            explanation: The market is moving indoors so it can go ahead whatever the weather.
+            review: pending
+          - id: platz-detail
+            prompt: Wie kann man ohne eigene Kleidung etwas mitnehmen?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Man meldet sich beim Sozialladen an.
+              - id: b
+                label: Man kauft gleich am Morgen eine Marke.
+              - id: c
+                label: Man holt später am Tag kostenlose Marken.
+            answer: c
+            evidence: Wer selbst nichts mitbringt, bekommt ab 15 Uhr am Eingang zwei Marken kostenlos.
+            explanation: Visitors without clothes to trade can collect tokens from 3 p.m.
+            review: pending
+        review: pending
+      - id: platz-anzeigen
+        title: Ein Nachmittag im Viertel
+        format: matching
+        instructions: Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens
+          einmal. Für genau eine Situation gibt es keine passende Anzeige.
+        passages:
+          - id: a
+            title: A · Fahrradwerkstatt
+            text: Wir helfen beim Einstellen der Bremsen. Fahrräder mit Motor können wir hier nicht reparieren.
+            review: pending
+          - id: b
+            title: B · Nähcafé
+            text: Bringen Sie ein Kleidungsstück mit, das Sie kürzen möchten. Maschinen und Garn stehen
+              bereit.
+            review: pending
+          - id: c
+            title: C · Pflanzenbörse
+            text: Am Sonntag tauschen wir Zimmerpflanzen. Sie können auch ohne eigene Pflanze vorbeikommen.
+            review: pending
+        questions:
+          - id: platz-match
+            prompt: Lina möchte ihre zu lange Hose selbst ändern, besitzt aber keine Nähmaschine.
+            skills:
+              - matching
+            choices: []
+            answer: b
+            evidence: Maschinen und Garn stehen bereit.
+            explanation: The sewing café provides what Lina needs to shorten her trousers.
+            review: pending
+          - id: platz-none
+            prompt: Amir sucht Hilfe mit den Bremsen seines E-Bikes.
+            skills:
+              - matching
+              - rules
+            choices: []
+            answer: none
+            evidence: Fahrräder mit Motor können wir hier nicht reparieren.
+            explanation: The only workshop excludes bikes with a motor.
+            review: pending
+        review: pending
+      - id: platz-grammatik
+        title: Grammatik im Kontext
+        format: grammar
+        instructions: Wählen Sie jeweils die Ergänzung, die in den Satz und zur Situation passt.
+        passages: []
+        questions:
+          - id: platz-nebensatz
+            prompt: Wir bleiben noch eine Stunde, weil …
+            skills:
+              - connectors
+            choices:
+              - id: a
+                label: der nächste Bus fährt erst um sechs.
+              - id: b
+                label: der nächste Bus erst um sechs fährt.
+              - id: c
+                label: fährt der nächste Bus erst um sechs.
+            answer: b
+            evidence: Wir bleiben noch eine Stunde, weil der nächste Bus erst um sechs fährt.
+            explanation: In a clause introduced by weil, the conjugated verb comes at the end.
+            review: pending
+          - id: platz-v2
+            prompt: Der Eingang ist gesperrt. Deshalb …
+            skills:
+              - connectors
+            choices:
+              - id: a
+                label: wir gehen durch den Hof.
+              - id: b
+                label: wir durch den Hof gehen.
+              - id: c
+                label: gehen wir durch den Hof.
+            answer: c
+            evidence: Der Eingang ist gesperrt. Deshalb gehen wir durch den Hof.
+            explanation: Deshalb occupies the first position, so the conjugated verb comes next.
+            review: pending
+          - id: platz-modal
+            prompt: Eine Eintrittskarte ist nicht nötig. Wie sagt man das?
+            skills:
+              - rules
+            choices:
+              - id: a
+                label: Sie müssen keine Karte kaufen.
+              - id: b
+                label: Sie sollen keine Karte kaufen.
+              - id: c
+                label: Sie dürfen keine Karte kaufen.
+            answer: a
+            evidence: Sie müssen keine Karte kaufen.
+            explanation: Müssen with keine means buying a ticket is unnecessary. Nicht dürfen would mean
+              it is forbidden.
+            review: pending
+        review: pending
+    review: pending
+  - id: lesen-1
+    kind: reading
+    version: 1
+    title: Lesen · Practice pack 1
+    description: Five Goethe B1 reading formats in a short pack. 17 questions.
+    minutes: 35
+    sections:
+      - id: teil-1
+        title: Teil 1 · Persönlicher Text
+        format: judgement
+        instructions: Lesen Sie den Text. Sind die Aussagen richtig oder falsch?
+        passages:
+          - id: garten
+            title: Ein Samstag im Gemeinschaftsgarten
+            text: |-
+              Am Samstag wollte ich eigentlich nur Erde abholen. Meine Nachbarin Eva hatte mir erzählt, dass der Gemeinschaftsgarten am Bahnhof einen Sack übrig hatte. Als ich ankam, bauten drei Leute ein Hochbeet. Sie baten mich, ein Brett festzuhalten. Aus den geplanten zehn Minuten wurden zwei Stunden.
+
+              In der Pause fragte ich, ob ich ein eigenes Beet bekommen könnte. Dafür gibt es eine Warteliste. Bei den gemeinsamen Arbeiten kann man aber sofort mitmachen. Jetzt gehe ich am nächsten Samstag wieder hin. Diesmal nehme ich Handschuhe mit. Den Sack Erde habe ich am Ende übrigens stehen lassen: Wir brauchten ihn für das neue Hochbeet.
+            review: pending
+        questions:
+          - id: garten-grund
+            prompt: Die Erzählerin ging zum Garten, um Erde mitzunehmen.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: a
+            evidence: Am Samstag wollte ich eigentlich nur Erde abholen.
+            explanation: Picking up soil was her original plan.
+            review: pending
+          - id: garten-dauer
+            prompt: Der Besuch dauerte länger als erwartet.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: a
+            evidence: Aus den geplanten zehn Minuten wurden zwei Stunden.
+            explanation: Ten minutes turned into two hours.
+            review: pending
+          - id: garten-beet
+            prompt: Wer neu ist, bekommt gleich ein eigenes Beet.
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: b
+            evidence: Dafür gibt es eine Warteliste.
+            explanation: Private beds have a waiting list. People can join shared work immediately.
+            review: pending
+        review: pending
+      - id: teil-2
+        title: Teil 2 · Presseartikel
+        format: press
+        instructions: Lesen Sie den Text. Wählen Sie jeweils die passende Antwort.
+        passages:
+          - id: bus
+            title: Ein Bus voller Werkzeuge
+            text: |-
+              Seit Mai fährt ein kleiner Bus durch drei Dörfer im Kreis Weidenfeld. Er bringt keine Fahrgäste, sondern Werkzeuge. An jedem Halt bleiben die Mitarbeiter zwei Stunden und helfen bei kleinen Reparaturen. Wer einen kaputten Gegenstand hat, repariert ihn mit Unterstützung selbst. Ersatzteile müssen die Besucher selbst besorgen.
+
+              In der ersten Woche war der Andrang so groß, dass einige Leute ohne Hilfe nach Hause gingen. Seitdem vergibt das Team die Hälfte der Termine vorab per Telefon. Die übrigen Plätze bleiben für Leute frei, die spontan vorbeikommen.
+            review: pending
+          - id: kino
+            title: Kino am Nachmittag
+            text: Das Parkkino öffnet jetzt auch am Dienstag um 14 Uhr. Die Idee kam von Menschen, die
+              abends arbeiten oder nach Einbruch der Dunkelheit ungern unterwegs sind. Der Film läuft
+              ohne Pause. Danach bleibt das Foyer noch eine Stunde offen, damit Besucher über den Film
+              sprechen können. Der Dienstagstermin kostet genauso viel wie eine Vorstellung am Abend.
+            review: pending
+        questions:
+          - id: bus-gist
+            prompt: Was bietet der Bus an?
+            skills:
+              - gist
+            choices:
+              - id: a
+                label: Er bringt Fahrgäste in die Werkstatt.
+              - id: b
+                label: Er hilft Menschen bei eigenen Reparaturen.
+              - id: c
+                label: Er verkauft günstige Ersatzteile.
+            answer: b
+            evidence: Wer einen kaputten Gegenstand hat, repariert ihn mit Unterstützung selbst.
+            explanation: The staff help visitors repair things themselves.
+            review: pending
+          - id: bus-termine
+            prompt: Was gilt für einen Besuch beim Reparaturbus ohne Anmeldung?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Er ist nur in der ersten Woche möglich.
+              - id: b
+                label: Er ist nur am letzten Halt möglich.
+              - id: c
+                label: Ein Teil der Plätze ist dafür reserviert.
+            answer: c
+            evidence: Die übrigen Plätze bleiben für Leute frei, die spontan vorbeikommen.
+            explanation: Some slots are kept for walk-in visitors.
+            review: pending
+          - id: kino-ziel
+            prompt: Warum bietet das Kino den neuen Termin an?
+            skills:
+              - gist
+              - detail
+            choices:
+              - id: a
+                label: Abendtermine passen manchen Menschen schlecht.
+              - id: b
+                label: Das Kino will günstigere Filme anbieten.
+              - id: c
+                label: Das Foyer muss abends früher schließen.
+            answer: a
+            evidence: Die Idee kam von Menschen, die abends arbeiten oder nach Einbruch der Dunkelheit
+              ungern unterwegs sind.
+            explanation: The new slot suits people for whom evening visits are difficult.
+            review: pending
+          - id: kino-nachher
+            prompt: Was ist nach der Vorstellung im Parkkino möglich?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Den Film noch einmal sehen.
+              - id: b
+                label: Sich über den Film unterhalten.
+              - id: c
+                label: Die nächste Vorstellung kostenlos besuchen.
+            answer: b
+            evidence: Danach bleibt das Foyer noch eine Stunde offen, damit Besucher über den Film sprechen
+              können.
+            explanation: Visitors can stay and talk after the screening.
+            review: pending
+        review: pending
+      - id: teil-3
+        title: Teil 3 · Anzeigen
+        format: matching
+        instructions: Ordnen Sie jeder Situation eine Anzeige zu. Verwenden Sie jede Anzeige höchstens
+          einmal. Für genau eine Situation gibt es keine passende Anzeige.
+        passages:
+          - id: a
+            title: A · Fotografieren im Park
+            text: Am Sonntag lernen Anfänger, bei Tageslicht zu fotografieren. Ein Handy mit Kamera reicht.
+            review: pending
+          - id: b
+            title: B · Fotolabor West
+            text: Wir entwickeln Schwarz-Weiß-Filme. Der Kurs am Mittwoch ist für Personen gedacht, die
+              schon einmal im Labor gearbeitet haben.
+            review: pending
+          - id: c
+            title: C · Kochen nach Feierabend
+            text: Am Donnerstag kochen wir ein vegetarisches Abendessen. Bitte bringen Sie eine Dose für
+              Reste mit.
+            review: pending
+          - id: d
+            title: D · Backen für Kinder
+            text: Samstags backen Kinder von acht bis zwölf Jahren Brot. Eine erwachsene Begleitperson
+              bleibt während des Kurses dabei.
+            review: pending
+          - id: e
+            title: E · Stadtspaziergang
+            text: Am Freitag erkunden wir alte Werkstätten zu Fuß. Die Führung findet bei leichtem Regen
+              statt, fällt bei Gewitter aber aus.
+            review: pending
+        questions:
+          - id: anzeigen-handy
+            prompt: Ben möchte am Wochenende mit dem Handy bessere Fotos machen. Er hat noch keinen Fotokurs
+              besucht.
+            skills:
+              - matching
+            choices: []
+            answer: a
+            evidence: Ein Handy mit Kamera reicht.
+            explanation: The Sunday class is for beginners and accepts phone cameras.
+            review: pending
+          - id: anzeigen-kochen
+            prompt: Leyla möchte unter der Woche abends lernen, ein Gericht ohne Fleisch zuzubereiten.
+            skills:
+              - matching
+            choices: []
+            answer: c
+            evidence: Am Donnerstag kochen wir ein vegetarisches Abendessen.
+            explanation: The Thursday class is vegetarian and takes place after work.
+            review: pending
+          - id: anzeigen-kind
+            prompt: Pavel möchte seinen neunjährigen Sohn zum Backkurs bringen und ihn nach dem Kurs wieder
+              abholen.
+            skills:
+              - matching
+              - rules
+            choices: []
+            answer: none
+            evidence: Eine erwachsene Begleitperson bleibt während des Kurses dabei.
+            explanation: The only children’s class requires an adult to stay throughout.
+            review: pending
+          - id: anzeigen-regen
+            prompt: Rosa möchte am Freitag bei leichtem Regen an einer Führung im Freien teilnehmen.
+            skills:
+              - matching
+            choices: []
+            answer: e
+            evidence: Die Führung findet bei leichtem Regen statt, fällt bei Gewitter aber aus.
+            explanation: Light rain is allowed on the Friday walking tour.
+            review: pending
+        review: pending
+      - id: teil-4
+        title: Teil 4 · Meinungen
+        format: stance
+        instructions: 'Vorschlag: Die Stadtbibliothek soll künftig auch am Sonntag öffnen. Lesen Sie die
+          Kommentare. Ist die Person für den Vorschlag? Wählen Sie Ja oder Nein.'
+        passages:
+          - id: mara
+            title: Mara
+            text: Am Sonntag habe ich endlich Zeit zum Lesen. Für mich wäre es gut, wenn die Bibliothek
+              auch dann offen wäre.
+            review: pending
+          - id: jonas
+            title: Jonas
+            text: An Werktagen sollte die Bibliothek länger öffnen. Den Sonntag würde ich aber als Ruhetag
+              beibehalten.
+            review: pending
+          - id: elif
+            title: Elif
+            text: Das kostet sicher etwas mehr. Trotzdem sollten wir es ein Jahr lang ausprobieren.
+            review: pending
+        questions:
+          - id: meinung-mara
+            prompt: Ist Mara für die Sonntagsöffnung?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: Für mich wäre es gut, wenn die Bibliothek auch dann offen wäre.
+            explanation: She says Sunday opening would help her.
+            review: pending
+          - id: meinung-jonas
+            prompt: Ist Jonas für die Sonntagsöffnung?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: b
+            evidence: Den Sonntag würde ich aber als Ruhetag beibehalten.
+            explanation: He wants longer weekday hours and wants Sundays to stay closed.
+            review: pending
+          - id: meinung-elif
+            prompt: Ist Elif für die Sonntagsöffnung?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: Trotzdem sollten wir es ein Jahr lang ausprobieren.
+            explanation: Despite the expense, she supports a trial year.
+            review: pending
+        review: pending
+      - id: teil-5
+        title: Teil 5 · Regeln
+        format: rules
+        instructions: Lesen Sie den Text. Wählen Sie jeweils die passende Antwort.
+        passages:
+          - id: raum
+            title: Benutzungsordnung für den Musikraum
+            text: Den Schlüssel erhalten Sie am Empfang gegen Vorlage Ihres Mitgliedsausweises. Wer den
+              Raum zum ersten Mal nutzt, muss vorher eine kurze Einweisung besuchen. Notenständer dürfen
+              im Raum benutzt, aber nicht mitgenommen werden. Nach 20 Uhr ist Musizieren nur mit Kopfhörern
+              erlaubt. Bei einem Defekt schalten Sie das Gerät aus und melden den Schaden am Empfang.
+              Versuchen Sie nicht, Geräte selbst zu öffnen.
+            review: pending
+        questions:
+          - id: raum-neu
+            prompt: Was müssen neue Nutzer vor der ersten Nutzung tun?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Einen Notenständer ausleihen.
+              - id: b
+                label: Den Schlüssel am Vortag abholen.
+              - id: c
+                label: An einer kurzen Einweisung teilnehmen.
+            answer: c
+            evidence: Wer den Raum zum ersten Mal nutzt, muss vorher eine kurze Einweisung besuchen.
+            explanation: First-time users must attend a briefing beforehand.
+            review: pending
+          - id: raum-leise
+            prompt: Was dürfen Sie um 20:30 Uhr?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Ohne Kopfhörer leise üben.
+              - id: b
+                label: Mit Kopfhörern spielen.
+              - id: c
+                label: Einen Notenständer mit nach Hause nehmen.
+            answer: b
+            evidence: Nach 20 Uhr ist Musizieren nur mit Kopfhörern erlaubt.
+            explanation: After 8 p.m., playing is allowed with headphones only.
+            review: pending
+          - id: raum-defekt
+            prompt: Was tun Sie, wenn ein Gerät kaputt ist?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Das Gerät ausschalten und Bescheid sagen.
+              - id: b
+                label: Das Gerät öffnen und den Fehler suchen.
+              - id: c
+                label: Das Gerät laufen lassen und den Raum verlassen.
+            answer: a
+            evidence: Bei einem Defekt schalten Sie das Gerät aus und melden den Schaden am Empfang.
+            explanation: Turn the device off and report the fault at reception.
+            review: pending
+        review: pending
+    review: pending
+  - id: rules-drill
+    kind: drill
+    version: 1
+    title: Rules and restrictions
+    description: Practise spotting what is required, optional or forbidden.
+    minutes: 4
+    sections:
+      - id: regeln-uebung
+        title: Regeln beim Ausleihstand
+        format: rules
+        instructions: Lesen Sie den Text. Wählen Sie jeweils die passende Antwort.
+        passages:
+          - id: verleih
+            title: Geräte ausleihen
+            text: Für die Ausleihe müssen Sie einen Ausweis zeigen. Eine Reservierung ist nicht nötig.
+              Sie dürfen die Geräte nur im Gebäude benutzen. Verlängerungen sind möglich, wenn niemand
+              auf das Gerät wartet.
+            review: pending
+        questions:
+          - id: ausleihe-pflicht
+            prompt: Kann ich ohne Reservierung ein Gerät bekommen?
+            skills:
+              - rules
+            choices:
+              - id: a
+                label: Nein, ohne Reservierung ist keine Ausleihe möglich.
+              - id: b
+                label: Ja, eine Reservierung ist keine Voraussetzung.
+            answer: b
+            evidence: Eine Reservierung ist nicht nötig.
+            explanation: Nicht nötig means a reservation is optional.
+            review: pending
+          - id: ausleihe-ort
+            prompt: Mia möchte den geliehenen Projektor in ihrer Wohnung nutzen. Passt dieses Angebot?
+            skills:
+              - matching
+              - rules
+            choices:
+              - id: a
+                label: Ja, wenn Mia den Projektor am selben Tag zurückbringt.
+              - id: b
+                label: Nein, der Projektor muss im Gebäude bleiben.
+            answer: b
+            evidence: Sie dürfen die Geräte nur im Gebäude benutzen.
+            explanation: Nur im Gebäude restricts use to the building.
+            review: pending
+          - id: ausleihe-zeit
+            prompt: Wann darf Timo das Gerät länger behalten?
+            skills:
+              - matching
+              - rules
+            choices:
+              - id: a
+                label: Wenn niemand darauf wartet.
+              - id: b
+                label: Wenn er bei der Ausleihe keinen Ausweis dabeihatte.
+            answer: a
+            evidence: Verlängerungen sind möglich, wenn niemand auf das Gerät wartet.
+            explanation: The condition after wenn is that nobody is waiting for the device.
+            review: pending
+        review: pending
+    review: pending
+  - id: connectors-drill
+    kind: drill
+    version: 1
+    title: Connectors and word order
+    description: Practise word order after obwohl and trotzdem.
+    minutes: 3
+    sections:
+      - id: konnektoren-uebung
+        title: Zwei Wege, einen Gegensatz auszudrücken
+        format: grammar
+        instructions: Wählen Sie jeweils die Ergänzung, die in den Satz und zur Situation passt.
+        passages: []
+        questions:
+          - id: konnektor-obwohl
+            prompt: Ali geht zu Fuß, obwohl …
+            skills:
+              - connectors
+            choices:
+              - id: a
+                label: es regnet stark.
+              - id: b
+                label: regnet es stark.
+              - id: c
+                label: es stark regnet.
+            answer: c
+            evidence: Ali geht zu Fuß, obwohl es stark regnet.
+            explanation: Obwohl sends the conjugated verb to the end of its clause.
+            review: pending
+          - id: konnektor-trotzdem
+            prompt: Es regnet stark. Trotzdem …
+            skills:
+              - connectors
+            choices:
+              - id: a
+                label: Ali geht zu Fuß.
+              - id: b
+                label: geht Ali zu Fuß.
+              - id: c
+                label: Ali zu Fuß geht.
+            answer: b
+            evidence: Es regnet stark. Trotzdem geht Ali zu Fuß.
+            explanation: Trotzdem takes the first position and the verb takes the second.
+            review: pending
+        review: pending
+    review: pending
+  - id: press-drill
+    kind: drill
+    version: 1
+    title: Gist and details in a news brief
+    description: Find the main point and check the details that support it.
+    minutes: 4
+    sections:
+      - id: kurzmeldung
+        title: Eine neue Haltestelle
+        format: press
+        instructions: Lesen Sie den Text. Wählen Sie jeweils die passende Antwort.
+        passages:
+          - id: haltestelle
+            title: Bus hält jetzt am Freibad
+            text: Die Linie 8 hält seit Montag direkt vor dem Freibad. Bisher mussten Besucher von der
+              nächsten Haltestelle zehn Minuten zu Fuß gehen. Die neue Haltestelle wird nur in der Badesaison
+              angefahren. Die Fahrpreise bleiben gleich.
+            review: pending
+        questions:
+          - id: haltestelle-gist
+            prompt: Was hat sich geändert?
+            skills:
+              - gist
+            choices:
+              - id: a
+                label: Das Bad öffnet montags länger.
+              - id: b
+                label: Die Busfahrt kostet mehr.
+              - id: c
+                label: Der Bus hält näher am Bad.
+            answer: c
+            evidence: Die Linie 8 hält seit Montag direkt vor dem Freibad.
+            explanation: The bus now stops directly outside the outdoor pool.
+            review: pending
+          - id: haltestelle-detail
+            prompt: Wann kann man an der neuen Haltestelle aussteigen?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Während der Zeit, in der das Freibad geöffnet ist.
+              - id: b
+                label: Nur montags.
+              - id: c
+                label: Das ganze Jahr über.
+            answer: a
+            evidence: Die neue Haltestelle wird nur in der Badesaison angefahren.
+            explanation: The new stop is served only during the swimming season.
+            review: pending
+        review: pending
+    review: pending
+  - id: stance-drill
+    kind: drill
+    version: 1
+    title: Opinions and concessions
+    description: Identify a writer’s position when they mention both sides.
+    minutes: 3
+    sections:
+      - id: meinungen-uebung
+        title: Ein autofreier Marktplatz
+        format: stance
+        instructions: 'Vorschlag: Auf dem Marktplatz sollen samstags keine Autos fahren. Lesen Sie die
+          Kommentare. Ist die Person für den Vorschlag? Wählen Sie Ja oder Nein.'
+        passages:
+          - id: deniz
+            title: Deniz
+            text: 'Für Lieferungen wäre das umständlich. Dennoch finde ich den Vorschlag gut: Dann hätten
+              Fußgänger endlich mehr Platz.'
+            review: pending
+          - id: ina
+            title: Ina
+            text: Mehr Platz zum Gehen wäre schön. Ich wäre aber gegen ein Verbot, weil samstags viele
+              ältere Leute mit dem Auto zum Markt kommen.
+            review: pending
+        questions:
+          - id: markt-deniz
+            prompt: Ist Deniz für den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: 'Dennoch finde ich den Vorschlag gut: Dann hätten Fußgänger endlich mehr Platz.'
+            explanation: Dennoch introduces his support despite concerns about deliveries.
+            review: pending
+          - id: markt-ina
+            prompt: Ist Ina für den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: b
+            evidence: Ich wäre aber gegen ein Verbot, weil samstags viele ältere Leute mit dem Auto zum
+              Markt kommen.
+            explanation: She welcomes more space but opposes the proposed ban.
+            review: pending
+        review: pending
+    review: pending

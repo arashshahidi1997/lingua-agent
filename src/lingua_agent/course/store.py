@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 
 from ..config import Settings
+from . import exam
 from .models import ActivityDay, CourseDef, CourseProgress, LessonRecord
 
 PACKAGE_DATA = Path(__file__).parent / "data"
@@ -142,3 +143,29 @@ def streak(days: list[ActivityDay], *, today: date | None = None) -> int:
         n += 1
         day -= timedelta(days=1)
     return n
+
+
+# ---- exam practice --------------------------------------------------------------
+
+def load_exam_progress(settings: Settings, course_id: str) -> exam.Progress:
+    path = _progress_path(settings, course_id).with_suffix(".exam.json")
+    return exam.Progress.model_validate_json(path.read_text("utf-8")) if path.exists() else exam.Progress()
+
+
+def save_exam_progress(settings: Settings, course_id: str, progress: exam.Progress) -> None:
+    path = _progress_path(settings, course_id).with_suffix(".exam.json")
+    _write_json(path, progress.model_dump(mode="json"))
+
+
+def _exam_review_path(settings: Settings, course_id: str) -> Path:
+    path = _progress_path(settings, course_id).with_suffix(".exam-reviews.json")
+    return settings.shared_data_dir / path.parent.name / path.name
+
+
+def load_exam_reviews(settings: Settings, course_id: str) -> dict[str, exam.Review]:
+    path = _exam_review_path(settings, course_id)
+    return json.loads(path.read_text("utf-8")) if path.exists() else {}
+
+
+def save_exam_reviews(settings: Settings, course_id: str, reviews: dict[str, exam.Review]) -> None:
+    _write_json(_exam_review_path(settings, course_id), reviews)

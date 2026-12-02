@@ -33,12 +33,12 @@ export function Button({ variant = 'primary', size = 'md', block, className = ''
 
 interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label: string
-  size?: 'sm' | 'md'
+  size?: 'sm' | 'md' | 'lg'
   tone?: 'plain' | 'accent' | 'solid'
 }
 
 export function IconButton({ label, size = 'md', tone = 'plain', className = '', children, type = 'button', ...rest }: IconButtonProps) {
-  const sizes = { sm: 'h-8 w-8', md: 'h-10 w-10' }
+  const sizes = { sm: 'h-8 w-8', md: 'h-10 w-10', lg: 'h-11 w-11' }
   const tones = {
     plain: 'text-ink-2 hover:bg-surface-2 hover:text-ink',
     accent: 'text-accent hover:bg-accent-soft',
@@ -273,7 +273,7 @@ export function Screen({ title, onBack, backIcon = 'back', actions, children, fo
     >
       <header className="pt-safe shrink-0 border-b border-line bg-canvas">
         <div className="mx-auto flex h-14 w-full max-w-3xl items-center gap-2 px-2 sm:px-4">
-          <IconButton label={backIcon === 'close' ? 'Close' : 'Back'} onClick={onBack}>
+          <IconButton size="lg" label={backIcon === 'close' ? 'Close' : 'Back'} onClick={onBack}>
             {backIcon === 'close' ? <X size={20} /> : <ArrowLeft size={20} className="rtl:rotate-180" />}
           </IconButton>
           <div className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{title}</div>
@@ -287,11 +287,12 @@ export function Screen({ title, onBack, backIcon = 'back', actions, children, fo
 }
 
 /** Bottom sheet on phones, centred dialog on wider screens. */
-export function Sheet({ onClose, children, label, footer }: {
+export function Sheet({ onClose, children, label, footer, className = '' }: {
   onClose: () => void
   children: ReactNode
   label: string
   footer?: ReactNode
+  className?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -309,10 +310,10 @@ export function Sheet({ onClose, children, label, footer }: {
         role="dialog"
         aria-modal="true"
         aria-label={label}
-        className="anim-in relative flex max-h-[88vh] w-full max-w-xl flex-col rounded-t-3xl border border-line bg-surface outline-none sm:rounded-3xl"
+        className={`anim-in relative flex max-h-[88dvh] w-full max-w-xl flex-col rounded-t-3xl border border-line bg-surface outline-none sm:rounded-3xl ${className}`}
       >
         <div className="flex justify-end px-3 pt-3">
-          <IconButton label="Close" size="sm" onClick={onClose}><X size={18} /></IconButton>
+          <IconButton label="Close" size="lg" onClick={onClose}><X size={18} /></IconButton>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 sm:px-7">{children}</div>
         {footer && <div className="pb-safe border-t border-line px-5 py-4 sm:px-7">{footer}</div>}

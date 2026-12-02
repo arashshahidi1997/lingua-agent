@@ -1,8 +1,8 @@
 """Course definitions (hand-authored YAML) and per-learner progress.
 
 A course is static, reviewable data: units → lessons → items, plus stories and
-role-play scenarios. Exercises are generated from the items (`exercises.py`), so
-the YAML never has to spell out a single quiz question.
+role-play scenarios. Lesson exercises are generated from the items (`exercises.py`).
+Exam activities have authored passages, questions and evidence.
 """
 
 from __future__ import annotations
@@ -10,9 +10,10 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from ..models.base import utcnow
+from .exam import Activity
 
 
 class CourseItem(BaseModel):
@@ -88,6 +89,14 @@ class CourseDef(BaseModel):
     units: list[CourseUnit]
     stories: list[StoryDef] = Field(default_factory=list)
     scenarios: list[ScenarioDef] = Field(default_factory=list)
+
+    exam: list[Activity] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def check_exam_activities(self) -> CourseDef:
+        if len({activity.id for activity in self.exam}) != len(self.exam):
+            raise ValueError(f"{self.id}: duplicate exam activity IDs")
+        return self
 
     # -- lookups -------------------------------------------------------------
 

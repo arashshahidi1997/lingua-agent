@@ -8,52 +8,76 @@ import { useSettings } from '../state/settings'
 import { Button, Empty, ErrorNote, Loading, Page, ProgressLine, Toggle } from '../components/ui'
 import { Target } from '../components/Text'
 import { Treat } from '../components/Treats'
+import ExamPath from './ExamPath'
 import { TREATS, treatFor } from '../lib/treats'
 
 export default function PathView() {
-  const { pair, settings, update } = useSettings()
+  const { pair, settings, update, setPair } = useSettings()
   const nav = useNav()
-  const courses = useAsync(`${pair.target}|${pair.support}|${nav.dataVersion}`, () => courseApi.courses(pair.target, pair.support))
-  const courseId = courses.data?.[0]?.id ?? null
+  const courses = useAsync(`courses|${nav.dataVersion}`, () => courseApi.courses())
+  const selectable = courses.data?.filter((entry, index, entries) =>
+    entries.findIndex((other) => other.target === entry.target && other.support === entry.support) === index,
+  )
+  const courseId = selectable?.find((c) => c.target === pair.target && c.support === pair.support)?.id ?? null
   const course = useAsync(courseId ? `${courseId}|${nav.dataVersion}` : null, () => courseApi.course(courseId!))
   // Grammar topics belong to a unit; 404 (no grammar lab for this course) just means none.
-  const grammar = useAsync(courseId ? `grammar|${courseId}|${nav.dataVersion}` : null, () => courseApi.grammarTopics(courseId!).catch(() => []))
-
-  if (courses.error && !courses.data) {
-    if (courses.error.startsWith('404')) return <Page><NoCourse /></Page>
-    return <Page><ErrorNote error={courses.error} onRetry={courses.reload} /></Page>
-  }
-  if (courses.data && courses.data.length === 0) return <Page><NoCourse /></Page>
-  if (course.error && !course.data) return <Page><ErrorNote error={course.error} onRetry={course.reload} /></Page>
-  if (!course.data) return <Page><Loading /></Page>
+  const grammar = useAsync(course.data?.units.length ? `grammar|${courseId}|${nav.dataVersion}` : null, () => courseApi.grammarTopics(courseId!).catch(() => []))
 
   const c = course.data
   return (
     <Page>
-      <div className="mb-10 pt-4">
-        <p className="text-[13px] uppercase tracking-[0.08em] text-ink-3">{c.level} · {languageName(c.target)}</p>
-        <h1 className="mt-1 text-[1.75rem] font-semibold leading-tight tracking-tight">{c.title}</h1>
-        {c.description && <p className="mt-2 text-[15px] text-ink-2">{c.description}</p>}
-        <div className="mt-5 flex items-center gap-3">
-          <ProgressLine value={c.progress} label="Course progress" />
-          <span className="shrink-0 text-[13px] tabular-nums text-ink-3">{c.lessons_done}/{c.lessons_total}</span>
-        </div>
-        <div className="mt-4 max-w-md">
-          <Toggle
-            label="Fast track"
-            description="Every lesson open, straight to the questions: no introductions, no transliteration help."
-            checked={settings.fastTrack}
-            onChange={(v) => update({ fastTrack: v })}
-          />
-        </div>
-      </div>
-
-      <div className="space-y-6">
-        {c.units.map((u, i) => (
-          <UnitSection key={u.id} course={c} unit={u} index={i} startStep={stepsBefore(c, i, grammar.data ?? [])}
-            grammar={(grammar.data ?? []).filter((g) => g.unit === u.id)} />
-        ))}
-      </div>
+      {(selectable?.length ?? 0) > 1 && (
+        <label className="mb-4 flex flex-wrap items-center gap-2 text-sm text-ink-2">
+          Course
+          <select
+            value={courseId ?? ''}
+            onChange={(event) => {
+              const selected = selectable?.find((entry) => entry.id === event.target.value)
+              if (selected) setPair({ source: selected.support, support: selected.support, target: selected.target })
+            }}
+            className="min-h-11 max-w-full rounded-xl border border-line-strong bg-surface px-3 text-ink"
+          >
+            {!courseId && <option value="" disabled>Choose a course</option>}
+            {selectable?.map((entry) => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
+          </select>
+        </label>
+      )}
+      {courses.error && <ErrorNote error={courses.error} onRetry={courses.reload} />}
+      {courses.data && !courseId && <NoCourse />}
+      {course.error && <ErrorNote error={course.error} onRetry={course.reload} />}
+      {((!courses.data && !courses.error) || (courseId && !c && !course.error)) && <Loading />}
+      {c && (
+        <>
+          <div className="mb-10 pt-4">
+            <p className="text-[13px] uppercase tracking-[0.08em] text-ink-3">{c.level} · {languageName(c.target)}</p>
+            <h1 className="mt-1 text-[1.75rem] font-semibold leading-tight tracking-tight">{c.title}</h1>
+            {c.description && <p className="mt-2 text-[15px] text-ink-2">{c.description}</p>}
+            {c.units.length > 0 && (
+              <>
+                <div className="mt-5 flex items-center gap-3">
+                  <ProgressLine value={c.progress} label="Course progress" />
+                  <span className="shrink-0 text-[13px] tabular-nums text-ink-3">{c.lessons_done}/{c.lessons_total}</span>
+                </div>
+                <div className="mt-4 max-w-md">
+                  <Toggle
+                    label="Fast track"
+                    description="Every lesson open, straight to the questions: no introductions, no transliteration help."
+                    checked={settings.fastTrack}
+                    onChange={(v) => update({ fastTrack: v })}
+                  />
+                </div>
+              </>
+            )}
+          </div>
+          {c.exam && <ExamPath key={c.id} courseId={c.id} exam={c.exam} />}
+          <div className="space-y-6">
+            {c.units.map((u, i) => (
+              <UnitSection key={u.id} course={c} unit={u} index={i} startStep={stepsBefore(c, i, grammar.data ?? [])}
+                grammar={(grammar.data ?? []).filter((g) => g.unit === u.id)} />
+            ))}
+          </div>
+        </>
+      )}
     </Page>
   )
 }
