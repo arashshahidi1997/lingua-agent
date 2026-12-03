@@ -496,6 +496,1072 @@ exam:
             review: pending
         review: pending
     review: pending
+  - id: lesen-2
+    kind: reading
+    version: 1
+    title: Lesen · Practice pack 2
+    description: Five Goethe B1 reading formats in a full-length pack. 30 questions.
+    minutes: 65
+    sections:
+      - id: teil-1
+        title: Teil 1 · Persönlicher Text
+        format: judgement
+        instructions: Lesen Sie den persönlichen Text und entscheiden Sie bei jeder Aussage, ob sie richtig oder falsch ist.
+        passages:
+          - id: fahrrad
+            title: Mein erster Arbeitsweg mit dem Rad
+            text: |-
+              Seit April arbeite ich in einer Bäckerei am anderen Ende der Stadt. Normalerweise fahre ich mit der Straßenbahn, denn morgens nehme ich oft eine schwere Tasche mit. Letzten Mittwoch hatte ich aber nur eine kleine Tasche dabei und wollte endlich ausprobieren, wie lange ich mit dem Rad brauche. Den Weg hatte ich mir am Abend vorher auf einer Karte angesehen.
+
+              Ich fuhr eine halbe Stunde früher los als sonst, falls ich mich unterwegs verfahren sollte. Bis zum Fluss lief alles gut. Dort war die Brücke für Autos gesperrt. Mit dem Rad durfte ich aber hinüber, und auf der anderen Seite führte ein Radweg direkt zur Bäckerei. Vor dem Eingang traf ich meinen Kollegen Malik, der gerade die Tür aufschloss. Ich war sogar zehn Minuten vor Beginn meiner Schicht da.
+
+              Auf dem Heimweg begann es zu regnen. Ich hatte die Regenjacke zu Hause vergessen und wartete deshalb unter dem Dach einer Haltestelle, bis der Regen schwächer wurde. Mein Rad habe ich dort nicht stehen lassen: Ich fuhr die letzten zwei Kilometer weiter und kam mit nassen Schuhen an.
+
+              Jetzt möchte ich zweimal in der Woche mit dem Rad zur Arbeit fahren. An Tagen mit einer schweren Tasche bleibe ich bei der Straßenbahn. Eine trockene Ersatzjacke hängt inzwischen in der Bäckerei.
+            review: pending
+        questions:
+          - id: fahrrad-weg
+            prompt: Die Erzählerin informierte sich vor der Fahrt über die Strecke.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: a
+            evidence: Den Weg hatte ich mir am Abend vorher auf einer Karte angesehen.
+            explanation: She looked at a map the evening before the ride.
+            review: pending
+          - id: fahrrad-puffer
+            prompt: Die Erzählerin fuhr früher los, weil ihre Schicht an diesem Tag früher begann.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: b
+            evidence: Ich fuhr eine halbe Stunde früher los als sonst, falls ich mich unterwegs verfahren sollte.
+            explanation: She left early to allow time for a wrong turn.
+            review: pending
+          - id: fahrrad-bruecke
+            prompt: Die Erzählerin musste wegen der gesperrten Brücke einen anderen Weg nehmen.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: b
+            evidence: Mit dem Rad durfte ich aber hinüber, und auf der anderen Seite führte ein Radweg direkt zur Bäckerei.
+            explanation: The bridge was closed to cars, but cyclists could still cross it.
+            review: pending
+          - id: fahrrad-ankunft
+            prompt: Die Erzählerin erreichte die Bäckerei vor Beginn ihrer Schicht.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: a
+            evidence: Ich war sogar zehn Minuten vor Beginn meiner Schicht da.
+            explanation: She arrived ten minutes before her shift.
+            review: pending
+          - id: fahrrad-regen
+            prompt: Die Erzählerin machte wegen des Wetters auf dem Rückweg eine Pause.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: a
+            evidence: Ich hatte die Regenjacke zu Hause vergessen und wartete deshalb unter dem Dach einer Haltestelle, bis der Regen schwächer wurde.
+            explanation: She waited at a stop for the rain to ease.
+            review: pending
+          - id: fahrrad-tasche
+            prompt: Künftig will die Erzählerin auch mit schwerem Gepäck zur Arbeit radeln.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: b
+            evidence: An Tagen mit einer schweren Tasche bleibe ich bei der Straßenbahn.
+            explanation: She will still take the tram when carrying a heavy bag.
+            review: pending
+        review: pending
+      - id: teil-2
+        title: Teil 2 · Presseartikel
+        format: press
+        instructions: Beantworten Sie die Fragen zu den beiden Artikeln. Pro Frage ist eine Antwort richtig.
+        passages:
+          - id: lieferung
+            title: Vom Wochenmarkt bis zur Haustür
+            text: |-
+              Auf dem Wochenmarkt in Riedbach können Kunden seit Juni ihre Einkäufe nach Hause bringen lassen. Nachdem sie an den Ständen bezahlt haben, geben sie ihre Waren am Stand neben dem Brunnen ab. Von dort liefern zwei Fahrer die bereits bezahlten Einkäufe mit Lastenrädern nach Hause. Wer zu Hause bestellen möchte, muss sich direkt an einen Händler wenden, denn der neue Dienst nimmt keine Bestellungen an.
+
+              Bei der Abgabe wählen die Kunden eines von zwei Zeitfenstern am selben Nachmittag. Zuerst werden die Fahrten nach Straßen sortiert, damit die Fahrer nicht mehrmals durch dasselbe Viertel fahren müssen. Deshalb können die Kunden keine genaue Uhrzeit vereinbaren.
+
+              Im ersten Monat war die Lieferung kostenlos. Seit Juli zahlt jeder Haushalt drei Euro, egal wie viele Taschen er sich liefern lässt. Für die Stadt ist zunächst wichtig, ob mehr Menschen ohne Auto zum Markt kommen. Darüber will sie die Kunden im Herbst befragen.
+            review: pending
+          - id: schulhof
+            title: Ein Schulhof öffnet am Nachmittag
+            text: |-
+              Der Hof der Lindenwegschule war nach dem Unterricht bisher geschlossen. Seit den Sommerferien dürfen Kinder aus dem ganzen Viertel dort am Nachmittag spielen, auch wenn sie eine andere Schule besuchen. Die Stadt hatte festgestellt, dass es in der Nähe zu wenige freie Plätze zum Spielen gibt. Der Schulhof liegt mitten im Wohngebiet und war deshalb die einfachste Lösung.
+
+              Die Schule hatte zunächst Sorge, dass am nächsten Morgen Bälle und andere Spielsachen auf dem Hof liegen würden. Jetzt hat der Sportverein direkt am Ausgang eine Kiste aufgestellt, in die die Kinder ausgeliehene Spielsachen beim Gehen zurücklegen. Die Spielgeräte auf dem Hof, etwa die Schaukel, können alle ohne Anmeldung nutzen.
+
+              Der Hof bleibt am Wochenende geschlossen, weil dann niemand vom Verein nach dem Rechten sehen kann. Für den nächsten Sommer sucht die Stadt Freiwillige, damit der Hof vielleicht auch samstags öffnen kann.
+            review: pending
+        questions:
+          - id: lieferung-angebot
+            prompt: Was bietet der neue Dienst auf dem Wochenmarkt an?
+            skills:
+              - gist
+            choices:
+              - id: a
+                label: Eine gemeinsame Bestellung bei mehreren Händlern.
+              - id: b
+                label: Den Transport bereits bezahlter Einkäufe.
+              - id: c
+                label: Einen Verkauf von Waren aus dem Lastenrad.
+            answer: b
+            evidence: Von dort liefern zwei Fahrer die bereits bezahlten Einkäufe mit Lastenrädern nach Hause.
+            explanation: The service takes market purchases to customers' homes.
+            review: pending
+          - id: lieferung-zeit
+            prompt: Warum gibt es keine Lieferung zu einer festen Uhrzeit?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Die Händler schließen ihre Stände zu unterschiedlichen Zeiten.
+              - id: b
+                label: Die Kunden bestellen erst am Nachmittag.
+              - id: c
+                label: Die Fahrer planen ihre Wege nach den Lieferadressen.
+            answer: c
+            evidence: Zuerst werden die Fahrten nach Straßen sortiert, damit die Fahrer nicht mehrmals durch dasselbe Viertel fahren müssen.
+            explanation: Drivers group deliveries by street to avoid repeated trips through the same area.
+            review: pending
+          - id: lieferung-preis
+            prompt: Was kostet seit Juli die Lieferung von drei Taschen an denselben Haushalt?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Insgesamt drei Euro.
+              - id: b
+                label: Insgesamt neun Euro.
+              - id: c
+                label: Für mehrere Taschen ist sie kostenlos.
+            answer: a
+            evidence: Seit Juli zahlt jeder Haushalt drei Euro, egal wie viele Taschen er sich liefern lässt.
+            explanation: The price is three euros per household regardless of the number of bags.
+            review: pending
+          - id: schulhof-grund
+            prompt: Warum wurde der Schulhof nachmittags geöffnet?
+            skills:
+              - gist
+            choices:
+              - id: a
+                label: Der Sportverein brauchte Platz für sein Training.
+              - id: b
+                label: Die Schule wollte dort Unterricht anbieten.
+              - id: c
+                label: Im Viertel fehlten Spielmöglichkeiten.
+            answer: c
+            evidence: Die Stadt hatte festgestellt, dass es in der Nähe zu wenige freie Plätze zum Spielen gibt.
+            explanation: The city found that the neighbourhood needed more places for children to play.
+            review: pending
+          - id: schulhof-kiste
+            prompt: Wozu dient die Kiste am Ausgang der Lindenwegschule?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Sie ist für Anmeldungen zum Spielen gedacht.
+              - id: b
+                label: Dort kommen ausgeliehene Spielsachen wieder hinein.
+              - id: c
+                label: Dort können Kinder eigene Spielsachen bis zum nächsten Tag lagern.
+            answer: b
+            evidence: Jetzt hat der Sportverein direkt am Ausgang eine Kiste aufgestellt, in die die Kinder ausgeliehene Spielsachen beim Gehen zurücklegen.
+            explanation: Children return borrowed toys to the box on their way out.
+            review: pending
+          - id: schulhof-samstag
+            prompt: Was möchte die Stadt für den nächsten Sommer erreichen?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Mit Hilfe von Freiwilligen könnte der Hof auch samstags öffnen.
+              - id: b
+                label: Der Verein soll seine Spielsachen am Samstag verkaufen.
+              - id: c
+                label: Kinder sollen sich am Samstag bei der Schule anmelden können.
+            answer: a
+            evidence: Für den nächsten Sommer sucht die Stadt Freiwillige, damit der Hof vielleicht auch samstags öffnen kann.
+            explanation: Volunteers could make it possible to open the yard on Saturdays.
+            review: pending
+        review: pending
+      - id: teil-3
+        title: Teil 3 · Anzeigen
+        format: matching
+        instructions: Welche Anzeige passt zu welcher Situation? Jede Anzeige darf höchstens einmal verwendet werden. Wählen Sie einmal „Keine passende Anzeige“.
+        passages:
+          - id: a
+            title: A · Nähwerkstatt am Montag
+            text: Montags um 18 Uhr zeigen wir Anfängern, wie sie eine Hose kürzen können. Nähmaschinen und Garn stehen bereit.
+            review: pending
+          - id: b
+            title: B · Offener Nähtreff
+            text: 'Mittwoch, 17 bis 20 Uhr: Bei uns können Sie eine Nähmaschine für eigene Projekte benutzen. Der Treff ist nur für Menschen gedacht, die ohne Anleitung nähen können.'
+            review: pending
+          - id: c
+            title: C · Tauschregal für Kinderkleidung
+            text: Jeden Samstag von 10 bis 12 Uhr können Familien gebrauchte Kinderkleidung gegen passende Größen tauschen. Schuhe nehmen wir nicht an.
+            review: pending
+          - id: d
+            title: D · Kleiderabgabe am Bürgerhaus
+            text: Am Freitag von 16 bis 19 Uhr nehmen wir gut erhaltene Kleidung für Erwachsene als Spende an. Dafür gibt es kein Geld.
+            review: pending
+          - id: e
+            title: E · Kleiderverkauf im Viertel
+            text: Auf unserem Markt am Sonntag können Sie gebrauchte Kleidung für Erwachsene selbst verkaufen. Buchen Sie bis Donnerstag einen Tisch für fünf Euro.
+            review: pending
+          - id: f
+            title: F · Erste Schritte am Strickzeug
+            text: Im Einsteigerkurs am Samstag lernen Sie, einen Schal zu stricken. Wolle und Nadeln können Sie kostenlos ausleihen.
+            review: pending
+          - id: g
+            title: G · Regenjacken wieder dicht
+            text: Am Donnerstagabend zeigen wir Ihnen, wie Sie kleine Löcher in Regenjacken ohne Nähmaschine schließen können. Bringen Sie Ihre eigene Jacke mit.
+            review: pending
+          - id: h
+            title: H · Taschen aus alten Hemden
+            text: Am Sonntag nähen Fortgeschrittene aus mitgebrachten Hemden Einkaufstaschen. Die Nähmaschinen im Raum sind im Kurspreis enthalten.
+            review: pending
+          - id: i
+            title: I · Wanderschuhe für einen Tag
+            text: Bei uns können Erwachsene feste Schuhe für eine Wanderung ausleihen. Die Größen 36 bis 46 sind vorrätig, auch am Wochenende.
+            review: pending
+        questions:
+          - id: anzeigen-kuerzen
+            prompt: Tarek möchte nach der Arbeit lernen, eine zu lange Hose anzupassen. Er hat noch nie genäht.
+            skills:
+              - matching
+            choices: []
+            answer: a
+            evidence: Montags um 18 Uhr zeigen wir Anfängern, wie sie eine Hose kürzen können.
+            explanation: The evening workshop teaches beginners how to shorten trousers.
+            review: pending
+          - id: anzeigen-tausch
+            prompt: Mina möchte die zu kleinen Pullover ihres Kindes am Samstag gegen größere eintauschen.
+            skills:
+              - matching
+            choices: []
+            answer: c
+            evidence: Jeden Samstag von 10 bis 12 Uhr können Familien gebrauchte Kinderkleidung gegen passende Größen tauschen.
+            explanation: The Saturday swap lets families exchange children's clothes for the right sizes.
+            review: pending
+          - id: anzeigen-reparatur
+            prompt: Oskar hat ein Loch in seiner Regenjacke. Er möchte lernen, es zu schließen, hat aber keine Nähmaschine.
+            skills:
+              - matching
+            choices: []
+            answer: g
+            evidence: Am Donnerstagabend zeigen wir Ihnen, wie Sie kleine Löcher in Regenjacken ohne Nähmaschine schließen können.
+            explanation: The workshop teaches a repair method that needs no sewing machine.
+            review: pending
+          - id: anzeigen-schuhe
+            prompt: Sara möchte gebrauchte Kinderschuhe gegen ein größeres Paar tauschen.
+            skills:
+              - matching
+              - rules
+            choices: []
+            answer: none
+            evidence: Schuhe nehmen wir nicht an.
+            explanation: The only swap expressly excludes shoes.
+            review: pending
+          - id: anzeigen-verkauf
+            prompt: Niko möchte alte Anzüge auf einem Markt verkaufen und kann sich bis Donnerstag anmelden.
+            skills:
+              - matching
+            choices: []
+            answer: e
+            evidence: Auf unserem Markt am Sonntag können Sie gebrauchte Kleidung für Erwachsene selbst verkaufen.
+            explanation: The Sunday market lets people sell adult clothing, with tables bookable by Thursday.
+            review: pending
+          - id: anzeigen-stricken
+            prompt: Ida will am Wochenende mit dem Stricken anfangen und hat noch keine Nadeln.
+            skills:
+              - matching
+            choices: []
+            answer: f
+            evidence: Wolle und Nadeln können Sie kostenlos ausleihen.
+            explanation: The Saturday beginners' course lends participants yarn and needles for free.
+            review: pending
+          - id: anzeigen-maschine
+            prompt: Lina kann selbstständig nähen und sucht am Mittwoch eine Maschine für ihre eigenen Entwürfe.
+            skills:
+              - matching
+            choices: []
+            answer: b
+            evidence: Bei uns können Sie eine Nähmaschine für eigene Projekte benutzen.
+            explanation: The Wednesday session offers machines to people who can sew independently.
+            review: pending
+        review: pending
+      - id: teil-4
+        title: Teil 4 · Meinungen
+        format: stance
+        instructions: 'Vorschlag: Die Stadt soll in ihren öffentlichen Parks mehr Trinkbrunnen aufstellen. Lesen Sie die Kommentare. Unterstützt die jeweilige Person den Vorschlag?'
+        passages:
+          - id: nele
+            title: Nele
+            text: Beim Joggen ist meine Flasche schnell leer. Wenn ich sie unterwegs auffüllen könnte, müsste ich keine zweite mitnehmen. Deshalb wünsche ich mir mehr Trinkbrunnen im Park.
+            review: pending
+          - id: samir
+            title: Samir
+            text: An heißen Tagen ist Wasser wichtig. Trotzdem würde ich die vorhandenen Brunnen erst einmal in Ordnung bringen lassen und auf neue verzichten.
+            review: pending
+          - id: vera
+            title: Vera
+            text: Im Schatten kann ich es im Sommer gut aushalten, aber meine Kinder wollen auf dem Spielplatz ständig etwas trinken. Für uns wäre ein zusätzlicher Trinkbrunnen dort eine große Hilfe.
+            review: pending
+          - id: lutz
+            title: Lutz
+            text: Die Stadt sollte das Geld lieber für Bäume ausgeben, die im Sommer Schatten bieten. Für Wasser reicht es aus, wenn jeder seine Flasche zu Hause füllt.
+            review: pending
+          - id: hana
+            title: Hana
+            text: Mehr Brunnen bedeuten natürlich mehr Arbeit für die Stadt. Trotzdem bin ich dafür, an weiteren Stellen kostenloses Trinkwasser anzubieten.
+            review: pending
+          - id: dominik
+            title: Dominik
+            text: Auf dem Weg zum Park gibt es schon einen Brunnen am Bahnhof. Deshalb halte ich weitere Brunnen im Park für überflüssig.
+            review: pending
+          - id: pia
+            title: Pia
+            text: Am Parkeingang wartet man an warmen Tagen oft in einer langen Schlange, um an Wasser zu kommen. Ein zweiter Trinkbrunnen weiter hinten im Park würde das Problem lösen.
+            review: pending
+        questions:
+          - id: meinung-nele
+            prompt: Unterstützt Nele den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: Deshalb wünsche ich mir mehr Trinkbrunnen im Park.
+            explanation: Nele wants extra fountains so she can refill her bottle.
+            review: pending
+          - id: meinung-samir
+            prompt: Unterstützt Samir den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: b
+            evidence: Trotzdem würde ich die vorhandenen Brunnen erst einmal in Ordnung bringen lassen und auf neue verzichten.
+            explanation: Samir wants to repair the existing fountains and skip adding new ones.
+            review: pending
+          - id: meinung-vera
+            prompt: Unterstützt Vera den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: Für uns wäre ein zusätzlicher Trinkbrunnen dort eine große Hilfe.
+            explanation: Vera sees a benefit in adding a fountain near the playground.
+            review: pending
+          - id: meinung-lutz
+            prompt: Unterstützt Lutz den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: b
+            evidence: Die Stadt sollte das Geld lieber für Bäume ausgeben, die im Sommer Schatten bieten.
+            explanation: Lutz prefers spending the money on trees and thinks people can fill bottles at home.
+            review: pending
+          - id: meinung-hana
+            prompt: Unterstützt Hana den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: Trotzdem bin ich dafür, an weiteren Stellen kostenloses Trinkwasser anzubieten.
+            explanation: Hana supports adding drinking water points despite the extra work.
+            review: pending
+          - id: meinung-dominik
+            prompt: Unterstützt Dominik den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: b
+            evidence: Deshalb halte ich weitere Brunnen im Park für überflüssig.
+            explanation: Dominik thinks the station fountain is sufficient.
+            review: pending
+          - id: meinung-pia
+            prompt: Unterstützt Pia den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: Ein zweiter Trinkbrunnen weiter hinten im Park würde das Problem lösen.
+            explanation: Pia wants another fountain to reduce the queue.
+            review: pending
+        review: pending
+      - id: teil-5
+        title: Teil 5 · Regeln
+        format: rules
+        instructions: Lesen Sie die Hinweise. Kreuzen Sie zu jeder Frage die zutreffende Antwort an.
+        passages:
+          - id: kueche
+            title: Hausordnung für die Gemeinschaftsküche
+            text: |-
+              Buchen Sie die Küche spätestens am Vortag über das Formular am Empfang. Die Person, die gebucht hat, holt am Nutzungstag den Schlüssel ab und bleibt während der gesamten Buchungszeit vor Ort. Gäste können mitkochen, müssen sich aber bei der Ankunft in die Liste neben der Tür eintragen.
+
+              In den Schränken stehen Geschirr und Töpfe bereit. Eigene Lebensmittel dürfen während der Buchungszeit im Kühlschrank aufbewahrt werden. Am Ende nehmen Sie alle mitgebrachten Lebensmittel wieder mit, auch wenn sie noch verpackt sind. Übrige Speisen können Sie in eigene Behälter füllen.
+
+              Spülen Sie benutztes Geschirr und stellen Sie es trocken in den Schrank zurück. Falls etwas zerbricht, melden Sie es bei der Rückgabe des Schlüssels am Empfang. Die Küche muss zehn Minuten vor dem Ende der gebuchten Zeit fertig aufgeräumt sein, damit der nächste Termin pünktlich beginnen kann.
+            review: pending
+        questions:
+          - id: kueche-buchung
+            prompt: Wann muss die Küche gebucht werden?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Am selben Morgen.
+              - id: b
+                label: Nachdem der Schlüssel abgeholt wurde.
+              - id: c
+                label: Spätestens am Tag vor der Nutzung.
+            answer: c
+            evidence: Buchen Sie die Küche spätestens am Vortag über das Formular am Empfang.
+            explanation: The booking has to be made by the day before use.
+            review: pending
+          - id: kueche-gaeste
+            prompt: Was müssen Gäste tun, wenn sie zum Kochen kommen?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Ihren Namen in eine Liste schreiben.
+              - id: b
+                label: Den Schlüssel am Empfang holen.
+              - id: c
+                label: Ein eigenes Formular am Vortag abgeben.
+            answer: a
+            evidence: Gäste können mitkochen, müssen sich aber bei der Ankunft in die Liste neben der Tür eintragen.
+            explanation: Guests have to sign in on arrival.
+            review: pending
+          - id: kueche-lebensmittel
+            prompt: Was gilt für eine ungeöffnete Packung Milch, die Sie mitgebracht haben?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Sie muss in der Küche bleiben.
+              - id: b
+                label: Sie muss am Ende wieder mitgenommen werden.
+              - id: c
+                label: Sie darf bis zum nächsten Besuch im Kühlschrank bleiben.
+            answer: b
+            evidence: Am Ende nehmen Sie alle mitgebrachten Lebensmittel wieder mit, auch wenn sie noch verpackt sind.
+            explanation: All food you brought must leave with you, including unopened items.
+            review: pending
+          - id: kueche-schaden
+            prompt: Was tun Sie, wenn ein Teller zerbricht?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Den Schaden nur in die Gästeliste eintragen.
+              - id: b
+                label: Den Teller vor der Rückgabe des Schlüssels ersetzen.
+              - id: c
+                label: Bei der Schlüsselrückgabe am Empfang Bescheid sagen.
+            answer: c
+            evidence: Falls etwas zerbricht, melden Sie es bei der Rückgabe des Schlüssels am Empfang.
+            explanation: Report anything broken when you return the key.
+            review: pending
+        review: pending
+    review: pending
+
+  - id: lesen-3
+    kind: reading
+    version: 1
+    title: Lesen · Practice pack 3
+    description: Five Goethe B1 reading formats in a full-length pack. 30 questions.
+    minutes: 65
+    sections:
+      - id: teil-1
+        title: Teil 1 · Persönlicher Text
+        format: judgement
+        instructions: Lesen Sie den persönlichen Text und entscheiden Sie bei jeder Aussage, ob sie richtig oder falsch ist.
+        passages:
+          - id: umzug
+            title: Ein Abend zwischen Umzugskartons
+            text: |-
+              Am vergangenen Freitag bin ich in meine erste eigene Wohnung gezogen. Meine Schwester wollte erst am Samstag beim Tragen helfen, konnte dann aber schon am Freitag früher von der Arbeit weg. So haben wir die Kartons noch vor dem Abendessen in die Wohnung gebracht. Für das Sofa brauchten wir länger, weil es nicht in den Aufzug passte. Zum Glück half uns ein Nachbar, es durch das Treppenhaus in den dritten Stock zu tragen.
+
+              Nach dem Schleppen wollte ich für uns Nudeln kochen. Ich fand zwar den Topf, aber der Karton mit den Tellern stand noch unten im Auto. Da schlug meine Schwester vor, beim Imbiss um die Ecke etwas zu holen. Es war noch warm genug, um draußen zu sitzen, also haben wir auf einer Bank vor dem Haus gegessen. Der Nachbar kam kurz vorbei und erzählte uns, wo man in der Nähe am Wochenende frisches Brot bekommt.
+
+              In der Wohnung waren zu diesem Zeitpunkt nur zwei Lampen angeschlossen. Ich wollte trotzdem unbedingt dort übernachten und holte meine Bettdecke aus dem letzten Karton. Am nächsten Morgen merkte ich, dass ich in der ganzen Aufregung vergessen hatte, meiner besten Freundin die neue Adresse zu schicken. Sie wollte mir am Nachmittag eine Pflanze vorbeibringen. Erst am Samstagmorgen schickte ich ihr also die neue Adresse. Jetzt steht die Pflanze auf meiner Fensterbank.
+            review: pending
+        questions:
+          - id: umzug-schwester
+            prompt: Die Schwester konnte erst am Samstag beim Umzug helfen.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: b
+            evidence: Meine Schwester wollte erst am Samstag beim Tragen helfen, konnte dann aber schon am Freitag früher von der Arbeit weg.
+            explanation: Her plans changed, so she was able to help on Friday.
+            review: pending
+          - id: umzug-sofa
+            prompt: Das Sofa wurde über die Treppe nach oben gebracht.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: a
+            evidence: Zum Glück half uns ein Nachbar, es durch das Treppenhaus in den dritten Stock zu tragen.
+            explanation: A neighbour helped carry the sofa upstairs.
+            review: pending
+          - id: umzug-teller
+            prompt: Die Teller waren schon in der Wohnung, als die Erzählerin kochen wollte.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: b
+            evidence: Ich fand zwar den Topf, aber der Karton mit den Tellern stand noch unten im Auto.
+            explanation: The plates were still in a box in the car.
+            review: pending
+          - id: umzug-essen
+            prompt: Die Schwestern aßen in der neuen Wohnung.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: b
+            evidence: Es war noch warm genug, um draußen zu sitzen, also haben wir auf einer Bank vor dem Haus gegessen.
+            explanation: They ate on a bench outside the building.
+            review: pending
+          - id: umzug-nacht
+            prompt: Die Erzählerin wollte gleich in der ersten Nacht in ihrer neuen Wohnung schlafen.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: a
+            evidence: Ich wollte trotzdem unbedingt dort übernachten und holte meine Bettdecke aus dem letzten Karton.
+            explanation: She wanted to sleep there the first night even with only two lamps connected.
+            review: pending
+          - id: umzug-adresse
+            prompt: Die Freundin bekam die neue Adresse erst am Samstagmorgen.
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Richtig
+              - id: b
+                label: Falsch
+            answer: a
+            evidence: Erst am Samstagmorgen schickte ich ihr also die neue Adresse.
+            explanation: She sent the address as soon as she noticed on Saturday morning that she had forgotten it.
+            review: pending
+        review: pending
+      - id: teil-2
+        title: Teil 2 · Presseartikel
+        format: press
+        instructions: Beantworten Sie die Fragen zu den beiden Artikeln. Pro Frage ist eine Antwort richtig.
+        passages:
+          - id: restaurant
+            title: Ein Platz am langen Tisch
+            text: |-
+              Das Restaurant „Hinterhof“ hat seit September jeden Mittwoch einen langen Tisch für Menschen, die allein zum Abendessen kommen. Die Gäste sitzen zusammen und können sich beim Essen unterhalten. Die Idee hatte die Chefin, nachdem mehrere Stammgäste ihr erzählt hatten, dass sie abends gern essen gehen, sich allein an einem Tisch aber unwohl fühlen.
+
+              Am langen Tisch wählen alle Gäste einzeln aus der normalen Speisekarte. Eine gemeinsame Bestellung ist nicht nötig. Das Restaurant hält acht Plätze frei, die man bis Mittwochmittag telefonisch reservieren kann. Sind am Abend noch Plätze übrig, dürfen sich auch Gäste ohne Reservierung dazusetzen.
+
+              Zunächst wollte das Team den Tisch direkt neben die offene Küche stellen. Dort konnten sich die Gäste wegen der Geräusche aber schlecht verstehen. Seit der zweiten Woche steht der Tisch deshalb im hinteren Teil des Restaurants. Die Chefin will nach drei Monaten anhand der Nachfrage entscheiden, ob sie den Tisch an einem weiteren Abend anbietet.
+            review: pending
+          - id: zug
+            title: Mit dem Zug zum See
+            text: |-
+              Seit Anfang Juni fährt auf der Strecke zwischen Steinau und Feldsee an Samstagen und Sonntagen ein zusätzlicher Zug. Er hält auch in den kleinen Orten entlang der Strecke. Die Bahn reagiert damit auf volle Züge an schönen Wochenenden. Besonders morgens fanden viele Ausflügler bisher keinen Platz mehr.
+
+              Für den zusätzlichen Zug gilt der normale Fahrpreis. Wer ein Fahrrad mitnehmen will, muss dafür aber vor der Abfahrt einen Platz buchen. Die Buchung für ein Rad ist kostenlos. Auf dem Bahnsteig zeigen blaue Schilder, an welcher Stelle der Wagen mit den Fahrradplätzen hält.
+
+              Der Zug fährt zunächst nur bis Ende August. Wenn genug Menschen ihn nutzen, will die Bahn das Angebot im folgenden Sommer wiederholen. Fahrten an Werktagen sind vorerst nicht geplant, weil es dann nach Angaben der Bahn genug freie Plätze in den regulären Zügen gibt.
+            review: pending
+        questions:
+          - id: restaurant-anlass
+            prompt: Warum hat das Restaurant den langen Tisch eingerichtet?
+            skills:
+              - gist
+            choices:
+              - id: a
+                label: Allein kommende Gäste können in Gesellschaft essen.
+              - id: b
+                label: Familien sollen leichter große Tische finden.
+              - id: c
+                label: Die Chefin möchte ein gemeinsames Menü anbieten.
+            answer: a
+            evidence: Die Idee hatte die Chefin, nachdem mehrere Stammgäste ihr erzählt hatten, dass sie abends gern essen gehen, sich allein an einem Tisch aber unwohl fühlen.
+            explanation: The table gives people arriving on their own a place to eat together.
+            review: pending
+          - id: restaurant-auswahl
+            prompt: Wie bestellen die Gäste am langen Tisch?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Sie bestellen ein Gericht für alle am Tisch.
+              - id: b
+                label: Sie bestellen ihr Essen am Telefon bis Mittwochmittag.
+              - id: c
+                label: Sie suchen sich ihr Essen selbst auf der üblichen Karte aus.
+            answer: c
+            evidence: Am langen Tisch wählen alle Gäste einzeln aus der normalen Speisekarte.
+            explanation: Each diner chooses individually from the regular menu.
+            review: pending
+          - id: restaurant-ort
+            prompt: Warum steht der lange Tisch jetzt weiter hinten im Restaurant?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Neben der Küche war der Weg zu eng.
+              - id: b
+                label: Es war neben der Küche zu laut für Gespräche.
+              - id: c
+                label: Neben der Küche gab es zu wenige Sitzplätze.
+            answer: b
+            evidence: Dort konnten sich die Gäste wegen der Geräusche aber schlecht verstehen.
+            explanation: Noise from the open kitchen made conversation difficult.
+            review: pending
+          - id: zug-grund
+            prompt: Warum setzt die Bahn einen weiteren Zug ein?
+            skills:
+              - gist
+            choices:
+              - id: a
+                label: Einige Dörfer hatten bisher keinen Bahnhof.
+              - id: b
+                label: Die Urlaubsorte baten um längere Züge an Werktagen.
+              - id: c
+                label: An schönen Wochenenden waren die bisherigen Züge oft voll.
+            answer: c
+            evidence: Die Bahn reagiert damit auf volle Züge an schönen Wochenenden.
+            explanation: The extra train responds to crowding on fair-weather weekends.
+            review: pending
+          - id: zug-rad
+            prompt: Was gilt für Reisende, die ihr Fahrrad mitnehmen möchten?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Sie müssen vorher einen Platz für das Rad reservieren.
+              - id: b
+                label: Sie bezahlen für ihre eigene Fahrt nichts.
+              - id: c
+                label: Sie kaufen erst im Zug einen Platz für das Rad.
+            answer: a
+            evidence: Wer ein Fahrrad mitnehmen will, muss dafür aber vor der Abfahrt einen Platz buchen.
+            explanation: Passengers have to reserve a bike space before departure.
+            review: pending
+          - id: zug-zukunft
+            prompt: Unter welcher Bedingung soll das Angebot im nächsten Sommer wiederkommen?
+            skills:
+              - detail
+            choices:
+              - id: a
+                label: Wenn auch an Werktagen zusätzliche Züge nötig werden.
+              - id: b
+                label: Wenn ausreichend viele Fahrgäste den Zug nutzen.
+              - id: c
+                label: Wenn die Bahn die Preise erhöhen kann.
+            answer: b
+            evidence: Wenn genug Menschen ihn nutzen, will die Bahn das Angebot im folgenden Sommer wiederholen.
+            explanation: The train's return depends on sufficient ridership this summer.
+            review: pending
+        review: pending
+      - id: teil-3
+        title: Teil 3 · Anzeigen
+        format: matching
+        instructions: Lesen Sie die Situationen und Anzeigen. Ordnen Sie die passenden Anzeigen zu, ohne eine Anzeige mehrfach zu verwenden. Wählen Sie bei einer Situation „Keine passende Anzeige“.
+        passages:
+          - id: a
+            title: A · Büropflanzen für helle Räume
+            text: Wir stellen größere Pflanzen für helle Büros zur Verfügung und kommen einmal im Monat zur Pflege vorbei. Die Mindestdauer für die Miete einer Pflanze beträgt sechs Monate.
+            review: pending
+          - id: b
+            title: B · Gießen in der Urlaubszeit
+            text: Wer verreist, kann uns für die Pflege seiner Balkonpflanzen buchen. Wir kommen zu Ihnen nach Hause und nehmen Aufträge für mindestens eine Woche an.
+            review: pending
+          - id: c
+            title: C · Blumen für den Samstagabend
+            text: Wir verleihen kleine Blumensträuße aus Stoff und passende Vasen für Feiern. Holen Sie alles am Samstagvormittag ab und bringen Sie es bis Montag zurück.
+            review: pending
+          - id: d
+            title: D · Pflanzen vom Balkon abzugeben
+            text: Am Sonntagvormittag verschenke ich Tomatenpflanzen in kleinen Töpfen. Die Pflanzen können kostenlos bei mir abgeholt werden.
+            review: pending
+          - id: e
+            title: E · Topf gegen Topf
+            text: Beim Tausch im Nachbarschaftshaus bekommen Sie eine Pflanze aus unserer Auswahl, wenn Sie selbst eine gesunde Zimmerpflanze mitbringen. Zum Tausch stehen ausschließlich Zimmerpflanzen bereit.
+            review: pending
+          - id: f
+            title: F · Sprechstunde für kranke Pflanzen
+            text: Bringen Sie am Dienstag ein Foto Ihrer Zimmerpflanze mit. Wir erklären Ihnen kostenlos, was Sie bei gelben Blättern oder anderen Problemen tun können.
+            review: pending
+          - id: g
+            title: G · Gemeinsam Gemüse anbauen
+            text: Auf unserem Gemeinschaftsbeet arbeiten wir jeden Mittwochabend zusammen. Wer regelmäßig mitmacht, darf einen Teil der Ernte mit nach Hause nehmen.
+            review: pending
+          - id: h
+            title: H · Kräuter für kleine Balkone
+            text: Im Kurs am Samstag zeigen wir, welche Kräuter auch ohne direkte Sonne wachsen. Sie pflanzen vor Ort einen kleinen Kasten, den Sie mit nach Hause nehmen.
+            review: pending
+          - id: i
+            title: I · Pflanzen für den Innenhof
+            text: Am Freitag verkaufen wir winterfeste Pflanzen für Balkone und Höfe. Gebrauchte Töpfe können Sie bei uns abgeben.
+            review: pending
+        questions:
+          - id: anzeigen-urlaub
+            prompt: Rita fährt für zwei Wochen weg und braucht jemanden, der ihre Balkonpflanzen in dieser Zeit bei ihr zu Hause gießt.
+            skills:
+              - matching
+            choices: []
+            answer: b
+            evidence: Wir kommen zu Ihnen nach Hause und nehmen Aufträge für mindestens eine Woche an.
+            explanation: The service looks after balcony plants at home and accepts bookings of a week or longer.
+            review: pending
+          - id: anzeigen-buero
+            prompt: Emil möchte für sein helles Büro acht Monate lang Pflanzen mieten. Jemand soll sich regelmäßig um sie kümmern.
+            skills:
+              - matching
+            choices: []
+            answer: a
+            evidence: Wir stellen größere Pflanzen für helle Büros zur Verfügung und kommen einmal im Monat zur Pflege vorbei.
+            explanation: The office plant rental includes monthly care, and eight months meets the minimum term.
+            review: pending
+          - id: anzeigen-balkon
+            prompt: Noa hat einen schattigen Balkon und möchte am Samstag lernen, welche Kräuter dort wachsen.
+            skills:
+              - matching
+            choices: []
+            answer: h
+            evidence: Im Kurs am Samstag zeigen wir, welche Kräuter auch ohne direkte Sonne wachsen.
+            explanation: The Saturday class covers herbs that grow without direct sunlight.
+            review: pending
+          - id: anzeigen-gemuese
+            prompt: Iman hat keinen eigenen Garten. Sie möchte einmal in der Woche mit anderen Gemüse anbauen und etwas von der Ernte behalten können.
+            skills:
+              - matching
+            choices: []
+            answer: g
+            evidence: Wer regelmäßig mitmacht, darf einen Teil der Ernte mit nach Hause nehmen.
+            explanation: The group grows vegetables together on Wednesdays and shares the harvest with regular participants.
+            review: pending
+          - id: anzeigen-tomaten
+            prompt: Felix möchte am Sonntag kostenlos ein paar Tomatenpflanzen für seinen Balkon abholen.
+            skills:
+              - matching
+            choices: []
+            answer: d
+            evidence: Am Sonntagvormittag verschenke ich Tomatenpflanzen in kleinen Töpfen.
+            explanation: The Sunday giveaway offers tomato plants for free.
+            review: pending
+          - id: anzeigen-straeusse
+            prompt: Jana braucht für eine Feier am Samstag Blumen und Vasen. Stoffblumen sind in Ordnung, und am Montag kann sie alles zurückbringen.
+            skills:
+              - matching
+            choices: []
+            answer: c
+            evidence: Wir verleihen kleine Blumensträuße aus Stoff und passende Vasen für Feiern.
+            explanation: The rental offers fabric flowers and matching vases on precisely those pickup and return days.
+            review: pending
+          - id: anzeigen-tausch
+            prompt: Sven möchte seine gesunde Zimmerpflanze gegen eine Pflanze für draußen eintauschen.
+            skills:
+              - matching
+              - rules
+            choices: []
+            answer: none
+            evidence: Zum Tausch stehen ausschließlich Zimmerpflanzen bereit.
+            explanation: The only plant swap offers indoor plants exclusively.
+            review: pending
+        review: pending
+      - id: teil-4
+        title: Teil 4 · Meinungen
+        format: stance
+        instructions: 'Vorschlag: Einmal im Monat soll es im Bürgerhaus einen gemeinsamen Abend zum Tauschen von Büchern geben. Lesen Sie die Kommentare. Unterstützt die jeweilige Person den Vorschlag?'
+        passages:
+          - id: annika
+            title: Annika
+            text: Ich lese schnell und habe zu Hause kaum noch Platz für Bücher. Ein fester Termin zum Tauschen würde mir helfen, regelmäßig etwas Neues zu lesen.
+            review: pending
+          - id: benno
+            title: Benno
+            text: Bücher weiterzugeben finde ich sinnvoll. Aber ein Regal, an das man jeden Tag gehen kann, wäre mir lieber als ein gemeinsamer Abend im Bürgerhaus.
+            review: pending
+          - id: ceyda
+            title: Ceyda
+            text: Nicht jeder kann sich jeden Monat neue Bücher leisten. Beim Tauschabend könnten wir weitergeben, was wir schon gelesen haben, und dabei Nachbarn kennenlernen.
+            review: pending
+          - id: david
+            title: David
+            text: Das Bürgerhaus hat schon viele Abendtermine, und der einzige große Raum ist oft belegt. Ich würde dort keinen zusätzlichen Termin für einen Büchertausch einrichten.
+            review: pending
+          - id: ester
+            title: Ester
+            text: Ich hoffe, man kann auch kommen, wenn man gerade kein Buch zum Tauschen hat. Den monatlichen Abend würde ich jedenfalls gern mit organisieren.
+            review: pending
+          - id: farid
+            title: Farid
+            text: Ich kaufe meine Bücher gern gebraucht und finde die Auswahl im Laden groß genug. Auf einen regelmäßigen Tauschabend im Bürgerhaus können wir meiner Meinung nach verzichten.
+            review: pending
+          - id: greta
+            title: Greta
+            text: Einmal im Jahr fände ich so einen Abend schön, etwa im Rahmen des Sommerfests. Jeden Monat wäre mir das aber zu oft.
+            review: pending
+        questions:
+          - id: meinung-annika
+            prompt: Unterstützt Annika den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: Ein fester Termin zum Tauschen würde mir helfen, regelmäßig etwas Neues zu lesen.
+            explanation: Annika sees a regular book exchange as a way to find new things to read.
+            review: pending
+          - id: meinung-benno
+            prompt: Unterstützt Benno den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: b
+            evidence: Aber ein Regal, an das man jeden Tag gehen kann, wäre mir lieber als ein gemeinsamer Abend im Bürgerhaus.
+            explanation: Benno prefers a shelf available daily over a group event.
+            review: pending
+          - id: meinung-ceyda
+            prompt: Unterstützt Ceyda den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: Beim Tauschabend könnten wir weitergeben, was wir schon gelesen haben, und dabei Nachbarn kennenlernen.
+            explanation: Ceyda sees the event as a way to share books and meet neighbours.
+            review: pending
+          - id: meinung-david
+            prompt: Unterstützt David den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: b
+            evidence: Ich würde dort keinen zusätzlichen Termin für einen Büchertausch einrichten.
+            explanation: David opposes adding a book swap to the community centre's calendar.
+            review: pending
+          - id: meinung-ester
+            prompt: Unterstützt Ester den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: a
+            evidence: Den monatlichen Abend würde ich jedenfalls gern mit organisieren.
+            explanation: Ester is willing to help organise the monthly event.
+            review: pending
+          - id: meinung-farid
+            prompt: Unterstützt Farid den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: b
+            evidence: Auf einen regelmäßigen Tauschabend im Bürgerhaus können wir meiner Meinung nach verzichten.
+            explanation: Farid thinks the regular event is unnecessary.
+            review: pending
+          - id: meinung-greta
+            prompt: Unterstützt Greta den Vorschlag?
+            skills:
+              - stance
+            choices:
+              - id: a
+                label: Ja, dafür
+              - id: b
+                label: Nein, dagegen
+            answer: b
+            evidence: Jeden Monat wäre mir das aber zu oft.
+            explanation: Greta likes the idea of an annual event and opposes holding it monthly.
+            review: pending
+        review: pending
+      - id: teil-5
+        title: Teil 5 · Regeln
+        format: rules
+        instructions: Lesen Sie die Hinweise. Kreuzen Sie zu jeder Frage die zutreffende Antwort an.
+        passages:
+          - id: schwimmbad
+            title: Hinweise zur Nutzung des Stadtbads
+            text: |-
+              Bitte duschen Sie, bevor Sie ins Wasser gehen. Kinder unter acht Jahren dürfen nur mit einer erwachsenen Begleitperson ins Becken. Die Begleitperson bleibt mit dem Kind im Wasser. Wer ein Schwimmbrett braucht, kann es kostenlos bei der Aufsicht ausleihen.
+
+              Die beiden Bahnen am Fenster sind werktags von 18 bis 19 Uhr für den Schwimmkurs reserviert. Alle anderen Bahnen stehen auch in dieser Stunde für Badegäste zur Verfügung. Am Sonntag werden im großen Becken keine Bahnen für Kurse gesperrt.
+
+              Sie können Ihre Tasche in einem Schließfach aufbewahren. Stecken Sie zum Abschließen eine Ein-Euro-Münze in das Schloss. Beim Öffnen des Fachs bekommen Sie die Münze zurück. Am Ende Ihres Besuchs lassen Sie die Tür des leeren Fachs bitte offen.
+
+              Das Bad schließt um 21 Uhr. Verlassen Sie die Becken spätestens um 20:40 Uhr. So bleibt noch Zeit zum Duschen und Umziehen.
+            review: pending
+        questions:
+          - id: bad-kind
+            prompt: Was gilt für ein siebenjähriges Kind im Schwimmbecken?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Es muss zuerst einen Schwimmkurs besuchen.
+              - id: b
+                label: Eine erwachsene Begleitperson muss mit im Wasser sein.
+              - id: c
+                label: Es darf ins Wasser, wenn eine erwachsene Person am Rand sitzt.
+            answer: b
+            evidence: Die Begleitperson bleibt mit dem Kind im Wasser.
+            explanation: An accompanying adult must be in the water with the child.
+            review: pending
+          - id: bad-bahn
+            prompt: Wo dürfen Badegäste am Mittwoch um 18:30 Uhr schwimmen?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Nur auf den beiden Bahnen am Fenster.
+              - id: b
+                label: Auf keiner Bahn bis zum Ende des Kurses.
+              - id: c
+                label: Auf den Bahnen, die nicht am Fenster liegen.
+            answer: c
+            evidence: Alle anderen Bahnen stehen auch in dieser Stunde für Badegäste zur Verfügung.
+            explanation: The lanes other than the two beside the window stay open to visitors during the lesson.
+            review: pending
+          - id: bad-muenze
+            prompt: Was passiert mit der Münze aus dem Schließfach?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Man erhält sie beim Aufschließen wieder.
+              - id: b
+                label: Sie bleibt als Gebühr im Schloss.
+              - id: c
+                label: Die Aufsicht erstattet sie beim Verlassen des Bads.
+            answer: a
+            evidence: Beim Öffnen des Fachs bekommen Sie die Münze zurück.
+            explanation: The locker returns the euro when opened.
+            review: pending
+          - id: bad-zeit
+            prompt: Was müssen Badegäste spätestens um 20:40 Uhr tun?
+            skills:
+              - detail
+              - rules
+            choices:
+              - id: a
+                label: Das Gebäude verlassen.
+              - id: b
+                label: Aus dem Wasser sein.
+              - id: c
+                label: Mit dem Umziehen fertig sein.
+            answer: b
+            evidence: Verlassen Sie die Becken spätestens um 20:40 Uhr.
+            explanation: Everyone must be out of the pools by 8:40 p.m.
+            review: pending
+        review: pending
+    review: pending
   - id: rules-drill
     kind: drill
     version: 1
