@@ -441,6 +441,15 @@ def voices_list():
         table.add_row(lang, model.stem if model else "—",
                       "[green]yes[/green]" if piper.tts_available(s, lang) else "[red]no[/red]")
     console.print(table)
+    from .course import listening as hoeren
+    for lang, rels in hoeren.EXTRA_VOICES.items():
+        missing = hoeren.missing_extras(s, lang)
+        for rel in rels:
+            name = rel.rsplit("/", 1)[-1]
+            state = "[red]missing[/red]" if rel in missing else "[green]yes[/green]"
+            console.print(f"Listening voice {lang} {name}: {state}")
+        if missing:
+            console.print(f"  install: lingua-agent voices download {lang} --listening")
     if not piper.tts_available(s, "fa") and piper.find_voice(s, "fa"):
         console.print("[yellow]Voice files found but Piper isn't installed:[/yellow] pip install piper-tts")
 
@@ -449,16 +458,27 @@ def voices_list():
 def voices_download(
     lang: str = typer.Argument(..., help="Language code, e.g. fa."),
     voice: Optional[str] = typer.Option(None, help="Voice path in rhasspy/piper-voices, e.g. fa/fa_IR/gyro/medium/fa_IR-gyro-medium."),
-    extra: bool = typer.Option(False, help="Install as an extra listening voice (voices/<lang>/extra/); "
+    extra: bool = typer.Option(False, help="Install --voice as an extra listening voice (voices/<lang>/extra/); "
                                             "the language's default voice stays as it is."),
+    listening: bool = typer.Option(False, help="Also fetch the extra voices the Hören clips use for "
+                                                "female roles (German: de_DE-kerstin-low, CC0)."),
 ):
     """Download a Piper voice (about 60 MB) from rhasspy/piper-voices on Hugging Face."""
+    from .course import listening as hoeren
     from .voice import piper
     s = _settings()
     if extra and not voice:
         raise typer.BadParameter("--extra needs --voice, e.g. de/de_DE/kerstin/low/de_DE-kerstin-low")
-    path = piper.download_voice(s, f"{lang}/extra" if extra else lang, voice=voice)
-    console.print(f"[green]Voice ready:[/green] {path}")
+    if listening and lang not in hoeren.EXTRA_VOICES:
+        raise typer.BadParameter(f"no extra listening voices for {lang!r}")
+    if not listening or voice or piper.find_voice(s, lang) is None:
+        path = piper.download_voice(s, f"{lang}/extra" if extra else lang, voice=voice)
+        console.print(f"[green]Voice ready:[/green] {path}")
+    if listening:
+        for rel in hoeren.EXTRA_VOICES[lang]:
+            path = piper.download_voice(s, f"{lang}/extra", voice=rel)
+            console.print(f"[green]Listening voice ready:[/green] {path}")
+        console.print("Re-render the Hören clips with: lingua-agent voices render-listening")
 
 
 @voices_app.command("render-listening")
@@ -479,6 +499,9 @@ def voices_render_listening(
     if check:
         from faster_whisper import WhisperModel
         model = WhisperModel("small", device="cpu", compute_type="int8")
+    if missing := listening.missing_extras(s, course.target):
+        console.print(f"[yellow]Extra voices missing ({', '.join(missing)}): female roles use the default voice "
+                      f"at a raised pitch.[/yellow] Install: lingua-agent voices download {course.target} --listening")
     for activity in course.exam:
         for clip in (c for section in activity.sections for c in section.clips):
             path, starts = listening.render(s, course.target, clip)

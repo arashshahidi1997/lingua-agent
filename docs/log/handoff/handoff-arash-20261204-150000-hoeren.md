@@ -88,3 +88,9 @@ by a person.
 3. Tablet check of one- and two-play behaviour and the offline cache.
 4. More packs (`hoeren-2`, …) follow the same YAML shape; the `--check` flag catches TTS misreadings
    (write "Doktor", ordinals and years in words: Piper reads "Dr." as letters and "23." as a cardinal).
+
+## Update (2026-12-04, after the merge as 405badf)
+Arash approved `de_DE-kerstin-low` (CC0) for the female roles. Profiles f1–f3 use it (male m1–m3 stay on
+thorsten); `listening.EXTRA_VOICES` names it, `lingua-agent voices download de --listening` fetches it into
+`voices/de/extra/`, `voices list` shows whether it is installed and `voices render-listening` warns when it is
+missing. Live data dir on the XPS: `~/dev/learn/lingua-agent/.lingua-agent` (the service's working directory).

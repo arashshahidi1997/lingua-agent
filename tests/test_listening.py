@@ -174,3 +174,40 @@ def test_render_joins_lines_caches_and_serves_audio(client, monkeypatch):
         (extra / f"de_DE-kerstin-low{suffix}").write_text("{}")
     assert listening.clip_hash(settings, "de", clip) != before  # an installed extra voice re-renders
     assert listening._plan(settings, "de", clip)[0][2].model.parent == extra
+
+
+def test_female_roles_use_the_extra_voice_named_for_download(tmp_path, monkeypatch):
+    monkeypatch.setenv("LINGUA_DATA_DIR", str(tmp_path / "data"))
+    settings = Settings.load(cwd=tmp_path)
+    extras = {rel.rsplit("/", 1)[-1] for rel in listening.EXTRA_VOICES["de"]}
+    assert extras == {"de_DE-kerstin-low"}
+    assert {p.extra for name, p in listening.VOICES.items() if name.startswith("f")} == extras
+    assert all(p.extra is None for name, p in listening.VOICES.items() if name.startswith("m"))
+    assert listening.missing_extras(settings, "de") == listening.EXTRA_VOICES["de"]
+    extra = settings.shared_data_dir / "voices" / "de" / "extra"
+    extra.mkdir(parents=True)
+    for suffix in (".onnx", ".onnx.json"):
+        (extra / f"de_DE-kerstin-low{suffix}").write_text("{}")
+    assert listening.missing_extras(settings, "de") == []
+
+
+def test_voices_download_listening_fetches_the_extra_voice(tmp_path, monkeypatch):
+    from typer.testing import CliRunner
+
+    from lingua_agent.cli import app
+    from lingua_agent.voice import piper
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("LINGUA_DATA_DIR", str(tmp_path / "data"))
+    fetched = []
+
+    def fake(settings, lang, *, voice=None):
+        fetched.append((lang, voice))
+        return tmp_path / "x.onnx"
+
+    monkeypatch.setattr(piper, "download_voice", fake)
+    monkeypatch.setattr(piper, "find_voice", lambda s, lang: tmp_path / "default.onnx")
+    result = CliRunner().invoke(app, ["voices", "download", "de", "--listening"])
+    assert result.exit_code == 0, result.output
+    assert fetched == [("de/extra", "de/de_DE/kerstin/low/de_DE-kerstin-low")]  # default voice already there
+    assert CliRunner().invoke(app, ["voices", "download", "fa", "--listening"]).exit_code != 0
