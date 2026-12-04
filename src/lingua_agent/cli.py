@@ -449,12 +449,53 @@ def voices_list():
 def voices_download(
     lang: str = typer.Argument(..., help="Language code, e.g. fa."),
     voice: Optional[str] = typer.Option(None, help="Voice path in rhasspy/piper-voices, e.g. fa/fa_IR/gyro/medium/fa_IR-gyro-medium."),
+    extra: bool = typer.Option(False, help="Install as an extra listening voice (voices/<lang>/extra/); "
+                                            "the language's default voice stays as it is."),
 ):
     """Download a Piper voice (about 60 MB) from rhasspy/piper-voices on Hugging Face."""
     from .voice import piper
     s = _settings()
-    path = piper.download_voice(s, lang, voice=voice)
+    if extra and not voice:
+        raise typer.BadParameter("--extra needs --voice, e.g. de/de_DE/kerstin/low/de_DE-kerstin-low")
+    path = piper.download_voice(s, f"{lang}/extra" if extra else lang, voice=voice)
     console.print(f"[green]Voice ready:[/green] {path}")
+
+
+@voices_app.command("render-listening")
+def voices_render_listening(
+    course_id: str = typer.Argument("de-en-b1", help="Course whose exam listening clips to render."),
+    check: bool = typer.Option(False, help="Transcribe each clip with faster-whisper and show the differences."),
+):
+    """Pre-render (and cache) the Hören clips, so the first play on the tablet starts at once."""
+    import difflib
+    import re
+
+    from .course import listening, store
+    s = _settings()
+    course = store.get_course(s, course_id)
+    if course is None:
+        raise typer.BadParameter(f"unknown course {course_id!r}")
+    model = None
+    if check:
+        from faster_whisper import WhisperModel
+        model = WhisperModel("small", device="cpu", compute_type="int8")
+    for activity in course.exam:
+        for clip in (c for section in activity.sections for c in section.clips):
+            path, starts = listening.render(s, course.target, clip)
+            console.print(f"{activity.id}/{clip.id}: {path.name} ({path.stat().st_size // 1024} KB, {len(starts)} lines)")
+            if model is not None:
+                def words(text: str) -> list[str]:
+                    return re.sub(r"[^\w\s]", " ", text.lower().replace("ß", "ss")).split()
+
+                heard = words(" ".join(seg.text for seg in model.transcribe(str(path), language=course.target)[0]))
+                said = words(" ".join(line.text for line in clip.lines))
+                diffs = [(said[a1:a2], heard[b1:b2]) for op, a1, a2, b1, b2
+                         in difflib.SequenceMatcher(a=said, b=heard, autojunk=False).get_opcodes() if op != "equal"]
+                errors = sum(max(len(a), len(b)) for a, b in diffs)
+                console.print(f"  whisper word mismatch {errors}/{len(said)} ({errors / len(said):.0%}; "
+                              "numbers written as digits count too)")
+                for a, b in diffs:
+                    console.print(f"  [yellow]{' '.join(a)!r} → {' '.join(b)!r}[/yellow]")
 
 
 # --- materials ------------------------------------------------------------

@@ -73,7 +73,7 @@ export type ExamReview = 'pending' | 'approved'
 export interface ExamActivitySummary {
   id: string
   version: number
-  kind: 'placement' | 'reading' | 'drill' | 'writing'
+  kind: 'placement' | 'reading' | 'listening' | 'drill' | 'writing'
   title: string
   description: string
   minutes: number
@@ -99,7 +99,22 @@ export interface ExamQuestion {
   id: string
   prompt: string
   choices: { id: string; label: string }[]
+  /** Listening: the clip this question belongs to. */
+  clip?: string | null
 }
+
+/** A Hören recording. The transcript stays on the server until the activity is submitted. */
+export interface ExamClip {
+  id: string
+  title: string
+  context: string
+  speakers: { id: string; name: string }[]
+  /** Null when the server has no voice for the language. */
+  audio_url: string | null
+}
+
+export interface TranscriptLine { speaker: string; text: string; start: number | null }
+export type ExamTranscripts = Record<string, TranscriptLine[]>
 
 export interface ExamSection {
   id: string
@@ -108,6 +123,9 @@ export interface ExamSection {
   format: string
   passages: { id: string; title: string; text: string }[]
   questions: ExamQuestion[]
+  clips?: ExamClip[]
+  /** Listening: how often each clip may be heard. */
+  plays?: number | null
 }
 
 export interface ExamKey {
@@ -119,6 +137,7 @@ export interface ExamKey {
 export interface ExamActivity extends ExamActivitySummary {
   sections: ExamSection[]
   keys: Record<string, ExamKey> | null
+  transcripts?: ExamTranscripts | null
 }
 
 export interface ExamSubmission {
@@ -126,12 +145,14 @@ export interface ExamSubmission {
   version: number
   elapsed_seconds: number
   answers: Record<string, string>
+  plays?: Record<string, number>
 }
 
 export interface ExamAttempt {
   elapsed_seconds: number
   pacing_seconds: number | null
   items: (ExamKey & { question_id: string; selected: string | null; correct: boolean })[]
+  plays?: Record<string, number>
 }
 
 // ---- Schreiben (writing tasks) -------------------------------------------------
@@ -486,6 +507,8 @@ export const courseApi = {
   examActivity: (courseId: string, activityId: string, review?: boolean) =>
     req<ExamActivity>(`/courses/${courseId}/exam/${activityId}${review ? '?review=true' : ''}`),
   skipPlacement: (courseId: string) => post<void>(`/courses/${courseId}/exam/placement/skip`),
+  examTranscripts: (courseId: string, activityId: string) =>
+    req<ExamTranscripts>(`/courses/${courseId}/exam/${activityId}/transcripts`),
   submitExam: (courseId: string, activityId: string, body: ExamSubmission) =>
     post<ExamAttempt>(`/courses/${courseId}/exam/${activityId}/submit`, body),
   setExamReview: (courseId: string, activityId: string, version: number, review: ExamReview) =>

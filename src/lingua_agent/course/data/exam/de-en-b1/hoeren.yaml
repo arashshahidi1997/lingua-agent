@@ -1,0 +1,799 @@
+# German B1 Hören: original practice scripts for lingua-agent, revision 1.
+# Scripts, questions and explanations licensed CC BY 4.0 (lingua-agent contributors).
+# https://creativecommons.org/licenses/by/4.0/
+# Audio is rendered locally with Piper (de_DE-thorsten-medium, CC0 dataset; see course/listening.py).
+# Format reference only: https://www.goethe.de/ins/de/de/prf/gzb1/ueb.html
+# Loaded into course de-en-b1 (course/data/de-en-b1.yaml) by course/store.py.
+- id: hoeren-probe
+  kind: drill
+  version: 1
+  title: Hören · short check
+  description: Two short recordings, each heard twice. A first sample of your listening.
+  minutes: 5
+  review: pending
+  sections:
+  - id: probe-kurz
+    title: Kurze Texte
+    format: hoeren-short
+    plays: 2
+    instructions: Sie hören zwei kurze Texte. Sie hören jeden Text zweimal. Lesen Sie zuerst die Aufgaben. Wählen
+      Sie dann bei jeder Aufgabe die richtige Lösung.
+    review: pending
+    clips:
+    - id: probe-buecherei
+      title: Text 1
+      context: Sie hören eine Nachricht auf dem Anrufbeantworter.
+      speakers:
+      - id: keller
+        name: Frau Keller
+        voice: f1
+      lines:
+      - speaker: keller
+        text: Guten Tag, Herr Yilmaz, hier ist Sabine Keller von der Bücherei am Marktplatz.
+      - speaker: keller
+        text: Sie hatten das Buch „Reisen ohne Auto“ bestellt. Es ist jetzt da und liegt für Sie an der Information
+          bereit.
+      - speaker: keller
+        text: Wir halten es eine Woche für Sie zurück, also bis zum nächsten Freitag.
+      - speaker: keller
+        text: 'Bitte denken Sie daran: Diese Woche haben wir am Mittwoch wegen einer Fortbildung geschlossen.'
+      - speaker: keller
+        text: Am Donnerstag sind wir dafür länger da, bis 20 Uhr. Vielen Dank und auf Wiederhören.
+      review: pending
+    - id: probe-zug
+      title: Text 2
+      context: Sie hören eine Durchsage im Zug.
+      speakers:
+      - id: zug
+        name: Zugbegleiter
+        voice: m3
+      lines:
+      - speaker: zug
+        text: Sehr geehrte Fahrgäste, in wenigen Minuten erreichen wir Augsburg Hauptbahnhof.
+      - speaker: zug
+        text: Wegen einer Störung an der Strecke endet dieser Zug heute in Augsburg.
+      - speaker: zug
+        text: Reisende nach Ulm nehmen bitte den Regionalexpress um 14 Uhr 32 von Gleis 5.
+      - speaker: zug
+        text: Ihre Fahrkarten gelten auch in diesem Zug.
+      - speaker: zug
+        text: Das Bordbistro ist ab sofort geschlossen. Wir bitten um Ihr Verständnis.
+      review: pending
+    questions:
+    - id: probe-1
+      prompt: Herr Yilmaz kann ein bestelltes Buch abholen.
+      skills: &id003
+      - listening-gist
+      clip: probe-buecherei
+      answer: richtig
+      evidence: Es ist jetzt da und liegt für Sie an der Information bereit.
+      explanation: The book he ordered has arrived and is waiting for him at the information desk.
+      review: pending
+    - id: probe-2
+      prompt: Wann ist die Bücherei diese Woche geschlossen?
+      skills: &id001
+      - listening-detail
+      clip: probe-buecherei
+      choices:
+      - id: a
+        label: Am Mittwoch.
+      - id: b
+        label: Am Donnerstag.
+      - id: c
+        label: Am Freitag.
+      answer: a
+      evidence: Diese Woche haben wir am Mittwoch wegen einer Fortbildung geschlossen.
+      explanation: Closed on Wednesday for staff training. Thursday is the long day; Friday is only the pickup deadline.
+      review: pending
+    - id: probe-3
+      prompt: Der Zug fährt heute bis Ulm weiter.
+      skills: *id001
+      clip: probe-zug
+      answer: falsch
+      evidence: Wegen einer Störung an der Strecke endet dieser Zug heute in Augsburg.
+      explanation: Because of a fault on the line the train terminates in Augsburg today.
+      review: pending
+    - id: probe-4
+      prompt: Was sollen Reisende nach Ulm tun?
+      skills: *id001
+      clip: probe-zug
+      choices:
+      - id: a
+        label: Eine neue Fahrkarte kaufen.
+      - id: b
+        label: Auf Gleis 5 in einen anderen Zug steigen.
+      - id: c
+        label: Im Bordbistro warten.
+      answer: b
+      evidence: Reisende nach Ulm nehmen bitte den Regionalexpress um 14 Uhr 32 von Gleis 5.
+      explanation: They change to the regional express on platform 5. Their tickets stay valid, so no new ticket
+        is needed.
+      review: pending
+- id: hoeren-speakers
+  kind: drill
+  version: 1
+  title: Hören · who says what
+  description: A short radio discussion, heard twice. Attribute five statements to the speakers.
+  minutes: 6
+  review: pending
+  sections:
+  - id: wer-sagt-was
+    title: Wer sagt was?
+    format: hoeren-discussion
+    plays: 2
+    instructions: Sie hören eine Diskussion zweimal. Lesen Sie zuerst die Aussagen. Wer sagt was? Ordnen Sie jede
+      Aussage einer Person zu.
+    review: pending
+    clips:
+    - id: homeoffice
+      title: 'Diskussion: Homeoffice'
+      context: Sie hören eine Diskussion im Radio. Der Moderator spricht mit Frau Demir, Grafikdesignerin, und Herrn
+        Lorenz, Abteilungsleiter bei einer Versicherung, über das Homeoffice.
+      speakers:
+      - id: mod
+        name: Moderator
+        voice: m3
+      - id: demir
+        name: Frau Demir
+        voice: f1
+      - id: lorenz
+        name: Herr Lorenz
+        voice: m2
+      lines:
+      - speaker: mod
+        text: Willkommen zu „Treffpunkt Arbeit“. Heute geht es um das Homeoffice. Bei mir sind Frau Demir, Grafikdesignerin,
+          und Herr Lorenz, Abteilungsleiter bei einer Versicherung. Frau Demir, Sie arbeiten seit drei Jahren von
+          zu Hause. Wie geht es Ihnen damit?
+      - speaker: demir
+        text: Insgesamt sehr gut. Ich spare jeden Tag fast zwei Stunden Fahrzeit, und die Zeit nutze ich für meine
+          Familie. Allerdings musste ich lernen, Grenzen zu ziehen. Am Anfang habe ich abends oft noch E-Mails beantwortet.
+      - speaker: mod
+        text: Herr Lorenz, in Ihrer Abteilung arbeiten die Leute wieder mehr im Büro. Warum?
+      - speaker: lorenz
+        text: Wir haben gemerkt, dass neue Kolleginnen und Kollegen im Homeoffice nur langsam ins Team finden. Viele
+          Fragen klärt man im Büro nebenbei, in der Küche oder auf dem Flur. Deshalb sind jetzt alle mindestens
+          drei Tage pro Woche vor Ort.
+      - speaker: demir
+        text: Das verstehe ich. Aber man kann Kontakt auch anders organisieren. Wir treffen uns einmal im Monat
+          alle zusammen, und das reicht für unsere Arbeit völlig.
+      - speaker: mod
+        text: Ich muss zugeben, ich selbst könnte zu Hause nicht gut arbeiten. Ich brauche die Kollegen um mich
+          herum.
+      - speaker: lorenz
+        text: So geht es vielen. Trotzdem will ich das Homeoffice nicht abschaffen. Wer sich konzentrieren muss,
+          zum Beispiel für einen langen Bericht, soll auch in Zukunft zu Hause bleiben können.
+      - speaker: mod
+        text: Vielen Dank Ihnen beiden.
+      review: pending
+    questions:
+    - id: ho-1
+      prompt: Durch die Arbeit zu Hause hat man mehr Zeit für die Familie.
+      skills: &id002
+      - listening-attribution
+      answer: demir
+      evidence: die Zeit nutze ich für meine Familie
+      explanation: Frau Demir saves two hours of commuting and spends that time with her family.
+      review: pending
+    - id: ho-2
+      prompt: Neue Mitarbeiter lernen ihr Team im Büro schneller kennen.
+      skills: *id002
+      answer: lorenz
+      evidence: neue Kolleginnen und Kollegen im Homeoffice nur langsam ins Team finden
+      explanation: Herr Lorenz says new colleagues find their way into the team only slowly when working from home.
+      review: pending
+    - id: ho-3
+      prompt: Ein gemeinsames Treffen pro Monat ist genug.
+      skills: *id002
+      answer: demir
+      evidence: das reicht für unsere Arbeit völlig
+      explanation: Frau Demir's team meets once a month, and she says that is completely enough.
+      review: pending
+    - id: ho-4
+      prompt: Ich arbeite lieber mit anderen zusammen in einem Raum.
+      skills: *id002
+      answer: mod
+      evidence: Ich brauche die Kollegen um mich herum.
+      explanation: The moderator admits he could not work well at home and needs colleagues around him.
+      review: pending
+    - id: ho-5
+      prompt: Für konzentrierte Arbeit soll man weiterhin zu Hause arbeiten dürfen.
+      skills: *id002
+      answer: lorenz
+      evidence: soll auch in Zukunft zu Hause bleiben können
+      explanation: 'Herr Lorenz does not want to abolish home office: people writing a long report can stay at home.'
+      review: pending
+- id: hoeren-1
+  kind: listening
+  version: 1
+  title: Hören · full practice set 1
+  description: All four Goethe B1 listening parts, 30 items. Play limits as in the exam.
+  minutes: 40
+  review: pending
+  sections:
+  - id: teil-1
+    title: Teil 1 · Kurze Texte
+    format: hoeren-short
+    plays: 2
+    instructions: Sie hören fünf kurze Texte. Sie hören jeden Text zweimal. Zu jedem Text lösen Sie zwei Aufgaben.
+      Lesen Sie zuerst die Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.
+    review: pending
+    clips:
+    - id: t1-praxis
+      title: Text 1
+      context: Sie hören eine Ansage am Telefon.
+      speakers:
+      - id: praxis
+        name: Praxis
+        voice: f3
+      lines:
+      - speaker: praxis
+        text: Guten Tag, Sie sind verbunden mit der Hausarztpraxis Doktor Albers.
+      - speaker: praxis
+        text: Unsere Praxis ist vom dreiundzwanzigsten Dezember bis zum zweiten Januar geschlossen.
+      - speaker: praxis
+        text: In dringenden Fällen wenden Sie sich bitte an Frau Doktor Wendt in der Gartenstraße 14. Sie vertritt
+          uns in dieser Zeit.
+      - speaker: praxis
+        text: Wenn Sie ein Rezept brauchen, können Sie es bis zum zweiundzwanzigsten Dezember auch über unsere Internetseite
+          bestellen.
+      - speaker: praxis
+        text: Ab dem dritten Januar sind wir wie gewohnt für Sie da.
+      review: pending
+    - id: t1-kaufhaus
+      title: Text 2
+      context: Sie hören eine Durchsage im Kaufhaus.
+      speakers:
+      - id: ansage
+        name: Durchsage
+        voice: m2
+      lines:
+      - speaker: ansage
+        text: Liebe Kundinnen und Kunden, heute ist bei uns langer Einkaufsabend.
+      - speaker: ansage
+        text: Alle Abteilungen haben bis 22 Uhr für Sie geöffnet.
+      - speaker: ansage
+        text: Im dritten Stock gibt es ab 18 Uhr Live-Musik und kostenlosen Tee.
+      - speaker: ansage
+        text: 'Und eine Bitte an die Eltern: Die Spielecke im Erdgeschoss schließt wie immer schon um 19 Uhr.'
+      - speaker: ansage
+        text: Wir wünschen Ihnen einen schönen Abend.
+      review: pending
+    - id: t1-verkehr
+      title: Text 3
+      context: Sie hören Verkehrsmeldungen im Radio.
+      speakers:
+      - id: radio
+        name: Radiosprecher
+        voice: m1
+      lines:
+      - speaker: radio
+        text: Und nun die Verkehrsmeldungen.
+      - speaker: radio
+        text: Auf der A9 zwischen Ingolstadt und München gibt es nach einem Unfall vier Kilometer Stau.
+      - speaker: radio
+        text: Bitte fahren Sie, wenn möglich, schon in Ingolstadt-Süd ab.
+      - speaker: radio
+        text: In der Münchner Innenstadt ist die Ludwigstraße am Samstag wegen eines Stadtfestes den ganzen Tag
+          gesperrt.
+      - speaker: radio
+        text: Die Busse der Linie 58 fahren in dieser Zeit eine Umleitung.
+      review: pending
+    - id: t1-mailbox
+      title: Text 4
+      context: Sie hören eine Nachricht auf der Mailbox.
+      speakers:
+      - id: lena
+        name: Lena
+        voice: f2
+      lines:
+      - speaker: lena
+        text: Hallo Tobias, hier ist Lena.
+      - speaker: lena
+        text: 'Wegen heute Abend: Das Kino am Goetheplatz zeigt den Film leider nicht mehr.'
+      - speaker: lena
+        text: Ich habe aber gesehen, dass er im Filmtheater am Bahnhof läuft, um halb neun.
+      - speaker: lena
+        text: Ich kaufe die Karten gleich online, dann müssen wir nicht anstehen.
+      - speaker: lena
+        text: Lass uns vorher noch eine Pizza essen. Treffen wir uns um sieben am Bahnhof, beim Blumenladen? Ruf
+          mich kurz an, ob das klappt.
+      review: pending
+    - id: t1-gleis
+      title: Text 5
+      context: Sie hören eine Durchsage am Bahnhof.
+      speakers:
+      - id: ansage
+        name: Durchsage
+        voice: m3
+      lines:
+      - speaker: ansage
+        text: Achtung an Gleis 3.
+      - speaker: ansage
+        text: Der ICE 586 nach Hamburg, planmäßige Abfahrt 10 Uhr 15, hat heute etwa 25 Minuten Verspätung.
+      - speaker: ansage
+        text: Außerdem hält der Zug heute in umgekehrter Reihenfolge. Die Wagen der ersten Klasse halten im Abschnitt
+          E.
+      - speaker: ansage
+        text: Reisende mit Platzreservierung für die Wagen 21 bis 25 finden ihre Wagen im Abschnitt A.
+      - speaker: ansage
+        text: Wir bitten um Entschuldigung.
+      review: pending
+    questions:
+    - id: h1-1
+      prompt: Die Praxis ist über die Feiertage geschlossen.
+      skills: *id003
+      clip: t1-praxis
+      answer: richtig
+      evidence: Unsere Praxis ist vom dreiundzwanzigsten Dezember bis zum zweiten Januar geschlossen.
+      explanation: The practice is closed from 23 December to 2 January, which covers the holidays.
+      review: pending
+    - id: h1-2
+      prompt: Was kann man bis zum 22. Dezember online machen?
+      skills: *id001
+      clip: t1-praxis
+      choices:
+      - id: a
+        label: Einen Termin bei Frau Doktor Wendt machen.
+      - id: b
+        label: Ein Rezept bestellen.
+      - id: c
+        label: Die neue Adresse der Praxis finden.
+      answer: b
+      evidence: Wenn Sie ein Rezept brauchen, können Sie es bis zum zweiundzwanzigsten Dezember auch über unsere
+        Internetseite bestellen.
+      explanation: Prescriptions can be ordered on the website until 22 December. Dr. Wendt is the stand-in, not
+        an online service.
+      review: pending
+    - id: h1-3
+      prompt: Das Kaufhaus ist heute länger geöffnet als sonst.
+      skills: *id003
+      clip: t1-kaufhaus
+      answer: richtig
+      evidence: heute ist bei uns langer Einkaufsabend
+      explanation: 'A „langer Einkaufsabend“ is late-night shopping: all departments stay open until 22:00.'
+      review: pending
+    - id: h1-4
+      prompt: Was passiert um 19 Uhr?
+      skills: *id001
+      clip: t1-kaufhaus
+      choices:
+      - id: a
+        label: Die Musik beginnt.
+      - id: b
+        label: Die Spielecke macht zu.
+      - id: c
+        label: Es gibt kostenlosen Tee.
+      answer: b
+      evidence: Die Spielecke im Erdgeschoss schließt wie immer schon um 19 Uhr.
+      explanation: The children's play corner closes at 19:00. Music and tea start at 18:00.
+      review: pending
+    - id: h1-5
+      prompt: Auf der A9 gibt es Stau, weil dort gebaut wird.
+      skills: *id001
+      clip: t1-verkehr
+      answer: falsch
+      evidence: Auf der A9 zwischen Ingolstadt und München gibt es nach einem Unfall vier Kilometer Stau.
+      explanation: The traffic jam is caused by an accident, not by roadworks.
+      review: pending
+    - id: h1-6
+      prompt: Was gilt am Samstag?
+      skills: *id001
+      clip: t1-verkehr
+      choices:
+      - id: a
+        label: Die Busse der Linie 58 fahren nicht.
+      - id: b
+        label: Man kann nicht durch die Ludwigstraße fahren.
+      - id: c
+        label: Das Stadtfest beginnt erst am Abend.
+      answer: b
+      evidence: In der Münchner Innenstadt ist die Ludwigstraße am Samstag wegen eines Stadtfestes den ganzen Tag
+        gesperrt.
+      explanation: Ludwigstraße is closed all day. The buses still run, but on a diversion; the festival lasts all
+        day.
+      review: pending
+    - id: h1-7
+      prompt: Lena und Tobias gehen heute in ein anderes Kino als geplant.
+      skills: *id003
+      clip: t1-mailbox
+      answer: richtig
+      evidence: Ich habe aber gesehen, dass er im Filmtheater am Bahnhof läuft, um halb neun.
+      explanation: The cinema on Goetheplatz no longer shows the film, so Lena suggests the cinema at the station.
+      review: pending
+    - id: h1-8
+      prompt: Was möchte Lena vor dem Film machen?
+      skills: *id001
+      clip: t1-mailbox
+      choices:
+      - id: a
+        label: Die Karten an der Kasse kaufen.
+      - id: b
+        label: Blumen kaufen.
+      - id: c
+        label: Mit Tobias essen gehen.
+      answer: c
+      evidence: Lass uns vorher noch eine Pizza essen.
+      explanation: She suggests having pizza first. She buys the tickets online, and the flower shop is only the
+        meeting point.
+      review: pending
+    - id: h1-9
+      prompt: Der Zug nach Hamburg fährt pünktlich ab.
+      skills: *id001
+      clip: t1-gleis
+      answer: falsch
+      evidence: hat heute etwa 25 Minuten Verspätung
+      explanation: The ICE to Hamburg is about 25 minutes late.
+      review: pending
+    - id: h1-10
+      prompt: Wo halten die Wagen der ersten Klasse?
+      skills: *id001
+      clip: t1-gleis
+      choices:
+      - id: a
+        label: Im Abschnitt A.
+      - id: b
+        label: Im Abschnitt E.
+      - id: c
+        label: An Gleis 5.
+      answer: b
+      evidence: Die Wagen der ersten Klasse halten im Abschnitt E.
+      explanation: First class stops in section E. Section A is for cars 21 to 25; the train leaves from platform
+        3.
+      review: pending
+  - id: teil-2
+    title: Teil 2 · Eine Führung
+    format: hoeren-info
+    plays: 1
+    instructions: Sie hören einen Text. Sie hören den Text einmal. Dazu lösen Sie fünf Aufgaben. Lesen Sie jetzt
+      zuerst die Aufgaben. Wählen Sie dann bei jeder Aufgabe die richtige Lösung.
+    review: pending
+    clips:
+    - id: t2-garten
+      title: Führung im Botanischen Garten
+      context: Sie nehmen an einer Führung durch einen Botanischen Garten teil.
+      speakers:
+      - id: brandner
+        name: Frau Brandner
+        voice: f1
+      lines:
+      - speaker: brandner
+        text: Herzlich willkommen im Botanischen Garten! Mein Name ist Julia Brandner, und ich begleite Sie heute
+          auf unserem Rundgang.
+      - speaker: brandner
+        text: Die Führung dauert etwa anderthalb Stunden. Wir beginnen hier am Eingang und gehen dann zuerst zu
+          den Gewächshäusern.
+      - speaker: brandner
+        text: Bitte bleiben Sie auf den Wegen, denn in vielen Beeten wachsen gerade junge Pflanzen.
+      - speaker: brandner
+        text: In unseren Gewächshäusern ist es sehr warm und feucht, fast dreißig Grad. Wenn Sie eine Jacke tragen,
+          können Sie sie gern hier an der Garderobe lassen.
+      - speaker: brandner
+        text: Das älteste Gewächshaus wurde neunzehnhundertvierzehn gebaut. Damals wollte die Universität dort vor
+          allem Pflanzen für den Unterricht der Medizinstudenten ziehen.
+      - speaker: brandner
+        text: Heute ist unser Garten nicht nur für die Forschung wichtig, sondern auch für Schulklassen. Jedes Jahr
+          kommen über dreihundert Klassen zu uns.
+      - speaker: brandner
+        text: Nach den Gewächshäusern besuchen wir den Alpengarten. Dort sehen Sie Pflanzen, die normalerweise erst
+          in zweitausend Metern Höhe wachsen.
+      - speaker: brandner
+        text: Fotografieren ist überall erlaubt, aber bitte ohne Blitz, weil manche Tiere in den Gewächshäusern
+          sehr empfindlich sind.
+      - speaker: brandner
+        text: Am Ende der Führung kommen wir an unserem kleinen Laden vorbei. Dort können Sie Samen und Bücher kaufen.
+          Der Laden hat heute ausnahmsweise nur bis 16 Uhr geöffnet.
+      - speaker: brandner
+        text: Gut, wenn Sie keine Fragen mehr haben, dann gehen wir jetzt los.
+      review: pending
+    questions:
+    - id: h2-1
+      prompt: Was sollen die Besucher während der Führung tun?
+      skills: *id001
+      choices:
+      - id: a
+        label: Auf den Wegen bleiben.
+      - id: b
+        label: Die jungen Pflanzen anfassen.
+      - id: c
+        label: Am Eingang warten.
+      answer: a
+      evidence: Bitte bleiben Sie auf den Wegen
+      explanation: Visitors should stay on the paths because young plants are growing in the beds.
+      review: pending
+    - id: h2-2
+      prompt: Warum kann man die Jacke an der Garderobe lassen?
+      skills: *id001
+      choices:
+      - id: a
+        label: Weil es regnet.
+      - id: b
+        label: Weil es in den Gewächshäusern sehr warm ist.
+      - id: c
+        label: Weil Jacken im Garten verboten sind.
+      answer: b
+      evidence: In unseren Gewächshäusern ist es sehr warm und feucht, fast dreißig Grad.
+      explanation: It is almost 30 degrees in the greenhouses. Rain and a ban on jackets are not mentioned.
+      review: pending
+    - id: h2-3
+      prompt: Wofür hat man das älteste Gewächshaus gebaut?
+      skills: *id001
+      choices:
+      - id: a
+        label: Für Touristen.
+      - id: b
+        label: Für Schulklassen.
+      - id: c
+        label: Für die Ausbildung von Studenten.
+      answer: c
+      evidence: Damals wollte die Universität dort vor allem Pflanzen für den Unterricht der Medizinstudenten ziehen.
+      explanation: It was built to grow plants for teaching medical students. School classes visit the garden today.
+      review: pending
+    - id: h2-4
+      prompt: Was ist beim Fotografieren nicht erlaubt?
+      skills: *id001
+      choices:
+      - id: a
+        label: Fotos im Alpengarten.
+      - id: b
+        label: Fotos mit Blitz.
+      - id: c
+        label: Fotos von Tieren.
+      answer: b
+      evidence: Fotografieren ist überall erlaubt, aber bitte ohne Blitz
+      explanation: Photos are allowed everywhere, but without flash, because some animals are sensitive.
+      review: pending
+    - id: h2-5
+      prompt: Was ist heute anders als sonst?
+      skills: *id001
+      choices:
+      - id: a
+        label: Der Laden schließt früher.
+      - id: b
+        label: Die Führung ist kürzer.
+      - id: c
+        label: Der Alpengarten ist geschlossen.
+      answer: a
+      evidence: Der Laden hat heute ausnahmsweise nur bis 16 Uhr geöffnet.
+      explanation: '„Ausnahmsweise“ means as an exception: today the shop closes early, at 16:00.'
+      review: pending
+  - id: teil-3
+    title: Teil 3 · Ein Gespräch
+    format: hoeren-conversation
+    plays: 1
+    instructions: Sie hören ein Gespräch. Sie hören das Gespräch einmal. Dazu lösen Sie sieben Aufgaben. Lesen Sie
+      zuerst die Aussagen. Sind die Aussagen richtig oder falsch?
+    review: pending
+    clips:
+    - id: t3-bus
+      title: Gespräch im Bus
+      context: Sie sind im Bus und hören, wie sich eine Frau und ein Mann unterhalten.
+      speakers:
+      - id: miriam
+        name: Miriam
+        voice: f1
+      - id: jonas
+        name: Jonas
+        voice: m1
+      lines:
+      - speaker: jonas
+        text: Miriam? Hallo! Dich habe ich ja ewig nicht gesehen!
+      - speaker: miriam
+        text: Jonas! Stimmt, bestimmt ein halbes Jahr. Wohnst du nicht mehr in der Schillerstraße? Du fährst doch
+          sonst nie mit dieser Linie.
+      - speaker: jonas
+        text: Nein, ich bin im Sommer umgezogen, nach Pasing. Die alte Wohnung war einfach zu klein, seit Paula
+          bei mir wohnt.
+      - speaker: miriam
+        text: Ach, Paula wohnt jetzt bei dir? Wie schön! Und, gefällt dir die neue Gegend?
+      - speaker: jonas
+        text: Sehr. Es ist ruhiger, und wir haben sogar einen kleinen Balkon. Nur der Weg zur Arbeit ist jetzt länger,
+          fast fünfzig Minuten.
+      - speaker: miriam
+        text: Arbeitest du immer noch bei der Bank?
+      - speaker: jonas
+        text: Nein, seit Oktober bin ich bei einer Firma, die Fahrräder verleiht. Ich kümmere mich um die App. Das
+          macht mir viel mehr Spaß.
+      - speaker: miriam
+        text: Das passt ja zu dir. Du bist doch früher jeden Tag mit dem Rad gefahren.
+      - speaker: jonas
+        text: Ja, aber im Winter nehme ich lieber den Bus. Und du? Was machst du so?
+      - speaker: miriam
+        text: Ich bin gerade total im Stress. Ich mache im Frühling eine lange Reise, drei Monate durch Südamerika,
+          und muss noch so viel organisieren.
+      - speaker: jonas
+        text: Drei Monate! Bekommst du so lange Urlaub?
+      - speaker: miriam
+        text: Nein, ich habe gekündigt. Ich wollte sowieso etwas Neues machen. Nach der Reise suche ich mir eine
+          Stelle als Lehrerin.
+      - speaker: jonas
+        text: Mutig! Sprichst du denn Spanisch?
+      - speaker: miriam
+        text: Ein bisschen. Ich besuche seit September einen Spanischkurs an der Volkshochschule, zweimal pro Woche.
+      - speaker: jonas
+        text: 'Wenn du Tipps brauchst: Paula war letztes Jahr in Peru. Sie erzählt dir bestimmt gern davon.'
+      - speaker: miriam
+        text: Oh ja, sehr gern! Ich muss hier leider schon aussteigen. Ich schreibe dir, ja?
+      - speaker: jonas
+        text: Mach das! Bis bald!
+      review: pending
+    questions:
+    - id: h3-1
+      prompt: Jonas und Miriam haben sich lange nicht gesehen.
+      skills: *id003
+      answer: richtig
+      evidence: Stimmt, bestimmt ein halbes Jahr.
+      explanation: 'Jonas says he hasn''t seen her for ages, and Miriam agrees: probably half a year.'
+      review: pending
+    - id: h3-2
+      prompt: Jonas ist umgezogen, weil er mehr Platz brauchte.
+      skills: *id001
+      answer: richtig
+      evidence: Die alte Wohnung war einfach zu klein, seit Paula bei mir wohnt.
+      explanation: His old flat became too small once Paula moved in.
+      review: pending
+    - id: h3-3
+      prompt: Jonas braucht jetzt weniger Zeit für den Weg zur Arbeit.
+      skills: *id001
+      answer: falsch
+      evidence: Nur der Weg zur Arbeit ist jetzt länger, fast fünfzig Minuten.
+      explanation: His commute is longer now, almost fifty minutes.
+      review: pending
+    - id: h3-4
+      prompt: Jonas arbeitet noch bei einer Bank.
+      skills: *id001
+      answer: falsch
+      evidence: seit Oktober bin ich bei einer Firma, die Fahrräder verleiht
+      explanation: Since October he has worked for a bike rental company, looking after its app.
+      review: pending
+    - id: h3-5
+      prompt: Im Winter fährt Jonas lieber mit dem Bus.
+      skills: *id001
+      answer: richtig
+      evidence: im Winter nehme ich lieber den Bus
+      explanation: He used to cycle every day, but in winter he prefers the bus.
+      review: pending
+    - id: h3-6
+      prompt: Miriam hat für ihre Reise drei Monate Urlaub bekommen.
+      skills: *id001
+      answer: falsch
+      evidence: Nein, ich habe gekündigt.
+      explanation: 'She did not get leave: she quit her job and will look for a teaching post afterwards.'
+      review: pending
+    - id: h3-7
+      prompt: Miriam lernt zurzeit Spanisch.
+      skills: *id001
+      answer: richtig
+      evidence: Ich besuche seit September einen Spanischkurs an der Volkshochschule, zweimal pro Woche.
+      explanation: She has been taking a Spanish course at the adult education centre since September.
+      review: pending
+  - id: teil-4
+    title: Teil 4 · Eine Diskussion
+    format: hoeren-discussion
+    plays: 2
+    instructions: Sie hören eine Diskussion. Sie hören die Diskussion zweimal. Dazu lösen Sie acht Aufgaben. Lesen
+      Sie zuerst die Aussagen. Wer sagt was? Ordnen Sie jede Aussage einer Person zu.
+    review: pending
+    clips:
+    - id: t4-forum
+      title: 'Diskussion: Handys in der Schule'
+      context: Sie hören eine Diskussion im Radio. Der Moderator der Sendung „Forum am Abend“ diskutiert mit Frau
+        Hartmann, Lehrerin an einem Gymnasium, und Herrn Kowalski, Vater von zwei Kindern, über das Thema „Handys
+        in der Schule“.
+      speakers:
+      - id: mod
+        name: Moderator
+        voice: m3
+      - id: hartmann
+        name: Frau Hartmann
+        voice: f1
+      - id: kowalski
+        name: Herr Kowalski
+        voice: m2
+      lines:
+      - speaker: mod
+        text: Guten Abend und willkommen zum „Forum am Abend“. Seit diesem Schuljahr dürfen Schülerinnen und Schüler
+          an vielen Schulen ihr Handy während des Unterrichts und in den Pausen nicht mehr benutzen. Frau Hartmann,
+          an Ihrer Schule gilt diese Regel auch. Was hat sich verändert?
+      - speaker: hartmann
+        text: Eine ganze Menge. In den Pausen spielen die Kinder wieder mehr miteinander, statt nur auf den Bildschirm
+          zu schauen. Und im Unterricht sind viele konzentrierter. Am Anfang gab es natürlich Proteste, aber inzwischen
+          haben sich die meisten daran gewöhnt.
+      - speaker: mod
+        text: Herr Kowalski, Sie sehen das Verbot kritisch. Warum?
+      - speaker: kowalski
+        text: Ich finde, man macht es sich damit zu einfach. Die Jugendlichen müssen lernen, vernünftig mit dem
+          Handy umzugehen, und das lernen sie nicht, wenn man es einfach wegsperrt. Außerdem möchte ich meine Tochter
+          erreichen können, wenn zum Beispiel der Unterricht ausfällt.
+      - speaker: hartmann
+        text: Dafür gibt es ja das Sekretariat. Wenn etwas Wichtiges ist, können Eltern dort anrufen, und wir geben
+          die Nachricht sofort weiter.
+      - speaker: mod
+        text: Ich erinnere mich an meine eigene Schulzeit. Da gab es noch gar keine Handys, und wir haben trotzdem
+          alles erfahren, was wichtig war.
+      - speaker: kowalski
+        text: Das stimmt, aber die Welt ist heute eine andere. Viele Lehrer arbeiten ja selbst mit digitalen Medien.
+          Meine Kinder sollen im Unterricht Informationen im Internet suchen, aber das Handy darf nicht benutzt
+          werden. Das passt für mich nicht zusammen.
+      - speaker: hartmann
+        text: Da muss ich widersprechen. Für solche Aufgaben haben wir Tablets, die der Schule gehören. Darauf sind
+          nur die Programme, die wir für den Unterricht brauchen. Da gibt es keine Nachrichten von Freunden, die
+          ständig ablenken.
+      - speaker: mod
+        text: 'Kommen wir zu einem anderen Punkt: Viele Eltern machen sich Sorgen wegen Streit und Beleidigungen
+          in Chatgruppen. Hilft ein Verbot hier?'
+      - speaker: hartmann
+        text: Leider nur wenig. Die meisten Probleme entstehen am Nachmittag und am Abend, also außerhalb der Schule.
+          Wir sprechen deshalb mit den Klassen regelmäßig darüber, wie man im Netz miteinander umgeht.
+      - speaker: kowalski
+        text: Genau das meine ich. Solche Gespräche bringen viel mehr als jedes Verbot. Ich würde mir wünschen,
+          dass die Schulen dafür noch mehr Zeit haben.
+      - speaker: mod
+        text: 'Zum Schluss eine kurze Frage an Sie beide: Wird es in zehn Jahren noch Handyverbote an Schulen geben?'
+      - speaker: hartmann
+        text: Ich glaube schon. Vielleicht nicht so streng wie heute, aber eine klare Regel wird es immer geben.
+      - speaker: kowalski
+        text: Ich hoffe nicht. Ich wünsche mir, dass die Schüler dann selbst entscheiden können, wann sie das Handy
+          weglegen.
+      - speaker: mod
+        text: Vielen Dank Ihnen beiden für das Gespräch.
+      review: pending
+    questions:
+    - id: h4-1
+      prompt: Die Schüler beschäftigen sich in den Pausen wieder mehr miteinander.
+      skills: *id002
+      answer: hartmann
+      evidence: In den Pausen spielen die Kinder wieder mehr miteinander
+      explanation: Frau Hartmann reports that children play together more during breaks.
+      review: pending
+    - id: h4-2
+      prompt: Jugendliche sollen lernen, das Handy sinnvoll zu benutzen.
+      skills: *id002
+      answer: kowalski
+      evidence: Die Jugendlichen müssen lernen, vernünftig mit dem Handy umzugehen
+      explanation: Herr Kowalski argues that young people must learn to use phones sensibly, which a ban does not
+        teach.
+      review: pending
+    - id: h4-3
+      prompt: Eltern können ihre Kinder auch über die Schule erreichen.
+      skills: *id002
+      answer: hartmann
+      evidence: Wenn etwas Wichtiges ist, können Eltern dort anrufen, und wir geben die Nachricht sofort weiter.
+      explanation: Frau Hartmann points to the school office, which passes messages on at once.
+      review: pending
+    - id: h4-4
+      prompt: Früher ist man auch ohne Handy gut zurechtgekommen.
+      skills: *id002
+      answer: mod
+      evidence: Da gab es noch gar keine Handys, und wir haben trotzdem alles erfahren, was wichtig war.
+      explanation: The moderator recalls his own school days without mobile phones.
+      review: pending
+    - id: h4-5
+      prompt: Die Regeln der Schule passen nicht zueinander.
+      skills: *id002
+      answer: kowalski
+      evidence: Das passt für mich nicht zusammen.
+      explanation: Herr Kowalski finds it contradictory that pupils must search online but may not use their phones.
+      review: pending
+    - id: h4-6
+      prompt: Geräte der Schule lenken weniger ab als private Handys.
+      skills: *id002
+      answer: hartmann
+      evidence: Da gibt es keine Nachrichten von Freunden, die ständig ablenken.
+      explanation: Frau Hartmann says the school tablets only have lesson apps, so no messages from friends distract.
+      review: pending
+    - id: h4-7
+      prompt: Gespräche über das Verhalten im Internet helfen mehr als Verbote.
+      skills: *id002
+      answer: kowalski
+      evidence: Solche Gespräche bringen viel mehr als jedes Verbot.
+      explanation: 'Herr Kowalski picks up the teacher''s point: talking about online behaviour helps more than
+        any ban.'
+      review: pending
+    - id: h4-8
+      prompt: Auch in Zukunft wird es Regeln für Handys an Schulen geben.
+      skills: *id002
+      answer: hartmann
+      evidence: aber eine klare Regel wird es immer geben
+      explanation: Frau Hartmann expects that a clear rule will always exist, though maybe less strict. Herr Kowalski
+        hopes not.
+      review: pending

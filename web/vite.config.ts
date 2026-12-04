@@ -43,6 +43,17 @@ export default defineConfig({
             handler: 'NetworkOnly',
           },
           {
+            // Hören clips: fetched whole (not streamed) before an activity starts. The URL carries a
+            // content hash (?v=), so a cached clip never goes stale; keep them for offline listening.
+            urlPattern: /\/api\/courses\/[^/]+\/exam\/[^/]+\/audio\//i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'lingua-exam-audio',
+              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 60 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
             // Exam details may contain owner-only drafts or review keys.
             urlPattern: /\/api\/courses\/[^/]+\/exam\//i,
             handler: 'NetworkOnly',
