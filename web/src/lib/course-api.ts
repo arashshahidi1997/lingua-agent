@@ -73,7 +73,7 @@ export type ExamReview = 'pending' | 'approved'
 export interface ExamActivitySummary {
   id: string
   version: number
-  kind: 'placement' | 'reading' | 'drill'
+  kind: 'placement' | 'reading' | 'drill' | 'writing'
   title: string
   description: string
   minutes: number
@@ -91,7 +91,7 @@ export interface ExamOverview {
   activities: ExamActivitySummary[]
   placement: 'unavailable' | 'available' | 'skipped' | 'completed'
   signals: ExamSignal[]
-  recommendation: { activity_id: string; title: string; reason: string } | null
+  recommendation: { activity_id: string; title: string; reason: string; kind: 'exam' | 'writing' } | null
 }
 
 export interface ExamQuestion {
@@ -131,6 +131,65 @@ export interface ExamAttempt {
   elapsed_seconds: number
   pacing_seconds: number | null
   items: (ExamKey & { question_id: string; selected: string | null; correct: boolean })[]
+}
+
+// ---- Schreiben (writing tasks) -------------------------------------------------
+
+export type WritingCriterion = 'task' | 'coherence' | 'register' | 'vocabulary' | 'grammar'
+export type WritingRating = 'not yet' | 'partly' | 'met'
+
+export interface WritingFeedback {
+  summary: string
+  points: { point: string; covered: 'yes' | 'partly' | 'no'; quote: string }[]
+  criteria: { criterion: WritingCriterion; rating: WritingRating; comment: string }[]
+  corrections: { quote: string; issue: string; suggestion: string; explanation: string }[]
+  provider: string
+  model: string | null
+  latency_seconds: number
+  dropped: number
+}
+
+export interface WritingAttempt {
+  id: string
+  task_id: string
+  version: number
+  text: string
+  words: number
+  elapsed_seconds: number
+  pacing_seconds: number
+  revision_of: string | null
+  submitted_at: string
+  self_review: { checklist: number[]; ratings: Record<WritingCriterion, WritingRating>; reviewed_at: string } | null
+  feedback: WritingFeedback | null
+}
+
+export interface WritingAnswer { text: string; notes: string; phrases: string[] }
+
+export interface WritingTask {
+  id: string
+  version: number
+  type: 'informal-email' | 'forum' | 'formal-email'
+  type_label: string
+  title: string
+  situation: string
+  points: string[]
+  words: number
+  minutes: number
+  probe: boolean
+  review: ExamReview
+  checklist: string[]
+  criteria: { id: WritingCriterion; label: string; description: string }[]
+  feedback_available: boolean
+  answer: WritingAnswer | null
+  attempts: WritingAttempt[]    // newest first
+}
+
+export interface WritingSubmission {
+  id: string
+  version: number
+  text: string
+  elapsed_seconds: number
+  revision_of?: string | null
 }
 
 // ---- exercises ------------------------------------------------------------
@@ -430,6 +489,22 @@ export const courseApi = {
     post<ExamAttempt>(`/courses/${courseId}/exam/${activityId}/submit`, body),
   setExamReview: (courseId: string, activityId: string, version: number, review: ExamReview) =>
     req<void>(`/courses/${courseId}/exam/${activityId}/status`, {
+      method: 'PUT', body: JSON.stringify({ version, review }),
+    }),
+
+  writingTask: (courseId: string, taskId: string, review?: boolean) =>
+    req<WritingTask>(`/courses/${courseId}/writing/${taskId}${review ? '?review=true' : ''}`),
+  submitWriting: (courseId: string, taskId: string, body: WritingSubmission) =>
+    post<{ attempt: WritingAttempt; answer: WritingAnswer }>(`/courses/${courseId}/writing/${taskId}/submit`, body),
+  saveSelfReview: (courseId: string, taskId: string, attemptId: string,
+    body: { checklist: number[]; ratings: Record<WritingCriterion, WritingRating> }) =>
+    req<WritingAttempt>(`/courses/${courseId}/writing/${taskId}/attempts/${attemptId}/self-review`, {
+      method: 'PUT', body: JSON.stringify(body),
+    }),
+  writingFeedback: (courseId: string, taskId: string, attemptId: string) =>
+    post<WritingAttempt>(`/courses/${courseId}/writing/${taskId}/attempts/${attemptId}/feedback`),
+  setWritingReview: (courseId: string, taskId: string, version: number, review: ExamReview) =>
+    req<void>(`/courses/${courseId}/writing/${taskId}/status`, {
       method: 'PUT', body: JSON.stringify({ version, review }),
     }),
 

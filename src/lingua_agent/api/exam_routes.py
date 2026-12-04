@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel
 
 from ..config import Settings
-from ..course import exam, store
+from ..course import exam, store, writing
 from ..course.models import CourseDef
 from .identity import identify, require_owner
 from .routes import get_settings
@@ -30,6 +30,7 @@ class Recommendation(BaseModel):
     activity_id: str
     title: str
     reason: str
+    kind: Literal["exam", "writing"] = "exam"
 
 
 PlacementStatus = Literal["unavailable", "available", "skipped", "completed"]
@@ -71,6 +72,23 @@ def _review_key(activity: exam.Activity) -> str:
     return f"{activity.id}:{activity.version}"
 
 
+def review_key(task: writing.WritingTask) -> str:
+    return f"{task.id}:{task.version}"
+
+
+def visible_tasks(s: Settings, course_id: str, owner: bool) -> list[tuple[writing.WritingTask, exam.Review]]:
+    course = store.get_course(s, course_id)
+    if not course:
+        return []
+    reviews = store.load_exam_reviews(s, course_id)
+    out = []
+    for task in course.writing:
+        status = reviews.get(review_key(task), task.review)
+        if owner or status == "approved":
+            out.append((task, status))
+    return out
+
+
 def _summaries(s: Settings, course: CourseDef, owner: bool) -> list[ActivitySummary]:
     reviews = store.load_exam_reviews(s, course.id)
     out = []
@@ -81,12 +99,42 @@ def _summaries(s: Settings, course: CourseDef, owner: bool) -> list[ActivitySumm
     return out
 
 
+def _writing_recommendation(tasks: list[writing.WritingTask], attempts: list[writing.WritingAttempt],
+                            signal: exam.Signal) -> Recommendation | None:
+    task = writing.pick_task(tasks, attempts)
+    if task is None:
+        return None
+    label = writing.TASK_TYPES[task.type]["label"]
+    if task.type not in {a.type for a in attempts}:
+        reason = f"Schreiben {label}: not tried yet. {task.minutes} min, about {task.words} words."
+    else:
+        reason = f"Schreiben {label}. {signal.reason}"
+    return Recommendation(activity_id=task.id, title=task.title, reason=reason, kind="writing")
+
+
 def _recommend(activities: list[ActivitySummary], signals: list[exam.Signal], placement: PlacementStatus,
-               attempted: set[str]) -> Recommendation | None:
+               attempted: set[str], tasks: list[writing.WritingTask] | None = None,
+               progress: exam.Progress | None = None,
+               writing_attempts: list[writing.WritingAttempt] | None = None) -> Recommendation | None:
+    tasks, writing_attempts = tasks or [], writing_attempts or []
     diagnostic = next((a for a in activities if a.kind == "placement"), None)
     if diagnostic and placement == "available":
         return Recommendation(activity_id=diagnostic.id, title=diagnostic.title,
                               reason="Sample your reading and grammar before choosing a drill.")
+    if tasks and not writing_attempts and placement == "completed":
+        probe = next((t for t in tasks if t.probe), None)
+        if probe:  # placement, second sitting: a short writing sample
+            return Recommendation(activity_id=probe.id, title=probe.title, kind="writing",
+                                  reason=f"Placement, part 2: a short email to sample your writing "
+                                         f"({probe.minutes} min).")
+    writing_signal = next((s for s in signals if s.skill == "writing"), None)
+    if tasks and writing_signal and writing_signal.status != "consistent":
+        # Alternate modules: after a reading activity, offer writing before the next drill.
+        last_reading = progress.attempts[-1].submitted_at if progress and progress.attempts else None
+        last_writing = writing_attempts[-1].submitted_at if writing_attempts else None
+        if last_reading and (last_writing is None or last_reading > last_writing):
+            if rec := _writing_recommendation(tasks, writing_attempts, writing_signal):
+                return rec
     by_id = {a.id: a for a in activities}
     for status in ("needs practice", "unassessed"):
         for signal in signals:
@@ -104,13 +152,21 @@ def _recommend(activities: list[ActivitySummary], signals: list[exam.Signal], pl
     if reading:
         return Recommendation(activity_id=reading.id, title=reading.title,
                               reason="Practise the five Lesen formats.")
+    if tasks and writing_signal:
+        return _writing_recommendation(tasks, writing_attempts, writing_signal)
     return None
 
 
 def overview(s: Settings, course: CourseDef, owner: bool) -> Overview | None:
-    if not course.exam:
+    if not course.exam and not course.writing:
         return None
     activities = _summaries(s, course, owner)
+    tasks = [task for task, _ in visible_tasks(s, course.id, owner)]
+    activities += [ActivitySummary(id=task.id, version=task.version, kind="writing", title=task.title,
+                                   description=f"{writing.TASK_TYPES[task.type]['label']} · about {task.words} words",
+                                   minutes=task.minutes, review=status)
+                   for task, status in visible_tasks(s, course.id, owner)]
+    writing_attempts = store.load_writing_progress(s, course.id).attempts
     progress = store.load_exam_progress(s, course.id)
     placement_ids = {(a.id, a.version) for a in activities if a.kind == "placement"}
     placement: PlacementStatus = "unavailable"
@@ -120,10 +176,12 @@ def overview(s: Settings, course: CourseDef, owner: bool) -> Overview | None:
             placement = "completed"
         elif progress.placement_skipped:
             placement = "skipped"
-    signals = exam.profile(progress.attempts)
+    signals = [writing.signal(writing_attempts) if sig.skill == "writing" else sig
+               for sig in exam.profile(progress.attempts)]
     attempted = {a.activity_id for a in progress.attempts}
     return Overview(activities=activities, placement=placement, signals=signals,
-                    recommendation=_recommend(activities, signals, placement, attempted))
+                    recommendation=_recommend(activities, signals, placement, attempted, tasks, progress,
+                                              writing_attempts))
 
 
 def _activity(s: Settings, course_id: str, activity_id: str, owner: bool) -> tuple[exam.Activity, ActivitySummary]:

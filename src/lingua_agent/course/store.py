@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 from ..config import Settings
-from . import exam
+from . import exam, writing
 from .models import ActivityDay, CourseDef, CourseProgress, LessonRecord
 
 PACKAGE_DATA = Path(__file__).parent / "data"
@@ -154,6 +154,18 @@ def load_exam_progress(settings: Settings, course_id: str) -> exam.Progress:
 
 def save_exam_progress(settings: Settings, course_id: str, progress: exam.Progress) -> None:
     path = _progress_path(settings, course_id).with_suffix(".exam.json")
+    _write_json(path, progress.model_dump(mode="json"))
+
+
+def load_writing_progress(settings: Settings, course_id: str) -> writing.WritingProgress:
+    path = _progress_path(settings, course_id).with_suffix(".writing.json")
+    if not path.exists():
+        return writing.WritingProgress()
+    return writing.WritingProgress.model_validate_json(path.read_text("utf-8"))
+
+
+def save_writing_progress(settings: Settings, course_id: str, progress: writing.WritingProgress) -> None:
+    path = _progress_path(settings, course_id).with_suffix(".writing.json")
     _write_json(path, progress.model_dump(mode="json"))
 
 

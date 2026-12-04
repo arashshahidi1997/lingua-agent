@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from ..models.base import utcnow
 from .exam import Activity
+from .writing import WritingTask
 
 
 class CourseItem(BaseModel):
@@ -91,11 +92,13 @@ class CourseDef(BaseModel):
     scenarios: list[ScenarioDef] = Field(default_factory=list)
 
     exam: list[Activity] = Field(default_factory=list)
+    writing: list[WritingTask] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check_exam_activities(self) -> CourseDef:
-        if len({activity.id for activity in self.exam}) != len(self.exam):
-            raise ValueError(f"{self.id}: duplicate exam activity IDs")
+        ids = [activity.id for activity in self.exam] + [task.id for task in self.writing]
+        if len(set(ids)) != len(ids):
+            raise ValueError(f"{self.id}: duplicate exam activity or writing task IDs")
         return self
 
     # -- lookups -------------------------------------------------------------

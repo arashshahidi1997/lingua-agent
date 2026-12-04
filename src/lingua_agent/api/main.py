@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from ..config import Settings
 from .course_routes import router as course_router
 from .exam_routes import router as exam_router
+from .writing_routes import router as writing_router
 from .identity import settings_for
 from .routes import get_settings, router
 
@@ -48,6 +49,7 @@ def build_app(settings: Settings | None = None, *, web_dir: Path | None = None,
     app.include_router(router)
     app.include_router(course_router)
     app.include_router(exam_router)
+    app.include_router(writing_router)
 
     # If a built React app exists, mount it at the root. In dev the React
     # server runs separately on :5173, so this branch is skipped silently.

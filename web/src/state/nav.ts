@@ -12,6 +12,7 @@ export type PlayerSource =
 export type Overlay =
   | { kind: 'settings' }
   | { kind: 'exam'; courseId: string; activityId: string; review?: boolean }
+  | { kind: 'writing'; courseId: string; taskId: string; review?: boolean }
   | { kind: 'lesson-sheet'; courseId: string; lessonId: string; locked: boolean }
   | { kind: 'player'; source: PlayerSource }
   | { kind: 'review' }

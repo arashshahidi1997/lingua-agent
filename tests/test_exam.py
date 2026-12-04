@@ -91,7 +91,8 @@ def test_placement_skip_submission_and_today_routing(client):
     assert overview["placement"] == "completed"
     assert next(s for s in overview["signals"] if s["skill"] == "connectors")["status"] == "needs practice"
     assert next(s for s in overview["signals"] if s["skill"] == "gist")["status"] == "unassessed"
-    assert client.get("/api/today?target=de").json()["exam"]["recommendation"]["activity_id"] == "connectors-drill"
+    # Placement part 2 is the short writing sample (tests/test_writing.py); then the weakest reading skill.
+    assert client.get("/api/today?target=de").json()["exam"]["recommendation"]["activity_id"] == "schreiben-vermieterin"
     settings = client.app.state.settings
     assert len(store.load_exam_progress(settings, "de-en-b1").attempts) == 1
     assert not store.load_exam_progress(settings, "fa-en-a1").attempts

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { courseApi, type ExamOverview, type ExamSignal } from '../lib/course-api'
 import { errorMessage } from '../lib/hooks'
 import { useMe } from '../lib/me'
@@ -45,30 +45,39 @@ export default function ExamPath({ courseId, exam }: { courseId: string; exam: E
     <div className="space-y-6">
       <section aria-label="German B1 activities" className="space-y-3">
         {exam.activities.length === 0 && <p className="text-sm text-ink-2">German B1 activities are awaiting review.</p>}
-        {exam.activities.map((activity) => (
-          <article key={activity.id} className="rounded-2xl border border-line bg-surface p-4">
+        {exam.activities.map((activity, i) => (
+          <Fragment key={activity.id}>
+          {activity.kind === 'writing' && exam.activities[i - 1]?.kind !== 'writing' && (
+            <h2 className="pt-3 text-xl font-semibold">Schreiben</h2>
+          )}
+          <article className="rounded-2xl border border-line bg-surface p-4">
             <h2 className="text-lg font-semibold">{activity.title}</h2>
             <p className="mt-1 text-sm text-ink-2">{activity.description}</p>
             <p className="mt-1 text-sm text-ink-3">
-              {activity.kind === 'reading' ? `${activity.minutes} min pacing target` : `About ${activity.minutes} min`}
+              {activity.kind === 'reading' || activity.kind === 'writing' ? `${activity.minutes} min pacing target` : `About ${activity.minutes} min`}
               {activity.kind === 'placement' && exam.placement === 'completed' && ' · Completed'}
               {activity.kind === 'placement' && exam.placement === 'skipped' && ' · Skipped'}
               {activity.review === 'pending' && ' · Pending review'}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button variant="secondary" onClick={() => nav.open({ kind: 'exam', courseId, activityId: activity.id })}>
+              <Button variant="secondary" onClick={() => nav.open(activity.kind === 'writing'
+                ? { kind: 'writing', courseId, taskId: activity.id }
+                : { kind: 'exam', courseId, activityId: activity.id })}>
                 {activity.kind === 'placement' && exam.placement === 'completed' ? 'Retake' : 'Start'}
               </Button>
               {activity.kind === 'placement' && exam.placement === 'available' && (
                 <Button variant="ghost" onClick={() => void skip()} disabled={busy}>Skip placement</Button>
               )}
               {me?.owner && (
-                <Button variant="ghost" onClick={() => nav.open({ kind: 'exam', courseId, activityId: activity.id, review: true })}>
+                <Button variant="ghost" onClick={() => nav.open(activity.kind === 'writing'
+                  ? { kind: 'writing', courseId, taskId: activity.id, review: true }
+                  : { kind: 'exam', courseId, activityId: activity.id, review: true })}>
                   Review content
                 </Button>
               )}
             </div>
           </article>
+          </Fragment>
         ))}
         <ErrorNote error={error} />
       </section>

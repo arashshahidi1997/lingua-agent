@@ -14,6 +14,7 @@ import Library from './views/Library'
 import Talk from './views/Talk'
 import Settings from './views/Settings'
 import ExamActivityView from './views/ExamActivity'
+import WritingTaskView from './views/WritingTask'
 import Player from './views/Player'
 import Review from './views/Review'
 import LessonSheet from './views/LessonSheet'
@@ -144,6 +145,7 @@ function OverlayView({ overlay }: { overlay: Overlay }) {
     case 'settings': return <Settings />
     case 'lesson-sheet': return <LessonSheet courseId={overlay.courseId} lessonId={overlay.lessonId} locked={overlay.locked} />
     case 'exam': return <ExamActivityView courseId={overlay.courseId} activityId={overlay.activityId} review={overlay.review} />
+    case 'writing': return <WritingTaskView courseId={overlay.courseId} taskId={overlay.taskId} review={overlay.review} />
     case 'player': return <Player source={overlay.source} />
     case 'review': return <Review />
     case 'story': return <StoryReader id={overlay.id} />

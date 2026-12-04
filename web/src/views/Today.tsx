@@ -49,7 +49,9 @@ export default function Today() {
             recommendation ? (
               <button
                 type="button"
-                onClick={() => nav.open({ kind: 'exam', courseId: data.course!.id, activityId: recommendation.activity_id })}
+                onClick={() => nav.open(recommendation.kind === 'writing'
+                  ? { kind: 'writing', courseId: data.course!.id, taskId: recommendation.activity_id }
+                  : { kind: 'exam', courseId: data.course!.id, activityId: recommendation.activity_id })}
                 className="flex w-full items-center gap-4 rounded-3xl bg-accent p-5 text-start text-accent-ink hover:bg-accent-strong sm:p-6"
               >
                 <span className="min-w-0 flex-1">

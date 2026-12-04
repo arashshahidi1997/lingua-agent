@@ -34,6 +34,13 @@ class Settings:
     talk_enabled: bool = False
     # Data every user shares (voices, the speech cache, extra courses). None = data_dir, i.e. the owner's.
     shared_dir: Path | None = None
+    # Writing feedback (docs/providers.md): "codex" = ChatGPT through the signed-in Codex CLI, owner only,
+    # falling back to the AI provider above when it is a real model. Independent of LINGUA_AI_PROVIDER.
+    feedback_provider: str = ""
+    codex_bin: str | None = None
+    codex_model: str | None = None  # None = Codex's default model
+    codex_effort: str = "low"
+    codex_timeout: float = 120.0
 
     @property
     def shared_data_dir(self) -> Path:
@@ -56,6 +63,11 @@ class Settings:
             anthropic_model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6"),
             ollama_base_url=os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434"),
             talk_enabled=_bool("LINGUA_TALK", False),
+            feedback_provider=os.environ.get("LINGUA_FEEDBACK_PROVIDER", "").strip().lower(),
+            codex_bin=os.environ.get("LINGUA_CODEX_BIN") or None,
+            codex_model=os.environ.get("LINGUA_CODEX_MODEL") or None,
+            codex_effort=os.environ.get("LINGUA_CODEX_EFFORT", "low").strip() or "low",
+            codex_timeout=float(os.environ.get("LINGUA_CODEX_TIMEOUT", "120")),
         )
 
     def ensure_dirs(self) -> None:

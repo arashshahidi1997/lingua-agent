@@ -7,7 +7,7 @@ target: de
 support: en
 level: B1
 title: German B1 · Goethe exam prep
-description: Train for the Lesen module with German tasks and English answer explanations.
+description: Train for the Lesen and Schreiben modules with German tasks and English explanations.
 units: []
 exam:
   - id: placement
@@ -1772,4 +1772,178 @@ exam:
             explanation: She welcomes more space but opposes the proposed ban.
             review: pending
         review: pending
+    review: pending
+# Schreiben (slice 2). Original tasks and model answers, written for this app; review: pending until a
+# fluent reviewer approves them in the app (Review content). Word targets and times follow writing.TASK_TYPES.
+writing:
+  - id: schreiben-umzug
+    version: 1
+    type: informal-email
+    title: 'E-Mail an Lena: die neue Stadt'
+    situation: |-
+      Sie sind vor drei Wochen in eine andere Stadt umgezogen. Ihre Freundin Lena hat Ihnen eine Nachricht geschickt und fragt, wie es Ihnen dort geht.
+      Schreiben Sie Lena eine E-Mail (circa 80 Wörter).
+    points:
+      - 'Beschreiben Sie: Wie ist Ihre neue Wohnung?'
+      - 'Begründen Sie: Was gefällt Ihnen in der neuen Stadt noch nicht?'
+      - 'Machen Sie einen Vorschlag für ein Treffen.'
+    phrases:
+      - Vielen Dank für deine Nachricht!
+      - Die Wohnung ist … und hat …
+      - Leider … deshalb …
+      - Hast du Lust, … zu …?
+      - Wir könnten …
+    model_answer: |-
+      Liebe Lena,
+
+      vielen Dank für deine Nachricht! Mir geht es gut, auch wenn noch nicht alles fertig ist. Die neue Wohnung ist hell und hat einen kleinen Balkon, von dem man in den Park sieht. Leider kenne ich hier noch fast niemanden, und abends fahren die Busse nur selten. Deshalb bleibe ich oft zu Hause. Hast du Lust, mich Ende des Monats zu besuchen? Wir könnten am Samstag auf den Markt gehen und abends zusammen kochen.
+
+      Viele Grüße
+      Alex
+    model_notes: >-
+      Each point gets its own sentence or two, in the order of the task: the flat (hell, Balkon), what is not
+      good yet with a reason (kenne niemanden, Busse → deshalb), then a concrete suggestion with a date and a
+      plan (Hast du Lust …? Wir könnten …). Connectors carry the text: auch wenn, und, deshalb. The relative
+      clause "von dem man in den Park sieht" and "deshalb" + verb in second position are good B1 structures.
+      du-forms throughout, an informal greeting and closing.
+    review: pending
+  - id: schreiben-feier
+    version: 1
+    type: informal-email
+    title: 'E-Mail an Jonas: die verpasste Feier'
+    situation: |-
+      Ihr Freund Jonas hat am Samstag seinen 30. Geburtstag gefeiert. Sie waren eingeladen, konnten aber nicht kommen.
+      Schreiben Sie Jonas eine E-Mail (circa 80 Wörter).
+    points:
+      - 'Entschuldigen Sie sich und nennen Sie den Grund.'
+      - 'Fragen Sie, wie die Feier war.'
+      - 'Machen Sie einen Vorschlag, wie Sie zusammen nachfeiern können.'
+    phrases:
+      - Es tut mir wirklich leid, dass …
+      - Zum Glück …
+      - Wie war …? Hat … ?
+      - Was hältst du davon, wenn …?
+    model_answer: |-
+      Lieber Jonas,
+
+      es tut mir wirklich leid, dass ich am Samstag nicht zu deiner Feier gekommen bin. Meine Schwester hatte am Freitagabend einen kleinen Unfall mit dem Fahrrad, und ich bin das ganze Wochenende bei ihr geblieben. Zum Glück geht es ihr schon besser. Wie war die Feier? Haben viele Leute getanzt? Ich möchte deinen Geburtstag gern mit dir nachfeiern. Was hältst du davon, wenn ich dich nächste Woche zum Essen einlade? Du darfst das Restaurant aussuchen!
+
+      Viele Grüße
+      Alex
+    model_notes: >-
+      The apology comes first and is followed straight away by a believable reason in the Perfekt (hatte …
+      einen Unfall, bin … geblieben). Two short questions cover point 2 without padding. The suggestion is
+      polite and concrete: "Was hältst du davon, wenn …" sends the verb to the end (einlade). Notice "dass ich
+      … gekommen bin" (verb-final after dass) and the time-before-place order "am Freitagabend … mit dem
+      Fahrrad".
+    review: pending
+  - id: schreiben-sonntag
+    version: 1
+    type: forum
+    title: 'Forum: Supermärkte am Sonntag'
+    situation: |-
+      Im Online-Forum Ihrer Stadtzeitung wird diskutiert: „Sollen Supermärkte auch am Sonntag öffnen dürfen?“ Ein Leser, Marco, schreibt:
+      „Ich arbeite die ganze Woche bis 19 Uhr. Wenn die Läden auch sonntags offen wären, hätte ich endlich genug Zeit für meine Einkäufe.“
+      Schreiben Sie Ihre Meinung im Forum (circa 80 Wörter).
+    points:
+      - 'Sagen Sie klar, was Sie denken, und begründen Sie es.'
+      - 'Nennen Sie ein Beispiel aus Ihrem Alltag oder Ihrer Umgebung.'
+      - 'Gehen Sie auf Marcos Argument ein.'
+    phrases:
+      - Ich verstehe …, aber …
+      - Meiner Meinung nach …
+      - Natürlich …, trotzdem …
+      - Deshalb sollte …
+    model_answer: |-
+      Ich verstehe Marco gut, aber ich bin gegen offene Supermärkte am Sonntag. Meiner Meinung nach braucht jeder einen Tag, an dem es in der Stadt ruhiger ist. Auch die Verkäuferinnen und Verkäufer haben Familien und möchten am Wochenende frei haben. Bei uns im Haus wohnt eine Kassiererin, die schon jeden zweiten Samstag arbeiten muss. Natürlich ist es manchmal stressig, alles bis Samstag zu erledigen. Trotzdem kann man vieles online bestellen oder an einem Abend einkaufen. Deshalb sollte der Sonntag frei bleiben.
+    model_notes: >-
+      The opinion is clear in the first sentence and acknowledges Marco. Two reasons follow (a quiet day for
+      everyone, the shop staff), then a concrete example from the writer's building. "Natürlich … Trotzdem …"
+      answers Marco's argument instead of ignoring it, and "Deshalb sollte …" closes the post. A forum post
+      needs no greeting; a short "Hallo zusammen" would also be fine. Relative clauses (an dem …, die …) and
+      inversion after Meiner Meinung nach / Trotzdem / Deshalb show B1 control.
+    review: pending
+  - id: schreiben-smartphone
+    version: 1
+    type: forum
+    title: 'Forum: Smartphones für Kinder'
+    situation: |-
+      In einem Elternforum geht es um die Frage: „Brauchen Kinder unter zwölf Jahren ein eigenes Smartphone?“ Petra schreibt:
+      „Meine Tochter ist zehn. Mit dem Handy kann sie mich anrufen, wenn der Bus nicht kommt. So fühle ich mich sicherer.“
+      Schreiben Sie Ihre Meinung im Forum (circa 80 Wörter).
+    points:
+      - 'Sagen Sie klar, was Sie denken, und begründen Sie es.'
+      - 'Nennen Sie ein Beispiel aus Ihrer Familie oder Ihrem Bekanntenkreis.'
+      - 'Gehen Sie auf Petras Argument ein.'
+    phrases:
+      - Ich kann … verstehen, denn …
+      - Trotzdem finde ich, dass …
+      - Seitdem …
+      - Kinder sollten lieber …
+    model_answer: |-
+      Ich kann Petra verstehen, denn in einer schwierigen Situation kann ein Handy wirklich helfen. Trotzdem finde ich, dass Kinder unter zwölf noch kein eigenes Smartphone brauchen. Zum Anrufen reicht ein einfaches Telefon ohne Internet völlig aus. Mein Neffe hat mit neun Jahren ein Smartphone bekommen und spielt seitdem jeden Tag stundenlang. Seine Eltern streiten deshalb oft mit ihm. Kinder sollten lieber draußen spielen und Freunde treffen. Meiner Meinung nach ist ein eigenes Smartphone erst ab etwa zwölf Jahren sinnvoll.
+    model_notes: >-
+      This answer agrees with part of Petra's point (denn …) and then disagrees (Trotzdem finde ich, dass …),
+      offering a middle way: a simple phone without internet answers her safety argument. The nephew is the
+      personal example; "seitdem" and "deshalb" link cause and effect. The last sentence repeats the opinion
+      as a conclusion. Watch the word order: "denn" keeps the verb in second position (denn … kann ein Handy
+      … helfen), "dass" sends it to the end (… brauchen).
+    review: pending
+  - id: schreiben-vermieterin
+    version: 1
+    type: formal-email
+    probe: true
+    title: 'E-Mail an die Vermieterin: Termin verschieben'
+    situation: |-
+      Ihre Vermieterin, Frau Hoffmann, möchte am nächsten Donnerstag um 9 Uhr die Heizung in Ihrer Wohnung prüfen lassen. An diesem Tag können Sie nicht zu Hause sein.
+      Schreiben Sie Frau Hoffmann eine E-Mail (circa 40 Wörter).
+    points:
+      - 'Entschuldigen Sie sich höflich.'
+      - 'Nennen Sie den Grund.'
+      - 'Schlagen Sie einen anderen Termin vor.'
+    phrases:
+      - Sehr geehrte Frau …,
+      - leider kann ich … nicht …, weil …
+      - Wäre es möglich, …?
+      - Mit freundlichen Grüßen
+    model_answer: |-
+      Sehr geehrte Frau Hoffmann,
+
+      leider kann ich am Donnerstag nicht zu Hause sein, weil ich an diesem Tag eine Prüfung im Deutschkurs habe. Das tut mir sehr leid. Wäre es möglich, den Termin auf Freitag oder Montag nach 15 Uhr zu verschieben?
+
+      Mit freundlichen Grüßen
+      Alex Berger
+    model_notes: >-
+      Short and complete: formal greeting with the surname, the problem and reason in one sentence (weil …
+      habe, verb at the end), an apology, and a concrete alternative asked politely with Konjunktiv II (Wäre
+      es möglich, … zu verschieben?). The first word after the comma in the greeting is lower-case (leider).
+      Sie-forms only, and the full name under "Mit freundlichen Grüßen".
+    review: pending
+  - id: schreiben-kurs
+    version: 1
+    type: formal-email
+    title: 'E-Mail an die Kursleiterin: neue Kurszeit'
+    situation: |-
+      Sie haben an der Volkshochschule einen Fotokurs für Anfänger gebucht. Die Kursleiterin, Frau Yilmaz, schreibt allen Teilnehmern: Der Kurs findet ab sofort am Mittwochabend statt, nicht mehr am Montag. Mittwochs haben Sie keine Zeit.
+      Schreiben Sie Frau Yilmaz eine E-Mail (circa 40 Wörter).
+    points:
+      - 'Bedanken Sie sich für die Information.'
+      - 'Erklären Sie, warum Sie mittwochs nicht kommen können.'
+      - 'Fragen Sie, ob Sie einen anderen Kurs besuchen oder Ihr Geld zurückbekommen können.'
+    phrases:
+      - vielen Dank für Ihre Nachricht.
+      - Leider …, weil …
+      - Könnten Sie mir bitte mitteilen, ob …?
+      - Mit freundlichen Grüßen
+    model_answer: |-
+      Sehr geehrte Frau Yilmaz,
+
+      vielen Dank für Ihre Nachricht. Leider kann ich mittwochs nicht teilnehmen, weil ich an diesem Abend arbeiten muss. Könnten Sie mir bitte mitteilen, ob ich einen anderen Kurs besuchen kann oder mein Geld zurückbekomme?
+
+      Mit freundlichen Grüßen
+      Alex Berger
+    model_notes: >-
+      Three sentences, one per point. The polite question "Könnten Sie mir bitte mitteilen, ob …" is a useful
+      frame for any formal request: after "ob" both verbs go to the end (besuchen kann, zurückbekomme). "weil
+      ich … arbeiten muss" puts the modal verb last. Formal greeting and closing, Sie/Ihre throughout.
     review: pending
