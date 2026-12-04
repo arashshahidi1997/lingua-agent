@@ -13,7 +13,7 @@ from ..models.base import utcnow
 
 Review = Literal["pending", "approved"]
 Skill = Literal["gist", "detail", "matching", "stance", "rules", "connectors",
-                "listening", "writing", "speaking", "grammar-production", "vocabulary"]
+                "listening-gist", "listening-detail", "listening-attribution", "writing", "speaking", "grammar-production", "vocabulary"]
 
 # Order also breaks ties when two skills need the same amount of practice.
 SKILLS: dict[Skill, tuple[str, str | None]] = {
@@ -23,7 +23,9 @@ SKILLS: dict[Skill, tuple[str, str | None]] = {
     "detail": ("Lesen · paraphrased details", "press-drill"),
     "gist": ("Lesen · gist", "press-drill"),
     "stance": ("Lesen · author stance", "stance-drill"),
-    "listening": ("Hören", None),
+    "listening-detail": ("Hören · details", "hoeren-probe"),
+    "listening-gist": ("Hören · gist and main points", "hoeren-probe"),
+    "listening-attribution": ("Hören · who says what", "hoeren-speakers"),
     "writing": ("Schreiben", None),
     "speaking": ("Sprechen", None),
     "grammar-production": ("Grammar production", None),
@@ -31,6 +33,9 @@ SKILLS: dict[Skill, tuple[str, str | None]] = {
 }
 
 NO_MATCH = "none"
+# Goethe B1 Hören: Teil 1 short texts (twice), Teil 2 information (once), Teil 3 conversation (once),
+# Teil 4 discussion (twice). The play count is authored per section.
+LISTENING_FORMATS = ("hoeren-short", "hoeren-info", "hoeren-conversation", "hoeren-discussion")
 write_lock = Lock()
 
 
@@ -46,12 +51,45 @@ class Passage(BaseModel):
     review: Review
 
 
+class Speaker(BaseModel):
+    id: str
+    name: str
+    voice: str  # a voice profile from listening.VOICES
+
+
+class Line(BaseModel):
+    speaker: str
+    text: str = Field(min_length=1)
+
+
+class Clip(BaseModel):
+    """A listening text: shown by title and context, heard as audio, transcript after submission."""
+    id: str
+    title: str
+    context: str
+    speakers: list[Speaker] = Field(min_length=1)
+    lines: list[Line] = Field(min_length=1)
+    review: Review
+
+    @model_validator(mode="after")
+    def check_speakers(self) -> Clip:
+        from .listening import VOICES
+
+        ids = {s.id for s in self.speakers}
+        if len(ids) != len(self.speakers) or any(s.voice not in VOICES for s in self.speakers):
+            raise ValueError(f"{self.id}: duplicate speaker IDs or unknown voice")
+        if any(line.speaker not in ids for line in self.lines):
+            raise ValueError(f"{self.id}: line refers to an unknown speaker")
+        return self
+
+
 class Prompt(BaseModel):
     id: str
     prompt: str
     choices: list[Choice] = Field(default_factory=list)
     skills: list[Skill] = Field(min_length=1)
     review: Review
+    clip: str | None = None  # listening: the clip this question belongs to
 
 
 class Question(Prompt):
@@ -64,12 +102,27 @@ class Section(BaseModel):
     id: str
     title: str
     instructions: str
-    format: Literal["judgement", "press", "matching", "stance", "rules", "grammar"]
+    format: Literal["judgement", "press", "matching", "stance", "rules", "grammar",
+                    "hoeren-short", "hoeren-info", "hoeren-conversation", "hoeren-discussion"]
     review: Review
     passages: list[Passage] = Field(default_factory=list)
     questions: list[Question] = Field(min_length=1)
+    clips: list[Clip] = Field(default_factory=list)
+    plays: int | None = Field(default=None, ge=1, le=2)  # listening: how often each clip may be heard
+
+    @property
+    def listening(self) -> bool:
+        return self.format in LISTENING_FORMATS
+
+    def clip_of(self, question: Prompt) -> Clip | None:
+        return next((c for c in self.clips if c.id == question.clip), None)
 
     def options(self, question: Prompt) -> list[Choice]:
+        if self.listening and not question.choices:
+            clip = self.clip_of(question)
+            if self.format == "hoeren-discussion" and clip:
+                return [Choice(id=s.id, label=s.name) for s in clip.speakers]
+            return [Choice(id="richtig", label="Richtig"), Choice(id="falsch", label="Falsch")]
         if self.format != "matching":
             return question.choices
         return [*(Choice(id=p.id, label=p.title) for p in self.passages),
@@ -77,6 +130,19 @@ class Section(BaseModel):
 
     @model_validator(mode="after")
     def check_keys(self) -> Section:
+        if self.listening:
+            if not self.clips or self.plays is None or self.passages:
+                raise ValueError(f"{self.id}: listening sections need clips and a play count, no passages")
+            if len({c.id for c in self.clips}) != len(self.clips):
+                raise ValueError(f"{self.id}: duplicate clip IDs")
+            for question in self.questions:
+                if question.clip is None and len(self.clips) == 1:
+                    question.clip = self.clips[0].id
+                clip = self.clip_of(question)
+                if clip is None or not any(question.evidence in line.text for line in clip.lines):
+                    raise ValueError(f"{question.id}: needs a clip whose transcript contains the evidence")
+        elif self.clips or self.plays is not None:
+            raise ValueError(f"{self.id}: only listening sections have clips")
         passage_ids = {p.id for p in self.passages}
         if len(passage_ids) != len(self.passages) or NO_MATCH in passage_ids:
             raise ValueError(f"{self.id}: invalid passage IDs")
@@ -97,7 +163,7 @@ class Section(BaseModel):
 class Activity(BaseModel):
     id: str
     version: int = Field(ge=1)
-    kind: Literal["placement", "reading", "drill"]
+    kind: Literal["placement", "reading", "listening", "drill"]
     title: str
     description: str
     minutes: int = Field(gt=0)
@@ -117,7 +183,7 @@ class Activity(BaseModel):
         statuses = [self.review]
         for section in self.sections:
             statuses.extend([section.review, *(p.review for p in section.passages),
-                             *(q.review for q in section.questions)])
+                             *(c.review for c in section.clips), *(q.review for q in section.questions)])
         return "approved" if all(status == "approved" for status in statuses) else "pending"
 
 
@@ -137,6 +203,7 @@ class Submission(BaseModel):
     version: int = Field(ge=1)
     elapsed_seconds: int = Field(ge=0)
     answers: dict[str, str]
+    plays: dict[str, int] = Field(default_factory=dict)  # listening: clip ID -> times heard
 
 
 class Attempt(BaseModel):
@@ -149,6 +216,7 @@ class Attempt(BaseModel):
     source: Literal["authored-key"] = "authored-key"
     assistance: Literal["none"] = "none"
     items: list[ItemResult]
+    plays: dict[str, int] = Field(default_factory=dict)
 
 
 class Progress(BaseModel):
@@ -169,6 +237,10 @@ def grade(activity: Activity, submission: Submission) -> Attempt:
         raise ValueError("Answer refers to an unknown question.")
     if activity.kind == "placement" and submission.answers.keys() != questions:
         raise ValueError("Answer every placement question before submitting.")
+    allowed = {c.id: s.plays or 0 for s in activity.sections for c in s.clips}
+    for clip_id, count in submission.plays.items():
+        if clip_id not in allowed or not 0 <= count <= allowed[clip_id]:
+            raise ValueError("Play counts refer to an unknown clip or exceed the limit.")
     results = []
     for section in activity.sections:
         used: set[str] = set()
@@ -185,7 +257,8 @@ def grade(activity: Activity, submission: Submission) -> Attempt:
                                       evidence=question.evidence, explanation=question.explanation))
     return Attempt(id=submission.id, activity_id=activity.id, version=activity.version,
                    elapsed_seconds=submission.elapsed_seconds,
-                   pacing_seconds=activity.minutes * 60 if activity.kind == "reading" else None, items=results)
+                   pacing_seconds=activity.minutes * 60 if activity.kind == "reading" else None, items=results,
+                   plays=submission.plays)
 
 
 def profile(attempts: list[Attempt]) -> list[Signal]:

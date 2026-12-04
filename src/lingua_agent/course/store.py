@@ -21,8 +21,15 @@ from .models import ActivityDay, CourseDef, CourseProgress, LessonRecord
 PACKAGE_DATA = Path(__file__).parent / "data"
 
 
+def _exam_files(path: Path) -> list[Path]:
+    """Extra exam activities for a course file `<id>.yaml`, kept in `exam/<id>/*.yaml` beside it."""
+    return sorted((path.parent / "exam" / path.stem).glob("*.yaml"))
+
+
 def _load_file(path: Path) -> CourseDef:
     data = yaml.safe_load(path.read_text("utf-8"))
+    for extra in _exam_files(path):
+        data.setdefault("exam", []).extend(yaml.safe_load(extra.read_text("utf-8")))
     course = CourseDef.model_validate(data)
     for story in course.stories:
         for i, line in enumerate(story.lines):
@@ -31,7 +38,7 @@ def _load_file(path: Path) -> CourseDef:
 
 
 @lru_cache(maxsize=32)
-def _load_cached(path: str, mtime: float) -> CourseDef:
+def _load_cached(path: str, mtimes: tuple[float, ...]) -> CourseDef:
     return _load_file(Path(path))
 
 
@@ -46,7 +53,8 @@ def course_files(settings: Settings) -> list[Path]:
 def load_courses(settings: Settings) -> list[CourseDef]:
     courses: dict[str, CourseDef] = {}
     for path in course_files(settings):
-        course = _load_cached(str(path), path.stat().st_mtime)
+        mtimes = tuple(p.stat().st_mtime for p in [path, *_exam_files(path)])
+        course = _load_cached(str(path), mtimes)
         courses[course.id] = course  # user files override packaged ones by id
     return list(courses.values())
 

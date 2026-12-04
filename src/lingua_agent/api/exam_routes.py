@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel
 
 from ..config import Settings
-from ..course import exam, store, writing
+from ..course import exam, listening, store, writing
 from ..course.models import CourseDef
 from .identity import identify, require_owner
 from .routes import get_settings
@@ -44,6 +44,20 @@ class Overview(BaseModel):
     sessions_done: int = 0  # finished exam and writing sessions, for the souvenir shelf on the Path
 
 
+class SpeakerView(BaseModel):
+    id: str
+    name: str
+
+
+class ClipView(BaseModel):
+    """A listening clip before submission: no transcript. `audio_url` is None without a server voice."""
+    id: str
+    title: str
+    context: str
+    speakers: list[SpeakerView]
+    audio_url: str | None
+
+
 class SectionView(BaseModel):
     id: str
     title: str
@@ -51,6 +65,35 @@ class SectionView(BaseModel):
     format: str
     passages: list[exam.Passage]
     questions: list[exam.Prompt]
+    clips: list[ClipView] = []
+    plays: int | None = None
+
+
+class TranscriptLine(BaseModel):
+    speaker: str
+    text: str
+    start: float | None = None
+
+
+def clip_views(s: Settings, course: CourseDef, activity: exam.Activity, section: exam.Section) -> list[ClipView]:
+    voice = listening.available(s, course.target)
+    return [ClipView(id=c.id, title=c.title, context=c.context,
+                     speakers=[SpeakerView(id=sp.id, name=sp.name) for sp in c.speakers],
+                     audio_url=(f"/api/courses/{course.id}/exam/{activity.id}/audio/{c.id}"
+                                f"?v={listening.clip_hash(s, course.target, c)}") if voice else None)
+            for c in section.clips]
+
+
+def transcripts(s: Settings, course: CourseDef, activity: exam.Activity) -> dict[str, list[TranscriptLine]]:
+    out = {}
+    for section in activity.sections:
+        for clip in section.clips:
+            names = {sp.id: sp.name for sp in clip.speakers}
+            hit = listening.cached(s, course.target, clip) if listening.available(s, course.target) else None
+            starts = hit[1] if hit else [None] * len(clip.lines)
+            out[clip.id] = [TranscriptLine(speaker=names[line.speaker], text=line.text, start=start)
+                            for line, start in zip(clip.lines, starts)]
+    return out
 
 
 class Key(BaseModel):
@@ -62,6 +105,7 @@ class Key(BaseModel):
 class ActivityView(ActivitySummary):
     sections: list[SectionView]
     keys: dict[str, Key] | None = None
+    transcripts: dict[str, list[TranscriptLine]] | None = None
 
 
 class ReviewRequest(BaseModel):
@@ -217,16 +261,20 @@ def get_activity(course_id: str, activity_id: str, request: Request, response: R
     if review:
         require_owner(request)
     activity, summary = _activity(s, course_id, activity_id, owner)
+    course = store.get_course(s, course_id)
+    assert course is not None
     sections = [
         SectionView(
-            **section.model_dump(exclude={"questions", "review"}),
+            **section.model_dump(exclude={"questions", "review", "clips"}),
             questions=[exam.Prompt(id=q.id, prompt=q.prompt, choices=section.options(q), skills=q.skills,
-                                   review=q.review) for q in section.questions],
+                                   review=q.review, clip=q.clip) for q in section.questions],
+            clips=clip_views(s, course, activity, section),
         ) for section in activity.sections
     ]
     keys = {q.id: Key(answer=q.answer, evidence=q.evidence, explanation=q.explanation)
             for section in activity.sections for q in section.questions} if review else None
-    return ActivityView(**summary.model_dump(), sections=sections, keys=keys)
+    return ActivityView(**summary.model_dump(), sections=sections, keys=keys,
+                        transcripts=transcripts(s, course, activity) if review else None)
 
 
 @router.put("/{activity_id}/status", status_code=204, dependencies=[Depends(require_owner)])

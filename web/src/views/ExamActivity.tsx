@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import {
   courseApi, type ExamActivity, type ExamAttempt, type ExamKey, type ExamQuestion, type ExamReview,
-  type ExamSection, type ExamSubmission,
+  type ExamSection, type ExamSubmission, type ExamTranscripts,
 } from '../lib/course-api'
 import { errorMessage, formatTime, isStatus, useAsync, useSecondsSince } from '../lib/hooks'
 import { newEventId } from '../lib/ids'
 import { useActivityClock } from '../lib/activity'
 import { useNav } from '../state/nav'
 import { Button, ErrorNote, Loading, Screen } from '../components/ui'
+import { clearStored, useClipAudio, useStored } from '../lib/listening'
+import { ClipReview, ListeningSection } from './ListeningParts'
 
 export default function ExamActivityView({ courseId, activityId, review }: {
   courseId: string; activityId: string; review?: boolean
@@ -59,7 +61,9 @@ function KeyEvidence({ question, evidence, attempt }: {
   )
 }
 
-function FeedbackSections({ activity, attempt }: { activity: ExamActivity; attempt?: ExamAttempt }) {
+function FeedbackSections({ activity, attempt, transcripts, audio }: {
+  activity: ExamActivity; attempt?: ExamAttempt; transcripts?: ExamTranscripts | null; audio?: Record<string, string>
+}) {
   const results = new Map(attempt?.items.map((item) => [item.question_id, item]))
   return (
     <div className="space-y-6">
@@ -76,11 +80,14 @@ function FeedbackSections({ activity, attempt }: { activity: ExamActivity; attem
               <SectionContent section={section} />
             </details>
           )}
-          {section.questions.map((question) => {
+          {section.questions.map((question, index) => {
             const item = results.get(question.id)
             const evidence = item ?? activity.keys?.[question.id]
+            const clip = question.clip !== section.questions[index - 1]?.clip
+              ? section.clips?.find((c) => c.id === question.clip) : undefined
             return evidence && (
               <div key={question.id} className="space-y-2">
+                {clip && <ClipReview clip={clip} src={audio?.[clip.id] ?? clip.audio_url} lines={transcripts?.[clip.id]} />}
                 <h3 lang="de" className="font-medium">{question.prompt}</h3>
                 {!attempt && (
                   <ul lang="de" className="list-disc space-y-0.5 ps-5 text-sm text-ink-2">
@@ -120,7 +127,7 @@ function ContentReview({ courseId, activity }: { courseId: string; activity: Exa
     <Screen title={activity.title} onBack={nav.close} backIcon="close">
       <div className="mx-auto max-w-3xl space-y-5 p-4 pb-8">
         <p role="status" className="text-sm text-ink-2">{status === 'pending' ? 'Pending review' : 'Approved for everyone'}</p>
-        <FeedbackSections activity={activity} />
+        <FeedbackSections activity={activity} transcripts={activity.transcripts} />
         <ErrorNote error={error} />
         <Button
           disabled={busy}
@@ -138,13 +145,23 @@ function ContentReview({ courseId, activity }: { courseId: string; activity: Exa
 function Run({ courseId, activity }: { courseId: string; activity: ExamActivity }) {
   const nav = useNav()
   const clock = useActivityClock('other')
-  const [started, setStarted] = useState<number | null>(null)
-  const [sectionIndex, setSectionIndex] = useState(0)
-  const [answers, setAnswers] = useState<Record<string, string>>({})
+  // Hören: answers and play counts survive a reload, so a reload can't buy extra plays or lose work.
+  const clips = activity.sections.flatMap((s) => s.clips ?? [])
+  const listening = clips.length > 0
+  const draft = listening ? `lingua.exam-draft.${courseId}.${activity.id}.${activity.version}` : null
+  const [started, setStarted] = useStored<number | null>(draft && `${draft}.started`, null)
+  const [sectionIndex, setSectionIndex] = useStored(draft && `${draft}.section`, 0)
+  const [answers, setAnswers] = useStored<Record<string, string>>(draft && `${draft}.answers`, {})
+  const [plays, setPlays] = useStored<Record<string, number>>(draft && `${draft}.plays`, {})
   const [submission, setSubmission] = useState<ExamSubmission>()
   const [result, setResult] = useState<ExamAttempt>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string>()
+  const audio = useClipAudio(clips, listening)
+  const { data: transcripts } = useAsync(
+    result && listening ? `${courseId}/${activity.id}/transcripts` : null,
+    () => courseApi.examTranscripts(courseId, activity.id),
+  )
   const elapsed = useSecondsSince(activity.kind === 'reading' && !submission ? started : null)
   const remaining = activity.minutes * 60 - (submission?.elapsed_seconds ?? elapsed)
   const total = activity.sections.reduce((sum, section) => sum + section.questions.length, 0)
@@ -158,6 +175,7 @@ function Run({ courseId, activity }: { courseId: string; activity: ExamActivity 
     const body = submission ?? {
       id: newEventId(), version: activity.version,
       elapsed_seconds: Math.max(0, Math.round((Date.now() - started) / 1000)), answers,
+      ...(listening ? { plays } : {}),
     }
     clock.stop()
     setSubmission(body)
@@ -165,6 +183,7 @@ function Run({ courseId, activity }: { courseId: string; activity: ExamActivity 
     setError(undefined)
     try {
       setResult(await courseApi.submitExam(courseId, activity.id, body))
+      clearStored(...['started', 'section', 'answers', 'plays'].map((k) => draft && `${draft}.${k}`))
       nav.bumpData()
     } catch (e) {
       if (isStatus(e, 422)) {
@@ -187,7 +206,7 @@ function Run({ courseId, activity }: { courseId: string; activity: ExamActivity 
               <p className="mt-1 text-sm text-ink-2">{formatTime(result.elapsed_seconds)} elapsed · {formatTime(result.pacing_seconds)} pacing target</p>
             )}
           </div>
-          <FeedbackSections activity={activity} attempt={result} />
+          <FeedbackSections activity={activity} attempt={result} transcripts={transcripts} audio={audio.urls} />
           <Button onClick={() => { nav.setTab('today'); nav.close() }}>Go to Today</Button>
         </div>
       </Screen>
@@ -205,11 +224,52 @@ function Run({ courseId, activity }: { courseId: string; activity: ExamActivity 
               ? `${activity.minutes} min pacing target. You can keep working when the timer runs out.`
               : `About ${activity.minutes} min · ${total} questions`}
           </p>
-          <Button onClick={() => { clock.start(); setStarted(Date.now()) }}>Begin</Button>
+          {listening && (
+            <div className="space-y-2 text-sm text-ink-2">
+              <p>Play limits are as in the exam: you can’t replay beyond them, even after a reload. Use headphones if you can. Transcripts and free replay open after you submit.</p>
+              <p role="status">{audio.ready ? 'Audio ready, also offline.' : `Loading audio… ${audio.loaded}/${audio.total}`}</p>
+              <ErrorNote error={audio.error} onRetry={audio.retry} />
+            </div>
+          )}
+          <Button disabled={listening && !audio.ready} onClick={() => { clock.start(); setStarted(Date.now()) }}>Begin</Button>
         </div>
       </Screen>
     )
   }
+
+  const renderQuestion = (question: ExamQuestion) => (
+    <fieldset key={question.id} disabled={!!submission}>
+      <legend className="mb-2 font-semibold">{question.prompt}</legend>
+      <div className="grid gap-2">
+        {question.choices.map((choice) => {
+          const used = matching && section.questions.some((other) =>
+            other.id !== question.id && answers[other.id] === choice.id,
+          )
+          return (
+            <label key={choice.id} className="flex min-h-11 items-center gap-3 rounded-xl border border-line-strong bg-surface px-3 py-2 has-checked:border-accent has-checked:bg-accent-soft has-disabled:opacity-55">
+              <input
+                type="radio"
+                name={question.id}
+                value={choice.id}
+                checked={answers[question.id] === choice.id}
+                onChange={() => setAnswers((current) => ({ ...current, [question.id]: choice.id }))}
+                disabled={used}
+                className="size-4 shrink-0 accent-accent"
+              />
+              {choice.label}
+            </label>
+          )
+        })}
+        {matching && answers[question.id] && (
+          <Button className="justify-self-start" variant="ghost" lang="de" onClick={() => setAnswers((current) => {
+            const next = { ...current }
+            delete next[question.id]
+            return next
+          })}>Auswahl löschen</Button>
+        )}
+      </div>
+    </fieldset>
+  )
 
   return (
     <Screen
@@ -253,48 +313,25 @@ function Run({ courseId, activity }: { courseId: string; activity: ExamActivity 
           <h1 className="text-2xl font-semibold">{section.title}</h1>
           <p className="mt-1 text-ink-2">{section.instructions}</p>
         </header>
-        <div className={section.passages.length ? 'grid gap-5 min-[720px]:grid-cols-2 min-[720px]:items-start' : ''}>
+        {(section.clips?.length ?? 0) > 0 ? (
+          <ListeningSection
+            section={section}
+            urls={audio.urls}
+            plays={plays}
+            onCounted={(clipId) => setPlays((current) => ({ ...current, [clipId]: (current[clipId] ?? 0) + 1 }))}
+            disabled={!!submission}
+            renderQuestion={renderQuestion}
+          />
+        ) : <div className={section.passages.length ? 'grid gap-5 min-[720px]:grid-cols-2 min-[720px]:items-start' : ''}>
           {section.passages.length > 0 && (
             <div className="min-[720px]:sticky min-[720px]:top-2 min-[720px]:max-h-[calc(100dvh-13rem)] min-[720px]:overflow-y-auto min-[720px]:pe-2">
               <SectionContent section={section} />
             </div>
           )}
           <div lang="de" className="space-y-5">
-            {section.questions.map((question) => (
-              <fieldset key={question.id} disabled={!!submission}>
-                <legend className="mb-2 font-semibold">{question.prompt}</legend>
-                <div className="grid gap-2">
-                  {question.choices.map((choice) => {
-                    const used = matching && section.questions.some((other) =>
-                      other.id !== question.id && answers[other.id] === choice.id,
-                    )
-                    return (
-                      <label key={choice.id} className="flex min-h-11 items-center gap-3 rounded-xl border border-line-strong bg-surface px-3 py-2 has-checked:border-accent has-checked:bg-accent-soft has-disabled:opacity-55">
-                        <input
-                          type="radio"
-                          name={question.id}
-                          value={choice.id}
-                          checked={answers[question.id] === choice.id}
-                          onChange={() => setAnswers((current) => ({ ...current, [question.id]: choice.id }))}
-                          disabled={used}
-                          className="size-4 shrink-0 accent-accent"
-                        />
-                        {choice.label}
-                      </label>
-                    )
-                  })}
-                  {matching && answers[question.id] && (
-                    <Button className="justify-self-start" variant="ghost" lang="de" onClick={() => setAnswers((current) => {
-                      const next = { ...current }
-                      delete next[question.id]
-                      return next
-                    })}>Auswahl löschen</Button>
-                  )}
-                </div>
-              </fieldset>
-            ))}
+            {section.questions.map(renderQuestion)}
           </div>
-        </div>
+        </div>}
       </div>
     </Screen>
   )
