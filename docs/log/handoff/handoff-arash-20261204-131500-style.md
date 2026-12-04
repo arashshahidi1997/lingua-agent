@@ -31,8 +31,8 @@ Done on branch `claude/de-style-872c6c` (worktree), not merged, not pushed, live
   Ampelmännchen, no brands. On a German unit course they would close units like the Persian treats
   (`treatFor(i, look)`); the B1 course has no units, so the Path shows a **souvenir shelf** under the exam
   activities: one souvenir at 1, 3, 6, 10, 15, 21, 28, 36 finished sessions.
-- **Backend**: exam overview gains `sessions_done` (count of attempts; a resubmitted attempt counts once),
-  with a test in `tests/test_exam.py`. One field in `exam_routes.py`, may touch the same file as GB3.
+- **Backend**: exam overview gains `sessions_done` (exam attempts plus submitted Schreiben attempts; a
+  resubmitted attempt counts once), with tests in `tests/test_exam.py` and `tests/test_writing.py`.
 - **Fonts and copy**: German course headings (h1/h2) in Literata; Today shows the German greeting
   ("Guten Morgen/Tag/Abend") in italics under the English one. English UI copy unchanged.
 - `docs/web-dev.md` updated.
@@ -52,12 +52,17 @@ Switching to B or C is a token swap in the `:root[data-course="de"]` blocks. All
 - C light: as A but accent `#7a4a1e`/`#5e3a19`, accent-soft `#f3e9dc`, focus `#7a4a1e`, road `#003153`.
   C dark: as A but accent `#e3b04b`/`#f0c870`, accent-ink `#071a29`, accent-soft `#3a2e12`, road `#8fc1ea`.
 
+## Rebased onto GB3 (main 5adacee)
+Conflicts in `exam_routes.py` and `course-api.ts` resolved keeping GB3's writing recommendation (`kind`) and
+adding `sessions_done`. The new Schreiben view (`WritingTask.tsx`) uses only theme tokens, so it is Berliner
+Blau in light and dark without changes (checked at 1204×585).
+
 ## Checks
 pytest (all pass), ruff clean, `npm run build` (worktree `web/dist`, gitignored) and lint clean.
 Dev server on :8003 with scratch data in the worktree's `.scratch/dev-data` (6 exam sessions submitted there).
 
 ## Open / not verified
 - Not checked on the Tab S7 itself, only at its landscape viewport in Playwright.
-- Merge: `views/Path.tsx` (+5 lines), `views/Today.tsx` (+13), `App.tsx`, `components/ui.tsx` (progress
-  fill), `lib/course-api.ts`, `exam_routes.py` may meet GB3/HOR edits; all small.
+- Merge: rebased on GB3; may still meet HOR edits in `views/Path.tsx`, `views/Today.tsx`, `App.tsx`,
+  `components/ui.tsx`, `lib/course-api.ts`, `exam_routes.py` (all small).
 - The PWA manifest `theme_color` stays turquoise (one manifest for all courses); the in-page meta updates.
