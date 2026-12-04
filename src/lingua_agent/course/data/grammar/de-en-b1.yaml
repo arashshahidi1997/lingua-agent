@@ -1,0 +1,406 @@
+# Grammar Lab for Goethe-Zertifikat B1 preparation.
+# review records editorial progress. The Grammar Lab loader uses status for visibility.
+course: de-en-b1
+topics:
+  - id: g-connectors
+    title: Main-clause and subordinate-clause word order
+    status: draft
+    review: pending
+    intro: Follow the highlighted finite verbs. Compare a time phrase, a connector between two statements, and a subordinate clause at the start.
+    examples:
+      - {text: "Nach der Arbeit hole ich das Paket ab.", gloss: "I’ll pick up the parcel after work.", hl: ["Nach der Arbeit", "hole", "ab."]}
+      - {text: "Der Aufzug ist kaputt. Deshalb nehmen wir die Treppe.", gloss: "The lift is broken. That’s why we’re taking the stairs.", hl: ["Deshalb", "nehmen"]}
+      - {text: "Der Weg ist steil. Trotzdem fahren wir mit dem Rad.", gloss: "The path is steep. Even so, we’re cycling.", hl: ["Trotzdem", "fahren"]}
+      - {text: "Wir gehen zu Fuß, weil der Bus heute ausfällt.", gloss: "We’re walking because the bus isn’t running today.", hl: ["weil", "ausfällt"]}
+      - {text: "Obwohl der Laden gleich schließt, stellt sich Mara noch an.", gloss: "Although the shop is closing soon, Mara still joins the queue.", hl: ["Obwohl", "schließt", "stellt", "an."]}
+    question: Where do the finite verbs go after sentence-initial connectors?
+    choices:
+      - Every connector puts the next finite verb at the end of its clause.
+      - With deshalb or trotzdem first, the main-clause verb comes second. With weil or obwohl, the subordinate-clause verb goes last.
+      - The subject always comes first in both clauses.
+    correct: 1
+    why: A connector can occupy the first slot of a main clause or introduce a subordinate clause. If the subordinate clause comes first, the whole clause fills the main clause’s first slot.
+    rule: |
+      In a **main-clause statement**, the finite verb is in **position two**. A whole phrase such as *nach der Arbeit* can fill position one. At the start of a main clause, **deshalb** gives a result and **trotzdem** gives an outcome that defies an expectation. The finite verb follows either connector immediately.
+
+      **Weil** gives a reason and **obwohl** introduces a concession. In these subordinate clauses the finite verb goes to the end. A separable verb such as *ausfallen* stays together there. Use a comma between the clauses. When the subordinate clause comes first, the main-clause finite verb comes right after the comma.
+
+      Use **damit** and **um … zu** to express purpose. The topic on *zu*-infinitives shows where the verbs go and how to choose between them.
+
+      **Goethe B1 Schreiben:** connect a reason and a result in an email, or acknowledge a counterargument in a forum post.
+    tasks:
+      - {kind: choose, prompt: "Wählen Sie den passenden Folgesatz.", given: "Die Werkstatt hat montags geschlossen.", choices: ["Deshalb ich bringe mein Rad am Dienstag vorbei.", "Deshalb bringe ich mein Rad am Dienstag vorbei."], answer: "Deshalb bringe ich mein Rad am Dienstag vorbei."}
+      - {kind: choose, prompt: "Welcher Satz drückt einen Gegensatz zur Erwartung aus?", given: "Der Eintritt ist teuer.", choices: ["Deshalb kauft Deniz zwei Karten.", "Trotzdem kauft Deniz zwei Karten."], answer: "Trotzdem kauft Deniz zwei Karten."}
+      - {kind: predict, prompt: "Ergänzen Sie die richtige Form von „abfahren“.", given: "Wir beeilen uns, weil die Fähre in zehn Minuten ___.", answer: "abfährt"}
+      - {kind: choose, prompt: "Welche Wortstellung ist richtig?", choices: ["Obwohl es schon dunkel ist, wir spielen noch eine Runde.", "Obwohl es ist schon dunkel, spielen wir noch eine Runde.", "Obwohl es schon dunkel ist, spielen wir noch eine Runde."], answer: "Obwohl es schon dunkel ist, spielen wir noch eine Runde."}
+      - kind: transform
+        prompt: "Beginnen Sie mit „Am Samstag“ und behalten Sie die übrigen Wörter bei. Setzen Sie einen Punkt."
+        from: {text: "Ich räume am Samstag den Keller auf.", gloss: "I’m tidying the basement on Saturday."}
+        answer: "Am Samstag räume ich den Keller auf."
+
+  - id: g-konjunktiv-ii
+    title: Konjunktiv II for requests, wishes and advice
+    status: draft
+    review: pending
+    intro: A customer makes a request, a commuter imagines a better routine, and a friend gives advice. What do the highlighted forms have in common?
+    examples:
+      - {text: "Könnten Sie mir den Beleg per E-Mail schicken?", gloss: "Could you email me the receipt?", hl: ["Könnten", "schicken"]}
+      - {text: "Ich hätte gern einen kürzeren Arbeitsweg.", gloss: "I’d like a shorter commute.", hl: ["hätte gern"]}
+      - {text: "Wäre mein Arbeitsweg doch kürzer!", gloss: "If only my commute were shorter!", hl: ["Wäre"]}
+      - {text: "Wenn ich früher frei wäre, würde ich im Chor mitsingen.", gloss: "If I got off work earlier, I’d sing in the choir.", hl: ["wäre", "würde", "mitsingen"]}
+      - {text: "An deiner Stelle würde ich die Versicherung anrufen.", gloss: "If I were you, I’d call the insurance company.", hl: ["An deiner Stelle", "würde", "anrufen"]}
+      - {text: "Du solltest dir die Frist im Kalender markieren.", gloss: "You should mark the deadline in your calendar.", hl: ["solltest", "markieren"]}
+    question: What are the highlighted forms doing here?
+    choices:
+      - They place all the events in the past.
+      - They express a polite request, a wish or imagined situation, or advice.
+      - They show that the speaker has already made a firm decision.
+    correct: 1
+    why: "These examples use Konjunktiv II to soften a request, picture a different situation or suggest what someone could do. The request starts with the finite verb because it is a yes/no question."
+    rule: |
+      - **Polite request:** *Könnten Sie …?* puts the finite modal first and the infinitive at the end. *Ich hätte gern …* works for a polite request or to say what you would like.
+      - **Wish or hypothetical:** use everyday forms such as **hätte** (*haben*) and **wäre** (*sein*). An emphatic wish can put the finite verb first (*Wäre mein Arbeitsweg doch kürzer!*). With many other verbs, use **würde + infinitive**. A *wenn* clause puts its finite verb last. When it comes first, the main clause begins with its finite verb.
+      - **Advice:** try *Du solltest …* or *An deiner Stelle würde ich …*. Put the infinitive at the end of the main clause.
+
+      **Goethe B1 Schreiben and Sprechen:** make a polite request in a formal email, or give advice and make proposals when planning with a partner.
+    tasks:
+      - {kind: predict, prompt: "Ergänzen Sie die höfliche Form von „können“.", given: "___ Sie mir eine Kopie des Vertrags schicken?", answer: "Könnten"}
+      - {kind: predict, prompt: "Ergänzen Sie den Konjunktiv II von „haben“.", given: "Ich ___ gern einen Balkon mit Morgensonne.", answer: "hätte"}
+      - {kind: choose, prompt: "Welcher Satz drückt eine gedachte Situation aus?", choices: ["Wenn der Proberaum größer wäre, würden wir dort tanzen.", "Als der Proberaum noch größer war, haben wir dort getanzt."], answer: "Wenn der Proberaum größer wäre, würden wir dort tanzen."}
+      - kind: transform
+        prompt: "Formulieren Sie den Ratschlag mit „An deiner Stelle würde ich“. Behalten Sie „den Termin verschieben“ bei und setzen Sie einen Punkt."
+        from: {text: "Du solltest den Termin verschieben.", gloss: "You should reschedule the appointment."}
+        answer: "An deiner Stelle würde ich den Termin verschieben."
+
+  - id: g-passive
+    title: The action passive with werden
+    status: draft
+    review: pending
+    intro: In these notices and reports, attention goes to the object or procedure. Compare the highlighted verbs for current work, past work and a requirement.
+    examples:
+      - {text: "Die Rampe wird gerade repariert.", gloss: "The ramp is being repaired right now.", hl: ["wird", "repariert"]}
+      - {text: "Die Rampe wurde im Mai repariert.", gloss: "The ramp was repaired in May.", hl: ["wurde", "repariert"]}
+      - {text: "Die Fluchttüren müssen jederzeit freigehalten werden.", gloss: "The emergency exits must be kept clear at all times.", hl: ["müssen", "freigehalten werden"]}
+      - {text: "Der Antrag kann von der Beratungsstelle geprüft werden.", gloss: "The application can be checked by the advice centre.", hl: ["kann", "von der Beratungsstelle", "geprüft werden"]}
+    question: How do the passive verb forms change across the examples?
+    choices:
+      - The action verb is always a plain infinitive.
+      - Only the participle changes to show tense.
+      - Werden is finite in the first two sentences. With a modal, the modal is finite and werden is an infinitive.
+    correct: 2
+    why: The participle carries the action in all four examples. The finite form changes to show tense or modality.
+    rule: |
+      Use the **action passive** to foreground what happens. An accusative object from the active sentence becomes the nominative subject. You can mention the actor with *von + dative*.
+
+      | Form | Main-clause verb pattern | Example |
+      | --- | --- | --- |
+      | Präsens | *wird/werden* … past participle | *Die Rampe wird repariert.* |
+      | Präteritum | *wurde/wurden* … past participle | *Die Rampe wurde repariert.* |
+      | With a modal | finite modal … past participle + *werden* | *Die Rampe muss repariert werden.* |
+
+      **Goethe B1 Lesen:** identify what was done in a news report and distinguish a requirement (*muss … werden*) from a possibility (*kann … werden*) in written instructions.
+    tasks:
+      - {kind: predict, prompt: "Ergänzen Sie „werden“ im Präsens.", given: "Die Schlüssel ___ jeden Abend gezählt.", answer: "werden"}
+      - kind: transform
+        prompt: "Schreiben Sie im Passiv Präteritum. Beginnen Sie mit „Der Brunnen“, lassen Sie die handelnde Person weg und setzen Sie einen Punkt."
+        from: {text: "Ein Techniker reparierte den Brunnen gestern.", gloss: "A technician repaired the fountain yesterday."}
+        answer: "Der Brunnen wurde gestern repariert."
+      - {kind: choose, prompt: "Welche Hausregel ist grammatisch richtig?", choices: ["Die Fahrräder müssen im Hof abgestellt werden.", "Die Fahrräder werden im Hof müssen abgestellt.", "Die Fahrräder müssen im Hof abstellen werden."], answer: "Die Fahrräder müssen im Hof abgestellt werden."}
+      - {kind: choose, prompt: "Welche Anweisung beschreibt eine Möglichkeit?", choices: ["Die Gebühr kann online bezahlt werden.", "Die Gebühr muss online bezahlt werden."], answer: "Die Gebühr kann online bezahlt werden."}
+
+  - id: g-relative-clauses
+    title: Relative clauses and prepositional relatives
+    status: draft
+    review: pending
+    intro: Every example adds information about a particular person or thing. Look at what each relative pronoun refers to and what role it has inside its clause.
+    examples:
+      - {text: "Der Nachbar, der den Hof fegt, sammelt auch das Laub ein.", gloss: "The neighbour who sweeps the courtyard also gathers the leaves.", hl: ["Der Nachbar", "der den Hof fegt"]}
+      - {text: "Der Nachbar, den ich gestern getroffen habe, zieht bald um.", gloss: "The neighbour I met yesterday is moving soon.", hl: ["Der Nachbar", "den ich gestern getroffen habe"]}
+      - {text: "Die Kollegin, der ich den Schlüssel geliehen habe, kommt um neun.", gloss: "The colleague I lent the key to is coming at nine.", hl: ["Die Kollegin", "der ich den Schlüssel geliehen habe"]}
+      - {text: "Die Agentur, für die Niko arbeitet, sucht neue Räume.", gloss: "The agency Niko works for is looking for new premises.", hl: ["Die Agentur", "für die", "arbeitet"]}
+      - {text: "Die Leute, mit denen wir den Hof teilen, pflanzen dort Kräuter.", gloss: "The people we share the courtyard with grow herbs there.", hl: ["Die Leute", "mit denen", "teilen"]}
+    question: Why does the same noun Der Nachbar take der in one relative clause and den in the other?
+    choices:
+      - Its role inside the relative clause changes from subject to direct object.
+      - The relative pronoun takes its case from the noun’s role in the main clause.
+      - A past-tense relative clause always begins with den.
+    correct: 0
+    why: The noun supplies gender and number. The relative clause supplies case, including any case required by a preposition.
+    rule: |
+      Set a **relative clause** off with commas and put its finite verb at the end. Choose the relative pronoun’s **gender and number** from the noun it describes and its **case** from its role inside the relative clause.
+
+      | Case | Masculine | Feminine | Neuter | Plural |
+      | --- | --- | --- | --- | --- |
+      | Nominative | der | die | das | die |
+      | Accusative | den | die | das | die |
+      | Dative | dem | der | dem | denen |
+
+      When a preposition belongs to the relative clause, place it directly before the pronoun. *Für* takes accusative (*für die Agentur → für die*). *Mit* takes dative (*mit den Leuten → mit denen*).
+
+      **Goethe B1 Lesen and Schreiben:** work out which people an ad addresses, or specify an item in an email about something you borrowed.
+    tasks:
+      - {kind: predict, prompt: "Ergänzen Sie das Relativpronomen.", given: "Das ist der Koffer, ___ Lia am Bahnhof gefunden hat.", answer: "den"}
+      - {kind: predict, prompt: "Ergänzen Sie das Relativpronomen.", given: "Hier sind die Familien, ___ der Verein beim Umzug hilft.", answer: "denen"}
+      - {kind: choose, prompt: "Ergänzen Sie den Relativsatz mit „auf“.", given: "Der Bescheid, ___, liegt endlich im Briefkasten.", choices: ["auf dem ich gewartet habe", "auf den ich habe gewartet", "auf den ich gewartet habe"], answer: "auf den ich gewartet habe"}
+      - {kind: choose, prompt: "Welcher Satz meint die Kollegin, die das Werkzeug bekommen hat?", choices: ["Die Kollegin, der ich das Werkzeug geliehen habe, kommt gleich.", "Die Kollegin, die mir das Werkzeug geliehen hat, kommt gleich."], answer: "Die Kollegin, der ich das Werkzeug geliehen habe, kommt gleich."}
+
+  - id: g-prepositions-case
+    title: Case after prepositions
+    status: draft
+    review: pending
+    intro: Compare the two sentences with in. Then see what happens with durch, mit and wegen.
+    examples:
+      - {text: "Jana rollt den Wagen in den Hof.", gloss: "Jana wheels the cart into the courtyard.", hl: ["in den Hof"]}
+      - {text: "Die Kinder rennen im Hof im Kreis.", gloss: "The children run in circles in the courtyard.", hl: ["im Hof"]}
+      - {text: "Wir gehen durch den Hintereingang.", gloss: "We’re going through the back entrance.", hl: ["durch den Hintereingang"]}
+      - {text: "Er fährt mit dem Nachtbus zum Bahnhof.", gloss: "He takes the night bus to the station.", hl: ["mit dem Nachtbus"]}
+      - {text: "Wegen des Sturms bleibt der Garten geschlossen.", gloss: "The garden is closed because of the storm.", hl: ["Wegen des Sturms"]}
+    question: Why is im Hof dative even though the children are running?
+    choices:
+      - Running always takes a dative preposition.
+      - In takes dative whenever the sentence has a plural subject.
+      - The courtyard is where the running takes place. The cart sentence describes a destination.
+    correct: 2
+    why: For the two-way preposition in, ask whether the phrase gives the location or the destination. For a fixed-case preposition, learn the case with the preposition.
+    rule: |
+      **Fixed case:** *durch, für, gegen, ohne, um* take accusative. *Aus, bei, mit, nach, seit, von, zu* take dative. In standard formal writing, **wegen** typically takes genitive, as in *wegen des Sturms*.
+
+      **Two-way prepositions:** *an, auf, hinter, in, neben, über, unter, vor, zwischen*. In spatial uses, a **location** (*wo?*) takes dative and a **destination** (*wohin?*) takes accusative. *Im* is short for *in dem*. Movement can take place inside a location, as in *im Hof rennen*.
+
+      **Goethe B1 Lesen and Sprechen:** follow instructions about where to enter or meet, and give a partner precise directions.
+    tasks:
+      - {kind: choose, prompt: "Wohin stellt die Mitarbeiterin die Kiste? Ergänzen Sie den Artikel.", given: "Sie stellt die Kiste neben ___ Schrank.", choices: ["dem", "des", "den"], answer: "den"}
+      - {kind: predict, prompt: "Wo schiebt er die Kiste hin und her? Ergänzen Sie den Artikel.", given: "Er schiebt sie neben ___ Schrank hin und her.", answer: "dem"}
+      - {kind: predict, prompt: "Ergänzen Sie den bestimmten Artikel.", given: "Ohne ___ Mietvertrag bekommen wir keinen Schlüssel. (der Mietvertrag)", answer: "den"}
+      - {kind: predict, prompt: "Ergänzen Sie den bestimmten Artikel.", given: "Ich komme mit ___ Fahrrad zur Bücherei. (das Fahrrad)", answer: "dem"}
+      - {kind: choose, prompt: "Ergänzen Sie die Mitteilung mit dem Genitiv.", given: "Wegen ___ öffnet das Hallenbad heute später.", choices: ["einen Defekt", "eines Defekts", "einem Defekt"], answer: "eines Defekts"}
+
+  - id: g-verbs-prepositions
+    title: Verbs with fixed prepositions
+    status: draft
+    review: pending
+    intro: Notice which preposition goes with each verb. Compare the question about a person with the question about a thing.
+    examples:
+      - {text: "Ich warte auf einen Rückruf.", gloss: "I’m waiting for a call back.", hl: ["warte", "auf einen Rückruf"]}
+      - {text: "Wir nehmen an einem Erste-Hilfe-Kurs teil.", gloss: "We’re taking a first-aid course.", hl: ["nehmen", "an einem Erste-Hilfe-Kurs", "teil."]}
+      - {text: "Lina kümmert sich um die Getränkekasse.", gloss: "Lina looks after the drinks fund.", hl: ["kümmert sich", "um die Getränkekasse"]}
+      - {text: "Auf wen wartet die Gruppe?", gloss: "Who is the group waiting for?", hl: ["Auf wen", "wartet"]}
+      - {text: "Worauf wartet die Gruppe?", gloss: "What is the group waiting for?", hl: ["Worauf", "wartet"]}
+    question: What should you learn together with each of these verbs?
+    choices:
+      - Just the verb. The same preposition works for all three.
+      - The verb, its preposition and the case it requires.
+      - Only whether the object is a person or a thing.
+    correct: 1
+    why: The verb selects the preposition and case in these combinations. For instance, warten auf takes accusative, and teilnehmen an takes dative.
+    rule: |
+      Learn **verb + preposition + case** as a unit. In these fixed combinations, choose the case from the expression.
+
+      - **warten auf + accusative** (*auf einen Rückruf*)
+      - **teilnehmen an + dative** (*an einem Kurs*)
+      - **sich kümmern um + accusative** (*um die Kasse*)
+
+      Ask about a **person** with the preposition plus *wen* (accusative) or *wem* (dative), as in *Auf wen wartest du?* For a **thing or topic**, use *wo(r)-* plus the preposition. Add *r* before a vowel, as in *worauf* and *woran*. Use *da(r)-* to refer back to a thing or idea (*Ich warte darauf*).
+
+      **Goethe B1 Sprechen:** ask what a partner is waiting for and agree who will take care of a task when planning an event.
+    tasks:
+      - {kind: predict, prompt: "Ergänzen Sie die Präposition.", given: "Emil kümmert sich ___ die Tischkarten.", answer: "um"}
+      - {kind: choose, prompt: "Ergänzen Sie die passende Wortgruppe.", given: "Wir nehmen morgen ___ teil.", choices: ["an einen Workshop", "auf einem Workshop", "an einem Workshop"], answer: "an einem Workshop"}
+      - {kind: predict, prompt: "Fragen Sie nach einer Sache, auf die Eva wartet.", given: "___ wartet Eva?", answer: "Worauf"}
+      - {kind: choose, prompt: "Fragen Sie nach einer Person, auf die der Fahrer wartet.", given: "___ wartet der Fahrer?", choices: ["Auf wem", "Worauf", "Auf wen"], answer: "Auf wen"}
+      - {kind: choose, prompt: "Ergänzen Sie den Verweis auf „den Rückruf“.", given: "Der Rückruf fehlt noch. Ich warte ___.", choices: ["daran", "darauf", "darum"], answer: "darauf"}
+
+  - id: g-n-declension
+    title: Weak masculine nouns (n-Deklination)
+    status: draft
+    review: pending
+    intro: Follow the same student through four roles. Watch the noun itself as well as the article.
+    examples:
+      - {text: "Der Student leiht sich einen Stadtplan.", gloss: "The student borrows a city map.", hl: ["Der Student"]}
+      - {text: "Die Pförtnerin erkennt den Studenten sofort.", gloss: "The attendant recognises the student immediately.", hl: ["den Studenten"]}
+      - {text: "Sie zeigt dem Studenten den Eingang.", gloss: "She shows the student the entrance.", hl: ["dem Studenten"]}
+      - {text: "Der Ausweis des Studenten liegt noch am Empfang.", gloss: "The student’s ID is still at reception.", hl: ["des Studenten"]}
+      - {text: "Am Empfang fragt sie nach dem Namen des Kunden.", gloss: "At reception she asks for the customer’s name.", hl: ["des Kunden"]}
+    question: What happens to Student in the accusative, dative and genitive singular?
+    choices:
+      - It keeps the nominative form in all three cases.
+      - It takes -en in the accusative and dative and -s in the genitive.
+      - It takes -en in all three cases.
+    correct: 2
+    why: Student belongs to a group of masculine nouns that take -n or -en in the singular outside the nominative.
+    rule: |
+      For **weak masculine nouns**, use the dictionary form in the nominative singular. Add **-n** or **-en** in the accusative, dative and genitive singular. Change the article as usual.
+
+      - *der Student → den Studenten, dem Studenten, des Studenten*
+      - *der Kunde → den Kunden, dem Kunden, des Kunden*
+      - Other common examples are *der Kollege → den Kollegen* and *der Polizist → den Polizisten*. Learn the noun together with its accusative singular.
+
+      **Goethe B1 Schreiben:** check nouns after phrases such as *mit meinem Kollegen* when explaining what happened in an email.
+    tasks:
+      - {kind: predict, prompt: "Setzen Sie „Kunde“ in die passende Form.", given: "Die Verkäuferin ruft den ___ zurück.", answer: "Kunden"}
+      - {kind: predict, prompt: "Setzen Sie „Kollege“ in die passende Form.", given: "Ich habe mit einem ___ aus der Buchhaltung gesprochen.", answer: "Kollegen"}
+      - {kind: choose, prompt: "Welcher Satz hat die richtige Nominativform?", choices: ["Der Polizist sichert die Kreuzung.", "Der Polizisten sichert die Kreuzung."], answer: "Der Polizist sichert die Kreuzung."}
+      - {kind: choose, prompt: "Ergänzen Sie die Genitivform von „der Patient“.", given: "Die Akte ___ liegt am Empfang.", choices: ["des Patients", "des Patient", "des Patienten"], answer: "des Patienten"}
+
+  - id: g-adjective-endings
+    title: Adjective endings with and without articles
+    status: draft
+    review: pending
+    intro: The soup stays the same. Compare the endings on heiß as the article and the role of the phrase change.
+    examples:
+      - {text: "Die heiße Suppe steht auf dem Tresen.", gloss: "The hot soup is on the counter.", hl: ["Die heiße Suppe"]}
+      - {text: "Eine heiße Suppe wäre jetzt genau richtig.", gloss: "A hot soup would be just right now.", hl: ["Eine heiße Suppe"]}
+      - {text: "Mit einer heißen Suppe wärmst du dich schnell auf.", gloss: "You’ll warm up quickly with a hot soup.", hl: ["Mit einer heißen Suppe"]}
+      - {text: "Nach dem Training gibt es heiße Suppe.", gloss: "There’s hot soup after training.", hl: ["heiße Suppe"]}
+      - {text: "Mit heißer Suppe lässt sich die Wartezeit gut überbrücken.", gloss: "Hot soup is a good way to pass the time while waiting.", hl: ["Mit heißer Suppe"]}
+    question: Why is it mit einer heißen Suppe but mit heißer Suppe?
+    choices:
+      - Einer already carries the dative ending. With no article, the adjective carries it.
+      - An adjective always ends in -er if the noun is feminine.
+      - The choice depends on the tense of the sentence.
+    correct: 0
+    why: Both phrases are feminine dative. The adjective takes different endings depending on whether an article already marks the case.
+    rule: |
+      An adjective **before a noun** agrees with its case, gender and number. First identify what comes before the adjective.
+
+      - **After der/die/das:** use *-e* in the nominative singular and in feminine or neuter accusative singular (*die warme Jacke*, *das helle Zimmer*). Use *-en* in the other forms (*den warmen Mantel*, *mit den warmen Jacken*).
+      - **After ein, kein or a possessive:** when the article has no ending, the adjective carries the signal (*ein warmer Mantel*, *ein helles Zimmer*). With a marked article the adjective follows the definite-article pattern (*eine warme Jacke*, *einen warmen Mantel*, *mit einem warmen Mantel*).
+      - **With no article:** the adjective usually carries the case signal (*frischer Saft*, *mit frischem Saft*, *mit heißer Suppe*). In masculine and neuter genitive singular the adjective usually takes *-en* (*der Duft frischen Brotes*).
+
+      **Goethe B1 Schreiben and Sprechen:** describe a room, an item or what you need for a joint plan with clear noun phrases.
+    tasks:
+      - {kind: predict, prompt: "Ergänzen Sie die passende Form von „ruhig“.", given: "Das Hotel hat einen ___ Innenhof.", answer: "ruhigen"}
+      - {kind: predict, prompt: "Ergänzen Sie die passende Form von „hell“.", given: "Wir suchen ein ___ Zimmer mit zwei Fenstern.", answer: "helles"}
+      - {kind: choose, prompt: "Ergänzen Sie die passende Form von „warm“.", given: "Auf der Wanderung trinken wir ___ Tee aus der Thermoskanne.", choices: ["warmer", "warmen", "warmem"], answer: "warmen"}
+      - {kind: predict, prompt: "Ergänzen Sie die passende Form von „frisch“.", given: "Den Salat servieren wir mit ___ Kräutern.", answer: "frischen"}
+      - {kind: choose, prompt: "Ergänzen Sie die passende Form von „neu“.", given: "Die beiden ___ Regale stehen schon im Flur.", choices: ["neuen", "neue", "neuer"], answer: "neuen"}
+
+  - id: g-plusquamperfekt
+    title: Plusquamperfekt with nachdem
+    status: draft
+    review: pending
+    intro: Each sentence describes two past events. Which event was already complete when the other happened?
+    examples:
+      - {text: "Nachdem Ina die Karte gekauft hatte, suchte sie den Saal.", gloss: "After Ina had bought the ticket, she looked for the auditorium.", hl: ["Nachdem", "gekauft hatte", "suchte"]}
+      - {text: "Wir riefen ein Taxi, nachdem der letzte Bus abgefahren war.", gloss: "We called a taxi after the last bus had left.", hl: ["riefen", "nachdem", "abgefahren war"]}
+      - {text: "Nachdem der Hausmeister angekommen war, haben wir den Schaden gemeldet.", gloss: "After the caretaker arrived, we reported the damage.", hl: ["Nachdem", "angekommen war", "haben", "gemeldet"]}
+    question: Which event is in the Plusquamperfekt in these examples?
+    choices:
+      - The event mentioned first on the page.
+      - The event that had already happened before the other past event.
+      - The later event, even when it comes first in the sentence.
+    correct: 1
+    why: The nachdem clause gives the earlier event. It can come before or after the main clause.
+    rule: |
+      Use the **Plusquamperfekt** for an event already complete at a past reference point. Build it with **hatte** or **war** (conjugated) plus the past participle. Choose *haben* or *sein* as you would for the Perfekt (*hat gekauft → hatte gekauft*, *ist abgefahren → war abgefahren*).
+
+      With **nachdem**, put the finite auxiliary at the end of the subordinate clause (*nachdem der Bus abgefahren war*). In a past narrative, this often pairs with Präteritum or Perfekt in the main clause. If the *nachdem* clause comes first, the main-clause finite verb follows the comma.
+
+      **Goethe B1 Schreiben and Lesen:** tell a friend what had already happened before a delay, or reconstruct the sequence in a short report.
+    tasks:
+      - {kind: predict, prompt: "Ergänzen Sie die passende Hilfsverbform im Plusquamperfekt.", given: "Nachdem wir die Belege sortiert ___, füllten wir das Formular aus.", answer: "hatten"}
+      - {kind: predict, prompt: "Setzen Sie „eintreffen“ ins Plusquamperfekt. Schreiben Sie beide Verbteile.", given: "Der Vortrag begann, nachdem die Gäste ___.", answer: "eingetroffen waren"}
+      - {kind: choose, prompt: "Welcher Satz sagt, dass zuerst die Probe zu Ende war?", choices: ["Nachdem die Probe geendet hatte, öffnete Linh die Fenster.", "Nachdem Linh die Fenster geöffnet hatte, endete die Probe."], answer: "Nachdem die Probe geendet hatte, öffnete Linh die Fenster."}
+      - kind: transform
+        prompt: "Verbinden Sie die Sätze mit „Nachdem“. Behalten Sie „ich das Fenster geschlossen“ und „wurde es im Zimmer leiser“ bei. Setzen Sie Komma und Punkt."
+        from: {text: "Ich schloss das Fenster. Dann wurde es im Zimmer leiser.", gloss: "I closed the window. Then it got quieter in the room."}
+        answer: "Nachdem ich das Fenster geschlossen hatte, wurde es im Zimmer leiser."
+
+  - id: g-zu-infinitive
+    title: Zu-infinitives and ways to express purpose
+    status: draft
+    review: pending
+    intro: The first three examples show infinitives after a plan, an attempt or a modal. The last two both express a goal. Who is meant to do what?
+    examples:
+      - {text: "Ich plane, im Herbst einen Fotokurs zu besuchen.", gloss: "I’m planning to take a photography course in autumn.", hl: ["plane", "zu besuchen"]}
+      - {text: "Wir versuchen, den Drucker heute einzurichten.", gloss: "We’re trying to set up the printer today.", hl: ["versuchen", "einzurichten"]}
+      - {text: "Wir müssen den Drucker heute einrichten.", gloss: "We have to set up the printer today.", hl: ["müssen", "einrichten"]}
+      - {text: "Mila stellt einen Wecker, um den ersten Zug zu erreichen.", gloss: "Mila sets an alarm to catch the first train.", hl: ["Mila", "um", "zu erreichen"]}
+      - {text: "Mila schreibt Tom eine Nachricht, damit er den ersten Zug erreicht.", gloss: "Mila sends Tom a message so he can catch the first train.", hl: ["Mila", "damit er", "erreicht"]}
+    question: How do the last two sentences express purpose?
+    choices:
+      - Both purpose clauses have their own explicit subject and a finite verb.
+      - Um … zu has an understood subject, here Mila. Damit introduces a clause with its own subject and a finite verb.
+      - Um … zu gives the reason for an action and damit gives its result.
+    correct: 1
+    why: In the alarm example Mila will catch the train herself. In the message example er refers to Tom, so the purpose clause needs its own subject.
+    rule: |
+      Verbs such as **planen** and **versuchen** can take a *zu*-infinitive group. Put *zu* directly before a simple or inseparable infinitive (*zu lernen*, *zu besuchen*). With a separable verb, put it between the prefix and the verb (*einzurichten*). After a modal such as *müssen*, use the bare infinitive (*müssen … einrichten*).
+
+      - **um … zu** expresses purpose. In active sentences like these, the understood subject is usually the main-clause subject. End the group with the *zu*-infinitive.
+      - **damit** also expresses purpose and works with the same or a different subject. Use an explicit subject and put the finite verb last.
+      - Use a comma before *um* or *damit*. The examples also use a comma to make the fuller infinitive groups after *planen* and *versuchen* easy to read.
+
+      **Goethe B1 Schreiben and Sprechen:** explain why you are making a proposal or what you are trying to arrange.
+    tasks:
+      - {kind: predict, prompt: "Ergänzen Sie „abholen“ als Infinitiv mit „zu“.", given: "Sie plant, die Kisten am Freitag ___.", answer: "abzuholen"}
+      - {kind: predict, prompt: "Ergänzen Sie „bezahlen“ als Infinitiv mit „zu“.", given: "Omar versucht, die Rechnung am Automaten ___.", answer: "zu bezahlen"}
+      - {kind: choose, prompt: "Welche Ergänzung passt nach dem Modalverb?", given: "Wir wollen am Freitag früher ___.", choices: ["aufbrechen", "aufzubrechen", "zu aufbrechen"], answer: "aufbrechen"}
+      - {kind: choose, prompt: "Sven selbst will sich den Weg merken. Wählen Sie den Zweck mit „um … zu“.", given: "Sven macht ein Foto vom Stadtplan, ___.", choices: ["um sich den Weg zu merken", "um er sich den Weg merkt", "um sich den Weg merkt"], answer: "um sich den Weg zu merken"}
+      - {kind: choose, prompt: "Die Gäste sollen den Eingang finden. Welche Ergänzung passt?", given: "Wir hängen einen Pfeil an die Tür, ___.", choices: ["um die Gäste den Eingang zu finden", "damit die Gäste finden den Eingang", "damit die Gäste den Eingang finden"], answer: "damit die Gäste den Eingang finden"}
+
+  - id: g-indirect-questions
+    title: Indirect questions with ob and question words
+    status: draft
+    review: pending
+    intro: Each pair shows a direct question and the same question embedded in a longer sentence. Compare the opening word and position of the finite verb.
+    examples:
+      - {text: "Fährt die letzte Fähre um neun?", gloss: "Does the last ferry leave at nine?", hl: ["Fährt"]}
+      - {text: "Ich weiß nicht, ob die letzte Fähre um neun fährt.", gloss: "I don’t know whether the last ferry leaves at nine.", hl: ["ob", "fährt"]}
+      - {text: "Wann öffnet der Infostand?", gloss: "When does the information desk open?", hl: ["Wann", "öffnet"]}
+      - {text: "Können Sie mir sagen, wann der Infostand öffnet?", gloss: "Can you tell me when the information desk opens?", hl: ["Können", "wann", "öffnet"]}
+    question: How do you embed each kind of question?
+    choices:
+      - Keep the direct question’s verb position after the comma.
+      - Add ob before every indirect question, including those with wann.
+      - Use ob for a yes/no question, keep the question word for other questions, and put the embedded finite verb last.
+    correct: 2
+    why: "Both embedded questions are subordinate clauses. The punctuation at the very end depends on the whole sentence. Ich weiß nicht starts a statement, and Können Sie mir sagen starts a question."
+    rule: |
+      Use **ob** to embed a yes/no question. If the direct question has a question word such as **wann**, **wo**, **warum** or **wie lange**, keep that word or phrase. Separate the indirect question with a comma and put its finite verb at the end.
+
+      A framing statement ends with a period (*Ich möchte wissen, ob die Kasse noch offen ist.*). A framing question ends with a question mark (*Wissen Sie, wie lange die Kasse offen ist?*).
+
+      **Goethe B1 Schreiben and Sprechen:** ask politely about opening hours in a formal email, or request details after your partner’s presentation.
+    tasks:
+      - {kind: predict, prompt: "Ergänzen Sie das Einleitungswort für die Frage „Gibt es noch freie Plätze?“", given: "Ich möchte wissen, ___ es noch freie Plätze gibt.", answer: "ob"}
+      - {kind: choose, prompt: "Bilden Sie eine indirekte Frage zu „Wie lange dauert der Kurs?“", given: "Wissen Sie, ___?", choices: ["wie lange der Kurs dauert", "wie lange dauert der Kurs", "ob dauert der Kurs"], answer: "wie lange der Kurs dauert"}
+      - kind: transform
+        prompt: "Beginnen Sie mit „Ich möchte wissen,“ und ergänzen Sie die indirekte Frage. Setzen Sie einen Punkt."
+        from: {text: "Wo findet die Probe statt?", gloss: "Where does the rehearsal take place?"}
+        answer: "Ich möchte wissen, wo die Probe stattfindet."
+      - {kind: choose, prompt: "Welches Satzzeichen schließt den ganzen Satz ab?", given: "Können Sie mir sagen, ob der Saal einen Aufzug hat___", choices: [".", "?"], answer: "?"}
+
+  - id: g-modal-particles
+    title: Modal particles in conversation
+    status: draft
+    review: pending
+    intro: Read each exchange aloud. The little highlighted words show how the second speaker treats the request, reminder or situation.
+    examples:
+      - {text: "A: Ich finde die Datei nicht. B: Schau doch im Ordner „Entwürfe“ nach.", gloss: "A: I can’t find the file. B: Why don’t you check the Drafts folder?", hl: ["doch"]}
+      - {text: "A: Der Tisch wackelt. B: Hältst du mal kurz die Platte fest?", gloss: "A: The table is wobbly. B: Could you hold the tabletop for a second?", hl: ["mal"]}
+      - {text: "A: Können wir hinten rein? B: Der Hintereingang ist ja gesperrt.", gloss: "A: Can we go in through the back? B: The back entrance is closed, remember?", hl: ["ja"]}
+      - {text: "A: Der Kurs ist ausgebucht. B: Dann nehmen wir eben den Termin im Mai.", gloss: "A: The course is fully booked. B: Then we’ll just take the May slot.", hl: ["eben"]}
+    question: What do these little words mainly contribute in these exchanges?
+    choices:
+      - They show how the speaker wants the listener to take the utterance.
+      - They identify when each action happened.
+      - They connect a subordinate clause to a main clause.
+    correct: 0
+    why: The proposed actions and facts remain if you remove the particles. What changes is the tone or what the speaker treats as shared or settled.
+    rule: |
+      **Modal particles** are small, usually unstressed function words common in conversation. In these uses they sit inside the clause and shape how the listener hears it. Context and intonation matter.
+
+      | Particle | Function in these examples |
+      | --- | --- |
+      | *doch* | Encourages a suggestion. In other contexts it can remind someone or push back. |
+      | *mal* | Makes a request sound casual or low-effort. |
+      | *ja* | Presents something as known, shared or obvious to the listener. |
+      | *eben* | Signals acceptance of a constraint and can suggest a practical next step. |
+
+      **Goethe B1 Hören and Sprechen:** use tone and context to recognise a suggestion, a reminder or acceptance of a fallback, and practise making casual requests when planning with a partner.
+    tasks:
+      - {kind: choose, prompt: "Was macht „doch“ hier?", given: "A: Ich brauche noch eine Mitfahrgelegenheit. B: Frag doch Nele.", choices: ["Es lässt den Vorschlag ermunternd klingen.", "Es nennt eine Uhrzeit für die Fahrt.", "Es zeigt, dass Nele bereits zugesagt hat."], answer: "Es lässt den Vorschlag ermunternd klingen."}
+      - {kind: choose, prompt: "Was macht „mal“ hier?", given: "Kannst du mal das Fenster einen Spalt öffnen?", choices: ["Es macht die Bitte ungezwungener.", "Es verlangt, dass das Fenster dauerhaft offen bleibt.", "Es bedeutet „jedes Mal“."], answer: "Es macht die Bitte ungezwungener."}
+      - {kind: choose, prompt: "Wie verwendet die Person „ja“?", given: "A: Treffen wir uns vor dem alten Jugendzentrum? B: Das ist ja seit April geschlossen.", choices: ["Als Antwortwort auf die Frage.", "Als Hinweis auf etwas, das sie für bekannt oder offensichtlich hält.", "Als Ausdruck dafür, dass sie das Jugendzentrum öffnen wird."], answer: "Als Hinweis auf etwas, das sie für bekannt oder offensichtlich hält."}
+      - {kind: choose, prompt: "Welche Antwort zeigt, dass die Person die Situation akzeptiert und sich darauf einstellt?", given: "A: Die Haltestelle wird heute nicht bedient.", choices: ["B: Das kann doch nicht stimmen!", "B: Dann gehen wir eben bis zur nächsten Haltestelle."], answer: "B: Dann gehen wir eben bis zur nächsten Haltestelle."}
