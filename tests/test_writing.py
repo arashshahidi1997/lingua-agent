@@ -125,6 +125,7 @@ def test_today_recommends_writing_probe_after_placement_then_alternates(client):
     nxt = rec()
     assert nxt["kind"] == "writing" and nxt["activity_id"] == "schreiben-umzug"  # an untried task type
     assert "not tried yet" in nxt["reason"]
+    assert client.get(ROOT).json()["exam"]["sessions_done"] == 3  # placement, a writing task, lesen-1
 
 
 def test_no_feedback_model_means_503_and_self_review(client):

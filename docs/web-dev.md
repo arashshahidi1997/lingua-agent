@@ -79,9 +79,16 @@ A few cross-cutting pieces:
   on the `online` event and at app start. Review falls back to the due cards last fetched on this device.
 - **Who's signed in** (`lib/me.ts`): owner or guest, from `GET /api/me`; owner-only copy and settings
   check it.
-- **Carpet border** (`components/Carpet.tsx`, styles and colours at the end of the tokens in
-  `index.css`, `--carpet-*`): a decorative Persian-carpet band in the page margins at `lg` and wider,
-  and a slim band at the top of Today on narrower screens.
+- **Per-course look** (`lib/look.ts`): the selected course's target language sets `data-course` on
+  `<html>`. Persian (and any language without its own look) keeps the turquoise tokens; German
+  (`:root[data-course="de"]` in `index.css`) is Berliner Blau with beer gold (`--road`: walked Path,
+  progress bars) and Literata headings.
+- **Border** (`components/CourseBorder.tsx`): a decorative band in the page margins at `lg` and wider,
+  and a slim band at the top of Today on narrower screens. The tile is the Persian carpet
+  (`Carpet.tsx`, `--carpet-*`) or, for German, Blaudruck (`Blaudruck.tsx`, `--bd-*`).
+- **Treats** (`lib/treats.ts`, drawn in `Treats.tsx` and `GermanTreats.tsx`): Persian treats close each
+  unit on the Path; the German course, which has exam activities instead of units, shows a souvenir
+  shelf (`SouvenirShelf.tsx`) filled by finished exam sessions (`sessions_done` in the exam overview).
 
 ## Stack choices and why
 

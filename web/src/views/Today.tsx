@@ -6,7 +6,8 @@ import { useNav } from '../state/nav'
 import { useSettings } from '../state/settings'
 import { Button, Empty, ErrorNote, List, Loading, Page, ProgressLine, Row } from '../components/ui'
 import { Target } from '../components/Text'
-import { CarpetBand } from '../components/Carpet'
+import { CourseBand } from '../components/CourseBorder'
+import { useCourseLook } from '../lib/look'
 
 function greeting(d: Date): string {
   const h = d.getHours()
@@ -14,6 +15,15 @@ function greeting(d: Date): string {
   if (h < 12) return 'Good morning'
   if (h < 18) return 'Good afternoon'
   return 'Good evening'
+}
+
+/** The same greeting in German, under the English one, on the German course. */
+function germanGreeting(d: Date): string {
+  const h = d.getHours()
+  if (h < 5) return 'Gute Nacht'
+  if (h < 11) return 'Guten Morgen'
+  if (h < 18) return 'Guten Tag'
+  return 'Guten Abend'
 }
 
 export default function Today() {
@@ -24,16 +34,18 @@ export default function Today() {
     () => courseApi.today(pair.target, pair.support),
   )
 
+  const look = useCourseLook()
   const recommendation = data?.exam?.recommendation
   const now = new Date()
   const day = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })
 
   return (
     <Page>
-      <CarpetBand className="lg:hidden" />
+      <CourseBand className="lg:hidden" />
       <div className="mb-8 pt-4">
         <p className="text-sm text-ink-3">{day}</p>
         <h1 className="mt-1 text-[1.75rem] font-semibold tracking-tight">{greeting(now)}</h1>
+        {look === 'de' && <p lang="de" className="mt-0.5 font-serif text-[15px] italic text-ink-3">{germanGreeting(now)}</p>}
       </div>
 
       {loading && !data && <Loading />}

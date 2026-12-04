@@ -41,6 +41,7 @@ class Overview(BaseModel):
     placement: PlacementStatus
     signals: list[exam.Signal]
     recommendation: Recommendation | None
+    sessions_done: int = 0  # finished exam and writing sessions, for the souvenir shelf on the Path
 
 
 class SectionView(BaseModel):
@@ -181,7 +182,8 @@ def overview(s: Settings, course: CourseDef, owner: bool) -> Overview | None:
     attempted = {a.activity_id for a in progress.attempts}
     return Overview(activities=activities, placement=placement, signals=signals,
                     recommendation=_recommend(activities, signals, placement, attempted, tasks, progress,
-                                              writing_attempts))
+                                              writing_attempts),
+                    sessions_done=len(progress.attempts) + len(writing_attempts))
 
 
 def _activity(s: Settings, course_id: str, activity_id: str, owner: bool) -> tuple[exam.Activity, ActivitySummary]:

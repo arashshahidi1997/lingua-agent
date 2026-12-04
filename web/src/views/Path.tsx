@@ -10,6 +10,8 @@ import { Target } from '../components/Text'
 import { Treat } from '../components/Treats'
 import ExamPath from './ExamPath'
 import { TREATS, treatFor } from '../lib/treats'
+import { useCourseLook } from '../lib/look'
+import SouvenirShelf from '../components/SouvenirShelf'
 
 export default function PathView() {
   const { pair, settings, update, setPair } = useSettings()
@@ -70,6 +72,7 @@ export default function PathView() {
             )}
           </div>
           {c.exam && <ExamPath key={c.id} courseId={c.id} exam={c.exam} />}
+          {c.exam && <SouvenirShelf sessions={c.exam.sessions_done ?? 0} />}
           <div className="space-y-6">
             {c.units.map((u, i) => (
               <UnitSection key={u.id} course={c} unit={u} index={i} startStep={stepsBefore(c, i, grammar.data ?? [])}
@@ -139,6 +142,7 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
 }) {
   const nav = useNav()
   const { settings } = useSettings()
+  const look = useCourseLook()
   const fast = settings.fastTrack
   const [ref, width] = useWidth<HTMLDivElement>()
   // The quiz opens as soon as the unit is reached; before its lessons are done it is a test-out.
@@ -207,7 +211,7 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
   const all = [...points, milestone]
   const seg = (a: { x: number; y: number }, b: { x: number; y: number }) =>
     `M${a.x} ${a.y} C${a.x} ${a.y + ROW * 0.55} ${b.x} ${b.y - ROW * 0.55} ${b.x} ${b.y}`
-  const kind = treatFor(index)
+  const kind = treatFor(index, look)
   const treat = TREATS[kind]
 
   return (
@@ -226,7 +230,7 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
                 d={seg(all[i], b)}
                 fill="none"
                 strokeLinecap="round"
-                style={{ stroke: done ? 'var(--accent)' : 'var(--line-strong, #c9c3b8)' }}
+                style={{ stroke: done ? 'var(--road)' : 'var(--line-strong, #c9c3b8)' }}
                 strokeWidth={done ? 6 : 3}
                 strokeDasharray={done ? undefined : '1 9'}
                 opacity={done ? 0.45 : 1}
@@ -249,7 +253,7 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
         >
           <Treat kind={kind} earned={earned} size={68} />
           <figcaption className={`mt-0.5 rounded-lg bg-canvas/90 px-2 py-0.5 leading-tight ${earned ? 'text-ink' : 'text-ink-3'}`}>
-            <Target text={treat.fa} tr={treat.tr} lang="fa" stack className="text-[15px]" />
+            <Target text={treat.text} tr={treat.tr} lang={treat.lang} stack className="text-[15px]" />
             <span className="block text-[12px] text-ink-3">{earned ? treat.gloss : `${treat.gloss} · after this unit`}</span>
           </figcaption>
         </figure>

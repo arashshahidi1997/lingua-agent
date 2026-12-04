@@ -92,6 +92,7 @@ export interface ExamOverview {
   placement: 'unavailable' | 'available' | 'skipped' | 'completed'
   signals: ExamSignal[]
   recommendation: { activity_id: string; title: string; reason: string; kind: 'exam' | 'writing' } | null
+  sessions_done?: number      // finished exam and writing sessions, for the souvenir shelf
 }
 
 export interface ExamQuestion {
