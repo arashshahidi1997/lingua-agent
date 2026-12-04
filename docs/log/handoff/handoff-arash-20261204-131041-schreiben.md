@@ -33,8 +33,8 @@ Slice 2 of `docs/plan-de-b1.md`. Committed on main, not pushed, live unit not re
   consistent; after writing it goes back to the reading logic. A skipped placement does not trigger the probe.
 - **Feedback provider `codex`** (`src/lingua_agent/ai/codex_provider.py`, `docs/providers.md`): ChatGPT via
   `codex exec` with codex-run's guards, `--ephemeral`, strict output schema, one call at a time, OPENAI_*
-  stripped from its environment. Owner only. Fallback: the configured AI provider (qwen on the XPS), then the
-  rubric. Corrections must quote the learner's text; ungrounded ones are dropped and counted.
+  stripped from its environment. Owner only; otherwise, or when Codex fails, the rubric (the qwen fallback
+  was dropped on Arash's decision, 2026-12-04). Corrections must quote the learner's text; ungrounded ones are dropped and counted.
 - `web/index.html` viewport now has `interactive-widget=resizes-content`, so on Android Chrome the layout
   shrinks above the on-screen keyboard and fixed footers (this one, and the Cloze reader's) stay visible.
 
@@ -42,7 +42,7 @@ Slice 2 of `docs/plan-de-b1.md`. Committed on main, not pushed, live unit not re
 - Codex, real calls on the dev server: 17.0 s and 18.1 s (`gpt-6.2-sol`, effort low). Correct and grounded on
   a seeded formal email (weil + verb position, du→Sie, casual apology).
 - qwen2.5:7b fallback: 404 s, missed the weil error, rated grammar "met", one false correction. The UI marks
-  local-model feedback as unreliable.
+  local-model feedback as unreliable. Dropped as a fallback afterwards (Arash's decision).
 - Dev server (:8001, scratch `.scratch/dev-data`), tablet sizes: 753×1036 portrait and 1204×585 landscape
   (two columns, task stays visible while typing), and keyboard-shrunk layouts 753×650 and 1204×270: header,
   text and the footer with word count + Submit stay on screen. Draft + timer survive a reload. No console errors.
@@ -58,8 +58,7 @@ Slice 2 of `docs/plan-de-b1.md`. Committed on main, not pushed, live unit not re
    `Environment=LINGUA_FEEDBACK_PROVIDER=codex`, then `systemctl --user daemon-reload`, rebuild the web app
    (`npm --prefix web run build`) and restart the unit. Optional: `LINGUA_CODEX_TIMEOUT` (default 120 s),
    `LINGUA_CODEX_MODEL`, `LINGUA_CODEX_EFFORT` (default low).
-2. **qwen as fallback**: it is on (as asked), but it failed the quality check above and takes ~7 min.
-   Keep it, or drop the fallback so a Codex failure goes straight to the rubric? (Small change.)
+2. ~~qwen as fallback~~ Decided 2026-12-04: dropped. Codex (owner) → rubric; guests get the rubric.
 3. Review the six tasks' German (model answers, task texts) and approve them.
 
 ## Next

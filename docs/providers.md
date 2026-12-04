@@ -83,14 +83,14 @@ LINGUA_FEEDBACK_PROVIDER=codex    # in the systemd unit
 # Codex's own default), LINGUA_CODEX_EFFORT=low, LINGUA_CODEX_TIMEOUT=120 (seconds)
 ```
 
-Order of attempts for a "Get feedback" tap (`src/lingua_agent/course/writing_feedback.py`):
+Who gets model feedback (`src/lingua_agent/course/writing_feedback.py`):
 
 1. **Codex**, owner only, when the setting is `codex` and the CLI and `~/.codex/auth.json` exist. Guests
    (Anya) never go through Arash's ChatGPT account. Codex is deliberately not registered in `get_provider`, so
    `LINGUA_AI_PROVIDER` or `guest_ai_provider` can't select it either.
-2. **The configured AI provider** when it is a real model (`LINGUA_AI_PROVIDER` is not `mock`); on the XPS
-   that is qwen2.5:7b through Ollama. Guests are charged one model call against their daily cap.
-3. **Nothing**: the app says so and the learner uses the self-review rubric and the model answer.
+2. **Otherwise, or when Codex fails**: no model. The app says so and the learner uses the self-review rubric
+   and the model answer. Guests always get the rubric. The local qwen2.5:7b is **not** a fallback (Arash,
+   2026-12-04, after the measurement below).
 
 Guards (`src/lingua_agent/ai/codex_provider.py`, the same as persolog's `scripts/codex-run`):
 `codex exec --ignore-user-config --ignore-rules --ephemeral`, read-only sandbox in an empty temporary folder,
@@ -111,7 +111,7 @@ landlady, casual apology, informal closing):
 | Provider | Latency | Result |
 |---|---|---|
 | Codex (`gpt-6.2-sol`, effort low) | 17.0 s and 18.1 s | Caught *weil* verb position, *du*→*Sie*, the casual apology; register and grammar "partly". All quotes grounded. Missed the informal closing *Viele Grüße* as a correction (mentioned under register in the second run). |
-| qwen2.5:7b (Ollama, CPU) | 404 s | Missed the *weil* error and rated grammar and register "met"; one false correction (*ich bin ab 14 Uhr da* → "verb position"). Not reliable for feedback; the UI labels local-model feedback as such. |
+| qwen2.5:7b (Ollama, CPU) | 404 s | Missed the *weil* error and rated grammar and register "met"; one false correction (*ich bin ab 14 Uhr da* → "verb position"). Not reliable for feedback, so it was dropped as a fallback. |
 
 ## Picking a model for the four target languages
 

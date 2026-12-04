@@ -1,8 +1,8 @@
 """Model feedback on a Schreiben attempt: provider choice, prompt, validation and grounding.
 
-Order: ChatGPT through Codex (owner only, `LINGUA_FEEDBACK_PROVIDER=codex`), then the configured AI
-provider when it is a real model (the local qwen2.5:7b on the XPS), then nothing: the learner still has the
-self-review rubric and the model answer. Feedback is grounded: every correction must quote the learner's
+Only ChatGPT through Codex (owner only, `LINGUA_FEEDBACK_PROVIDER=codex`). Otherwise, or when Codex fails,
+the learner uses the self-review rubric and the model answer. The local qwen2.5:7b was dropped as a fallback
+(Arash, 2026-12-04): 404 s, missed a verb-position error, made a false correction (docs/providers.md). Feedback is grounded: every correction must quote the learner's
 own words, and corrections whose quote is not in the text are dropped (and counted).
 """
 
@@ -28,11 +28,6 @@ def _codex(settings: Settings):
     return CodexProvider(settings)
 
 
-def _configured(settings: Settings):
-    from ..ai import get_provider
-    return get_provider(settings.ai_provider)
-
-
 def chain(settings: Settings, owner: bool) -> list[tuple[str, Callable[[], object]]]:
     """Providers to try, in order. Guests never reach Codex (it is the owner's ChatGPT account)."""
     out: list[tuple[str, Callable[[], object]]] = []
@@ -40,8 +35,6 @@ def chain(settings: Settings, owner: bool) -> list[tuple[str, Callable[[], objec
         from ..ai.codex_provider import available
         if available(settings):
             out.append(("codex", lambda: _codex(settings)))
-    if settings.ai_provider not in ("", "mock"):
-        out.append((settings.ai_provider, lambda: _configured(settings)))
     return out
 
 
@@ -120,8 +113,6 @@ def request(settings: Settings, owner: bool, task: WritingTask, text: str) -> Fe
             errors.append(f"{name}: {str(exc)[:200]}")
             continue
         model = getattr(provider, "last_model", None) or getattr(provider, "model", None)
-        if model is None and name == "openai":
-            model = settings.openai_model
         return Feedback(**grounded.model_dump(), provider=name, model=model,
                         latency_seconds=round(time.monotonic() - started, 1), dropped=dropped)
     raise FeedbackUnavailable("Feedback failed (" + "; ".join(errors) + "). Use the self-review below.")

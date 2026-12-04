@@ -177,33 +177,42 @@ class FakeProvider:
         return self.result
 
 
-def test_feedback_chain_codex_owner_only_with_fallback(client, monkeypatch):
+def test_feedback_is_codex_for_the_owner_only_then_the_rubric(client, monkeypatch):
     settings = client.app.state.settings
-    codex = FakeProvider(error=RuntimeError("timed out"))
-    local = FakeProvider(result=_draft())
+    codex = FakeProvider(result=_draft())
     monkeypatch.setattr(writing_feedback, "_codex", lambda s: codex)
-    monkeypatch.setattr(writing_feedback, "_configured", lambda s: local)
     monkeypatch.setattr("lingua_agent.ai.codex_provider.available", lambda s: True)
     from dataclasses import replace
+    # A real local model is configured, but it is no longer a feedback fallback.
     client.app.state.settings = replace(settings, feedback_provider="codex", ai_provider="openai")
-
-    assert [n for n, _ in writing_feedback.chain(client.app.state.settings, owner=True)] == ["codex", "openai"]
-    assert [n for n, _ in writing_feedback.chain(client.app.state.settings, owner=False)] == ["openai"]
+    assert [n for n, _ in writing_feedback.chain(client.app.state.settings, owner=True)] == ["codex"]
+    assert writing_feedback.chain(client.app.state.settings, owner=False) == []
 
     a = _submit(client)["attempt"]
     out = client.post(f"{W}/schreiben-vermieterin/attempts/{a['id']}/feedback").json()
-    assert out["feedback"]["provider"] == "openai" and out["feedback"]["dropped"] == 1
-    assert (codex.calls, local.calls) == (1, 1)
+    assert out["feedback"]["provider"] == "codex" and out["feedback"]["dropped"] == 1
     # Cached on the attempt: a second request makes no model call.
     client.post(f"{W}/schreiben-vermieterin/attempts/{a['id']}/feedback")
-    assert local.calls == 1
+    assert codex.calls == 1
 
-    # Guests never reach Codex.
+    # Codex failing means the rubric: 503, nothing stored.
+    codex.error = RuntimeError("timed out")
+    b = _submit(client)["attempt"]
+    assert client.post(f"{W}/schreiben-vermieterin/attempts/{b['id']}/feedback").status_code == 503
+    assert client.get(f"{W}/schreiben-vermieterin").json()["attempts"][0]["feedback"] is None
+
+    # Guests never reach Codex: no feedback button, 503 and no model call.
     client.put(f"{W}/schreiben-vermieterin/status", json={"version": 1, "review": "approved"})
+    assert client.get(f"{W}/schreiben-vermieterin", headers=GUEST).json()["feedback_available"] is False
     body = {"id": str(uuid4()), "version": 1, "text": TEXT, "elapsed_seconds": 5}
     g = client.post(f"{W}/schreiben-vermieterin/submit", json=body, headers=GUEST).json()["attempt"]
-    out = client.post(f"{W}/schreiben-vermieterin/attempts/{g['id']}/feedback", headers=GUEST).json()
-    assert out["feedback"]["provider"] == "openai" and codex.calls == 1
+    calls = codex.calls
+    assert client.post(f"{W}/schreiben-vermieterin/attempts/{g['id']}/feedback", headers=GUEST).status_code == 503
+    assert codex.calls == calls
+
+    # Without the setting, the owner has no feedback model either.
+    client.app.state.settings = replace(settings, feedback_provider="", ai_provider="openai")
+    assert writing_feedback.chain(client.app.state.settings, owner=True) == []
 
 
 def test_strict_schema_and_codex_guards(tmp_path, monkeypatch):

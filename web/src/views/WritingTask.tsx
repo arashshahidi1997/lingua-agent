@@ -367,7 +367,7 @@ function Review({ courseId, task, initial, answer, onRevise }: {
               <Button variant="secondary" disabled={asking} onClick={() => void askFeedback()}>
                 {asking ? `Reading your text… ${formatTime(asked)}` : 'Get feedback'}
               </Button>
-              {asking && <p className="text-sm text-ink-3">Usually under 30 s; the local fallback model can take a few minutes.</p>}
+              {asking && <p className="text-sm text-ink-3">Usually under 30 s.</p>}
               <ErrorNote error={feedbackError} />
             </>
           ) : <p className="text-sm text-ink-2">No feedback model is set up here. Compare your text with the model answer and the rubric.</p>}
