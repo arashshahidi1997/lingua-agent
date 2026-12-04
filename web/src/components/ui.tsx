@@ -173,7 +173,7 @@ export function ProgressLine({ value, className = '', label }: { value: number; 
       aria-valuenow={Math.round(pct)}
       className={`h-1 w-full overflow-hidden rounded-full bg-line ${className}`}
     >
-      <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${pct}%` }} />
+      <div className="h-full rounded-full bg-(--road) transition-[width] duration-300" style={{ width: `${pct}%` }} />
     </div>
   )
 }

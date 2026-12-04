@@ -78,6 +78,7 @@ def test_placement_skip_submission_and_today_routing(client):
     assert skipped["placement"] == "skipped"
     assert all(s["status"] == "unassessed" for s in skipped["signals"])
     assert skipped["recommendation"]["activity_id"] == "rules-drill"
+    assert skipped["sessions_done"] == 0
 
     activity = _activity(client, "placement")
     incomplete = _body(activity)
@@ -89,6 +90,7 @@ def test_placement_skip_submission_and_today_routing(client):
     assert client.post(f"{EXAM}/placement/submit", json=wrong_order).json() == result.json()
     overview = _overview(client)
     assert overview["placement"] == "completed"
+    assert overview["sessions_done"] == 1  # a resubmitted session counts once
     assert next(s for s in overview["signals"] if s["skill"] == "connectors")["status"] == "needs practice"
     assert next(s for s in overview["signals"] if s["skill"] == "gist")["status"] == "unassessed"
     # Placement part 2 is the short writing sample (tests/test_writing.py); then the weakest reading skill.

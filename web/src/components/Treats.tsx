@@ -1,7 +1,9 @@
 // Milestone treats on the Path: a glass of tea with nabat (saffron rock candy), a pomegranate (anâr) and
-// pistachios (peste). Hand-drawn inline SVG, flat colours; `earned=false` draws them faded.
+// pistachios (peste). Hand-drawn inline SVG, flat colours; `earned=false` draws them faded. The German
+// treats and souvenirs are drawn in GermanTreats.tsx.
 
 import type { TreatKind } from '../lib/treats'
+import { Bierkrug, Bratwurst, Brezel, Gartenzwerg, Gluehwein, Kirschtorte, Kuckucksuhr, Lebkuchenherz } from './GermanTreats'
 
 export function Treat({ kind, earned, size = 64 }: { kind: TreatKind; earned: boolean; size?: number }) {
   const style = earned ? undefined : { filter: 'grayscale(1)', opacity: 0.38 }
@@ -10,6 +12,14 @@ export function Treat({ kind, earned, size = 64 }: { kind: TreatKind; earned: bo
       {kind === 'chai' && <Chai />}
       {kind === 'anaar' && <Anaar />}
       {kind === 'peste' && <Peste />}
+      {kind === 'brezel' && <Brezel />}
+      {kind === 'bierkrug' && <Bierkrug />}
+      {kind === 'bratwurst' && <Bratwurst />}
+      {kind === 'lebkuchenherz' && <Lebkuchenherz />}
+      {kind === 'kuckucksuhr' && <Kuckucksuhr />}
+      {kind === 'gartenzwerg' && <Gartenzwerg />}
+      {kind === 'kirschtorte' && <Kirschtorte />}
+      {kind === 'gluehwein' && <Gluehwein />}
     </svg>
   )
 }

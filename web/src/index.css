@@ -26,6 +26,7 @@
   --carpet-ivory: #f3ece0;
   --carpet-saffron: #c99a4a;
   --carpet-opacity: 0.32;
+  --road: var(--accent);  /* the walked part of the Path */
   color-scheme: light;
 }
 
@@ -53,6 +54,55 @@
     --carpet-saffron: #8a6a2e;
     --carpet-opacity: 0.45;
     color-scheme: dark;
+  }
+}
+
+/* German course: Berliner Blau (Prussian blue, first made in Berlin around 1706) with pretzel brown and
+ * beer gold as warm accents. Same token names as above; lib/look.ts sets data-course on <html>. */
+:root[data-course="de"] {
+  --canvas: #d6e2ec;  /* pale Prussian-blue wash */
+  --surface: #fbfcfe;
+  --surface-2: #e8eff5;
+  --ink: #0f1a24;
+  --ink-2: #34424f;
+  --ink-3: #4a5866;
+  --line: #b7c8d6;
+  --line-strong: #8fa8bd;
+  --accent: #003153;  /* Berliner Blau */
+  --accent-strong: #00223a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3edf5;
+  --focus: #003153;
+  --hover: #cbd9e5;
+  --road: #c98f12;  /* beer gold */
+  /* Blaudruck border (components/Blaudruck.tsx): indigo ground, cream print, a thread of gold. */
+  --bd-ground: #1d4f78;
+  --bd-print: #f4f1e8;
+  --bd-gold: #d9a21b;
+  --carpet-opacity: 0.3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-course="de"] {
+    --canvas: #071a29;
+    --surface: #0c2538;
+    --surface-2: #11304a;
+    --ink: #eef2f6;
+    --ink-2: #c0ccd8;
+    --ink-3: #9aabbb;
+    --line: #1c3a55;
+    --line-strong: #2b4d6c;
+    --accent: #8fc1ea;
+    --accent-strong: #b5d6f2;
+    --accent-ink: #021626;
+    --accent-soft: #123955;
+    --focus: #8fc1ea;
+    --hover: #15344f;
+    --road: #e3b04b;
+    --bd-ground: #0f3150;
+    --bd-print: #6f8aa3;
+    --bd-gold: #8a6a2e;
+    --carpet-opacity: 0.5;
   }
 }
 
@@ -131,6 +181,18 @@ body {
 /* 5rem is the rail; the gap keeps the band off it and off the window edge. */
 .carpet-start { left: calc(5rem + 28px); }
 .carpet-end { right: 28px; }
+
+/* Blaudruck border for the German course (components/Blaudruck.tsx), drawn like the carpet. */
+.blaudruck .bd-gr { fill: var(--bd-ground); }
+.blaudruck .bd-pr { fill: var(--bd-print); }
+.blaudruck .bd-au { fill: var(--bd-gold); }
+.blaudruck { opacity: var(--carpet-opacity); }
+
+/* German course: page and section headings in Literata, a book face, for a Goethe-Institut feel. */
+:root[data-course="de"] :where(h1, h2) {
+  font-family: var(--font-serif);
+  letter-spacing: -0.005em;
+}
 
 /* Safe-area helpers for the installed PWA. */
 .pt-safe { padding-top: env(safe-area-inset-top); }

@@ -1,11 +1,10 @@
 // Persian-carpet border, purely decorative. One 48 × 72 tile that repeats down the page without seams:
 // a madder-red main band with diamond medallions and small saffron rosettes, framed by ivory minor guards
 // with little red diamonds and thin indigo stripes. Colours are the --carpet-* tokens in index.css (light
-// and dark); the whole thing is drawn at --carpet-opacity so it stays behind the lesson.
+// and dark); the whole thing is drawn at --carpet-opacity so it stays behind the lesson. CourseBorder.tsx
+// repeats it down the margins.
 
-import { useId } from 'react'
-
-function Tile() {
+export function CarpetTile() {
   // Medallion centres at y = 18 and 54; rosettes at the tile seams (0, 36, 72), drawn on both edges so
   // the halves meet when the tile repeats.
   const medallion = (y: number) => (
@@ -50,46 +49,5 @@ function Tile() {
       {medallion(54)}
       {[0, 36, 72].map(rosette)}
     </>
-  )
-}
-
-function Band({ id, horizontal = false }: { id: string; horizontal?: boolean }) {
-  return (
-    <svg aria-hidden focusable="false" className="carpet block h-full w-full" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern
-          id={id}
-          width="48"
-          height="72"
-          patternUnits="userSpaceOnUse"
-          // The phone band lies the border on its side, small.
-          patternTransform={horizontal ? 'rotate(-90) scale(0.25)' : undefined}
-        >
-          <Tile />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill={`url(#${id})`} />
-    </svg>
-  )
-}
-
-/** Two vertical borders in the page margins, on wide screens only (beside the content, clear of the rail). */
-export function CarpetMargins() {
-  const id = useId().replace(/:/g, '')
-  return (
-    <div aria-hidden className="carpet-margins pointer-events-none hidden lg:block">
-      <div className="carpet-side carpet-start"><Band id={`cm-s-${id}`} /></div>
-      <div className="carpet-side carpet-end"><Band id={`cm-e-${id}`} /></div>
-    </div>
-  )
-}
-
-/** A slim band for the top of Today on phones and tablets. */
-export function CarpetBand({ className = '' }: { className?: string }) {
-  const id = useId().replace(/:/g, '')
-  return (
-    <div aria-hidden className={`carpet-band pointer-events-none h-3 overflow-hidden rounded-sm ${className}`}>
-      <Band id={`cb-${id}`} horizontal />
-    </div>
   )
 }
