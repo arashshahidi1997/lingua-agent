@@ -80,7 +80,7 @@ def _card_out(card: Flashcard) -> S.CardOut:
         interval=card.interval, ease_factor=card.ease_factor,
         repetitions=card.repetitions, lapses=card.lapses,
         needs_extra_review=card.needs_extra_review, due_at=card.due_at,
-        text=text, tr=tr,
+        text=text, tr=tr, example=card.examples[0] if "look" in card.tags and card.examples else None,
     )
 
 

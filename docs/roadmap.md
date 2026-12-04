@@ -40,6 +40,11 @@
 - 36 new tests (LocalDir + RcloneDrive with mocked subprocess + API endpoints incl. Persian-path roundtrip + path-escape protection).
 
 ## Phase 6b — Dictionary-grounded lookup + "Learn more" + etymology backbones
+**Status (2026-12-04, LOOK):** German done for reading help: `lingua-agent download dictionaries --lang de`
+streams the kaikki.org extract into `${data_dir}/dict/de.sqlite` (≈43 MB, 84k entries, 660k inflected forms,
+about 2 min; the raw 1.1 GB extract is never stored). Tap or hover a word in any German text for its entry,
+select a phrase for a ChatGPT breakdown, add either to Review (`api/look_routes.py`, `components/ReadingHelp.tsx`).
+Still open below: the tutor `lookup_word` tool, frequency/CEFR, Tatoeba, online fallback, LearnMore, etymology.
 - `lingua-agent download dictionaries --lang fa` — pulls kaikki.org Wiktionary extract + OpenSubtitles frequency list, indexes into SQLite at `~/.lingua-agent/dict/`.
 - Optional download of Tatoeba (~700 MB) for example sentences.
 - `lookup_word` tool exposed to the tutor agent: returns translations, POS, IPA, frequency rank, CEFR estimate, example sentences.

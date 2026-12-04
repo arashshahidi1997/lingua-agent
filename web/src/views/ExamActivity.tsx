@@ -324,7 +324,8 @@ function Run({ courseId, activity }: { courseId: string; activity: ExamActivity 
         </div>
       }
     >
-      <div className="mx-auto max-w-5xl space-y-4 px-4 py-5">
+      {/* Exam conditions: no reading help until the answers are in. */}
+      <div data-lookup="off" className="mx-auto max-w-5xl space-y-4 px-4 py-5">
         <header lang="de">
           <h1 className="text-2xl font-semibold">{section.title}</h1>
           <p className="mt-1 text-ink-2">{section.instructions}</p>

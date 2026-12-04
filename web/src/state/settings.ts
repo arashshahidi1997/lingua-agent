@@ -17,6 +17,9 @@ export interface Settings {
   dailyGoal: 5 | 10 | 15 | 20
   showStreak: boolean
   fastTrack: boolean      // Path: every lesson open, lessons run as quizzes
+  lookWords: boolean      // reading help: tap or hover a word for its dictionary entry
+  lookExplain: boolean    // reading help: select a phrase → Explain (ChatGPT, owner only)
+  lookAutoAdd: boolean    // reading help: looked-up words and explained phrases go into Review by themselves
 }
 
 export const DEFAULT_PAIR: Pair = { source: 'en', target: 'fa', support: 'en' }
@@ -29,6 +32,9 @@ export const DEFAULT_SETTINGS: Settings = {
   dailyGoal: 10,
   showStreak: false,
   fastTrack: false,
+  lookWords: true,
+  lookExplain: true,
+  lookAutoAdd: false,
 }
 
 export interface SettingsCtx {

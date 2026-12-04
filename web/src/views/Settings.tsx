@@ -7,6 +7,7 @@ import { hasVoice } from '../lib/speech'
 import { languageName } from '../lib/rtl'
 import { useNav } from '../state/nav'
 import { useSettings, type Settings as S } from '../state/settings'
+import { ReadingHelpSettings } from '../components/ReadingHelpSettings'
 import { Button, ErrorNote, Field, Loading, Screen, SectionLabel, Segmented, Toggle, inputCls } from '../components/ui'
 import { PlayButton } from '../components/PlayButton'
 
@@ -63,6 +64,7 @@ export default function Settings() {
             checked={settings.showGloss}
             onChange={(v) => update({ showGloss: v })}
           />
+          <ReadingHelpSettings />
         </Group>
 
         <Group title="Speech">

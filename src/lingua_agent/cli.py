@@ -43,6 +43,7 @@ export_app = typer.Typer(help="Export learning artifacts.")
 tutor_app = typer.Typer(help="Tutor agent (mock in MVP).")
 materials_app = typer.Typer(help="Manage and browse materials sources (SSD, Drive, ...).")
 voices_app = typer.Typer(help="Local text-to-speech voices (Piper).")
+download_app = typer.Typer(help="Download and index local data (dictionaries).")
 app.add_typer(languages_app, name="languages")
 app.add_typer(ingest_app, name="ingest")
 app.add_typer(unit_app, name="unit")
@@ -51,6 +52,7 @@ app.add_typer(export_app, name="export")
 app.add_typer(tutor_app, name="tutor")
 app.add_typer(materials_app, name="materials")
 app.add_typer(voices_app, name="voices")
+app.add_typer(download_app, name="download")
 
 console = Console()
 
@@ -452,6 +454,42 @@ def voices_list():
             console.print(f"  install: lingua-agent voices download {lang} --listening")
     if not piper.tts_available(s, "fa") and piper.find_voice(s, "fa"):
         console.print("[yellow]Voice files found but Piper isn't installed:[/yellow] pip install piper-tts")
+
+
+@download_app.command("dictionaries")
+def download_dictionaries(
+    lang: str = typer.Option("de", "--lang", help="Language code (German only so far)."),
+    source: Optional[str] = typer.Option(None, help="Another kaikki .jsonl or .jsonl.gz URL, or a local file."),
+):
+    """Index the kaikki.org Wiktionary extract into ${data_dir}/dict/<lang>.sqlite for tap-to-look-up.
+
+    Streams the extract (German: about 100 MB download, 1.1 GB unpacked) straight into SQLite; the raw
+    file is not kept. The index is about 60 MB. Wiktionary content: CC BY-SA 4.0, attribution kept.
+    """
+    import gzip
+    import time
+
+    from .dictionary import build as B
+    from .dictionary.lookup import db_path
+    s = _settings()
+    url = source or B.SOURCES.get(lang)
+    if url is None:
+        raise typer.BadParameter(f"no dictionary source for {lang!r}; pass --source")
+    out = db_path(s, lang)
+    console.print(f"Indexing {url}\n  → {out}")
+    started = time.monotonic()
+
+    def progress(lines: int, entries: int) -> None:
+        console.print(f"  {lines:,} lines read, {entries:,} entries", highlight=False)
+
+    if url.startswith(("http://", "https://")):
+        lines = B.stream_lines(url)
+    else:
+        path = Path(url)
+        lines = gzip.open(path, "rb") if path.suffix == ".gz" else path.open("rb")
+    stats = B.build(lines, out, lang=lang, source=url, progress=progress)
+    console.print(f"[green]Dictionary ready:[/green] {stats['entries']:,} entries, {stats['forms']:,} forms, "
+                  f"{stats['bytes'] / 1e6:.0f} MB, {time.monotonic() - started:.0f} s")
 
 
 @voices_app.command("download")
