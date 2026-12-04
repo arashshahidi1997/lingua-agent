@@ -128,6 +128,18 @@ export default function Today() {
             </div>
           )}
 
+          {/* Exam courses have no lesson list; cards (e.g. words looked up while reading) still need a way in. */}
+          {data.exam && data.due_count > 0 && (
+            <List>
+              <Row
+                icon={<Layers size={18} />}
+                title={`${data.due_count} word${data.due_count === 1 ? '' : 's'} to review`}
+                detail="Words and phrases you looked up while reading"
+                onClick={() => nav.open({ kind: 'review' })}
+              />
+            </List>
+          )}
+
           {!data.exam && <List>
             {data.checkpoint && (
               <Row

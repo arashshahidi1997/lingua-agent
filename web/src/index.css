@@ -220,3 +220,6 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Reading help: the word whose dictionary entry is open (CSS Custom Highlight API: no layout change). */
+::highlight(lingua-look) { background-color: var(--accent-soft); color: inherit; }

@@ -138,6 +138,8 @@ export interface Card {
   // script-display setting. null for cards made from your own texts (use `back`).
   text: string | null
   tr: string | null
+  // Reading-help cards (direction 'recognition': German on the front): the sentence it was looked up in.
+  example?: string | null
 }
 
 export interface ReviewResponse {

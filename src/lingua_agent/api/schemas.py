@@ -112,6 +112,7 @@ class CardOut(BaseModel):
     due_at: datetime
     text: str | None = None  # target side alone (course and Talk cards)
     tr: str | None = None
+    example: str | None = None  # the sentence a reading-help card was looked up in
 
 
 class ReviewRequest(BaseModel):

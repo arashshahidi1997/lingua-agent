@@ -134,8 +134,10 @@ export default function Review() {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const frontLang = card?.source_language ?? pair.source
-  const backLang = card?.target_language ?? pair.target
+  // Reading-help cards are recognition cards: the German word (and its sentence) first, the meaning behind.
+  const recog = card?.direction === 'recognition'
+  const frontLang = (recog ? card?.target_language : card?.source_language) ?? pair.source
+  const backLang = (recog ? card?.source_language : card?.target_language) ?? pair.target
   // Course and Talk cards carry the target side on its own (no transliteration mixed in): speak that.
   const targetSide = card ? (card.text ?? (card.target_language === pair.target ? card.back : card.front)) : ''
   const big = (lang: string) => (dirOf(lang) === 'rtl' ? 'text-[2rem]' : 'text-2xl')
@@ -179,10 +181,15 @@ export default function Review() {
               <span lang={frontLang} dir={dirOf(frontLang)} className={`${big(frontLang)} text-ink`}>
                 {card.front}
               </span>
+              {card.example && (recog || shown) && (
+                <span lang={card.target_language} dir={dirOf(card.target_language)} className="mt-3 max-w-md text-[15px] leading-snug text-ink-2">
+                  {card.example}
+                </span>
+              )}
               {shown ? (
                 <>
                   <span className="my-6 h-px w-16 bg-line" aria-hidden />
-                  {card.text ? (
+                  {card.text && !recog ? (
                     <Target text={card.text} tr={card.tr} lang={backLang} stack className={`${big(backLang)} text-ink`}
                       trClassName="mt-1 text-base text-ink-3" />
                   ) : (

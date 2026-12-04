@@ -8,6 +8,7 @@ import { NavProvider } from './state/NavProvider'
 import { useNav, type Overlay, type Tab } from './state/nav'
 import { PairChip } from './components/PairChip'
 import { Hints } from './components/Hints'
+import { ReadingHelp } from './components/ReadingHelp'
 import { IconButton } from './components/ui'
 import Today from './views/Today'
 import PathView from './views/Path'
@@ -137,6 +138,7 @@ function Shell() {
 
       {stack.map((o, i) => <OverlayView key={`${i}-${o.kind}`} overlay={o} />)}
       <Hints />
+      <ReadingHelp />
     </div>
   )
 }
