@@ -128,6 +128,9 @@ After a push, deploy to the ASUS with `tools/deploy_asus.sh` (`--dry-run` first;
   (`readlink /proc/$(systemctl --user show lingua-agent -p MainPID --value)/exe`).
 - **Reviews in the app:** grammar approvals (`.lingua-agent/grammar_reviews.json`) and voice marks
   (Settings › Your voice) gate the next kickoffs; read them, don't write them.
+- **XPS memory (inf-xps, 2026-12-04, after an out-of-memory kill at 12:59 caused by qwen2.5:7b):** before
+  anything heavy on the XPS (loading the 7B model, batch generation, Whisper, TTS batches, web builds), check
+  `free -h` "available"; under ~6 GB use `qwen2.5:1.5b` or wait. Every kickoff carries this line.
 - **Kickoffs** add: the roadmap phase or backlog item; handoffs by path; what not to touch (files a running
   session has dirty, licensed materials, `.lingua-agent/`); test on a scratch data dir; commit by path after
   tests and ruff, no push.
