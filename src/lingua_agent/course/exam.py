@@ -32,6 +32,15 @@ SKILLS: dict[Skill, tuple[str, str | None]] = {
     "vocabulary": ("Vocabulary · comprehension and use", None),
 }
 
+# The Grammar Lab topic behind a skill, for questions that don't name one (`Question.grammar`).
+GRAMMAR_OF_SKILL: dict[Skill, str] = {"connectors": "g-connectors"}
+
+
+def grammar_of(question: "Question") -> str | None:
+    """The Grammar Lab topic behind a question: its own, else its skill's."""
+    return question.grammar or next((GRAMMAR_OF_SKILL[k] for k in question.skills if k in GRAMMAR_OF_SKILL), None)
+
+
 NO_MATCH = "none"
 # Goethe B1 Hören: Teil 1 short texts (twice), Teil 2 information (once), Teil 3 conversation (once),
 # Teil 4 discussion (twice). The play count is authored per section.
@@ -96,6 +105,7 @@ class Question(Prompt):
     answer: str
     evidence: str = Field(min_length=1)
     explanation: str = Field(min_length=1)
+    grammar: str | None = None  # the Grammar Lab topic behind it (e.g. g-connectors); key-side, like the answer
 
 
 class Section(BaseModel):
@@ -196,6 +206,7 @@ class ItemResult(BaseModel):
     correct: bool
     evidence: str
     explanation: str
+    grammar: str | None = None  # the Grammar Lab topic behind the question
 
 
 class Submission(BaseModel):
@@ -229,6 +240,7 @@ class Signal(BaseModel):
     label: str
     status: Literal["unassessed", "needs practice", "consistent"]
     reason: str
+    grammar: str | None = None  # needs practice: the Grammar Lab topic behind the latest misses
 
 
 def grade(activity: Activity, submission: Submission) -> Attempt:
@@ -254,7 +266,8 @@ def grade(activity: Activity, submission: Submission) -> Attempt:
                 used.add(selected)
             results.append(ItemResult(section_id=section.id, question_id=question.id, skills=question.skills,
                                       selected=selected, answer=question.answer, correct=selected == question.answer,
-                                      evidence=question.evidence, explanation=question.explanation))
+                                      evidence=question.evidence, explanation=question.explanation,
+                                      grammar=grammar_of(question)))
     return Attempt(id=submission.id, activity_id=activity.id, version=activity.version,
                    elapsed_seconds=submission.elapsed_seconds,
                    pacing_seconds=activity.minutes * 60 if activity.kind == "reading" else None, items=results,
@@ -284,5 +297,9 @@ def profile(attempts: list[Attempt]) -> list[Signal]:
             status, reason = "consistent", "Correct on first attempts at two different activities."
         else:
             status, reason = "unassessed", "Latest answers correct. Confirm on another activity."
-        signals.append(Signal(skill=skill, label=label, status=status, reason=reason))
+        grammar = None
+        if status == "needs practice":
+            missed = [item.grammar for item in recent if not item.correct and item.grammar]
+            grammar = max(missed, key=missed.count) if missed else GRAMMAR_OF_SKILL.get(skill)
+        signals.append(Signal(skill=skill, label=label, status=status, reason=reason, grammar=grammar))
     return signals

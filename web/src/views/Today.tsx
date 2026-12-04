@@ -1,4 +1,4 @@
-import { BookText, Flag, Layers, MessageCircle, Play, Plus, Sparkles } from 'lucide-react'
+import { BookText, Flag, Layers, Lightbulb, MessageCircle, Play, Plus, Sparkles } from 'lucide-react'
 import { courseApi } from '../lib/course-api'
 import { useAsync } from '../lib/hooks'
 import { languageName } from '../lib/rtl'
@@ -115,6 +115,18 @@ export default function Today() {
             </div>
             <ProgressLine value={data.minutes_today / settings.dailyGoal} label="Daily goal" />
           </div>
+
+          {data.exam?.grammar && data.exam.grammar.length > 0 && (
+            <div>
+              <p className="mb-1 text-[13px] text-ink-3">The rule behind your latest mistakes</p>
+              <List>
+                {data.exam.grammar.slice(0, 2).map((g) => (
+                  <Row key={g.id} icon={<Lightbulb size={18} />} title={g.title} detail="Grammar lab · rule card and practice"
+                    onClick={() => nav.open({ kind: 'grammar', courseId: data.course!.id, topicId: g.id })} />
+                ))}
+              </List>
+            </div>
+          )}
 
           {!data.exam && <List>
             {data.checkpoint && (

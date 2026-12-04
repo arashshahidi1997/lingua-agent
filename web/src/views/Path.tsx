@@ -22,8 +22,9 @@ export default function PathView() {
   )
   const courseId = selectable?.find((c) => c.target === pair.target && c.support === pair.support)?.id ?? null
   const course = useAsync(courseId ? `${courseId}|${nav.dataVersion}` : null, () => courseApi.course(courseId!))
-  // Grammar topics belong to a unit; 404 (no grammar lab for this course) just means none.
-  const grammar = useAsync(course.data?.units.length ? `grammar|${courseId}|${nav.dataVersion}` : null, () => courseApi.grammarTopics(courseId!).catch(() => []))
+  // Grammar topics belong to a unit, or (exam courses such as German B1) to their own Grammatik section;
+  // 404 (no grammar lab for this course) just means none.
+  const grammar = useAsync(course.data?.units.length || course.data?.exam ? `grammar|${courseId}|${nav.dataVersion}` : null, () => courseApi.grammarTopics(courseId!).catch(() => []))
 
   const c = course.data
   return (
@@ -71,7 +72,7 @@ export default function PathView() {
               </>
             )}
           </div>
-          {c.exam && <ExamPath key={c.id} courseId={c.id} exam={c.exam} />}
+          {c.exam && <ExamPath key={c.id} courseId={c.id} exam={c.exam} grammar={grammar.data ?? []} />}
           {c.exam && <SouvenirShelf sessions={c.exam.sessions_done ?? 0} />}
           <div className="space-y-6">
             {c.units.map((u, i) => (

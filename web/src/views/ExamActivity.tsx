@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Lightbulb } from 'lucide-react'
 import {
   courseApi, type ExamActivity, type ExamAttempt, type ExamKey, type ExamQuestion, type ExamReview,
   type ExamSection, type ExamSubmission, type ExamTranscripts,
@@ -43,8 +44,9 @@ function SectionContent({ section }: { section: ExamSection }) {
   )
 }
 
-function KeyEvidence({ question, evidence, attempt }: {
+function KeyEvidence({ question, evidence, attempt, rule }: {
   question: ExamQuestion; evidence: ExamKey; attempt?: ExamAttempt['items'][number]
+  rule?: { title: string; open: () => void }   // the Grammar Lab topic behind a missed question
 }) {
   const label = (id: string | null) => question.choices.find((choice) => choice.id === id)?.label
   return (
@@ -57,14 +59,28 @@ function KeyEvidence({ question, evidence, attempt }: {
       <p className="font-medium">Answer · <span lang="de">{label(evidence.answer)}</span></p>
       <blockquote lang="de" className="border-s-2 border-accent ps-3 leading-relaxed">„{evidence.evidence}“</blockquote>
       <p className="text-ink-2">{evidence.explanation}</p>
+      {rule && attempt && !attempt.correct && (
+        <button type="button" onClick={rule.open}
+          className="inline-flex min-h-11 items-center gap-2 font-medium text-accent underline underline-offset-4">
+          <Lightbulb size={15} aria-hidden /> Rule card · {rule.title}
+        </button>
+      )}
     </div>
   )
 }
 
-function FeedbackSections({ activity, attempt, transcripts, audio }: {
-  activity: ExamActivity; attempt?: ExamAttempt; transcripts?: ExamTranscripts | null; audio?: Record<string, string>
+function FeedbackSections({ courseId, activity, attempt, transcripts, audio }: {
+  courseId: string; activity: ExamActivity; attempt?: ExamAttempt; transcripts?: ExamTranscripts | null; audio?: Record<string, string>
 }) {
+  const nav = useNav()
   const results = new Map(attempt?.items.map((item) => [item.question_id, item]))
+  // Titles of the Grammar Lab topics this learner may open; only needed once there are misses to link.
+  const missed = attempt?.items.some((item) => !item.correct && item.grammar) ?? false
+  const topics = useAsync(missed ? `grammar|${courseId}` : null, () => courseApi.grammarTopics(courseId).catch(() => []))
+  const ruleFor = (id?: string | null) => {
+    const topic = id ? topics.data?.find((t) => t.id === id) : undefined
+    return topic && { title: topic.title, open: () => nav.open({ kind: 'grammar', courseId, topicId: topic.id }) }
+  }
   return (
     <div className="space-y-6">
       {activity.sections.map((section) => (
@@ -94,7 +110,7 @@ function FeedbackSections({ activity, attempt, transcripts, audio }: {
                     {question.choices.map((choice) => <li key={choice.id}>{choice.label}</li>)}
                   </ul>
                 )}
-                <KeyEvidence question={question} evidence={evidence} attempt={item} />
+                <KeyEvidence question={question} evidence={evidence} attempt={item} rule={ruleFor(item?.grammar)} />
               </div>
             )
           })}
@@ -127,7 +143,7 @@ function ContentReview({ courseId, activity }: { courseId: string; activity: Exa
     <Screen title={activity.title} onBack={nav.close} backIcon="close">
       <div className="mx-auto max-w-3xl space-y-5 p-4 pb-8">
         <p role="status" className="text-sm text-ink-2">{status === 'pending' ? 'Pending review' : 'Approved for everyone'}</p>
-        <FeedbackSections activity={activity} transcripts={activity.transcripts} />
+        <FeedbackSections courseId={courseId} activity={activity} transcripts={activity.transcripts} />
         <ErrorNote error={error} />
         <Button
           disabled={busy}
@@ -206,7 +222,7 @@ function Run({ courseId, activity }: { courseId: string; activity: ExamActivity 
               <p className="mt-1 text-sm text-ink-2">{formatTime(result.elapsed_seconds)} elapsed · {formatTime(result.pacing_seconds)} pacing target</p>
             )}
           </div>
-          <FeedbackSections activity={activity} attempt={result} transcripts={transcripts} audio={audio.urls} />
+          <FeedbackSections courseId={courseId} activity={activity} attempt={result} transcripts={transcripts} audio={audio.urls} />
           <Button onClick={() => { nav.setTab('today'); nav.close() }}>Go to Today</Button>
         </div>
       </Screen>

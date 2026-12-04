@@ -3,7 +3,8 @@
 Topics are hand-written YAML (`course/data/grammar/<course>.yaml`). A topic is `draft` until the owner has
 reviewed it; drafts are shown to the owner only. Answers are checked here, so the client never needs its own
 normalisation: Persian in script (ZWNJ and diacritics optional) or transliteration; German with capitals and
-ae/oe/ue/ss for ä/ö/ü/ß accepted, with a gentle note.
+ae/oe/ue/ss for ä/ö/ü/ß and a missing final full stop accepted with a gentle note; wrong capitals count as wrong,
+with a note saying only the capitals were off.
 
 Highlights (`hl`) are resolved here too, each to exactly one place in the example: see `marks`.
 """
@@ -161,6 +162,15 @@ def set_approval(shared_dir: Path, topic_id: str, status: str) -> None:
     approvals_path(shared_dir).write_text(json.dumps(data, indent=1), "utf-8")
 
 
+def visible_titles(course_id: str, shared_dir: Path, owner: bool) -> dict[str, str]:
+    """Topic id → title for the topics this learner may open (drafts only for the owner)."""
+    gd = load(course_id)
+    if gd is None:
+        return {}
+    reviewed = approvals(shared_dir)
+    return {t.id: t.title for t in gd.topics if owner or reviewed.get(t.id, t.status) == "reviewed"}
+
+
 def check(task: Task, given: str, lang: str = "fa") -> bool:
     return check_answer(task, given, lang)[0]
 
@@ -215,7 +225,7 @@ def _loosen(text: str, stop: bool, caps: bool, uml: bool) -> str:
 
 
 def _check_latin(task: Task, given: str, lang: str) -> tuple[bool, str | None]:
-    """German (and other Latin-script) answers: right if exact, or close enough with a note on what to mind."""
+    """German (and other Latin-script) answers: right if exact or close enough (with a note); capitals count."""
     g = _norm_latin(given)
     for stop, caps, uml in _LENIENCY:
         if uml and lang != "de":
@@ -227,6 +237,9 @@ def _check_latin(task: Task, given: str, lang: str) -> tuple[bool, str | None]:
             mind = [w for w, on in (("the capitals", caps), ("the punctuation at the end", stop)) if on]
             if not (stop or caps or uml):
                 return True, None
+            if caps and _loosen(g, stop, False, uml) != _loosen(a, stop, False, uml):
+                # Capitals count (Goethe Schreiben marks them): wrong, but say that only the capitals were off.
+                return False, f"Only the capitals are off: {ans}"
             note = ("Accepted: ae, oe, ue and ss stand in for ä, ö, ü and ß. In the exam, write ä, ö, ü, ß. "
                     if uml else "")
             if mind:

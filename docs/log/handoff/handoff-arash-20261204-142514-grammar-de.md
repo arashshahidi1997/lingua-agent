@@ -50,3 +50,23 @@ approve and back to draft.
 
 ## Left for GRF
 GRF items 2–4 (no transliteration answers, word chooser / hint toggles, «را» bidi in the list) are untouched.
+
+## Follow-up (same day): Arash's answers
+- **Capitals count as wrong** for German, with the note kept ("Only the capitals are off: Könnten"); the note now
+  shows on a wrong answer too. ae/oe/ue/ss and a missing final full stop stay accepted with a note.
+- **German topics on the Path**: the German course has no units, so the Path (ExamPath) gets a **Grammatik**
+  section after the activities, listing every topic (draft / done / best score), opening the Grammar Lab.
+- **Mistakes link to the rule behind them**:
+  - Exam questions may name `grammar: <topic-id>`; otherwise their skill gives it (`exam.GRAMMAR_OF_SKILL`,
+    today only `connectors → g-connectors`, which covers the placement V2/Nebensatz items and the connectors
+    drill). Results carry it (`ItemResult.grammar`, `Key.grammar`), and a missed item shows
+    "Rule card · <topic>" under its explanation (opens on top of the results; Back returns to them).
+  - Signals that need practice carry the topic behind their latest misses; the overview lists them
+    (`Overview.grammar`, only topics this learner may open: drafts for the owner only), and **Today** shows
+    "The rule behind your latest mistakes" with up to two rows.
+  - A test checks every `grammar` link names a real topic.
+- Not linked yet: reading/listening skills (no matching topic) and Schreiben feedback (the grammar criterion has
+  no topic ids); tag more questions with `grammar:` as topics and items grow.
+- Checked in the app (scratch data): Path Grammatik section, connectors drill with one miss → rule-card link →
+  topic, Today row. pytest 198 passed, ruff, eslint, tsc, vite build into a temp outDir (memory was at 5.6 GB
+  available during the build, just under the 6 GB line).

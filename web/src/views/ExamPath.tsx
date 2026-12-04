@@ -1,9 +1,10 @@
 import { Fragment, useState } from 'react'
-import { courseApi, type ExamOverview, type ExamSignal } from '../lib/course-api'
+import { Check, Lightbulb } from 'lucide-react'
+import { courseApi, type ExamOverview, type ExamSignal, type GrammarTopicSummary } from '../lib/course-api'
 import { errorMessage } from '../lib/hooks'
 import { useMe } from '../lib/me'
 import { useNav } from '../state/nav'
-import { Button, ErrorNote } from '../components/ui'
+import { Button, ErrorNote, List, Row } from '../components/ui'
 
 export function SkillProfile({ signals }: { signals: ExamSignal[] }) {
   return (
@@ -23,7 +24,31 @@ export function SkillProfile({ signals }: { signals: ExamSignal[] }) {
   )
 }
 
-export default function ExamPath({ courseId, exam }: { courseId: string; exam: ExamOverview }) {
+/** The Grammar Lab topics of an exam course (no units to hang them on): discover, rule, practice. */
+function GrammarSection({ courseId, topics }: { courseId: string; topics: GrammarTopicSummary[] }) {
+  const nav = useNav()
+  return (
+    <section aria-labelledby="exam-grammar">
+      <h2 id="exam-grammar" className="pt-3 text-xl font-semibold">Grammatik</h2>
+      <p className="mt-1 mb-2 text-sm text-ink-2">Find the pattern in examples, check the rule, then practise. The B1 structures the exam expects.</p>
+      <List>
+        {topics.map((t) => (
+          <Row
+            key={t.id}
+            icon={t.done ? <Check size={18} /> : <Lightbulb size={18} />}
+            title={t.title}
+            detail={`${t.status === 'draft' ? 'Draft for your review · ' : ''}${t.task_count} tasks${t.best_score !== null ? ` · best ${Math.round(t.best_score * 100)}%` : ''}`}
+            onClick={() => nav.open({ kind: 'grammar', courseId, topicId: t.id })}
+          />
+        ))}
+      </List>
+    </section>
+  )
+}
+
+export default function ExamPath({ courseId, exam, grammar = [] }: {
+  courseId: string; exam: ExamOverview; grammar?: GrammarTopicSummary[]
+}) {
   const nav = useNav()
   const me = useMe()
   const [busy, setBusy] = useState(false)
@@ -81,6 +106,7 @@ export default function ExamPath({ courseId, exam }: { courseId: string; exam: E
         ))}
         <ErrorNote error={error} />
       </section>
+      {grammar.length > 0 && <GrammarSection courseId={courseId} topics={grammar} />}
       <a
         href="https://www.goethe.de/ins/de/de/prf/gzb1/ueb.html"
         className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"

@@ -85,7 +85,11 @@ export interface ExamSignal {
   label: string
   status: 'unassessed' | 'needs practice' | 'consistent'
   reason: string
+  grammar?: string | null     // needs practice: the Grammar Lab topic behind the latest misses
 }
+
+/** A Grammar Lab topic to link to (the rule behind a mistake). */
+export interface GrammarLink { id: string; title: string }
 
 export interface ExamOverview {
   activities: ExamActivitySummary[]
@@ -93,6 +97,7 @@ export interface ExamOverview {
   signals: ExamSignal[]
   recommendation: { activity_id: string; title: string; reason: string; kind: 'exam' | 'writing' } | null
   sessions_done?: number      // finished exam and writing sessions, for the souvenir shelf
+  grammar?: GrammarLink[]     // rule cards behind the skills that need practice
 }
 
 export interface ExamQuestion {
@@ -132,6 +137,7 @@ export interface ExamKey {
   answer: string
   evidence: string
   explanation: string
+  grammar?: string | null     // the Grammar Lab topic behind the question
 }
 
 export interface ExamActivity extends ExamActivitySummary {

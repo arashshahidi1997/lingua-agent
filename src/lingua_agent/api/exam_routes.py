@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel
 
 from ..config import Settings
-from ..course import exam, listening, store, writing
+from ..course import exam, grammar, listening, store, writing
 from ..course.models import CourseDef
 from .identity import identify, require_owner
 from .routes import get_settings
@@ -24,6 +24,11 @@ class ActivitySummary(BaseModel):
     description: str
     minutes: int
     review: exam.Review
+
+
+class GrammarLink(BaseModel):
+    id: str
+    title: str
 
 
 class Recommendation(BaseModel):
@@ -42,6 +47,7 @@ class Overview(BaseModel):
     signals: list[exam.Signal]
     recommendation: Recommendation | None
     sessions_done: int = 0  # finished exam and writing sessions, for the souvenir shelf on the Path
+    grammar: list[GrammarLink] = []  # Grammar Lab topics behind the skills that need practice (Today links them)
 
 
 class SpeakerView(BaseModel):
@@ -100,6 +106,7 @@ class Key(BaseModel):
     answer: str
     evidence: str
     explanation: str
+    grammar: str | None = None  # the Grammar Lab topic behind the question
 
 
 class ActivityView(ActivitySummary):
@@ -202,6 +209,12 @@ def _recommend(activities: list[ActivitySummary], signals: list[exam.Signal], pl
     return None
 
 
+def _grammar_links(signals: list[exam.Signal], topics: dict[str, str]) -> list[GrammarLink]:
+    """The rule cards behind current misses, weakest skill first, once each, only ones this learner may open."""
+    ids = dict.fromkeys(sig.grammar for sig in signals if sig.status == "needs practice" and sig.grammar in topics)
+    return [GrammarLink(id=i, title=topics[i]) for i in ids if i]
+
+
 def overview(s: Settings, course: CourseDef, owner: bool) -> Overview | None:
     if not course.exam and not course.writing:
         return None
@@ -227,6 +240,7 @@ def overview(s: Settings, course: CourseDef, owner: bool) -> Overview | None:
     return Overview(activities=activities, placement=placement, signals=signals,
                     recommendation=_recommend(activities, signals, placement, attempted, tasks, progress,
                                               writing_attempts),
+                    grammar=_grammar_links(signals, grammar.visible_titles(course.id, s.shared_data_dir, owner)),
                     sessions_done=len(progress.attempts) + len(writing_attempts))
 
 
@@ -271,7 +285,7 @@ def get_activity(course_id: str, activity_id: str, request: Request, response: R
             clips=clip_views(s, course, activity, section),
         ) for section in activity.sections
     ]
-    keys = {q.id: Key(answer=q.answer, evidence=q.evidence, explanation=q.explanation)
+    keys = {q.id: Key(answer=q.answer, evidence=q.evidence, explanation=q.explanation, grammar=exam.grammar_of(q))
             for section in activity.sections for q in section.questions} if review else None
     return ActivityView(**summary.model_dump(), sections=sections, keys=keys,
                         transcripts=transcripts(s, course, activity) if review else None)

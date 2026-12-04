@@ -620,8 +620,9 @@ def test_german_grammar_checks():
     k2 = next(t for t in gd.topics if t.id == "g-konjunktiv-ii").tasks
     ok, note = G.check_answer(k2[1], "haette", "de")
     assert ok and note and "ä" in note and note.endswith("hätte")
-    ok, note = G.check_answer(k2[0], "könnten", "de")
-    assert ok and note and "capitals" in note
+    ok, note = G.check_answer(k2[0], "könnten", "de")            # capitals count, with a note
+    assert not ok and note == "Only the capitals are off: Könnten"
+    assert G.check_answer(k2[0], "koennten", "de")[0] is False      # umlaut spelling is fine, capitals still count
     ok, note = G.check_answer(k2[3], "An deiner Stelle würde ich den Termin verschieben", "de")
     assert ok and note and "punctuation" in note
     assert G.check_answer(k2[0], "konnten", "de") == (False, None)     # a different word, not a spelling

@@ -319,7 +319,7 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
             <p className="mt-1"><span lang={lang} dir="auto" className={`${face} text-[19px] text-ink`}>{checked.answer}</span>
               {checked.answer_tr && <span className="text-[14px] text-ink-3"> · {checked.answer_tr}</span>}</p>
           )}
-          {checked.correct && checked.note && <p className="mt-1 text-[14px] text-ink-2">{checked.note}</p>}
+          {checked.note && <p className="mt-1 text-[14px] text-ink-2">{checked.note}</p>}
           <Button className="mt-3" onClick={next}>{i + 1 < topic.tasks.length ? 'Next' : 'Finish'} <ArrowRight size={16} aria-hidden /></Button>
         </div>
       )}

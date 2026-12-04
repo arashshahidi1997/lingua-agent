@@ -91,7 +91,12 @@ def test_placement_skip_submission_and_today_routing(client):
     overview = _overview(client)
     assert overview["placement"] == "completed"
     assert overview["sessions_done"] == 1  # a resubmitted session counts once
-    assert next(s for s in overview["signals"] if s["skill"] == "connectors")["status"] == "needs practice"
+    connectors = next(s for s in overview["signals"] if s["skill"] == "connectors")
+    assert connectors["status"] == "needs practice" and connectors["grammar"] == "g-connectors"
+    # Today links the rule card behind the misses (the owner sees draft topics; a guest only approved ones).
+    assert overview["grammar"] == [{"id": "g-connectors", "title": "Main-clause and subordinate-clause word order"}]
+    result_items = {i["question_id"]: i for i in result.json()["items"]}
+    assert result_items["platz-v2"]["grammar"] == "g-connectors" and result_items["platz-modal"]["grammar"] is None
     assert next(s for s in overview["signals"] if s["skill"] == "gist")["status"] == "unassessed"
     # Placement part 2 is the short writing sample (tests/test_writing.py); then the weakest reading skill.
     assert client.get("/api/today?target=de").json()["exam"]["recommendation"]["activity_id"] == "schreiben-vermieterin"
@@ -119,3 +124,14 @@ def test_owner_review_is_versioned_shared_and_guest_progress_is_separate(client)
     assert _overview(client)["placement"] == "available"
     assert client.put(url, json={**approval, "review": "pending"}).status_code == 204
     assert client.get(f"{EXAM}/placement", headers=GUEST).status_code == 404
+
+
+def test_grammar_links_name_real_topics(client):
+    from lingua_agent.course import exam, grammar
+    ids = {t.id for t in grammar.load("de-en-b1").topics}
+    assert set(exam.GRAMMAR_OF_SKILL.values()) <= ids
+    course = store.get_course(client.app.state.settings, "de-en-b1")
+    for activity in course.exam:
+        for section in activity.sections:
+            for q in section.questions:
+                assert exam.grammar_of(q) in ids | {None}, (activity.id, q.id)
