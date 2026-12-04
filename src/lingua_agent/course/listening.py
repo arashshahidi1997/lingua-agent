@@ -5,10 +5,12 @@ synthesised separately, shifted to the profile's pitch and speed, joined with sh
 cached in `${shared_data_dir}/listening_cache/` (Opus when ffmpeg is installed, else WAV), with
 the start time of every line in a sidecar JSON for transcripts.
 
-Until extra voices are installed, every profile uses the language's default Piper voice
-(`de_DE-thorsten-medium`, CC0) at a different pitch and speed. A profile may name an extra,
-openly licensed voice in `${shared_data_dir}/voices/<lang>/extra/`; it is used when present.
-That folder is separate so an extra voice never becomes the default voice of the language.
+Male roles use the language's default Piper voice (`de_DE-thorsten-medium`, CC0) at different pitches
+and speeds. Female roles use an extra, openly licensed voice (`de_DE-kerstin-low`, CC0, approved by
+Arash on 2026-12-04) from `${shared_data_dir}/voices/<lang>/extra/`, installed with
+`lingua-agent voices download de --listening`. Until it is installed they fall back to the default
+voice at a raised pitch. The folder is separate so an extra voice never becomes the language's
+default voice.
 """
 
 from __future__ import annotations
@@ -48,8 +50,12 @@ class VoiceProfile:
     extra_speed: float = 1.0
 
 
-# Interim: the default German voice is male, so female profiles use a raised pitch until Arash
-# approves an extra voice (proposal: de_DE-kerstin-low, CC0; see the HOR handoff).
+# Extra voices per language (paths in rhasspy/piper-voices), fetched by `voices download <lang> --listening`.
+EXTRA_VOICES: dict[str, list[str]] = {
+    "de": ["de/de_DE/kerstin/low/de_DE-kerstin-low"],  # CC0, female, 16 kHz
+}
+
+# The female profiles fall back to the male default voice at a raised pitch without the extra voice.
 VOICES: dict[str, VoiceProfile] = {
     "m1": VoiceProfile("man, default voice"),
     "m2": VoiceProfile("man, lower and slower", pitch=0.9, speed=0.93),
@@ -76,13 +82,23 @@ class Resolved:
 
 def _resolve(settings: Settings, lang: str, profile: VoiceProfile) -> Resolved:
     if profile.extra:
-        extra = piper.voices_dir(settings) / lang / "extra" / f"{profile.extra}.onnx"
+        extra = extra_path(settings, lang, profile.extra)
         if extra.exists() and extra.with_suffix(".onnx.json").exists():
             return Resolved(extra, profile.extra_pitch, profile.extra_speed, profile.speaker_id)
     model = piper.find_voice(settings, lang)
     if model is None:
         raise ListeningError(f"no local voice for {lang!r}")
     return Resolved(model, profile.pitch, profile.speed, None)
+
+
+def extra_path(settings: Settings, lang: str, name: str) -> Path:
+    return piper.voices_dir(settings) / lang / "extra" / f"{name}.onnx"
+
+
+def missing_extras(settings: Settings, lang: str) -> list[str]:
+    """Extra voices the listening profiles want for `lang` that aren't installed (rhasspy paths)."""
+    paths = {rel: extra_path(settings, lang, rel.rsplit("/", 1)[-1]) for rel in EXTRA_VOICES.get(lang, [])}
+    return [rel for rel, path in paths.items() if not (path.exists() and path.with_suffix(".onnx.json").exists())]
 
 
 def available(settings: Settings, lang: str) -> bool:
