@@ -100,9 +100,18 @@ def _unit_item(unit: LessonUnit) -> S.UnitListItem:
 # ---- routes ---------------------------------------------------------------
 
 @router.get("/health", response_model=S.HealthResponse)
-def health(s: Settings = Depends(get_settings)) -> S.HealthResponse:
+def health(request: Request, s: Settings = Depends(get_settings)) -> S.HealthResponse:
+    from ..course.talk_provider import chatgpt_available
+    from .identity import identify
+    try:
+        owner = identify(request).owner
+    except HTTPException:
+        owner = False
+    # talk: Talk with the configured model, for everyone. talk_chatgpt: the owner can Talk with ChatGPT
+    # (Codex); the app shows it when the owner turns it on in Settings.
     return S.HealthResponse(status="ok", version=__version__, ai_provider=s.ai_provider,
-                            ai_label=_ai_label(s), features={"talk": s.talk_enabled})
+                            ai_label=_ai_label(s),
+                            features={"talk": s.talk_enabled, "talk_chatgpt": chatgpt_available(s, owner)})
 
 
 def _ai_label(s: Settings) -> str:

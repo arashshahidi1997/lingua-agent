@@ -3,6 +3,7 @@ import { Download, HardDrive } from 'lucide-react'
 import { api, type Language } from '../lib/api'
 import { errorMessage, useAsync } from '../lib/hooks'
 import { getMe, useMe } from '../lib/me'
+import { useChatgptTalkAvailable } from '../lib/features'
 import { hasVoice } from '../lib/speech'
 import { languageName } from '../lib/rtl'
 import { useNav } from '../state/nav'
@@ -23,6 +24,7 @@ export default function Settings() {
   const health = useAsync('health', () => api.health())
   const me = useMe()
   const owner = me?.owner === true
+  const chatgptTalk = useChatgptTalkAvailable()
   // Material sources are the owner's SSD and Drive; guests don't see them (the API answers 403).
   const sources = useAsync('materials', async () => ((await getMe())?.owner ? api.materialsSources() : null))
 
@@ -117,6 +119,14 @@ export default function Settings() {
               </p>
             )}
             <p className="mt-1 text-[13px] text-ink-3">Set on the server.</p>
+            {chatgptTalk && (
+              <Toggle
+                label="Talk with ChatGPT"
+                description="Role-plays, the Sprechen tasks and free conversation run on your ChatGPT plan, typed or by voice. A reply takes about 10 s. Guests keep the copyable prompts."
+                checked={settings.talkChatgpt}
+                onChange={(v) => update({ talkChatgpt: v })}
+              />
+            )}
           </Group>
         )}
 

@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Mic, Plus, SendHorizontal, Square } from 'lucide-react'
+import { ChevronDown, GraduationCap, Loader2, Mic, Plus, SendHorizontal, Square } from 'lucide-react'
 import {
   courseApi, type Item, type Scenario, type TalkMessage, type TalkSession, type TalkSummary,
 } from '../lib/course-api'
 import { errorMessage, formatElapsed, isStatus, useAsync, useElapsed } from '../lib/hooks'
 import { useDictation } from '../lib/dictation'
 import { dirOf, languageName } from '../lib/rtl'
-import { speak, stopSpeech } from '../lib/speech'
+import { getSpeechInfo, speak, stopSpeech } from '../lib/speech'
+import { canRecord, useRecorder } from '../lib/recorder'
+import { useMe } from '../lib/me'
 import { useNav } from '../state/nav'
 import { useSettings } from '../state/settings'
 import { Button, ErrorNote, IconButton, Loading, Screen, SectionLabel, Sheet } from '../components/ui'
@@ -53,7 +55,8 @@ const lastIsUser = (ms: TalkMessage[]) => ms.length > 0 && ms[ms.length - 1].rol
 
 function Chat({ session }: { session: TalkSession }) {
   const nav = useNav()
-  const { pair } = useSettings()
+  const { pair, settings, update } = useSettings()
+  const notes = settings.tutorNotes
   const lang = session.target
   const sc = session.scenario
   const [messages, setMessages] = useState<TalkMessage[]>(session.messages)
@@ -74,6 +77,11 @@ function Chat({ session }: { session: TalkSession }) {
   const endRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const dictation = useDictation(lang, setInput)
+  const voice = useVoiceTurns()
+  const recorder = useRecorder()
+  const [transcribing, setTranscribing] = useState(false)
+  const pressed = useRef<{ t0: number; toggle: boolean } | null>(null)
+  const [tapMode, setTapMode] = useState(false)
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -97,16 +105,18 @@ function Chat({ session }: { session: TalkSession }) {
     return () => window.clearInterval(id)
   }, [awaiting, session.id])
 
-  const send = async (content: string) => {
+  const send = async (content: string, audio: string | null = null) => {
     const text = content.trim()
     if (!text || busy || awaiting || ended) return
     if (dictation.listening) dictation.stop()
     setError(null); setFailed(null); setInput('')
-    setMessages((m) => [...m, { role: 'user', content: text, turn: null, created_at: new Date().toISOString() }])
+    setMessages((m) => [...m, { role: 'user', content: text, turn: null, audio, created_at: new Date().toISOString() }])
     setBusy(true)
     try {
-      const reply = await courseApi.sayTalk(session.id, text)
+      const reply = await courseApi.sayTalk(session.id, text, audio)
       setMessages((m) => [...m, reply])
+      // A spoken turn gets a spoken answer (server Piper voice when installed).
+      if (audio) void speak(reply.content, lang)
     } catch (e) {
       setError(errorMessage(e))
       setFailed(text)
@@ -114,6 +124,40 @@ function Chat({ session }: { session: TalkSession }) {
       setInput(text)
     } finally {
       setBusy(false)
+    }
+  }
+
+  // Push-to-talk: hold the mic and speak, release to send. A quick tap starts a recording that the next tap
+  // stops (easier for longer turns, e.g. a Sprechen presentation).
+  const talkDown = async (at: number) => {
+    if (busy || awaiting || ended || transcribing) return
+    if (recorder.recording) { pressed.current = null; void talkUp(at, true); return }
+    stopSpeech()
+    pressed.current = { t0: at, toggle: false }
+    if (!(await recorder.start())) pressed.current = null
+  }
+  const talkUp = async (at: number, force = false) => {
+    const p = pressed.current
+    if (!force) {
+      if (!p) return
+      if (at - p.t0 < 350) { p.toggle = true; setTapMode(true); return }  // a tap: keep recording until the next tap
+    }
+    pressed.current = null
+    setTapMode(false)
+    const take = await recorder.stop()
+    if (!take) return
+    URL.revokeObjectURL(take.url)
+    if (take.seconds < 0.6) { setError('Hold the microphone while you speak.'); return }
+    setTranscribing(true); setError(null)
+    try {
+      const out = await courseApi.transcribeTalk(session.id, take.blob)
+      if (!out.text.trim()) { setError('Nothing was recognised. Try again, a little closer to the microphone.'); return }
+      setTranscribing(false)
+      await send(out.text, out.audio)
+    } catch (e) {
+      setError(errorMessage(e))
+    } finally {
+      setTranscribing(false)
     }
   }
 
@@ -145,9 +189,19 @@ function Chat({ session }: { session: TalkSession }) {
       title={sc ? sc.title : 'Free conversation'}
       onBack={nav.close}
       actions={
-        <Button size="sm" variant="secondary" onClick={end} disabled={ending || busy || awaiting || messages.length === 0}>
-          {summary ? 'Summary' : ending ? 'Ending' : 'End'}
-        </Button>
+        <div className="flex items-center gap-1">
+          <IconButton
+            label={notes ? 'Hide tutor notes' : 'Show tutor notes'}
+            aria-pressed={notes}
+            tone={notes ? 'accent' : 'plain'}
+            onClick={() => update({ tutorNotes: !notes })}
+          >
+            <GraduationCap size={20} />
+          </IconButton>
+          <Button size="sm" variant="secondary" onClick={end} disabled={ending || busy || awaiting || transcribing || messages.length === 0}>
+            {summary ? 'Summary' : ending ? 'Ending' : 'End'}
+          </Button>
+        </div>
       }
       footer={
         ended ? (
@@ -158,7 +212,12 @@ function Chat({ session }: { session: TalkSession }) {
         ) : (
         <div className="mx-auto w-full max-w-2xl px-3 py-3 sm:px-4">
           {sc && sc.useful.length > 0 && <Useful items={sc.useful} lang={lang} onInsert={insert} />}
-          <ErrorNote error={dictation.error ?? error} onRetry={failed ? () => send(failed) : undefined} />
+          <ErrorNote error={recorder.error ?? dictation.error ?? error} onRetry={failed ? () => send(failed) : undefined} />
+          {voice && (recorder.recording || transcribing) && (
+            <p className="mt-1 text-center text-[13px] text-ink-2" role="status">
+              {transcribing ? 'Writing down what you said' : tapMode ? 'Listening · tap the microphone to send' : 'Listening · release to send'}
+            </p>
+          )}
           <form
             className="mt-2 flex items-end gap-2"
             onSubmit={(e) => { e.preventDefault(); void send(input) }}
@@ -178,7 +237,30 @@ function Chat({ session }: { session: TalkSession }) {
               title={`Write in ${languageName(lang)}, or in ${languageName(pair.source)} if you’re stuck`}
               className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-line-strong bg-surface px-4 py-2.5 text-[16px] text-ink placeholder:text-[14px] placeholder:text-ink-3 focus:border-accent focus:outline-none"
             />
-            {dictation.supported && (
+            {voice ? (
+              <button
+                type="button"
+                aria-label={recorder.recording ? 'Stop and send' : 'Hold to talk'}
+                title={recorder.recording ? 'Stop and send' : 'Hold to talk, or tap to start and tap again to send'}
+                aria-pressed={recorder.recording}
+                disabled={busy || awaiting || transcribing}
+                onPointerDown={(e) => { e.preventDefault(); void talkDown(e.timeStamp) }}
+                onPointerUp={(e) => { void talkUp(e.timeStamp) }}
+                onPointerCancel={(e) => { void talkUp(e.timeStamp, true) }}
+                onKeyDown={(e) => {
+                  if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+                    e.preventDefault()
+                    if (recorder.recording) void talkUp(e.timeStamp, true)
+                    else { void talkDown(e.timeStamp).then(() => { if (pressed.current) { pressed.current.toggle = true; setTapMode(true) } }) }
+                  }
+                }}
+                onContextMenu={(e) => e.preventDefault()}
+                className={`inline-flex h-11 w-11 shrink-0 touch-none select-none items-center justify-center rounded-full transition-colors disabled:opacity-40 ${
+                  recorder.recording ? 'animate-pulse bg-danger-soft text-danger ring-2 ring-danger' : 'bg-accent-soft text-accent hover:bg-accent hover:text-accent-ink'}`}
+              >
+                {transcribing ? <Loader2 size={18} className="animate-spin" /> : recorder.recording ? <Square size={16} fill="currentColor" /> : <Mic size={20} />}
+              </button>
+            ) : dictation.supported && (
               <IconButton
                 label={dictation.listening ? 'Stop dictation' : 'Speak'}
                 onClick={dictation.listening ? dictation.stop : dictation.start}
@@ -197,7 +279,7 @@ function Chat({ session }: { session: TalkSession }) {
       }
     >
       <div className="mx-auto w-full max-w-2xl px-4 pb-6 pt-4">
-        {sc && <ScenarioHeader sc={sc} />}
+        {sc && <ScenarioHeader sc={sc} lang={lang} />}
 
         <ol className="space-y-4">
           {showOpener && (
@@ -209,26 +291,20 @@ function Chat({ session }: { session: TalkSession }) {
               return (
                 <li key={i}>
                   <AssistantBubble text={t?.text ?? m.content} tr={t?.tr ?? null} gloss={t?.gloss ?? null} lang={lang} support={session.support} name={session.scenario?.persona_name} />
+                  {notes && t && (t.better || t.correction) && <TutorNote better={t.better} correction={t.correction} lang={lang} />}
                 </li>
               )
             }
-            const nextTurn = messages[i + 1]?.role === 'assistant' ? messages[i + 1].turn : null
             return (
               <li key={i} className="flex flex-col items-end">
-                <div dir="auto" lang={lang} className="max-w-[85%] rounded-3xl rounded-ee-md bg-surface-2 px-4 py-2.5 text-[17px] text-ink">
-                  {m.content}
-                </div>
-                {nextTurn && (nextTurn.better || nextTurn.correction) && (
-                  <div className="mt-1.5 max-w-[85%] text-end text-[13px] text-ink-2">
-                    {nextTurn.better && (
-                      <p>
-                        <span className="text-ink-3">Better: </span>
-                        <Target text={nextTurn.better} lang={lang} className="text-[15px] text-ink" />
-                      </p>
-                    )}
-                    {nextTurn.correction && <p className="text-ink-3">{nextTurn.correction}</p>}
+                <div className="flex max-w-[85%] items-center gap-1">
+                  {m.audio && (
+                    <PlayButton url={courseApi.talkAudioUrl(session.id, m.audio)} size="sm" tone="plain" label="Hear your recording" />
+                  )}
+                  <div dir="auto" lang={lang} className="min-w-0 rounded-3xl rounded-ee-md bg-surface-2 px-4 py-2.5 text-[17px] text-ink">
+                    {m.content}
                   </div>
-                )}
+                </div>
               </li>
             )
           })}
@@ -261,7 +337,7 @@ function Working({ label }: { label: string }) {
   )
 }
 
-function ScenarioHeader({ sc }: { sc: Scenario }) {
+function ScenarioHeader({ sc, lang }: { sc: Scenario; lang: string }) {
   const [open, setOpen] = useState(true)
   return (
     <div className="mb-6 rounded-2xl border border-line bg-surface">
@@ -281,6 +357,11 @@ function ScenarioHeader({ sc }: { sc: Scenario }) {
         <div className="border-t border-line px-4 py-3 text-sm text-ink-2">
           <p>{sc.setting}</p>
           {sc.persona && <p className="mt-1 text-ink-3">{sc.persona}</p>}
+          {sc.card && sc.card.length > 0 && (
+            <ul lang={lang} className="mt-3 space-y-1 rounded-xl bg-surface-2 px-3 py-2 text-[14px] text-ink">
+              {sc.card.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+          )}
         </div>
       )}
     </div>
@@ -403,4 +484,32 @@ function SummarySheet({ summary, lang, support, onClose, onBack }: {
       </p>
     </Sheet>
   )
+}
+
+/** A tutor's aside under the reply: the corrected version of the learner's last message and why. */
+function TutorNote({ better, correction, lang }: { better: string | null; correction: string | null; lang: string }) {
+  return (
+    <div className="ms-2 mt-1.5 max-w-[88%] border-s-2 border-accent/50 ps-3 text-[13px] text-ink-2">
+      <p className="text-[12px] text-ink-3">Tutor note</p>
+      {better && (
+        <p className="flex items-center gap-1.5">
+          <Target text={better} lang={lang} className="text-[15px] text-ink" />
+          <PlayButton text={better} lang={lang} size="sm" tone="plain" />
+        </p>
+      )}
+      {correction && <p>{correction}</p>}
+    </div>
+  )
+}
+
+/** Spoken turns (push-to-talk → local Whisper on the server) are the owner's, where the server has it. */
+function useVoiceTurns(): boolean {
+  const me = useMe()
+  const [stt, setStt] = useState(false)
+  useEffect(() => {
+    let alive = true
+    getSpeechInfo().then((i) => { if (alive) setStt(!!i?.stt) })
+    return () => { alive = false }
+  }, [])
+  return me?.owner === true && stt && canRecord()
 }

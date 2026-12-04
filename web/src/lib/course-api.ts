@@ -327,6 +327,7 @@ export interface Scenario extends ScenarioSummary {
   persona_name: string        // short display name, e.g. "Maryam"
   opener: Item
   useful: Item[]
+  card: string[]              // task card lines (e.g. the Sprechen slides); may be empty
 }
 
 /** One assistant turn: what the character says, plus a gentle correction of the learner's last message. */
@@ -342,8 +343,12 @@ export interface TalkMessage {
   role: 'user' | 'assistant'
   content: string             // user: what they typed; assistant: turn.text
   turn: TalkTurn | null       // assistant only
+  audio?: string | null       // user: the recording a spoken turn was transcribed from
+  latency_ms?: number | null  // assistant: how long the model took
   created_at: string
 }
+
+export interface TalkTranscript { text: string; audio: string; stt_ms: number }
 
 export interface TalkSession {
   id: string
@@ -587,7 +592,16 @@ export const courseApi = {
   latestTalk: (target: string, scenarioId?: string | null) =>
     req<TalkSession>(`/talk/sessions/latest${q({ target, scenario_id: scenarioId })}`),
   talk: (id: string) => req<TalkSession>(`/talk/sessions/${id}`),
-  sayTalk: (id: string, content: string) => post<TalkMessage>(`/talk/sessions/${id}/messages`, { content }),
+  sayTalk: (id: string, content: string, audio?: string | null) =>
+    post<TalkMessage>(`/talk/sessions/${id}/messages`, { content, audio: audio ?? null }),
+  // A spoken turn: the server keeps the recording and transcribes it (local faster-whisper, owner only).
+  transcribeTalk: (id: string, blob: Blob) => {
+    const f = new FormData()
+    const ext = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : 'webm'
+    f.append('audio', blob, `turn.${ext}`)
+    return req<TalkTranscript>(`/talk/sessions/${id}/transcribe`, { method: 'POST', body: f })
+  },
+  talkAudioUrl: (id: string, name: string) => `/api/talk/sessions/${encodeURIComponent(id)}/audio/${encodeURIComponent(name)}`,
   endTalk: (id: string) => post<TalkSummary>(`/talk/sessions/${id}/end`),
 
   // speech. ttsUrl returns 404 when no server voice is installed: fall back to speechSynthesis.

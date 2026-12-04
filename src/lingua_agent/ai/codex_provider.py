@@ -93,8 +93,9 @@ def available(settings: Settings) -> bool:
 class CodexProvider:
     name = "codex"
 
-    def __init__(self, settings: Settings | None = None):
+    def __init__(self, settings: Settings | None = None, *, effort: str | None = None):
         self.settings = settings or Settings.load()
+        self.effort = effort or self.settings.codex_effort
         binary = find_codex(self.settings)
         if binary is None:
             raise GenerationError("codex CLI not found (set LINGUA_CODEX_BIN or install it and run `codex login`).")
@@ -107,7 +108,7 @@ class CodexProvider:
         cmd = [self.binary, "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral",
                "--skip-git-repo-check", "-s", "read-only", "-C", str(workdir),
                "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
-               "-c", f'model_reasoning_effort="{self.settings.codex_effort}"',
+               "-c", f'model_reasoning_effort="{self.effort}"',
                "--color", "never", "-o", str(out_path)]
         for feature in DISABLED_FEATURES:
             cmd += ["--disable", feature]

@@ -20,6 +20,8 @@ export interface Settings {
   lookWords: boolean      // reading help: tap or hover a word for its dictionary entry
   lookExplain: boolean    // reading help: select a phrase → Explain (ChatGPT, owner only)
   lookAutoAdd: boolean    // reading help: looked-up words and explained phrases go into Review by themselves
+  talkChatgpt: boolean    // owner: Talk with ChatGPT (when the server offers it); off by default
+  tutorNotes: boolean     // Talk: show the correction note under each reply
 }
 
 export const DEFAULT_PAIR: Pair = { source: 'en', target: 'fa', support: 'en' }
@@ -35,6 +37,8 @@ export const DEFAULT_SETTINGS: Settings = {
   lookWords: true,
   lookExplain: true,
   lookAutoAdd: false,
+  talkChatgpt: false,
+  tutorNotes: true,
 }
 
 export interface SettingsCtx {
