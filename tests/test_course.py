@@ -501,7 +501,7 @@ def test_talk_switched_off_keeps_prompts(tmp_path: Path, monkeypatch: pytest.Mon
     monkeypatch.setenv("LINGUA_AI_PROVIDER", "mock")
     monkeypatch.delenv("LINGUA_TALK", raising=False)
     c = TestClient(build_app(Settings.load(cwd=tmp_path)))
-    assert c.get("/api/health").json()["features"] == {"talk": False}
+    assert c.get("/api/health").json()["features"] == {"talk": False, "talk_chatgpt": False}
     assert c.post("/api/talk/sessions", json={"target": "fa"}).status_code == 404
     # Scenarios stay: they become prompts for the learner's own chatbot.
     assert c.get("/api/today", params={"target": "fa"}).json()["scenario"]["id"] == "t1"

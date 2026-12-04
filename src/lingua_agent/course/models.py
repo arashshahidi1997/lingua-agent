@@ -78,6 +78,10 @@ class ScenarioDef(BaseModel):
     goal: str
     opener: ScenarioPhrase
     useful: list[ScenarioPhrase] = Field(default_factory=list)
+    # Extra rules for the model (e.g. how an exam task runs). Not shown to the learner.
+    instructions: str = ""
+    # A short task card shown above the conversation (e.g. the Sprechen slide headings), one line per entry.
+    card: list[str] = Field(default_factory=list)
 
 
 class CourseDef(BaseModel):

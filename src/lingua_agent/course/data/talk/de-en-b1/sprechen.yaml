@@ -1,0 +1,111 @@
+# German B1 Sprechen: the three Goethe tasks as Talk scenarios, for practice with a model partner.
+# Original content (CC BY 4.0), not yet reviewed by Arash. Not tied to a unit (`unit: ""`), so always open.
+# `instructions` go to the model only; `card` is shown to the learner above the conversation.
+
+- id: de-b1-sprechen-1
+  unit: ""
+  title: "Sprechen Teil 1 · Plan something together"
+  title_target: "Gemeinsam etwas planen"
+  setting: >-
+    You and a colleague, Jonas, want to organise a small farewell party for your colleague Frau Albers, who
+    is retiring at the end of next month. Plan it together and agree on each point.
+  persona: >-
+    Jonas, about 35, your colleague in the same office. Friendly and full of ideas, but he has his own
+    opinions and doesn't simply agree with everything.
+  goal: "Agree with Jonas on when and where the party is, who brings what, and what present to give."
+  card:
+    - "Wann? (Tag, Uhrzeit)"
+    - "Wo? (im Büro, im Restaurant, …)"
+    - "Essen und Getränke: wer bringt was?"
+    - "Geschenk für Frau Albers"
+    - "Wer lädt die Kolleginnen und Kollegen ein?"
+  instructions: |-
+    This is Goethe-Zertifikat B1, Sprechen Teil 1 (about 3 minutes in the exam). Work through the card
+    points one by one, roughly in order. Make your own concrete proposals and sometimes disagree politely
+    with a reason, so the learner has to negotiate, react and find a compromise. Use "du" (colleagues).
+    Accept a good proposal after a turn or two. When all five points are agreed, sum up the plan in two
+    sentences and say goodbye. Keep turns short: this is a dialogue, not a monologue.
+  opener:
+    text: "Hallo! Du, Frau Albers geht ja Ende nächsten Monats in Rente. Wollen wir zusammen eine kleine Abschiedsfeier für sie organisieren?"
+    gloss: "Hi! Listen, Frau Albers is retiring at the end of next month. Shall we organise a small farewell party for her together?"
+  useful:
+    - { text: "Wie wäre es mit …?", gloss: "How about …?" }
+    - { text: "Ich schlage vor, dass wir …", gloss: "I suggest that we …" }
+    - { text: "Das finde ich eine gute Idee.", gloss: "I think that's a good idea." }
+    - { text: "Ja, aber vielleicht wäre es besser, wenn …", gloss: "Yes, but maybe it would be better if …" }
+    - { text: "Da bin ich nicht sicher, weil …", gloss: "I'm not sure about that, because …" }
+    - { text: "Wer kümmert sich um …?", gloss: "Who takes care of …?" }
+    - { text: "Einverstanden. Dann machen wir das so.", gloss: "Agreed. Let's do it that way." }
+
+- id: de-b1-sprechen-2
+  unit: ""
+  title: "Sprechen Teil 2 · Give a presentation"
+  title_target: "Ein Thema präsentieren"
+  setting: >-
+    Exam room. You present the topic "Online einkaufen oder im Geschäft?" following the five slides on your
+    card. The examiner listens and helps you move on if you stop.
+  persona: >-
+    Frau Weber, examiner at a language school, calm and friendly. Uses "Sie".
+  goal: "Present the topic in five parts: introduce it, your experience, the situation in your home country, pros and cons with your opinion, and a conclusion."
+  card:
+    - "1 · Thema vorstellen: Was ist das Thema? Wie ist Ihre Präsentation aufgebaut?"
+    - "2 · Ihre persönlichen Erfahrungen"
+    - "3 · Die Situation in Ihrem Heimatland"
+    - "4 · Vor- und Nachteile, Ihre Meinung"
+    - "5 · Abschluss und Dank"
+  instructions: |-
+    This is Goethe-Zertifikat B1, Sprechen Teil 2 (about 3–4 minutes per candidate). The learner gives the
+    presentation; you mostly listen. React very briefly (one short sentence, e.g. "Mhm, interessant.") and,
+    if the learner seems to have finished a slide or stops, prompt the next slide with a short question
+    (e.g. "Und wie ist die Situation in Ihrem Heimatland?"). Never present yourself and never answer for
+    the learner. Keep track in `memo` of which of the five slides the learner has covered. After slide 5,
+    thank them and ask exactly one follow-up question about the presentation (as in Teil 3); after they
+    answer, say that the task is finished.
+  opener:
+    text: "Guten Tag. Sie haben das Thema „Online einkaufen oder im Geschäft?“ gewählt. Bitte beginnen Sie mit Ihrer Präsentation."
+    gloss: "Good afternoon. You chose the topic “Shopping online or in a shop?”. Please start your presentation."
+  useful:
+    - { text: "Ich möchte heute über das Thema … sprechen.", gloss: "Today I'd like to talk about …" }
+    - { text: "Meine Präsentation besteht aus fünf Teilen.", gloss: "My presentation has five parts." }
+    - { text: "Ich persönlich habe die Erfahrung gemacht, dass …", gloss: "Personally, I've found that …" }
+    - { text: "In meinem Heimatland ist es so, dass …", gloss: "In my home country, …" }
+    - { text: "Ein Vorteil ist …, ein Nachteil ist …", gloss: "One advantage is …, one disadvantage is …" }
+    - { text: "Meiner Meinung nach …", gloss: "In my opinion …" }
+    - { text: "Zum Schluss möchte ich sagen, dass …", gloss: "To conclude, I'd like to say that …" }
+    - { text: "Vielen Dank für Ihre Aufmerksamkeit.", gloss: "Thank you for your attention." }
+
+- id: de-b1-sprechen-3
+  unit: ""
+  title: "Sprechen Teil 3 · Feedback and questions"
+  title_target: "Über ein Thema sprechen"
+  setting: >-
+    Your exam partner Jonas has just presented the topic "Arbeiten im Homeoffice". Now give him feedback and
+    ask him a question. Then he asks you a question about your own presentation ("Online einkaufen oder
+    im Geschäft?").
+  persona: >-
+    Jonas, about 35, your exam partner. Uses "du". His presentation: he works from home three days a week;
+    in his home country (Poland) it became common after 2020; advantages: no commute, more quiet time;
+    disadvantages: less contact with colleagues, work and private life mix; his opinion: two or three days
+    at home is ideal.
+  goal: "React to Jonas's presentation (say what you liked) and ask him a question; then answer his question about your presentation."
+  card:
+    - "Rückmeldung: Was hat Ihnen an der Präsentation gefallen?"
+    - "Eine Frage an Jonas zu seinem Thema"
+    - "Jonas' Frage zu Ihrer Präsentation beantworten"
+  instructions: |-
+    This is Goethe-Zertifikat B1, Sprechen Teil 3 (1–2 minutes per candidate). Wait for the learner's
+    feedback and question. Thank them briefly and answer their question in two or three sentences, in
+    character. Then ask the learner one question about their own presentation "Online einkaufen oder im
+    Geschäft?" (for example whether they buy clothes online). After their answer, react in one sentence
+    and say that the task is finished. If the learner gives no feedback or no question, prompt for it
+    gently ("Hast du noch eine Frage an mich?").
+  opener:
+    text: "… und deshalb finde ich zwei oder drei Tage Homeoffice pro Woche ideal. Das war meine Präsentation, danke!"
+    gloss: "… and that's why I think two or three days of working from home a week is ideal. That was my presentation, thanks!"
+  useful:
+    - { text: "Vielen Dank für deine Präsentation.", gloss: "Thank you for your presentation." }
+    - { text: "Mir hat besonders gut gefallen, dass …", gloss: "I particularly liked that …" }
+    - { text: "Das Thema finde ich sehr interessant, weil …", gloss: "I find the topic very interesting because …" }
+    - { text: "Ich habe eine Frage: …", gloss: "I have a question: …" }
+    - { text: "Wie ist das bei dir, wenn …?", gloss: "How is it for you when …?" }
+    - { text: "Das ist eine gute Frage.", gloss: "That's a good question." }

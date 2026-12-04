@@ -17,7 +17,6 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Uplo
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
-from ..ai import get_provider
 from ..config import Settings
 from ..course import cloze
 from ..course import grammar as G
@@ -33,7 +32,9 @@ from ..course.models import (
     ScenarioDef,
     StoryDef,
 )
+from ..ai.base import GenerationError
 from ..course.talk import TalkMessage, TalkSession, chatbot_prompt, opener_turn, persona_name, summarize, take_turn
+from ..course.talk_provider import talk_allowed, talk_provider
 from ..ids import make_id, short_hash
 from ..materials import MaterialsError, build_provider
 from ..materials.registry import find_source
@@ -53,8 +54,8 @@ from .routes import get_settings
 router = APIRouter(prefix="/api", tags=["lingua-agent v2"])
 
 
-def require_talk(s: Settings = Depends(get_settings)) -> None:
-    if not s.talk_enabled:
+def require_talk(request: Request, s: Settings = Depends(get_settings)) -> None:
+    if not talk_allowed(s, identify(request).owner):
         raise HTTPException(404, "Talk is turned off.")
 
 QUIZ_PASS = 0.7
@@ -176,6 +177,7 @@ class ScenarioOut(ScenarioSummary):
     persona_name: str
     opener: CourseItem
     useful: list[CourseItem]
+    card: list[str] = []
 
 
 class TodayOut(BaseModel):
@@ -210,6 +212,13 @@ class TalkSessionOut(BaseModel):
 
 class SayRequest(BaseModel):
     content: str = Field(min_length=1, max_length=2000)
+    audio: str | None = Field(None, max_length=80, description="The recording this text was transcribed from.")
+
+
+class TranscribeOut(BaseModel):
+    text: str
+    audio: str
+    stt_ms: int
 
 
 class TalkSummaryOut(BaseModel):
@@ -315,6 +324,8 @@ def _lesson_states(course: CourseDef, prog: CourseProgress) -> dict[str, str]:
 
 
 def _unit_unlocked(course: CourseDef, prog: CourseProgress, unit_id: str) -> bool:
+    if not unit_id:  # not tied to a unit (e.g. the B1 Sprechen tasks): always open
+        return True
     if course.units and course.units[0].id == unit_id:
         return True
     unit = course.unit(unit_id)
@@ -822,7 +833,7 @@ def _scenario_out(course: CourseDef, prog: CourseProgress, sc: ScenarioDef) -> S
         return CourseItem(id=f"{sc.id}-{i}", text=p.text, tr=p.tr, gloss=p.gloss)
     return ScenarioOut(**_scenario_summary(course, prog, sc).model_dump(), setting=sc.setting,
                        persona=sc.persona, persona_name=persona_name(sc), opener=item(sc.opener, 0),
-                       useful=[item(p, i + 1) for i, p in enumerate(sc.useful)])
+                       useful=[item(p, i + 1) for i, p in enumerate(sc.useful)], card=sc.card)
 
 
 @router.get("/scenarios", response_model=list[ScenarioSummary])
@@ -918,14 +929,118 @@ def say(session_id: str, req: SayRequest, request: Request, s: Settings = Depend
     sess = _talk_or_404(s, session_id)
     if sess.ended:
         raise HTTPException(409, "This conversation has ended. Start a new one.")
+    if req.audio and not (_talk_audio_dir(s, sess.id) / _safe_audio_name(req.audio)).exists():
+        raise HTTPException(400, "unknown recording")
+    provider = _talk_backend(request, s)
     charge_model_call(request, s)
-    found = store.find_scenario(s, sess.scenario_id) if sess.scenario_id else None
-    course, sc = found if found else (None, None)
+    course, sc = _talk_course(s, sess)
     started = utcnow()
-    reply = take_turn(get_provider(s.ai_provider), sess, sc, course, req.content.strip())
+    try:
+        reply = take_turn(provider, sess, sc, course, req.content.strip(), profile=_learner_brief(s, sess),
+                          last=s.talk_context_turns, audio=req.audio)
+    except GenerationError as exc:
+        raise HTTPException(502, f"No reply from the model: {exc}") from exc
     _talk_repo(s).save(sess)
     store.log_activity(s, int((utcnow() - started).total_seconds()) + 20)
     return reply
+
+
+def _talk_backend(request: Request, s: Settings):
+    provider = talk_provider(s, identify(request).owner)
+    if provider is None:
+        raise HTTPException(404, "Talk is turned off.")
+    return provider
+
+
+def _talk_course(s: Settings, sess: TalkSession) -> tuple[CourseDef | None, ScenarioDef | None]:
+    """The scenario's course; for free conversation, a course in the same pair (for its level)."""
+    if sess.scenario_id and (found := store.find_scenario(s, sess.scenario_id)):
+        return found
+    same = [c for c in store.load_courses(s) if c.target == sess.target and c.support == sess.support]
+    return (same[0] if same else None), None
+
+
+def _learner_brief(s: Settings, sess: TalkSession) -> str:
+    """A few lines about the learner for the model: profile basics and points from earlier conversations."""
+    from .routes import _load_profile
+    profile = _load_profile(s)
+    lines = []
+    if profile.display_name and profile.display_name != "Learner":
+        lines.append(f"- Name: {profile.display_name}")
+    lines.append(f"- Correction style: {profile.correction_style}")
+    if profile.interests:
+        lines.append(f"- Interests: {', '.join(profile.interests[:6])}")
+    earlier = sorted((t for t in _talk_repo(s).list()
+                      if t.target == sess.target and t.ended and t.summary and t.id != sess.id),
+                     key=lambda t: t.updated_at, reverse=True)[:3]
+    watch = [f"{m.get('better', '')} ({m.get('note', '')})" for t in earlier
+             for m in (t.summary or {}).get("mistakes", [])][:4]
+    if watch:
+        lines.append("- Mistakes from earlier conversations (recycle these structures when natural): "
+                     + "; ".join(watch))
+    return "\n".join(lines)
+
+
+def _talk_audio_dir(s: Settings, session_id: str) -> Path:
+    return s.data_dir / "talk_audio" / re.sub(r"[^A-Za-z0-9._-]+", "_", session_id)[:120]
+
+
+def _safe_audio_name(name: str) -> str:
+    if not re.fullmatch(r"[0-9]{8}T[0-9]{6}-[a-f0-9]{6}\.(webm|ogg|m4a|mp4|wav)", name):
+        raise HTTPException(400, "bad recording name")
+    return name
+
+
+_TALK_AUDIO_EXT = {"audio/webm": "webm", "audio/ogg": "ogg", "audio/mp4": "m4a", "audio/x-m4a": "m4a",
+              "audio/wav": "wav", "audio/x-wav": "wav", "audio/wave": "wav"}
+TALK_AUDIO_MAX = 8 * 1024 * 1024  # a turn is seconds of speech; 8 MB is minutes of Opus
+
+
+@router.post("/talk/sessions/{session_id}/transcribe", response_model=TranscribeOut,
+             dependencies=[Depends(require_talk), Depends(require_owner)])
+async def transcribe_turn(session_id: str, audio: UploadFile = File(...),
+                          s: Settings = Depends(get_settings)) -> TranscribeOut:
+    """A spoken turn: keep the learner's recording (for review) and transcribe it with local faster-whisper.
+
+    The client then sends the text (with `audio`) as an ordinary message, so the transcript shows while the
+    reply is being written.
+    """
+    from starlette.concurrency import run_in_threadpool
+    from ..voice import whisper_local
+
+    sess = _talk_or_404(s, session_id)
+    if sess.ended:
+        raise HTTPException(409, "This conversation has ended. Start a new one.")
+    if not piper.stt_available():
+        raise HTTPException(501, "Voice turns need faster-whisper: pip install faster-whisper")
+    data = await audio.read(TALK_AUDIO_MAX + 1)
+    if len(data) > TALK_AUDIO_MAX:
+        raise HTTPException(413, "That recording is too long for one turn.")
+    if len(data) < 200:
+        raise HTTPException(400, "The recording is empty.")
+    ext = _TALK_AUDIO_EXT.get((audio.content_type or "").split(";")[0].strip().lower(), "webm")
+    name = f"{utcnow().strftime('%Y%m%dT%H%M%S')}-{short_hash(data.hex()[:4096])[:6]}.{ext}"
+    folder = _talk_audio_dir(s, sess.id)
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / name
+    path.write_bytes(data)
+    try:
+        text, ms = await run_in_threadpool(whisper_local.transcribe, path, language=sess.target,
+                                           model_size=s.stt_model)
+    except piper.SpeechError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return TranscribeOut(text=text, audio=name, stt_ms=ms)
+
+
+@router.get("/talk/sessions/{session_id}/audio/{name}", dependencies=[Depends(require_talk)])
+def talk_audio(session_id: str, name: str, s: Settings = Depends(get_settings)) -> FileResponse:
+    path = _talk_audio_dir(s, _talk_or_404(s, session_id).id) / _safe_audio_name(name)
+    if not path.exists():
+        raise HTTPException(404, "recording not found")
+    media = mimetypes.guess_type(path.name)[0] or "audio/webm"
+    if path.suffix == ".webm":
+        media = "audio/webm"
+    return FileResponse(path, media_type=media, headers={"Cache-Control": "private, max-age=86400"})
 
 
 @router.post("/talk/sessions/{session_id}/end", response_model=TalkSummaryOut, dependencies=[Depends(require_talk)])
@@ -933,11 +1048,14 @@ def end_talk(session_id: str, request: Request, s: Settings = Depends(get_settin
     sess = _talk_or_404(s, session_id)
     if sess.ended and sess.summary is not None:
         return TalkSummaryOut(**sess.summary)
+    provider = _talk_backend(request, s)
     if any(m.role == "user" for m in sess.messages):
         charge_model_call(request, s)
-    found = store.find_scenario(s, sess.scenario_id) if sess.scenario_id else None
-    course, sc = found if found else (None, None)
-    draft = summarize(get_provider(s.ai_provider), sess, sc)
+    _course, sc = _talk_course(s, sess)
+    try:
+        draft = summarize(provider, sess, sc)
+    except GenerationError as exc:
+        raise HTTPException(502, f"No summary from the model: {exc}") from exc
     words = [CourseItem(id=f"{sess.id}-w{i}", text=w.text.strip(), tr=w.tr, gloss=w.gloss.strip())
              for i, w in enumerate(draft.new_words) if w.text.strip() and w.gloss.strip()]
     # One card per word, whichever session it came from; words the course teaches already have theirs.

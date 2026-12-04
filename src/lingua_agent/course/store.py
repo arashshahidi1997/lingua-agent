@@ -26,10 +26,21 @@ def _exam_files(path: Path) -> list[Path]:
     return sorted((path.parent / "exam" / path.stem).glob("*.yaml"))
 
 
+def _talk_files(path: Path) -> list[Path]:
+    """Extra Talk scenarios for a course file `<id>.yaml`, kept in `talk/<id>/*.yaml` beside it."""
+    return sorted((path.parent / "talk" / path.stem).glob("*.yaml"))
+
+
+def _extra_files(path: Path) -> list[Path]:
+    return [*_exam_files(path), *_talk_files(path)]
+
+
 def _load_file(path: Path) -> CourseDef:
     data = yaml.safe_load(path.read_text("utf-8"))
     for extra in _exam_files(path):
         data.setdefault("exam", []).extend(yaml.safe_load(extra.read_text("utf-8")))
+    for extra in _talk_files(path):
+        data.setdefault("scenarios", []).extend(yaml.safe_load(extra.read_text("utf-8")))
     course = CourseDef.model_validate(data)
     for story in course.stories:
         for i, line in enumerate(story.lines):
@@ -53,7 +64,7 @@ def course_files(settings: Settings) -> list[Path]:
 def load_courses(settings: Settings) -> list[CourseDef]:
     courses: dict[str, CourseDef] = {}
     for path in course_files(settings):
-        mtimes = tuple(p.stat().st_mtime for p in [path, *_exam_files(path)])
+        mtimes = tuple(p.stat().st_mtime for p in [path, *_extra_files(path)])
         course = _load_cached(str(path), mtimes)
         courses[course.id] = course  # user files override packaged ones by id
     return list(courses.values())

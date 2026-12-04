@@ -41,6 +41,13 @@ class Settings:
     codex_model: str | None = None  # None = Codex's default model
     codex_effort: str = "low"
     codex_timeout: float = 120.0
+    # Talk with ChatGPT (docs/providers.md): "codex" = owner's Talk turns go through the Codex CLI, even
+    # with LINGUA_TALK off (that switch is for the local model, for everyone). The app's Settings toggle
+    # turns it on per device. Guests keep the copyable chatbot prompt.
+    talk_provider: str = ""
+    talk_effort: str = "low"  # Codex reasoning effort for Talk turns (latency matters more than for feedback)
+    talk_context_turns: int = 8  # messages sent verbatim each turn; older ones live in the running memo
+    stt_model: str = "small"  # faster-whisper model for voice turns
 
     @property
     def shared_data_dir(self) -> Path:
@@ -68,6 +75,10 @@ class Settings:
             codex_model=os.environ.get("LINGUA_CODEX_MODEL") or None,
             codex_effort=os.environ.get("LINGUA_CODEX_EFFORT", "low").strip() or "low",
             codex_timeout=float(os.environ.get("LINGUA_CODEX_TIMEOUT", "120")),
+            talk_provider=os.environ.get("LINGUA_TALK_PROVIDER", "").strip().lower(),
+            talk_effort=os.environ.get("LINGUA_TALK_EFFORT", "low").strip() or "low",
+            talk_context_turns=int(os.environ.get("LINGUA_TALK_CONTEXT_TURNS", "8")),
+            stt_model=os.environ.get("LINGUA_STT_MODEL", "small").strip() or "small",
         )
 
     def ensure_dirs(self) -> None:

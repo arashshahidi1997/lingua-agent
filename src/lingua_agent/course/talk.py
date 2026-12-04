@@ -8,6 +8,7 @@ mistakes and new words become flashcards.
 
 from __future__ import annotations
 
+import time
 from datetime import datetime
 from typing import Literal
 
@@ -25,12 +26,15 @@ class TalkTurn(BaseModel):
     gloss: str | None = Field(None, description="Meaning of `text` in the support language.")
     correction: str | None = Field(None, description="One short sentence in the support language, only if the learner's last message had a real mistake; otherwise null.")
     better: str | None = Field(None, description="A corrected, natural version of the learner's last message in the target language; null if it was fine.")
+    memo: str | None = Field(None, description="Running notes on the whole conversation so far, updated with this turn: what was agreed or decided, facts the learner told about themselves, where the task stands. Support language, at most 60 words.")
 
 
 class TalkMessage(BaseModel):
     role: Literal["user", "assistant"]
     content: str
     turn: TalkTurn | None = None
+    audio: str | None = None  # the learner's recording for a spoken turn (file name under talk_audio/<session>/)
+    latency_ms: int | None = None  # assistant turns: how long the model took
     created_at: datetime = Field(default_factory=utcnow)
 
 
@@ -43,6 +47,8 @@ class TalkSession(BaseModel):
     messages: list[TalkMessage] = Field(default_factory=list)
     ended: bool = False
     summary: dict | None = None  # stored when ended; ending again returns it
+    memo: str = ""  # running notes the model keeps; sent instead of the turns that fall out of the window
+    provider: str | None = None  # who wrote the last reply ("codex", "openai", "mock", …)
     created_at: datetime = Field(default_factory=utcnow)
     updated_at: datetime = Field(default_factory=utcnow)
 
@@ -83,37 +89,53 @@ def persona_name(scenario: ScenarioDef) -> str:
     return scenario.persona.strip().split("(")[0].split(",")[0].strip() or "Partner"
 
 
-def _transcript(session: TalkSession, persona_name: str) -> str:
+def _transcript(session: TalkSession, persona_name: str, last: int | None = None) -> str:
+    messages = session.messages if last is None else session.messages[-last:] if last > 0 else []
     lines = []
-    for m in session.messages:
+    for m in messages:
         who = "Learner" if m.role == "user" else persona_name
         lines.append(f"{who}: {m.content}")
     return "\n".join(lines) or "(no messages yet)"
 
 
 def turn_prompt(session: TalkSession, scenario: ScenarioDef | None, course: CourseDef | None,
-                user_message: str) -> str:
+                user_message: str, *, profile: str = "", last: int | None = None) -> str:
+    """One turn's prompt: scenario, learner profile, running memo and the last `last` messages.
+
+    The conversation lives in lingua (the session file), not in the model's own thread, so every call is
+    self-contained: what fell out of the window is carried by the memo the model updates each turn.
+    """
     target, support = _lang_name(session.target), _lang_name(session.support)
     level = course.level if course else "A1"
     if scenario:
         role = (f"Role-play scenario.\nSetting: {scenario.setting.strip()}\nYou play: {scenario.persona.strip()}\n"
                 f"The learner's goal: {scenario.goal}\n")
+        if scenario.instructions.strip():
+            role += f"How to run this task:\n{scenario.instructions.strip()}\n"
         name = persona_name(scenario)
     else:
         role = "Free conversation. You are a friendly conversation partner from a country where the language is spoken.\n"
         name = "Partner"
+    length = "1–2 short sentences" if level.startswith("A") else "one to three sentences"
+    shown = len(session.messages) if last is None else min(last, len(session.messages))
+    earlier = len(session.messages) - shown
+    memo = session.memo.strip() or "(none yet)"
     return (
         f"You are helping a {level} learner practise speaking {target}. Their support language is {support}.\n"
         f"{role}\n"
-        "Rules:\n"
-        f"- Stay in character and reply ONLY in simple, natural, everyday {target} at {level} level: 1–2 short sentences, "
-        "and usually end with a simple question so the conversation keeps going.\n"
+        + (f"About the learner:\n{profile.strip()}\n\n" if profile.strip() else "")
+        + "Rules:\n"
+        f"- Stay in character and reply ONLY in simple, natural, everyday spoken {target} at {level} level: {length}, "
+        "and usually end with a question or a prompt so the conversation keeps going.\n"
         "- Recast gently: never lecture inside the conversation. If the learner's last message has a real mistake, "
         f"put a one-sentence explanation in `correction` (in {support}) and a corrected version in `better` (in {target}). "
-        "If it was fine or only informal, set both to null.\n"
-        f"- If the learner writes in {support} or seems stuck, answer in very simple {target} and include in `gloss` what they could say.\n"
-        f"- `gloss` is the meaning of your reply in {support}. {TRANSLIT_HINT.get(session.target, '')}\n\n"
-        f"Conversation so far:\n{_transcript(session, name)}\n\n"
+        "If it was fine or only informal, set both to null. A spoken turn comes from speech recognition: ignore "
+        "missing punctuation and capitalisation.\n"
+        f"- If the learner writes in {support} or seems stuck, answer in simple {target} and include in `gloss` what they could say.\n"
+        f"- `gloss` is the meaning of your reply in {support}. {TRANSLIT_HINT.get(session.target, '')}\n"
+        "- `memo`: update the running notes below with this turn (keep what still matters, add what is new).\n\n"
+        f"Running notes ({earlier} earlier message{'s' if earlier != 1 else ''} not shown):\n{memo}\n\n"
+        f"Last messages:\n{_transcript(session, name, last)}\n\n"
         f"Learner's new message: {user_message}\n"
     )
 
@@ -137,16 +159,23 @@ def opener_turn(scenario: ScenarioDef) -> TalkTurn:
 
 
 def take_turn(provider: AIProvider, session: TalkSession, scenario: ScenarioDef | None,
-              course: CourseDef | None, user_message: str) -> TalkMessage:
-    prompt = turn_prompt(session, scenario, course, user_message)
+              course: CourseDef | None, user_message: str, *, profile: str = "", last: int | None = None,
+              audio: str | None = None) -> TalkMessage:
+    prompt = turn_prompt(session, scenario, course, user_message, profile=profile, last=last)
+    started = time.monotonic()
     turn = provider.generate_structured(
         prompt, TalkTurn,
         context={"target_language": session.target, "source_language": session.support,
                  "text": user_message, "scenario": scenario.model_dump() if scenario else None},
     )
-    session.messages.append(TalkMessage(role="user", content=user_message))
-    reply = TalkMessage(role="assistant", content=turn.text, turn=turn)
+    latency = int((time.monotonic() - started) * 1000)
+    session.messages.append(TalkMessage(role="user", content=user_message, audio=audio))
+    if turn.memo and turn.memo.strip():
+        session.memo = turn.memo.strip()[:1000]
+    reply = TalkMessage(role="assistant", content=turn.text, turn=turn.model_copy(update={"memo": None}),
+                        latency_ms=latency)
     session.messages.append(reply)
+    session.provider = getattr(provider, "name", None)
     session.updated_at = utcnow()
     return reply
 
