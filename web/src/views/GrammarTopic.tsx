@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react'
 import { ArrowRight, Check, Lightbulb, X } from 'lucide-react'
-import { courseApi, type GrammarExample, type GrammarTask, type GrammarTopic } from '../lib/course-api'
+import { courseApi, type GrammarCheck, type GrammarExample, type GrammarTask, type GrammarTopic } from '../lib/course-api'
 import { useAsync } from '../lib/hooks'
 import { Markdown } from '../lib/markdown'
 import { newEventId } from '../lib/ids'
-import { dirOf } from '../lib/rtl'
+import { dirOf, languageName } from '../lib/rtl'
 import { useMe } from '../lib/me'
 import { useNav } from '../state/nav'
 import { useSettings } from '../state/settings'
@@ -12,8 +12,13 @@ import { Button, ErrorNote, Loading, Screen } from '../components/ui'
 import { PlayButton } from '../components/PlayButton'
 
 // Grammar lab, one topic: discover the pattern from examples (guess first), then the rule card, then
-// practice (predict a new form, transform a sentence, or choose). Answers are checked by the server, in
-// script or transliteration.
+// practice (predict a new form, transform a sentence, or choose). Answers are checked by the server: Persian
+// in script or transliteration, German with a gentle note for ae/oe/ue/ss and capitals. Target text takes the
+// course's face: Vazirmatn right-to-left for Persian, Literata for German.
+
+/** Class for target-language text: the Persian face, or the book serif for a left-to-right course. */
+const faceOf = (lang: string) => (dirOf(lang) === 'rtl' ? 'font-fa' : 'font-serif')
+const line = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ')
 
 type Step = 'discover' | 'rule' | 'practice' | 'done'
 
@@ -34,7 +39,8 @@ export default function GrammarTopicView({ courseId, topicId }: { courseId: stri
 function Lab({ topic }: { topic: GrammarTopic }) {
   const nav = useNav()
   const { pair } = useSettings()
-  const lang = pair.target
+  // The topic's own language (course ids start with it: de-en-b1), so a topic never borrows another pair's.
+  const lang = topic.course_id.split('-')[0] || pair.target
   const [step, setStep] = useState<Step>(topic.done ? 'rule' : 'discover')
   const [guess, setGuess] = useState<number | null>(null)
   const [results, setResults] = useState<boolean[]>([])
@@ -188,27 +194,22 @@ function Steps({ step }: { step: Step }) {
   )
 }
 
-/** The example with its highlighted parts in the accent colour. A highlight that cuts through a word gets a
- *  zero-width joiner on both sides, so Persian letters keep their joined shapes across the cut. */
+/** The example with its highlighted parts in the accent colour, at the places the server resolved (`marks`,
+ *  one place per `hl` entry). A highlight that cuts through a word gets a zero-width joiner on both sides, so
+ *  Persian letters keep their joined shapes across the cut. */
 const LETTER = /[\u0600-\u06FF]/
 const ZWJ = '\u200d'
 
-function Highlighted({ text, hl }: { text: string; hl: string[] }) {
-  const marks = hl.filter(Boolean)
+function Highlighted({ text, marks }: { text: string; marks: [number, number][] }) {
   const spans: { s: string; mark: boolean }[] = []
-  let rest = text
-  while (rest && marks.length) {
-    let best: { at: number; m: string } | null = null
-    for (const m of marks) {
-      const at = rest.indexOf(m)
-      if (at >= 0 && (best === null || at < best.at || (at === best.at && m.length > best.m.length))) best = { at, m }
-    }
-    if (!best) break
-    if (best.at > 0) spans.push({ s: rest.slice(0, best.at), mark: false })
-    spans.push({ s: best.m, mark: true })
-    rest = rest.slice(best.at + best.m.length)
+  let at = 0
+  for (const [a, b] of [...marks].sort((x, y) => x[0] - y[0])) {
+    if (a < at || b <= a) continue
+    if (a > at) spans.push({ s: text.slice(at, a), mark: false })
+    spans.push({ s: text.slice(a, b), mark: true })
+    at = b
   }
-  if (rest) spans.push({ s: rest, mark: false })
+  if (at < text.length) spans.push({ s: text.slice(at), mark: false })
   const joins = (a: string, b: string) => LETTER.test(a.slice(-1)) && LETTER.test(b[0] ?? '') && a.slice(-1) !== '\u200c'
   const out: ReactNode[] = spans.map((sp, i) => {
     let s = sp.s
@@ -224,8 +225,8 @@ function ExampleRow({ ex, lang }: { ex: GrammarExample; lang: string }) {
     <li className="flex items-center gap-3 px-4 py-3">
       <PlayButton text={ex.text.split('←').pop()!.trim()} lang={lang} size="sm" />
       <div className="min-w-0 flex-1">
-        <p dir={dirOf(lang)} lang={lang} className="font-fa text-[21px] leading-snug text-ink"><Highlighted text={ex.text} hl={ex.hl} /></p>
-        <p className="text-[13px] text-ink-3">{ex.tr} · {ex.gloss}</p>
+        <p dir={dirOf(lang)} lang={lang} className={`${faceOf(lang)} text-[21px] leading-snug text-ink`}><Highlighted text={ex.text} marks={ex.marks ?? []} /></p>
+        <p className="text-[13px] text-ink-3">{line(ex.tr, ex.gloss)}</p>
       </div>
     </li>
   )
@@ -234,7 +235,7 @@ function ExampleRow({ ex, lang }: { ex: GrammarExample; lang: string }) {
 function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; onDone: (r: boolean[]) => void }) {
   const [i, setI] = useState(0)
   const [answer, setAnswer] = useState('')
-  const [checked, setChecked] = useState<{ correct: boolean; answer: string; answer_tr: string | null } | null>(null)
+  const [checked, setChecked] = useState<GrammarCheck | null>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [results, setResults] = useState<boolean[]>([])
@@ -261,19 +262,20 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
   }
 
   const dir = dirOf(lang)
+  const face = faceOf(lang)
   return (
     <section className="mt-6">
       <p className="text-[13px] text-ink-3">Task {i + 1} of {topic.tasks.length}</p>
-      <p className="mt-1 text-[17px] font-medium text-ink"><Markdown text={task.prompt} rtlLang={lang} /></p>
+      <div className="mt-1 text-[17px] font-medium text-ink"><Markdown text={task.prompt} rtlLang={lang} /></div>
 
       {task.from && (
         <div className="mt-3 rounded-2xl bg-surface px-4 py-3">
-          <p dir={dir} lang={lang} className="font-fa text-[21px] text-ink">{task.from.text}</p>
-          <p className="text-[13px] text-ink-3">{task.from.tr}{task.from.gloss ? ` · ${task.from.gloss}` : ''}</p>
+          <p dir={dir} lang={lang} className={`${face} text-[21px] text-ink`}>{task.from.text}</p>
+          <p className="text-[13px] text-ink-3">{line(task.from.tr, task.from.gloss)}</p>
         </div>
       )}
       {task.given && task.kind !== 'transform' && (
-        <p dir={dir} lang={lang} className="font-fa mt-3 text-[21px] text-ink-2">{task.given}</p>
+        <p dir={dir} lang={lang} className={`${face} mt-3 text-[21px] text-ink-2`}>{task.given}</p>
       )}
 
       {task.kind === 'choose' ? (
@@ -284,7 +286,7 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
             return (
               <button key={c} type="button" disabled={!!checked || busy} onClick={() => { setAnswer(c); void check(c) }}
                 className={`rounded-2xl border px-4 py-3 text-start text-[18px] text-ink ${tone}`}>
-                <span dir="auto" className="font-fa">{c}</span>
+                <span dir="auto" lang={lang} className={face}>{c}</span>
               </button>
             )
           })}
@@ -296,10 +298,11 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
             onChange={(e) => setAnswer(e.target.value)}
             disabled={!!checked}
             dir="auto"
+            lang={lang}
             autoComplete="off" autoCapitalize="off" spellCheck={false}
             aria-label="Your answer"
-            placeholder={task.mode === 'tr' ? 'in transliteration' : 'in Persian or transliteration'}
-            className="h-12 min-w-0 flex-1 rounded-xl border border-line-strong bg-surface px-3 font-fa text-[18px] text-ink outline-none focus:border-accent"
+            placeholder={lang !== 'fa' ? `in ${languageName(lang)}` : task.mode === 'tr' ? 'in transliteration' : 'in Persian or transliteration'}
+            className={`h-12 min-w-0 flex-1 rounded-xl border border-line-strong bg-surface px-3 ${face} text-[18px] text-ink outline-none focus:border-accent`}
           />
           {!checked && <Button type="submit" disabled={busy}>Check</Button>}
         </form>
@@ -313,9 +316,10 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
             {checked.correct ? 'Right' : 'The answer'}
           </p>
           {!checked.correct && (
-            <p className="mt-1"><span lang={lang} dir="auto" className="font-fa text-[19px] text-ink">{checked.answer}</span>
+            <p className="mt-1"><span lang={lang} dir="auto" className={`${face} text-[19px] text-ink`}>{checked.answer}</span>
               {checked.answer_tr && <span className="text-[14px] text-ink-3"> · {checked.answer_tr}</span>}</p>
           )}
+          {checked.correct && checked.note && <p className="mt-1 text-[14px] text-ink-2">{checked.note}</p>}
           <Button className="mt-3" onClick={next}>{i + 1 < topic.tasks.length ? 'Next' : 'Finish'} <ArrowRight size={16} aria-hidden /></Button>
         </div>
       )}

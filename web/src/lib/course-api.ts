@@ -423,7 +423,10 @@ export interface GrammarTopicSummary {
   best_score: number | null
 }
 
-export interface GrammarExample { text: string; tr: string | null; gloss: string; hl: string[] }
+export interface GrammarExample {
+  text: string; tr: string | null; gloss: string; hl: string[]
+  marks: [number, number][]   // where each highlight sits in `text`, resolved by the server (one place each)
+}
 export interface GrammarSentence { text: string; tr: string | null; gloss: string | null }
 export interface GrammarTask {
   kind: 'predict' | 'transform' | 'choose'
@@ -435,6 +438,9 @@ export interface GrammarTask {
   choices: string[]
   mode: 'any' | 'tr'         // tr: answer in transliteration
 }
+
+/** `note`: what was let pass, e.g. ae for ä or a missing capital (German). */
+export interface GrammarCheck { correct: boolean; answer: string; answer_tr: string | null; note: string | null }
 
 export interface GrammarTopic extends GrammarTopicSummary {
   course_id: string
@@ -554,7 +560,7 @@ export const courseApi = {
   setGrammarStatus: (courseId: string, topicId: string, status: 'draft' | 'reviewed') =>
     req<void>(`/courses/${courseId}/grammar/${topicId}/status`, { method: 'PUT', body: JSON.stringify({ status }) }),
   grammarCheck: (courseId: string, topicId: string, task: number, answer: string) =>
-    post<{ correct: boolean; answer: string; answer_tr: string | null }>(`/courses/${courseId}/grammar/${topicId}/check`, { task, answer }),
+    post<GrammarCheck>(`/courses/${courseId}/grammar/${topicId}/check`, { task, answer }),
   grammarComplete: (courseId: string, topicId: string, body: CompleteRequest) =>
     post<CompleteResponse>(`/courses/${courseId}/grammar/${topicId}/complete`, body),
 

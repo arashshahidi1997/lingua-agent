@@ -21,7 +21,7 @@ topics:
     intro: >
       Six sentences, all "to be tired". Only one thing changes from sentence to sentence. Find it.
     examples:
-      - {text: "من خسته هستم", tr: "man khaste hastam", gloss: "I am tired", hl: ["م"]}
+      - {text: "من خسته هستم", tr: "man khaste hastam", gloss: "I am tired", hl: ["هست|م"]}
       - {text: "تو خسته هستی", tr: "to khaste hasti", gloss: "you are tired", hl: ["ی"]}
       - {text: "ما خسته هستیم", tr: "mâ khaste hastim", gloss: "we are tired", hl: ["یم"]}
       - {text: "شما خسته هستید", tr: "shomâ khaste hastid", gloss: "you (polite / plural) are tired", hl: ["ید"]}
@@ -150,11 +150,11 @@ topics:
     intro: >
       Infinitives end in ‎-an. Look at what's left when it's gone, and what the past forms do with it.
     examples:
-      - {text: "رفتن ← رفتم", tr: "raftan → raftam", gloss: "to go → I went", hl: ["رفت"]}
-      - {text: "رفتن ← رفتی", tr: "raftan → rafti", gloss: "to go → you went", hl: ["رفت"]}
-      - {text: "رفتن ← رفت", tr: "raftan → raft", gloss: "to go → he / she went", hl: ["رفت"]}
-      - {text: "خوردن ← خوردیم", tr: "khordan → khordim", gloss: "to eat → we ate", hl: ["خورد"]}
-      - {text: "دیدن ← دیدند", tr: "didan → didand", gloss: "to see → they saw", hl: ["دید"]}
+      - {text: "رفتن ← رفتم", tr: "raftan → raftam", gloss: "to go → I went", hl: ["رفت", "رفت"]}
+      - {text: "رفتن ← رفتی", tr: "raftan → rafti", gloss: "to go → you went", hl: ["رفت", "رفت"]}
+      - {text: "رفتن ← رفت", tr: "raftan → raft", gloss: "to go → he / she went", hl: ["رفت", "رفت"]}
+      - {text: "خوردن ← خوردیم", tr: "khordan → khordim", gloss: "to eat → we ate", hl: ["خورد", "خورد"]}
+      - {text: "دیدن ← دیدند", tr: "didan → didand", gloss: "to see → they saw", hl: ["دید", "دید"]}
     question: How is the past built?
     choices:
       - "The infinitive without ‎-an, plus the personal ending"

@@ -1,8 +1,11 @@
 """Grammar lab: discover a pattern from examples, then the rule, then practice.
 
 Topics are hand-written YAML (`course/data/grammar/<course>.yaml`). A topic is `draft` until the owner has
-reviewed it; drafts are shown to the owner only. Answers are checked here, in script (ZWNJ and diacritics
-optional) or transliteration, so the client never needs its own Persian normalisation.
+reviewed it; drafts are shown to the owner only. Answers are checked here, so the client never needs its own
+normalisation: Persian in script (ZWNJ and diacritics optional) or transliteration; German with capitals and
+ae/oe/ue/ss for ä/ö/ü/ß accepted, with a gentle note.
+
+Highlights (`hl`) are resolved here too, each to exactly one place in the example: see `marks`.
 """
 
 from __future__ import annotations
@@ -11,8 +14,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+import re
+import unicodedata
+
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
 from .cloze import norm_fa
 from .exercises import normalize_tr
@@ -24,7 +30,60 @@ class Example(BaseModel):
     text: str
     tr: str | None = None
     gloss: str
-    hl: list[str] = Field(default_factory=list)   # parts of `text` to highlight
+    # Parts of `text` to highlight, one place each. `هست|م` marks the م of هستم (context before the bar);
+    # `a|b|c` marks b between a and c. The same entry twice marks two places.
+    hl: list[str] = Field(default_factory=list)
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def marks(self) -> list[tuple[int, int]]:
+        """[start, end) of each highlight, in UTF-16 code units (what the browser indexes by)."""
+        return [(_u16(self.text, a), _u16(self.text, b)) for a, b in resolve_marks(self.text, self.hl)]
+
+
+def _u16(text: str, i: int) -> int:
+    return len(text[:i].encode("utf-16-le")) // 2
+
+
+def _is_letter(ch: str) -> bool:
+    return ch.isalnum() and ch not in "\u200c\u200d"
+
+
+def _hl_parts(entry: str) -> tuple[str, str, str]:
+    parts = entry.split("|")
+    if len(parts) == 1:
+        return "", parts[0], ""
+    if len(parts) == 2:
+        return parts[0], parts[1], ""
+    return parts[0], "|".join(parts[1:-1]), parts[-1]
+
+
+def hl_candidates(text: str, entry: str) -> list[tuple[int, int]]:
+    """Where `entry` could mark, in order of preference: whole-word occurrences (with their context) first."""
+    left, mid, right = _hl_parts(entry)
+    whole = left + mid + right
+    if not mid or not whole:
+        return []
+    found = [m.start() for m in re.finditer(f"(?={re.escape(whole)})", text)]
+    spans = [(at + len(left), at + len(left) + len(mid)) for at in found]
+
+    def bounded(at: int) -> bool:
+        end = at + len(whole)
+        return (at == 0 or not _is_letter(text[at - 1])) and (end == len(text) or not _is_letter(text[end]))
+
+    words = [sp for at, sp in zip(found, spans, strict=True) if bounded(at)]
+    return words + [sp for sp in spans if sp not in words]
+
+
+def resolve_marks(text: str, hl: list[str]) -> list[tuple[int, int]]:
+    """Each entry claims its first free candidate place; the result is sorted and never overlaps."""
+    taken: list[tuple[int, int]] = []
+    for entry in hl:
+        for a, b in hl_candidates(text, entry):
+            if all(b <= x or a >= y for x, y in taken):
+                taken.append((a, b))
+                break
+    return sorted(taken)
 
 
 class Sentence(BaseModel):
@@ -102,15 +161,75 @@ def set_approval(shared_dir: Path, topic_id: str, status: str) -> None:
     approvals_path(shared_dir).write_text(json.dumps(data, indent=1), "utf-8")
 
 
-def check(task: Task, given: str) -> bool:
-    """Right if it matches the answer (or an accepted one) in script or transliteration."""
+def check(task: Task, given: str, lang: str = "fa") -> bool:
+    return check_answer(task, given, lang)[0]
+
+
+def check_answer(task: Task, given: str, lang: str = "fa") -> tuple[bool, str | None]:
+    """(right, note): the note says what was let pass (capitals, umlaut spelling)."""
     given = given.strip()
     if not given:
-        return False
+        return False, None
     if task.kind == "choose":
-        return given == task.answer
+        return given == task.answer, None
+    if lang == "fa":
+        return _check_fa(task, given), None
+    return _check_latin(task, given, lang)
+
+
+def _check_fa(task: Task, given: str) -> bool:
+    """Right if it matches the answer (or an accepted one) in script or transliteration."""
     script = [task.answer, *[a for a in task.accept if not a.isascii()]]
     translit = [t for t in [task.answer_tr, *[a for a in task.accept if a.isascii()]] if t]
     if task.mode != "tr" and any(norm_fa(given) == norm_fa(s) for s in script):
         return True
     return any(normalize_tr(given) == normalize_tr(t) for t in translit)
+
+
+_QUOTES = str.maketrans({"’": "'", "‘": "'", "‚": "'", "„": '"', "“": '"', "”": '"', "«": '"', "»": '"',
+                         "\u00a0": " ", "–": "-", "—": "-"})
+_UMLAUT = {"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ẞ": "SS"}
+
+
+def _norm_latin(text: str) -> str:
+    text = unicodedata.normalize("NFC", text).translate(_QUOTES)
+    text = re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"\s+([,.;:!?])", r"\1", text)
+
+
+def _fold_umlauts(text: str) -> str:
+    return "".join(_UMLAUT.get(ch, ch) for ch in text)
+
+
+# Leniencies for Latin-script answers, tried fewest first: (stop, capitals, umlauts).
+_LENIENCY = sorted(((stop, caps, uml) for stop in (False, True) for caps in (False, True) for uml in (False, True)),
+                   key=sum)
+
+
+def _loosen(text: str, stop: bool, caps: bool, uml: bool) -> str:
+    if stop:
+        text = text.rstrip(".!?")
+    if uml:
+        text = _fold_umlauts(text)
+    return text.casefold() if caps else text
+
+
+def _check_latin(task: Task, given: str, lang: str) -> tuple[bool, str | None]:
+    """German (and other Latin-script) answers: right if exact, or close enough with a note on what to mind."""
+    g = _norm_latin(given)
+    for stop, caps, uml in _LENIENCY:
+        if uml and lang != "de":
+            continue
+        for ans in [task.answer, *task.accept]:
+            a = _norm_latin(ans)
+            if _loosen(g, stop, caps, uml) != _loosen(a, stop, caps, uml):
+                continue
+            mind = [w for w, on in (("the capitals", caps), ("the punctuation at the end", stop)) if on]
+            if not (stop or caps or uml):
+                return True, None
+            note = ("Accepted: ae, oe, ue and ss stand in for ä, ö, ü and ß. In the exam, write ä, ö, ü, ß. "
+                    if uml else "")
+            if mind:
+                note += f"Mind {' and '.join(mind)}. "
+            return True, f"{note}The answer: {ans}"
+    return False, None

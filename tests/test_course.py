@@ -585,6 +585,49 @@ def test_grammar_topics_and_checks(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     assert G.check(ez, "khane-ye bozorg") and not G.check(ez, "خانه بزرگ")   # tr only: ezafe is invisible
 
 
+@pytest.mark.parametrize("course_id", ["fa-en-a1", "de-en-b1"])
+def test_grammar_highlights_point_at_one_place(course_id: str):
+    """Every `hl` entry marks exactly one place, and no entry could also mean another place (GRF item 1)."""
+    from lingua_agent.course import grammar as G
+    gd = G.load(course_id)
+    assert gd
+    for t in gd.topics:
+        for ex in t.examples:
+            assert len(G.resolve_marks(ex.text, ex.hl)) == len(ex.hl), (t.id, ex.text, ex.hl)
+            for entry in set(ex.hl):
+                assert len(G.hl_candidates(ex.text, entry)) == ex.hl.count(entry), (t.id, ex.text, entry)
+
+
+def test_grammar_highlight_anchors():
+    from lingua_agent.course import grammar as G
+    ex = G.Example(text="من خسته هستم", gloss="I am tired", hl=["هست|م"])
+    assert ex.marks == [(11, 12)]                                     # the ending, not the م of «من»
+    assert G.resolve_marks("رفتن ← رفت", ["رفت"]) == [(7, 10)]          # a whole word wins
+    assert G.resolve_marks("رفتن ← رفتم", ["رفت", "رفت"]) == [(0, 3), (7, 10)]   # listed twice: both
+    assert G.resolve_marks("Wir nehmen an einem Kurs teil.", ["an einem Kurs", "|teil|."]) == [(11, 24), (25, 29)]
+    assert G.Example(text="😀 Haus", gloss="", hl=["Haus"]).marks == [(3, 7)]   # UTF-16 offsets
+
+
+def test_german_grammar_checks():
+    from lingua_agent.course import grammar as G
+    gd = G.load("de-en-b1")
+    assert gd and len(gd.topics) == 12
+    for t in gd.topics:
+        assert not t.title_fa and 0 <= t.correct < len(t.choices)
+        for task in t.tasks:
+            assert task.kind != "choose" or task.answer in task.choices, (t.id, task.prompt)
+            assert G.check_answer(task, task.answer, "de") == (True, None), (t.id, task.prompt)
+    k2 = next(t for t in gd.topics if t.id == "g-konjunktiv-ii").tasks
+    ok, note = G.check_answer(k2[1], "haette", "de")
+    assert ok and note and "ä" in note and note.endswith("hätte")
+    ok, note = G.check_answer(k2[0], "könnten", "de")
+    assert ok and note and "capitals" in note
+    ok, note = G.check_answer(k2[3], "An deiner Stelle würde ich den Termin verschieben", "de")
+    assert ok and note and "punctuation" in note
+    assert G.check_answer(k2[0], "konnten", "de") == (False, None)     # a different word, not a spelling
+    assert G.check_answer(k2[1], "hatte", "de") == (False, None)
+
+
 def test_grammar_drafts_are_owner_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("LINGUA_DATA_DIR", str(tmp_path / "data"))
@@ -599,7 +642,7 @@ def test_grammar_drafts_are_owner_only(tmp_path: Path, monkeypatch: pytest.Monke
     topic = c.get("/api/courses/fa-en-a1/grammar/g-past").json()
     assert topic["rule"] and topic["tasks"][0]["kind"] == "predict"
     r = c.post("/api/courses/fa-en-a1/grammar/g-past/check", json={"task": 0, "answer": "didam"}).json()
-    assert r == {"correct": True, "answer": "دیدم", "answer_tr": "didam"}
+    assert r == {"correct": True, "answer": "دیدم", "answer_tr": "didam", "note": None}
     done = c.post("/api/courses/fa-en-a1/grammar/g-past/complete",
                   json={"results": [{"item_id": "0", "correct": True}, {"item_id": "1", "correct": False}]}).json()
     assert done["score"] == 0.5
@@ -620,6 +663,25 @@ def test_owner_approves_grammar_topics(tmp_path: Path, monkeypatch: pytest.Monke
     assert c.get("/api/courses/fa-en-a1/grammar/g-past", headers=guest).json()["status"] == "reviewed"
     assert c.put(url, json={"status": "draft"}).status_code == 204
     assert c.get("/api/courses/fa-en-a1/grammar", headers=guest).json() == []
+
+
+def test_german_grammar_lab_api(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("LINGUA_DATA_DIR", str(tmp_path / "data"))
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "sharing.json").write_text('{"owner_logins": ["me@x.y"]}')
+    c = TestClient(build_app(Settings.load(cwd=tmp_path)))
+    guest = {"Tailscale-User-Login": "anya@x.y"}
+    topics = c.get("/api/courses/de-en-b1/grammar").json()
+    assert len(topics) == 12 and all(t["status"] == "draft" and t["title_fa"] == "" for t in topics)
+    assert c.get("/api/courses/de-en-b1/grammar", headers=guest).json() == []
+    topic = c.get("/api/courses/de-en-b1/grammar/g-konjunktiv-ii").json()
+    ex = topic["examples"][0]
+    assert [ex["text"][a:b] for a, b in ex["marks"]] == ["Könnten", "schicken"]
+    r = c.post("/api/courses/de-en-b1/grammar/g-konjunktiv-ii/check", json={"task": 1, "answer": "haette"}).json()
+    assert r["correct"] and r["answer"] == "hätte" and r["answer_tr"] is None and "ae" in r["note"]
+    assert c.put("/api/courses/de-en-b1/grammar/g-passive/status", json={"status": "reviewed"}).status_code == 204
+    assert [t["id"] for t in c.get("/api/courses/de-en-b1/grammar", headers=guest).json()] == ["g-passive"]
 
 
 def test_voice_review_and_bad_takes(client: TestClient, tmp_path: Path):

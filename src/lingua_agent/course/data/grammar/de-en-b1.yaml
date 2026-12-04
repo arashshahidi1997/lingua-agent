@@ -8,11 +8,11 @@ topics:
     review: pending
     intro: Follow the highlighted finite verbs. Compare a time phrase, a connector between two statements, and a subordinate clause at the start.
     examples:
-      - {text: "Nach der Arbeit hole ich das Paket ab.", gloss: "I’ll pick up the parcel after work.", hl: ["Nach der Arbeit", "hole", "ab."]}
+      - {text: "Nach der Arbeit hole ich das Paket ab.", gloss: "I’ll pick up the parcel after work.", hl: ["Nach der Arbeit", "hole", "|ab|."]}
       - {text: "Der Aufzug ist kaputt. Deshalb nehmen wir die Treppe.", gloss: "The lift is broken. That’s why we’re taking the stairs.", hl: ["Deshalb", "nehmen"]}
       - {text: "Der Weg ist steil. Trotzdem fahren wir mit dem Rad.", gloss: "The path is steep. Even so, we’re cycling.", hl: ["Trotzdem", "fahren"]}
       - {text: "Wir gehen zu Fuß, weil der Bus heute ausfällt.", gloss: "We’re walking because the bus isn’t running today.", hl: ["weil", "ausfällt"]}
-      - {text: "Obwohl der Laden gleich schließt, stellt sich Mara noch an.", gloss: "Although the shop is closing soon, Mara still joins the queue.", hl: ["Obwohl", "schließt", "stellt", "an."]}
+      - {text: "Obwohl der Laden gleich schließt, stellt sich Mara noch an.", gloss: "Although the shop is closing soon, Mara still joins the queue.", hl: ["Obwohl", "schließt", "stellt", "|an|."]}
     question: Where do the finite verbs go after sentence-initial connectors?
     choices:
       - Every connector puts the next finite verb at the end of its clause.
@@ -182,7 +182,7 @@ topics:
     intro: Notice which preposition goes with each verb. Compare the question about a person with the question about a thing.
     examples:
       - {text: "Ich warte auf einen Rückruf.", gloss: "I’m waiting for a call back.", hl: ["warte", "auf einen Rückruf"]}
-      - {text: "Wir nehmen an einem Erste-Hilfe-Kurs teil.", gloss: "We’re taking a first-aid course.", hl: ["nehmen", "an einem Erste-Hilfe-Kurs", "teil."]}
+      - {text: "Wir nehmen an einem Erste-Hilfe-Kurs teil.", gloss: "We’re taking a first-aid course.", hl: ["nehmen", "an einem Erste-Hilfe-Kurs", "|teil|."]}
       - {text: "Lina kümmert sich um die Getränkekasse.", gloss: "Lina looks after the drinks fund.", hl: ["kümmert sich", "um die Getränkekasse"]}
       - {text: "Auf wen wartet die Gruppe?", gloss: "Who is the group waiting for?", hl: ["Auf wen", "wartet"]}
       - {text: "Worauf wartet die Gruppe?", gloss: "What is the group waiting for?", hl: ["Worauf", "wartet"]}

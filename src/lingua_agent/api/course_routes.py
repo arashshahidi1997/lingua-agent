@@ -735,6 +735,7 @@ class GrammarCheckResponse(BaseModel):
     correct: bool
     answer: str
     answer_tr: str | None
+    note: str | None = None   # what was let pass, e.g. "ae" for "ä"
 
 
 def _grammar_or_404(s: Settings, request: Request, course_id: str, topic_id: str | None = None):
@@ -794,7 +795,8 @@ def grammar_check(course_id: str, topic_id: str, req: GrammarCheckRequest, reque
     if not 0 <= req.task < len(t.tasks):
         raise HTTPException(404, "no such task")
     task = t.tasks[req.task]
-    return GrammarCheckResponse(correct=G.check(task, req.answer), answer=task.answer, answer_tr=task.answer_tr)
+    correct, note = G.check_answer(task, req.answer, course_id.split("-")[0])
+    return GrammarCheckResponse(correct=correct, answer=task.answer, answer_tr=task.answer_tr, note=note)
 
 
 @router.post("/courses/{course_id}/grammar/{topic_id}/complete", response_model=CompleteResponse)
