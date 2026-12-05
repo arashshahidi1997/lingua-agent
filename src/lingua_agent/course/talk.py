@@ -232,7 +232,7 @@ def chatbot_prompt(course: CourseDef, scenario: ScenarioDef, *, voice: bool = Fa
                         f"explanation in {support}. Don't correct informal spoken forms that are fine.")
         opener = f"{scenario.opener.text}\n{scenario.opener.tr or ''}\n({scenario.opener.gloss})".strip()
     return (
-        f"Let's practise {target} conversation. I'm a beginner ({course.level}); my own language is {support}.\n\n"
+        f"Let's practise {target} conversation. I'm learning at level {course.level}; my own language is {support}.\n\n"
         f"Role-play\n"
         f"- Setting: {scenario.setting.strip()}\n"
         f"- You play: {scenario.persona.strip()}\n"

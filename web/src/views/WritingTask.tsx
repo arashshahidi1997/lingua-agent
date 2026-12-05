@@ -42,7 +42,7 @@ export default function WritingTaskView({ courseId, taskId, review }: { courseId
   )
   if (!data) {
     return (
-      <Screen title={review ? 'Review content' : 'German B1 · Schreiben'} onBack={close} backIcon="close">
+      <Screen title={review ? 'Review content' : 'Goethe B1 · Schreiben'} onBack={close} backIcon="close">
         <div className="mx-auto max-w-3xl p-4">{error ? <ErrorNote error={error} onRetry={reload} /> : <Loading />}</div>
       </Screen>
     )

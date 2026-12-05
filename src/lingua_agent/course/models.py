@@ -13,7 +13,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 from ..models.base import utcnow
-from .exam import Activity
+from .exam import Activity, Review
 from .writing import WritingTask
 
 
@@ -40,6 +40,7 @@ class CourseUnit(BaseModel):
     lessons: list[CourseLesson]
     story: str | None = None
     scenario: str | None = None
+    review: Review | None = None  # authored content awaiting the owner's check ("pending")
 
 
 class Speaker(BaseModel):
@@ -60,6 +61,7 @@ class StoryDef(BaseModel):
     title_gloss: str = ""
     speakers: dict[str, Speaker]
     lines: list[StoryLine]
+    review: Review | None = None
 
 
 class ScenarioPhrase(BaseModel):
@@ -82,6 +84,8 @@ class ScenarioDef(BaseModel):
     instructions: str = ""
     # A short task card shown above the conversation (e.g. the Sprechen slide headings), one line per entry.
     card: list[str] = Field(default_factory=list)
+    exam: bool = False  # an exam task (e.g. Goethe B1 Sprechen), labelled as such
+    review: Review | None = None
 
 
 class CourseDef(BaseModel):
@@ -89,6 +93,7 @@ class CourseDef(BaseModel):
     target: str
     support: str
     level: str
+    level_label: str = ""  # shown instead of `level` when the course spans several (e.g. "A2–B2")
     title: str
     description: str = ""
     units: list[CourseUnit]

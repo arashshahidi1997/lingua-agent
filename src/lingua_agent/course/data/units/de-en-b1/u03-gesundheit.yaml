@@ -1,0 +1,110 @@
+# German course, unit 3: Gesundheit. Original material for lingua-agent (CC BY 4.0, lingua-agent contributors).
+# Not yet checked by Arash (`review: pending`). Audio: Piper on demand (/tts), cached.
+# Practical facts (electronic sick note, pharmacy advice) are general information, not medical advice.
+
+units:
+  - id: de-u3
+    title: Gesundheit
+    goal: Make a doctor's appointment, say what hurts and since when, understand advice, and call in sick.
+    review: pending
+    lessons:
+      - id: de-u3-l1
+        title: In der Praxis
+        kind: words
+        note: >
+          Your first stop is usually the **Hausarztpraxis** (GP). Bring the **Versichertenkarte** (health insurance
+          card). Medicines that need a **Rezept** are only sold in the **Apotheke**. If you are ill and can't work,
+          the doctor issues a **Krankmeldung** (officially *Arbeitsunfähigkeitsbescheinigung*).
+        items:
+          - {id: de-hausarzt, text: "die Hausarztpraxis", gloss: "the GP practice"}
+          - {id: de-sprechstunde, text: "die Sprechstunde", gloss: "the consultation hours"}
+          - {id: de-versichertenkarte, text: "die Versichertenkarte", gloss: "the health insurance card"}
+          - {id: de-rezept, text: "das Rezept", gloss: "the prescription; the recipe"}
+          - {id: de-apotheke, text: "die Apotheke", gloss: "the pharmacy"}
+          - {id: de-krankmeldung, text: "die Krankmeldung", gloss: "the sick note"}
+          - {id: de-erkaeltung, text: "die Erkältung", gloss: "the cold (illness)"}
+          - {id: de-fieber, text: "das Fieber", gloss: "the fever, the temperature"}
+          - {id: de-verschreiben, text: "verschreiben", gloss: "to prescribe", note: "Der Arzt verschreibt mir ein Medikament."}
+      - id: de-u3-l2
+        title: Beim Arzt
+        kind: phrases
+        note: >
+          Pain and how you feel often use the **dative**: *Mir **ist** schlecht* (I feel sick), *Mir **tut** der
+          Rücken **weh*** (my back hurts). **Ich hätte gern …** is the polite way to ask for something.
+        items:
+          - {id: de-haette-termin, text: "Ich hätte gern einen Termin.", gloss: "I'd like an appointment."}
+          - {id: de-heute-noch, text: "Haben Sie heute noch einen Termin frei?", gloss: "Do you have an appointment free today?"}
+          - {id: de-was-fehlt, text: "Was fehlt Ihnen denn?", gloss: "What seems to be the matter?"}
+          - {id: de-mir-ist-schlecht, text: "Mir ist schlecht.", gloss: "I feel sick."}
+          - {id: de-ruecken, text: "Mir tut der Rücken weh.", gloss: "My back hurts."}
+          - {id: de-seit-gestern-fieber, text: "Ich habe seit gestern Fieber.", gloss: "I've had a temperature since yesterday."}
+          - {id: de-beschwerden, text: "Seit wann haben Sie die Beschwerden?", gloss: "How long have you had these symptoms?"}
+          - {id: de-ansteckend, text: "Bin ich ansteckend?", gloss: "Am I contagious?"}
+      - id: de-u3-l3
+        title: Ratschläge
+        kind: phrases
+        note: >
+          Advice comes softened with **Konjunktiv II**: *Sie **sollten** …* (you should), *An Ihrer Stelle **würde**
+          ich …* (if I were you, I'd …). The doctor and the pharmacist give instructions with the **Sie**-imperative:
+          *Nehmen Sie …*.
+        items:
+          - {id: de-im-bett, text: "Sie sollten ein paar Tage im Bett bleiben.", gloss: "You should stay in bed for a few days."}
+          - {id: de-an-ihrer-stelle, text: "An Ihrer Stelle würde ich viel trinken.", gloss: "If I were you, I'd drink a lot."}
+          - {id: de-tabletten, text: "Nehmen Sie die Tabletten dreimal täglich.", gloss: "Take the tablets three times a day."}
+          - {id: de-nicht-besser, text: "Kommen Sie wieder, wenn es nicht besser wird.", gloss: "Come back if it doesn't get better."}
+          - {id: de-krankmelden, text: "Ich muss mich heute krankmelden.", gloss: "I have to call in sick today."}
+          - {id: de-gute-besserung, text: "Gute Besserung!", gloss: "Get well soon!"}
+    story: s-de-u3-termin
+    scenario: t-de-u3-apotheke
+
+stories:
+  - id: s-de-u3-termin
+    unit: de-u3
+    kind: dialogue
+    review: pending
+    title: Ein Termin für heute
+    title_gloss: An appointment for today
+    speakers:
+      roth: {name: Frau Roth, voice: female}
+      tom: {name: Tom, voice: male}
+    lines:
+      - {speaker: roth, text: "Praxis Dr. Hartmann, Roth am Apparat. Guten Morgen!", gloss: "Dr Hartmann's practice, Roth speaking. Good morning!"}
+      - {speaker: tom, text: "Guten Morgen, hier ist Tom Seidel. Ich hätte gern heute noch einen Termin, wenn das geht.", gloss: "Good morning, this is Tom Seidel. I'd like an appointment today, if possible."}
+      - {speaker: roth, text: "Was fehlt Ihnen denn?", gloss: "What seems to be the matter?"}
+      - {speaker: tom, text: "Ich habe seit gestern Abend hohes Fieber und starke Halsschmerzen.", gloss: "I've had a high temperature and a very sore throat since last night."}
+      - {speaker: roth, text: "Waren Sie schon einmal bei uns in der Praxis?", gloss: "Have you been to our practice before?"}
+      - {speaker: tom, text: "Ja, letztes Jahr wegen meines Knies.", gloss: "Yes, last year because of my knee."}
+      - {speaker: roth, text: "Gut. Heute ist es sehr voll, aber um 11:40 Uhr könnte ich Sie noch einschieben.", gloss: "Good. It's very busy today, but I could fit you in at 11:40."}
+      - {speaker: tom, text: "Das passt. Muss ich etwas mitbringen?", gloss: "That works. Do I need to bring anything?"}
+      - {speaker: roth, text: "Ihre Versichertenkarte, bitte. Und bitte tragen Sie im Wartezimmer eine Maske.", gloss: "Your health insurance card, please. And please wear a mask in the waiting room."}
+      - {speaker: tom, text: "Natürlich. Brauche ich für die Arbeit eine Krankmeldung?", gloss: "Of course. Do I need a sick note for work?"}
+      - {speaker: roth, text: "Die schicken wir elektronisch an Ihre Krankenkasse. Ihrer Firma müssen Sie aber selbst Bescheid sagen.", gloss: "We send it electronically to your health insurer. But you have to let your company know yourself."}
+      - {speaker: tom, text: "Alles klar. Vielen Dank, bis später!", gloss: "All right. Thanks a lot, see you later!"}
+      - {speaker: roth, text: "Bis später, und gute Besserung!", gloss: "See you later, and get well soon!"}
+
+scenarios:
+  - id: t-de-u3-apotheke
+    unit: de-u3
+    review: pending
+    title: At the pharmacy
+    title_target: In der Apotheke
+    setting: >
+      You've had a cold for two days: a sore throat, a blocked nose and a slight temperature. You go into a
+      pharmacy on your way home from work.
+    persona: >
+      Herr Becker, pharmacist, about 50. Calm and thorough: he asks about the symptoms, how long you've had
+      them and whether you take other medicines, then recommends something and explains how to take it.
+      Uses "Sie".
+    goal: Describe your symptoms and since when you've had them, ask what helps and how to take it, and ask whether you need a prescription.
+    instructions: |-
+      Speak natural B1 German with "Sie". Ask two or three questions before recommending (since when, fever,
+      other medicines, allergies). Recommend something general (lozenges, a nasal spray, tea, rest) without
+      brand names, and say how often to take it. Advise seeing a doctor if the fever rises or it lasts more
+      than a week. Keep turns short. This is language practice, not medical advice.
+    opener: {text: "Guten Abend! Was kann ich für Sie tun?", gloss: "Good evening! What can I do for you?"}
+    useful:
+      - {text: "Ich habe seit zwei Tagen Halsschmerzen.", gloss: "I've had a sore throat for two days."}
+      - {text: "Meine Nase ist zu.", gloss: "My nose is blocked."}
+      - {text: "Haben Sie etwas gegen Husten?", gloss: "Do you have something for a cough?"}
+      - {text: "Wie oft muss ich das nehmen?", gloss: "How often do I have to take it?"}
+      - {text: "Brauche ich dafür ein Rezept?", gloss: "Do I need a prescription for it?"}

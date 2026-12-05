@@ -31,12 +31,24 @@ def _talk_files(path: Path) -> list[Path]:
     return sorted((path.parent / "talk" / path.stem).glob("*.yaml"))
 
 
+def _unit_files(path: Path) -> list[Path]:
+    """Extra units for a course file `<id>.yaml`, kept in `units/<id>/*.yaml` beside it (one unit per file).
+
+    Each file holds `units`, `stories` and `scenarios` lists, appended in file-name order.
+    """
+    return sorted((path.parent / "units" / path.stem).glob("*.yaml"))
+
+
 def _extra_files(path: Path) -> list[Path]:
-    return [*_exam_files(path), *_talk_files(path)]
+    return [*_exam_files(path), *_talk_files(path), *_unit_files(path)]
 
 
 def _load_file(path: Path) -> CourseDef:
     data = yaml.safe_load(path.read_text("utf-8"))
+    for extra in _unit_files(path):
+        part = yaml.safe_load(extra.read_text("utf-8")) or {}
+        for key in ("units", "stories", "scenarios"):
+            data[key] = [*(data.get(key) or []), *part.get(key, [])]
     for extra in _exam_files(path):
         data.setdefault("exam", []).extend(yaml.safe_load(extra.read_text("utf-8")))
     for extra in _talk_files(path):

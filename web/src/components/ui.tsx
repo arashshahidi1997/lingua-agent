@@ -83,6 +83,15 @@ export function SectionLabel({ children, className = '' }: { children: ReactNode
   return <h2 className={`mb-2 text-[13px] font-medium uppercase tracking-[0.08em] text-ink-3 ${className}`}>{children}</h2>
 }
 
+/** Marks exam practice (Goethe-Zertifikat B1) so everyday learners can tell it apart and skip it. */
+export function ExamTag({ className = '' }: { className?: string }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center rounded-full border border-line-strong px-2 py-px align-middle text-[11px] font-medium uppercase tracking-[0.06em] text-ink-2 ${className}`}>
+      Exam
+    </span>
+  )
+}
+
 /** A quiet list row: icon, title, detail, chevron. Renders as a real button. */
 export function Row({ icon, title, detail, onClick, disabled, trailing }: {
   icon?: ReactNode

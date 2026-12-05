@@ -4,7 +4,7 @@ import { useAsync } from '../lib/hooks'
 import { languageName } from '../lib/rtl'
 import { useNav } from '../state/nav'
 import { useSettings } from '../state/settings'
-import { Button, Empty, ErrorNote, List, Loading, Page, ProgressLine, Row } from '../components/ui'
+import { Button, Empty, ErrorNote, ExamTag, List, Loading, Page, ProgressLine, Row } from '../components/ui'
 import { Target } from '../components/Text'
 import { CourseBand } from '../components/CourseBorder'
 import { useCourseLook } from '../lib/look'
@@ -36,6 +36,11 @@ export default function Today() {
 
   const look = useCourseLook()
   const recommendation = data?.exam?.recommendation
+  // A course with units leads with its next lesson; exam practice (Goethe B1) then sits in a labelled row.
+  const examOnly = !!data?.exam && (data?.course?.lessons_total ?? 0) === 0
+  const openRecommendation = () => recommendation && nav.open(recommendation.kind === 'writing'
+    ? { kind: 'writing', courseId: data!.course!.id, taskId: recommendation.activity_id }
+    : { kind: 'exam', courseId: data!.course!.id, activityId: recommendation.activity_id })
   const now = new Date()
   const day = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })
 
@@ -57,23 +62,21 @@ export default function Today() {
 
       {data?.course && (
         <div className="space-y-8">
-          {data.exam ? (
+          {examOnly ? (
             recommendation ? (
               <button
                 type="button"
-                onClick={() => nav.open(recommendation.kind === 'writing'
-                  ? { kind: 'writing', courseId: data.course!.id, taskId: recommendation.activity_id }
-                  : { kind: 'exam', courseId: data.course!.id, activityId: recommendation.activity_id })}
+                onClick={openRecommendation}
                 className="flex w-full items-center gap-4 rounded-3xl bg-accent p-5 text-start text-accent-ink hover:bg-accent-strong sm:p-6"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] opacity-80">Continue · German B1</span>
+                  <span className="block text-[13px] opacity-80">Continue · Goethe-Zertifikat B1</span>
                   <span className="mt-1 block text-xl font-semibold">{recommendation.title}</span>
                   <span className="mt-2 block text-sm opacity-90">{recommendation.reason}</span>
                 </span>
                 <Play size={22} fill="currentColor" aria-hidden />
               </button>
-            ) : <p className="text-sm text-ink-2">German B1 activities are awaiting review.</p>
+            ) : <p className="text-sm text-ink-2">Exam activities are awaiting review.</p>
           ) : data.next_lesson ? (
             <button
               type="button"
@@ -128,8 +131,22 @@ export default function Today() {
             </div>
           )}
 
-          {/* Exam courses have no lesson list; cards (e.g. words looked up while reading) still need a way in. */}
-          {data.exam && data.due_count > 0 && (
+          {!examOnly && recommendation && (
+            <div>
+              <p className="mb-1 text-[13px] text-ink-3">Exam practice · optional</p>
+              <List>
+                <Row
+                  icon={<Flag size={18} />}
+                  title={<><ExamTag className="me-1.5" />{recommendation.title}</>}
+                  detail={recommendation.reason}
+                  onClick={openRecommendation}
+                />
+              </List>
+            </div>
+          )}
+
+          {/* Exam-only courses have no lesson list; cards (e.g. words looked up while reading) still need a way in. */}
+          {examOnly && data.due_count > 0 && (
             <List>
               <Row
                 icon={<Layers size={18} />}
@@ -140,7 +157,7 @@ export default function Today() {
             </List>
           )}
 
-          {!data.exam && <List>
+          {!examOnly && <List>
             {data.checkpoint && (
               <Row
                 icon={<Flag size={18} />}

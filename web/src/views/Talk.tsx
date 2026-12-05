@@ -5,7 +5,8 @@ import { languageName } from '../lib/rtl'
 import { useNav } from '../state/nav'
 import { useTalkEnabled } from '../lib/features'
 import { useSettings } from '../state/settings'
-import { ErrorNote, List, Loading, Page, PageTitle, Row, SectionLabel } from '../components/ui'
+import { ErrorNote, ExamTag, List, Loading, Page, PageTitle, Row, SectionLabel } from '../components/ui'
+import type { ScenarioSummary } from '../lib/course-api'
 import { Target } from '../components/Text'
 
 export default function Talk() {
@@ -14,6 +15,8 @@ export default function Talk() {
   const talkOn = useTalkEnabled()
   const { data, error, loading, reload } = useAsync(`scenarios|${pair.target}|${pair.support}|${nav.dataVersion}`,
     () => courseApi.scenarios(pair.target, pair.support))
+  const everyday = data?.filter((s) => !s.exam) ?? []
+  const exam = data?.filter((s) => s.exam) ?? []
 
   return (
     <Page>
@@ -41,23 +44,37 @@ export default function Talk() {
       {(data?.length === 0 || error?.startsWith('404')) && (
         <p className="py-2 text-sm text-ink-3">Role-plays come with a course and unlock as you go.</p>
       )}
-      {data && data.length > 0 && (
-        <List>
-          {data.map((s) => (
-            <Row
-              key={s.id}
-              icon={s.unlocked ? <MessageCircle size={18} /> : <Lock size={16} />}
-              title={
-                <span className={s.unlocked ? '' : 'text-ink-3'}>
-                  {s.title} <span className="text-ink-3">· <Target text={s.title_target} lang={pair.target} /></span>
-                </span>
-              }
-              detail={s.unlocked ? s.goal : `Locked · ${s.goal}`}
-              onClick={s.unlocked ? () => nav.open({ kind: 'talk', scenarioId: s.id }) : undefined}
-            />
-          ))}
-        </List>
+      {everyday.length > 0 && <ScenarioList scenarios={everyday} />}
+      {exam.length > 0 && (
+        <>
+          <SectionLabel className="mt-10">Goethe-Zertifikat B1 · Sprechen</SectionLabel>
+          <p className="mb-2 text-sm text-ink-2">The three exam speaking tasks. Optional: only if you are preparing for the exam.</p>
+          <ScenarioList scenarios={exam} />
+        </>
       )}
     </Page>
+  )
+}
+
+function ScenarioList({ scenarios }: { scenarios: ScenarioSummary[] }) {
+  const { pair } = useSettings()
+  const nav = useNav()
+  return (
+    <List>
+      {scenarios.map((s) => (
+        <Row
+          key={s.id}
+          icon={s.unlocked ? <MessageCircle size={18} /> : <Lock size={16} />}
+          title={
+            <span className={s.unlocked ? '' : 'text-ink-3'}>
+              {s.exam && <ExamTag className="me-1.5" />}
+              {s.title} <span className="text-ink-3">· <Target text={s.title_target} lang={pair.target} /></span>
+            </span>
+          }
+          detail={s.unlocked ? s.goal : `Locked · ${s.goal}`}
+          onClick={s.unlocked ? () => nav.open({ kind: 'talk', scenarioId: s.id }) : undefined}
+        />
+      ))}
+    </List>
   )
 }

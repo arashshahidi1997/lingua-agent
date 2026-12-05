@@ -21,7 +21,7 @@ export default function ExamActivityView({ courseId, activityId, review }: {
   )
   if (!data) {
     return (
-      <Screen title={review ? 'Review content' : 'German B1'} onBack={close} backIcon="close">
+      <Screen title={review ? 'Review content' : 'Goethe-Zertifikat B1'} onBack={close} backIcon="close">
         <div className="mx-auto max-w-3xl p-4">
           {error ? <ErrorNote error={error} onRetry={reload} /> : <Loading />}
         </div>

@@ -67,9 +67,10 @@ def _open(client: TestClient, scenario_id: str | None = "de-b1-sprechen-1", head
 
 def test_sprechen_scenarios_ship_with_the_b1_course(client: TestClient):
     course = store.get_course(Settings.load(), "de-en-b1")
-    assert [s.id for s in course.scenarios] == ["de-b1-sprechen-1", "de-b1-sprechen-2", "de-b1-sprechen-3"]
+    exam = [s.id for s in course.scenarios if s.exam]
+    assert exam == ["de-b1-sprechen-1", "de-b1-sprechen-2", "de-b1-sprechen-3"]
     listed = client.get("/api/scenarios", params={"target": "de", "support": "en"}).json()
-    assert [s["unlocked"] for s in listed] == [True, True, True]
+    assert [s["unlocked"] for s in listed if s["exam"]] == [True, True, True]   # not tied to a unit
     # Guests keep the copyable prompt.
     prompt = client.get("/api/scenarios/de-b1-sprechen-2/prompt", headers=ANYA).json()["prompt"]
     assert "Online einkaufen" in prompt

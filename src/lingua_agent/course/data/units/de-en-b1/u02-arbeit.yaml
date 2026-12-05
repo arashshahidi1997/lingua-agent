@@ -1,0 +1,106 @@
+# German course, unit 2: Arbeit. Original material for lingua-agent (CC BY 4.0, lingua-agent contributors).
+# Not yet checked by Arash (`review: pending`). Audio: Piper on demand (/tts), cached.
+
+units:
+  - id: de-u2
+    title: Arbeit
+    goal: Say what you do and since when, arrange shifts and leave with colleagues, and explain why you're late.
+    review: pending
+    lessons:
+      - id: de-u2-l1
+        title: Im Job
+        kind: words
+        note: >
+          Job titles have a male and a female form: **der Kollege / die Kollegin**, **der Krankenpfleger /
+          die Krankenpflegerin**. After *als* there is no article: *Ich arbeite **als** Krankenpflegerin.*
+          In the **Probezeit** (usually up to six months) either side can end the contract at short notice.
+        items:
+          - {id: de-stelle, text: "die Stelle", gloss: "the job, the position"}
+          - {id: de-bewerbung, text: "die Bewerbung", gloss: "the application", note: "sich bewerben um / bei: Ich bewerbe mich um die Stelle bei der Stadt."}
+          - {id: de-vorstellungsgespraech, text: "das Vorstellungsgespräch", gloss: "the job interview"}
+          - {id: de-kollegin, text: "die Kollegin", gloss: "the (female) colleague", note: "der Kollege: the (male) colleague."}
+          - {id: de-schicht, text: "die Schicht", gloss: "the shift"}
+          - {id: de-ueberstunden, text: "die Überstunden", gloss: "the overtime (hours)", note: "Plural: Ich habe diese Woche fünf Überstunden gemacht."}
+          - {id: de-probezeit, text: "die Probezeit", gloss: "the probation period"}
+          - {id: de-urlaub, text: "der Urlaub", gloss: "the leave, the holiday (from work)"}
+          - {id: de-kuendigen, text: "kündigen", gloss: "to give notice, to quit; to dismiss"}
+      - id: de-u2-l2
+        title: Über die Arbeit sprechen
+        kind: phrases
+        note: >
+          **seit** + dative and the **present** tense for something that is still going on: *Ich arbeite **seit**
+          drei Jahren hier* (I have been working here for three years). **zuständig für** + accusative:
+          responsible for.
+        items:
+          - {id: de-als-pflegerin, text: "Ich arbeite als Krankenpflegerin.", gloss: "I work as a nurse."}
+          - {id: de-seit-drei-jahren, text: "Ich bin seit drei Jahren in der Firma.", gloss: "I've been at the company for three years."}
+          - {id: de-zustaendig, text: "Ich bin für die Kundenberatung zuständig.", gloss: "I'm responsible for customer advice."}
+          - {id: de-teilzeit, text: "Zurzeit arbeite ich in Teilzeit.", gloss: "At the moment I work part-time."}
+          - {id: de-spass, text: "Meine Arbeit macht mir Spaß.", gloss: "I enjoy my work."}
+          - {id: de-wochenende, text: "Ich muss oft am Wochenende arbeiten.", gloss: "I often have to work at weekends."}
+          - {id: de-arbeitszeiten, text: "Wir haben flexible Arbeitszeiten.", gloss: "We have flexible working hours."}
+      - id: de-u2-l3
+        title: Absprachen im Team
+        kind: phrases
+        note: >
+          **weil** and **wenn** send the verb to the end: *…, **weil** mein Zug **ausfällt**.* With **vorhaben**
+          (to plan) the second verb takes **zu**: *Ich habe vor, Urlaub **zu nehmen**.* **Bescheid sagen**: to let
+          someone know.
+        items:
+          - {id: de-schicht-tauschen, text: "Könnten wir die Schicht tauschen?", gloss: "Could we swap shifts?"}
+          - {id: de-zug-faellt-aus, text: "Ich komme später, weil mein Zug ausfällt.", gloss: "I'll be late because my train is cancelled."}
+          - {id: de-urlaub-vorhaben, text: "Ich habe vor, im Mai Urlaub zu nehmen.", gloss: "I'm planning to take leave in May."}
+          - {id: de-bis-wann, text: "Bis wann brauchst du die Unterlagen?", gloss: "By when do you need the documents?"}
+          - {id: de-kuemmere-mich, text: "Ich kümmere mich darum.", gloss: "I'll take care of it."}
+          - {id: de-schaffe-freitag, text: "Das schaffe ich bis Freitag.", gloss: "I can get that done by Friday."}
+          - {id: de-bescheid, text: "Sag mir Bescheid, wenn du Hilfe brauchst.", gloss: "Let me know if you need help."}
+    story: s-de-u2-werkstatt
+    scenario: t-de-u2-freier-tag
+
+stories:
+  - id: s-de-u2-werkstatt
+    unit: de-u2
+    kind: story
+    review: pending
+    title: Die erste Woche
+    title_gloss: The first week
+    speakers:
+      narrator: {name: Erzählerin, voice: female}
+    lines:
+      - {speaker: narrator, text: "Seit Montag arbeitet Leyla in einer Fahrradwerkstatt in Leipzig.", gloss: "Since Monday Leyla has been working in a bicycle workshop in Leipzig."}
+      - {speaker: narrator, text: "Vorher war sie zwei Jahre in einem Callcenter, aber die Arbeit hat ihr keinen Spaß gemacht.", gloss: "Before that she spent two years in a call centre, but she didn't enjoy the work."}
+      - {speaker: narrator, text: "Sie hat sich beworben, weil sie schon immer gern mit den Händen gearbeitet hat.", gloss: "She applied because she has always liked working with her hands."}
+      - {speaker: narrator, text: "Im Vorstellungsgespräch hat der Chef, Herr Wolff, gefragt, ob sie ein Fahrrad reparieren kann.", gloss: "In the interview the boss, Mr Wolff, asked whether she can repair a bicycle."}
+      - {speaker: narrator, text: "Leyla hat gelacht: „Mein eigenes repariere ich seit zehn Jahren selbst.“", gloss: "Leyla laughed: \"I've been repairing my own for ten years.\""}
+      - {speaker: narrator, text: "Jetzt hat sie sechs Monate Probezeit.", gloss: "Now she has a six-month probation period."}
+      - {speaker: narrator, text: "Morgens nimmt sie die Räder an und schreibt auf, was kaputt ist.", gloss: "In the mornings she takes in the bikes and writes down what is broken."}
+      - {speaker: narrator, text: "Nachmittags arbeitet sie mit ihrer Kollegin Jana in der Werkstatt.", gloss: "In the afternoons she works with her colleague Jana in the workshop."}
+      - {speaker: narrator, text: "Am Mittwoch war so viel los, dass sie eine Stunde länger bleiben mussten.", gloss: "On Wednesday it was so busy that they had to stay an hour longer."}
+      - {speaker: narrator, text: "Die Überstunde bekommt Leyla später als freie Zeit zurück.", gloss: "Leyla gets the extra hour back later as time off."}
+      - {speaker: narrator, text: "Am Freitag fragt Jana, ob sie die Samstagsschicht tauschen können.", gloss: "On Friday Jana asks whether they can swap the Saturday shift."}
+      - {speaker: narrator, text: "Leyla sagt sofort Ja, denn am Samstag hat sie sowieso nichts vor.", gloss: "Leyla says yes straight away, because she has nothing planned on Saturday anyway."}
+
+scenarios:
+  - id: t-de-u2-freier-tag
+    unit: de-u2
+    review: pending
+    title: A day off
+    title_target: Einen Tag frei bekommen
+    setting: >
+      You work in a team at a mid-sized company. Next Friday you need a day off (a family event, or an
+      appointment you can't move). You go to your team leader, Frau Nowak, during a quiet moment.
+    persona: >
+      Frau Nowak, about 45, team leader. Fair and friendly, but Friday is a busy day: she wants to know who
+      will cover the learner's work before she agrees. Uses "Sie".
+    goal: Ask for next Friday off, give a reason, and offer a solution (swap a shift, finish the work earlier) until Frau Nowak agrees.
+    instructions: |-
+      Speak natural B1 German with "Sie". Don't agree at once: first mention that Friday is busy and ask
+      who will do the learner's tasks. Accept a reasonable solution after one or two turns, then confirm the
+      arrangement in one sentence (e.g. that the learner should enter it in the leave calendar). Keep turns short.
+    opener: {text: "Ja, bitte? Kommen Sie ruhig rein. Was kann ich für Sie tun?", gloss: "Yes? Do come in. What can I do for you?"}
+    useful:
+      - {text: "Hätten Sie kurz Zeit?", gloss: "Would you have a moment?"}
+      - {text: "Ich würde mir gern nächsten Freitag freinehmen.", gloss: "I'd like to take next Friday off."}
+      - {text: "…, weil ich einen wichtigen Termin habe.", gloss: "…, because I have an important appointment."}
+      - {text: "Ich könnte mit Herrn Krüger die Schicht tauschen.", gloss: "I could swap shifts with Mr Krüger."}
+      - {text: "Die Präsentation schaffe ich bis Donnerstag.", gloss: "I can get the presentation done by Thursday."}
