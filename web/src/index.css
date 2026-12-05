@@ -79,6 +79,14 @@
   --bd-ground: #1d4f78;
   --bd-print: #f4f1e8;
   --bd-gold: #d9a21b;
+  /* Alternatives under comparison (components/GermanBorders.tsx): Fachwerk and Brezel & Bierdeckel. */
+  --fw-plaster: #f3ead8;
+  --fw-timber: #4a2e1b;
+  --fw-glass: #6f93b3;
+  --bz-ground: #1d4f78;
+  --bz-mat: #f4f1e8;
+  --bz-gold: #d9a21b;
+  --bz-crust: #9a5b22;
   --carpet-opacity: 0.3;
 }
 
@@ -102,6 +110,13 @@
     --bd-ground: #0f3150;
     --bd-print: #6f8aa3;
     --bd-gold: #8a6a2e;
+    --fw-plaster: #3a3328;
+    --fw-timber: #170e07;
+    --fw-glass: #2b4d6c;
+    --bz-ground: #0f3150;
+    --bz-mat: #6f8aa3;
+    --bz-gold: #8a6a2e;
+    --bz-crust: #7a4a1e;
     --carpet-opacity: 0.5;
   }
 }
@@ -187,6 +202,17 @@ body {
 .blaudruck .bd-pr { fill: var(--bd-print); }
 .blaudruck .bd-au { fill: var(--bd-gold); }
 .blaudruck { opacity: var(--carpet-opacity); }
+.fachwerk .fw-pl { fill: var(--fw-plaster); }
+.fachwerk .fw-tb { fill: var(--fw-timber); }
+.fachwerk .fw-gl { fill: var(--fw-glass); }
+.brezel .bz-gr { fill: var(--bz-ground); }
+.brezel .bz-mat { fill: var(--bz-mat); }
+.brezel .bz-au { fill: var(--bz-gold); }
+.brezel .bz-crust { stroke: var(--bz-crust); }
+.brezel .bz-salt { fill: var(--bz-mat); }
+/* Drawn stronger than the carpet: at 0.3 the oak turns grey and reads as scaffolding. */
+.fachwerk { opacity: calc(var(--carpet-opacity) * 2); }
+.brezel { opacity: calc(var(--carpet-opacity) * 1.5); }
 
 /* German course: page and section headings in Literata, a book face, for a Goethe-Institut feel. */
 :root[data-course="de"] :where(h1, h2) {

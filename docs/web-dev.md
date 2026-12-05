@@ -85,7 +85,12 @@ A few cross-cutting pieces:
   progress bars) and Literata headings.
 - **Border** (`components/CourseBorder.tsx`): a decorative band in the page margins at `lg` and wider,
   and a slim band at the top of Today on narrower screens. The tile is the Persian carpet
-  (`Carpet.tsx`, `--carpet-*`) or, for German, Blaudruck (`Blaudruck.tsx`, `--bd-*`).
+  (`Carpet.tsx`, `--carpet-*`) or, for German, Blaudruck (`Blaudruck.tsx`, `--bd-*`); the German band on
+  Today is 24 px (the carpet's 12 px). Two alternatives, Fachwerk and Brezel & Bierdeckel
+  (`GermanBorders.tsx`, `--fw-*`, `--bz-*`), show when localStorage `lingua.deBorder` is `fachwerk` or `brezel`.
+- **Service worker** (`lib/sw-update.ts`): registered from the app (not the plugin's bare registerSW.js), so a
+  new build takes over and reloads the page; it checks for one when the app opens or returns to the
+  foreground. `index.html` sets `data-course="de"` before the first paint from `lingua.pair`.
 - **Road** (`components/Road.tsx`): the winding Path road, shared by the units (`views/Path.tsx`), the
   remaining Grammatik topics and the German exam parts (`views/ExamPath.tsx`: Einstufung, Lesen, Hören,
   Schreiben, Sprechen). Each stretch gets `startStep` so the wave flows on; solid where reached, dotted
