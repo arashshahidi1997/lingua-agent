@@ -113,16 +113,26 @@ class CardOut(BaseModel):
     text: str | None = None  # target side alone (course and Talk cards)
     tr: str | None = None
     example: str | None = None  # the sentence a reading-help card was looked up in
+    # Stages (srs/stages.py): exposed | passive | semi-active | active, the finer step, and what to ask now.
+    stage: str = "passive"
+    step: str = "recognised"
+    drill: str = "recall"   # recognise (target → meaning) | recall (meaning → target) | cloze
+    target: str = ""        # the target-language side alone
+    meaning: str = ""       # the support-language side
+    cloze: dict | None = None  # {before, answer, after, translation, source, review} when drill == "cloze"
 
 
 class ReviewRequest(BaseModel):
     rating: int = Field(ge=0, le=5)
     event_id: str | None = Field(None, max_length=80, description="Idempotency key: a replay is ignored.")
     seconds: int = Field(0, ge=0, le=3600, description="Time spent on the card, for the daily goal.")
+    drill: str | None = Field(None, max_length=20, description="What was asked (CardOut.drill); moves the stage.")
 
 
 class ReviewResponse(BaseModel):
     card: CardOut
+    stage_before: str | None = None
+    stage_after: str | None = None
     interval_after: int
     ease_after: float
     repetitions_after: int

@@ -6,7 +6,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 
 from .. import __version__
@@ -27,10 +27,11 @@ from ..models import (
     ReviewEvent,
     VocabularyItem,
 )
-from ..srs import SM2Scheduler, export_cards_csv
+from ..models.srs import CardDirection
+from ..srs import SM2Scheduler, export_cards_csv, stages
 from ..storage import JsonRepository
 from . import schemas as S
-from .identity import charge_model_call, require_owner
+from .identity import charge_model_call, identify, require_owner
 
 
 # Settings dependency: app.state.settings is set in main.py; this lets tests
@@ -73,14 +74,18 @@ def _card_target(card: Flashcard) -> tuple[str | None, str | None]:
 
 def _card_out(card: Flashcard) -> S.CardOut:
     text, tr = _card_target(card)
+    drill = stages.drill_for(card)
     return S.CardOut(
+        stage=stages.stage_of(card), step=stages.step_of(card), drill=drill,
+        target=stages.target_side(card), meaning=stages.meaning_side(card),
+        cloze=stages.cloze_for(card) if drill == "cloze" else None,
         id=card.id, front=card.front, back=card.back,
         source_language=card.source_language, target_language=card.target_language,
         direction=card.direction.value, card_type=card.card_type.value,
         interval=card.interval, ease_factor=card.ease_factor,
         repetitions=card.repetitions, lapses=card.lapses,
         needs_extra_review=card.needs_extra_review, due_at=card.due_at,
-        text=text, tr=tr, example=card.examples[0] if "look" in card.tags and card.examples else None,
+        text=text, tr=tr, example=card.examples[0] if card.direction == CardDirection.RECOGNITION and card.examples else None,
     )
 
 
@@ -257,16 +262,23 @@ def get_unit_detail(unit_id: str, s: Settings = Depends(get_settings)) -> S.Unit
 
 
 @router.get("/cards/due", response_model=list[S.CardOut])
-def cards_due(target: str | None = None, limit: int = 50, s: Settings = Depends(get_settings)) -> list[S.CardOut]:
+def cards_due(target: str | None = None, limit: int = 50, stage: str | None = None,
+              s: Settings = Depends(get_settings)) -> list[S.CardOut]:
+    """Due cards, oldest first; `stage` (exposed | passive | semi-active | active) keeps one stage."""
     cards = JsonRepository(s.data_dir, "flashcards", Flashcard).list()
     if target:
         cards = [c for c in cards if c.target_language == target]
+    if stage:
+        if stage not in stages.STAGES:
+            raise HTTPException(422, f"stage must be one of {', '.join(stages.STAGES)}")
+        cards = [c for c in cards if stages.stage_of(c) == stage]
     due = SM2Scheduler().due(cards)[:limit]
     return [_card_out(c) for c in due]
 
 
 @router.post("/cards/{card_id}/review", response_model=S.ReviewResponse)
-def review_card(card_id: str, req: S.ReviewRequest, s: Settings = Depends(get_settings)) -> S.ReviewResponse:
+def review_card(card_id: str, req: S.ReviewRequest, request: Request, background: BackgroundTasks,
+                s: Settings = Depends(get_settings)) -> S.ReviewResponse:
     cards_repo = JsonRepository(s.data_dir, "flashcards", Flashcard)
     reviews_repo = JsonRepository(s.data_dir, "reviews", ReviewEvent)
     card = cards_repo.get(card_id)
@@ -277,14 +289,24 @@ def review_card(card_id: str, req: S.ReviewRequest, s: Settings = Depends(get_se
         # A replay from the offline queue: already applied.
         return S.ReviewResponse(card=_card_out(card), interval_after=card.interval,
                                 ease_after=card.ease_factor, repetitions_after=card.repetitions)
+    # The drill the client was shown; an old client (or queue entry) sends none: what it would have been.
+    drill = req.drill if req.drill in ("recognise", "recall", "cloze") else stages.drill_for(card)
     sched = SM2Scheduler()
     card, event = sched.update(card, req.rating)
-    if event_id:
-        event = event.model_copy(update={"id": event_id})
+    before, after = stages.apply_answer(card, drill, req.rating)
+    event = event.model_copy(update={"drill": drill, "step_before": before, "step_after": after,
+                                      "interval_after": card.interval,
+                                      **({"id": event_id} if event_id else {})})
     cards_repo.save(card)
     reviews_repo.save(event)
     log_activity(s, req.seconds)
+    if after == "recalled" and before != after and not stages.contexts_for(card):
+        # Next comes the cloze: ask ChatGPT for fresh sentences now, while the learner goes on.
+        from .stage_routes import can_fill, fill_contexts
+        if can_fill(s, identify(request).owner):
+            background.add_task(fill_contexts, s, card.id)
     return S.ReviewResponse(
+        stage_before=stages.STAGE_OF_STEP[before], stage_after=stages.STAGE_OF_STEP[after],
         card=_card_out(card),
         interval_after=card.interval,
         ease_after=card.ease_factor,

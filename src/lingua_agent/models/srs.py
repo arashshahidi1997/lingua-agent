@@ -23,6 +23,14 @@ class CardType(str, Enum):
     CLOZE = "cloze"
 
 
+class ClozeContext(BaseModel):
+    """A fresh sentence for the "use in context" drill: `text` holds the word in {braces} where the blank goes."""
+    text: str
+    translation: str = ""
+    source: str = "authored"   # authored (reviewed bank) | model (generated, not human-checked)
+    review: str = "pending"
+
+
 def _epoch() -> datetime:
     return datetime(1970, 1, 1, tzinfo=timezone.utc)
 
@@ -45,6 +53,12 @@ class Flashcard(BaseModel):
     target_text: str | None = None
     target_tr: str | None = None
     tags: list[str] = Field(default_factory=list)
+
+    # Passive → active (srs/stages.py): seen | recognised | recalled | used | produced.
+    # None on cards made before stages existed: derived from direction and history when read.
+    step: str | None = None
+    contexts: list[ClozeContext] = Field(default_factory=list)
+    last_use_at: datetime | None = None  # last "use it" attempt (write a sentence)
 
     # SM-2 state
     due_at: datetime = Field(default_factory=utcnow)
@@ -73,6 +87,10 @@ class ReviewEvent(BaseModel):
     ease_after: float
     repetitions_before: int
     repetitions_after: int
+    # Stages: what was asked and what it did (None on reviews from before stages).
+    drill: str | None = None
+    step_before: str | None = None
+    step_after: str | None = None
 
 
 def in_days(n: int) -> timedelta:

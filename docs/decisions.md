@@ -54,3 +54,19 @@ The CLI is the proving ground. A FastAPI + minimal UI is scaffolded under `api/`
 
 ## D13 — Reversed: ~~SQLModel for MVP~~
 The bootstrap brief listed SQLModel as a suggested option. Reversed by D3 above. May be reversed back when we add the HTTP API.
+
+## D14 — Vocabulary stages on one schedule per card (STAGE, 2026-12-05)
+Arash's four stages — **exposed, passive, semi-active, active** — sit on five steps stored on the card
+(`Flashcard.step`): seen (met in reading/listening) → recognised (German → English) → recalled
+(English → German) → used (cloze in a fresh sentence) → produced (own sentence, checked by ChatGPT via Codex
+or by the learner's checklist). seen = exposed, recognised = passive, recalled and used = semi-active,
+produced = active. Review asks the drill that would show the next step; Good/Easy on it moves one step up,
+Hard changes nothing, Again on a drill the card had already passed moves one step down (never below seen).
+
+**One SM-2 schedule per card, not per stage.** A stage is one memory of one word: separate schedules per
+stage would multiply reviews by up to four for every word with a month to the exam, and the steps are
+ordered (recall implies recognition). On a promotion the interval is capped at 3 days so the harder drill
+comes back soon. (The app still runs SM-2; D6's FSRS swap would keep the same rule.) Cards made before
+stages derive their step (reading-help cards seen/recognised by reviews; course, Talk and own-text cards
+recognised, or recalled after two correct recalls in a row), so Persian cards keep their recall drill.
+Code: `srs/stages.py`, `srs/use_it.py`, `api/stage_routes.py`.

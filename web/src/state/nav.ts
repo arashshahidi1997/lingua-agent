@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import type { Stage } from '../lib/api'
 
 export type Tab = 'today' | 'path' | 'library' | 'talk'
 export type LibrarySection = 'stories' | 'grammar' | 'audio' | 'lessons' | 'add'
@@ -15,7 +16,8 @@ export type Overlay =
   | { kind: 'writing'; courseId: string; taskId: string; review?: boolean }
   | { kind: 'lesson-sheet'; courseId: string; lessonId: string; locked: boolean }
   | { kind: 'player'; source: PlayerSource }
-  | { kind: 'review' }
+  | { kind: 'review'; stage?: Stage }
+  | { kind: 'use-it' }
   | { kind: 'story'; id: string }
   | { kind: 'cloze'; storyId: string }
   | { kind: 'voice-review' }
