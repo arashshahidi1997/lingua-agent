@@ -1,18 +1,16 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { BookText, Check, Flag, Lock, MessageCircle, Play, Lightbulb } from 'lucide-react'
-import { courseApi, type Course, type GrammarTopicSummary, type LessonState, type UnitSummary } from '../lib/course-api'
+import { BookText, Flag, MessageCircle, Lightbulb } from 'lucide-react'
+import { courseApi, type Course, type GrammarTopicSummary, type UnitSummary } from '../lib/course-api'
 import { useAsync } from '../lib/hooks'
 import { languageName } from '../lib/rtl'
 import { useNav } from '../state/nav'
 import { useSettings } from '../state/settings'
 import { Button, Empty, ErrorNote, ExamTag, Loading, Page, ProgressLine, Toggle } from '../components/ui'
-import { Target } from '../components/Text'
-import { Treat } from '../components/Treats'
-import ExamPath, { GrammarSection } from './ExamPath'
+import ExamPath, { GrammarRoad, GrammarSection } from './ExamPath'
 import { PhraseSetsSection } from './PhraseSet'
-import { TREATS, treatFor } from '../lib/treats'
+import { treatFor } from '../lib/treats'
 import { useCourseLook } from '../lib/look'
-import SouvenirShelf from '../components/SouvenirShelf'
+import { Road, type RoadStep } from '../components/Road'
+import { DwNews } from '../components/DwNews'
 
 export default function PathView() {
   const { pair, settings, update, setPair } = useSettings()
@@ -84,23 +82,30 @@ export default function PathView() {
               </button>
             )}
           </div>
-          {/* Everyday units first (the road), then grammar no unit carries yet, then the optional exam section. */}
+          {/* Hören & Lesen for every German learner, not only exam candidates: DW's slow news. */}
+          {c.target === 'de' && <div className="-mt-4 mb-10"><DwNews /></div>}
+          {/* One winding road: everyday units, then grammar no unit carries yet, then the optional exam parts. */}
           <div className="space-y-6">
             {c.units.map((u, i) => (
               <UnitSection key={u.id} course={c} unit={u} index={i} startStep={stepsBefore(c, i, grammar.data ?? [])}
                 grammar={(grammar.data ?? []).filter((g) => g.unit === u.id)} />
             ))}
+            {looseGrammar.length > 0 && c.units.length > 0 && (
+              <GrammarRoad courseId={c.id} topics={looseGrammar} startStep={stepsBefore(c, c.units.length, grammar.data ?? [])}
+                milestone={c.units.length} />
+            )}
           </div>
-          {looseGrammar.length > 0 && (
-            <div className={c.units.length ? 'mt-12' : ''}>
-              <GrammarSection courseId={c.id} topics={looseGrammar} />
-            </div>
-          )}
+          {looseGrammar.length > 0 && c.units.length === 0 && <GrammarSection courseId={c.id} topics={looseGrammar} />}
           <div className="mt-12"><PhraseSetsSection courseId={c.id} /></div>
           {c.exam && (
             <div className="mt-12 border-t border-line pt-8">
-              <ExamPath key={c.id} courseId={c.id} exam={c.exam} />
-              <SouvenirShelf sessions={c.exam.sessions_done ?? 0} />
+              <ExamPath
+                key={c.id}
+                courseId={c.id}
+                exam={c.exam}
+                startStep={stepsBefore(c, c.units.length, grammar.data ?? []) + (c.units.length && looseGrammar.length ? looseGrammar.length + 1 : 0)}
+                firstTreat={c.units.length + (c.units.length && looseGrammar.length ? 1 : 0)}
+              />
             </div>
           )}
         </>
@@ -130,36 +135,7 @@ function NoCourse() {
   )
 }
 
-// ---- the winding path ------------------------------------------------------------------
-
-const ROW = 112          // vertical distance between steps
-const NODE = 56          // step circle
-const STEP_ANGLE = Math.PI / 2.6
-
-interface Step {
-  key: string
-  state: LessonState | 'open'
-  title: string
-  detail?: string
-  icon?: ReactNode
-  onClick?: () => void
-}
-
-/** Width of an element, kept current. */
-function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
-  const ref = useRef<T>(null)
-  const [w, setW] = useState(340)
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const update = () => setW(el.clientWidth)
-    update()
-    const ro = new ResizeObserver(update)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-  return [ref, w]
-}
+// ---- the units on the winding road (components/Road.tsx) ---------------------------------
 
 function UnitSection({ course, unit, index, startStep, grammar }: {
   course: Course; unit: UnitSummary; index: number; startStep: number; grammar: GrammarTopicSummary[]
@@ -168,12 +144,11 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
   const { settings } = useSettings()
   const look = useCourseLook()
   const fast = settings.fastTrack
-  const [ref, width] = useWidth<HTMLDivElement>()
   // The quiz opens as soon as the unit is reached; before its lessons are done it is a test-out.
   const testOut = unit.quiz_state === 'current' && !unit.done
 
-  const steps: Step[] = [
-    ...unit.lessons.map((l): Step => ({
+  const steps: RoadStep[] = [
+    ...unit.lessons.map((l): RoadStep => ({
       key: l.id,
       state: fast && l.state === 'locked' ? 'open' : l.state,
       title: l.title,
@@ -181,7 +156,7 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
       onClick: () => nav.open({ kind: 'lesson-sheet', courseId: course.id, lessonId: l.id, locked: l.state === 'locked' && !fast }),
     })),
     // Grammar lab topics of this unit: open once the unit is reached.
-    ...grammar.map((g): Step => ({
+    ...grammar.map((g): RoadStep => ({
       key: `grammar-${g.id}`,
       state: g.done ? 'done' : unit.story_unlocked || fast ? 'open' : 'locked',
       icon: g.done ? undefined : <Lightbulb size={20} />,
@@ -196,7 +171,7 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
       title: 'Story',
       detail: 'Read and listen',
       onClick: unit.story_unlocked ? () => nav.open({ kind: 'story', id: unit.story_id! }) : undefined,
-    } as Step] : []),
+    } as RoadStep] : []),
     ...(unit.scenario_id ? [{
       key: 'role-play',
       state: unit.scenario_unlocked ? 'open' : 'locked',
@@ -204,7 +179,7 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
       title: 'Role-play',
       detail: 'Practise a conversation',
       onClick: unit.scenario_unlocked ? () => nav.open({ kind: 'talk', scenarioId: unit.scenario_id }) : undefined,
-    } as Step] : []),
+    } as RoadStep] : []),
     {
       key: 'quiz',
       state: testOut ? 'open' : unit.quiz_state,
@@ -222,107 +197,22 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
     },
   ]
 
-  // Positions: a gentle wave across the column, continuing from the previous unit so the road flows on.
-  const amp = Math.max(0, Math.min(width / 2 - 92, 120))
-  const xAt = (i: number) => width / 2 + amp * Math.sin((startStep + i) * STEP_ANGLE)
-  const points = steps.map((_, i) => ({ x: xAt(i), y: NODE / 2 + i * ROW }))
-  const milestone = { x: xAt(steps.length), y: NODE / 2 + steps.length * ROW + 8 }
-  const height = milestone.y + 96
-
-  // The road is solid as far as the learner has come, dotted beyond.
-  const reached = steps.reduce((acc, st, i) => (st.state === 'done' || st.state === 'current' ? i : acc), -1)
-  const earned = unit.done || unit.quiz_state === 'done'
-  const all = [...points, milestone]
-  const seg = (a: { x: number; y: number }, b: { x: number; y: number }) =>
-    `M${a.x} ${a.y} C${a.x} ${a.y + ROW * 0.55} ${b.x} ${b.y - ROW * 0.55} ${b.x} ${b.y}`
-  const kind = treatFor(index, look)
-  const treat = TREATS[kind]
-
   return (
     <section aria-labelledby={`unit-${unit.id}`}>
       <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-3">Unit {index + 1}</p>
       <h2 id={`unit-${unit.id}`} className="mt-0.5 text-xl font-semibold tracking-tight">{unit.title}</h2>
       {unit.goal && <p className="mt-1 text-sm text-ink-2">{unit.goal}</p>}
       {unit.review === 'pending' && <p className="mt-0.5 text-[13px] text-ink-3">New unit · pending review</p>}
-
-      <div ref={ref} className="relative mt-6" style={{ height }}>
-        <svg className="pointer-events-none absolute inset-0" width={width} height={height} aria-hidden="true">
-          {all.slice(1).map((b, i) => {
-            const done = i < reached || (i === all.length - 2 && earned)
-            return (
-              <path
-                key={i}
-                d={seg(all[i], b)}
-                fill="none"
-                strokeLinecap="round"
-                style={{ stroke: done ? 'var(--road)' : 'var(--line-strong, #c9c3b8)' }}
-                strokeWidth={done ? 6 : 3}
-                strokeDasharray={done ? undefined : '1 9'}
-                opacity={done ? 0.45 : 1}
-              />
-            )
-          })}
-        </svg>
-
-        <ol className="absolute inset-0">
-          {steps.map((st, i) => (
-            <PathNode key={st.key} step={st} x={points[i].x} y={points[i].y} />
-          ))}
-        </ol>
-
-        <figure
-          className="absolute flex w-40 -translate-x-1/2 flex-col items-center text-center"
-          style={{ left: milestone.x, top: milestone.y - 34 }}
-          role="img"
-          aria-label={`Unit ${index + 1} milestone: ${treat.gloss}${earned ? ', reached' : ', not reached yet'}`}
-        >
-          <Treat kind={kind} earned={earned} size={68} />
-          <figcaption className={`mt-0.5 rounded-lg bg-canvas/90 px-2 py-0.5 leading-tight ${earned ? 'text-ink' : 'text-ink-3'}`}>
-            <Target text={treat.text} tr={treat.tr} lang={treat.lang} stack className="text-[15px]" />
-            <span className="block text-[12px] text-ink-3">{earned ? treat.gloss : `${treat.gloss} · after this unit`}</span>
-          </figcaption>
-        </figure>
-      </div>
+      <Road
+        steps={steps}
+        startStep={startStep}
+        milestone={{
+          treat: treatFor(index, look),
+          earned: unit.done || unit.quiz_state === 'done',
+          label: `Unit ${index + 1} milestone`,
+          pending: 'after this unit',
+        }}
+      />
     </section>
-  )
-}
-
-function PathNode({ step, x, y }: { step: Step; x: number; y: number }) {
-  const { state, title, detail, icon, onClick } = step
-  const circle = {
-    done: 'bg-accent-soft text-accent',
-    current: 'bg-accent text-accent-ink ring-[6px] ring-accent-soft',
-    open: 'border-2 border-line-strong bg-surface text-ink-2',
-    locked: 'border border-line bg-surface-2 text-ink-3',
-  }[state]
-  const glyph =
-    state === 'done' && !icon ? <Check size={22} strokeWidth={2.25} /> :
-    state === 'current' && !icon ? <Play size={20} fill="currentColor" className="ms-0.5" /> :
-    state === 'locked' && !icon ? <Lock size={18} /> :
-    icon ?? <Play size={20} />
-  const muted = state === 'locked'
-  const stateLabel = { done: 'done', current: 'up next', open: 'available', locked: 'locked' }[state]
-
-  return (
-    <li className="absolute w-44 -translate-x-1/2" style={{ left: x, top: y - NODE / 2 }}>
-      <button
-        type="button"
-        onClick={onClick}
-        disabled={!onClick}
-        aria-label={`${title}, ${stateLabel}`}
-        className="group flex w-full flex-col items-center gap-1.5 rounded-2xl text-center disabled:cursor-default"
-      >
-        <span
-          className={`flex shrink-0 items-center justify-center rounded-full transition-transform group-enabled:group-hover:scale-105 ${circle}`}
-          style={{ width: NODE, height: NODE }}
-        >
-          {glyph}
-        </span>
-        <span className="block max-w-full rounded-lg bg-canvas/90 px-2 py-0.5">
-          <span className={`block truncate text-[14px] leading-tight ${muted ? 'text-ink-3' : state === 'current' ? 'font-medium text-ink' : 'text-ink'}`}>{title}</span>
-          {detail && <span className="mt-0.5 line-clamp-2 block text-[12px] leading-snug text-ink-3">{detail}</span>}
-        </span>
-      </button>
-    </li>
   )
 }

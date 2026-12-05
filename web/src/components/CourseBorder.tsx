@@ -1,14 +1,25 @@
 // The decorative border in the page margins, in the selected course's look: the Persian carpet
-// (Carpet.tsx) or, for German, Blaudruck (Blaudruck.tsx). Both tiles are 48 × 72 and repeat without seams.
+// (Carpet.tsx) or, for German, Blaudruck (Blaudruck.tsx). All tiles are 48 × 72 and repeat without seams.
+// German alternatives under comparison (GermanBorders.tsx) show with localStorage lingua.deBorder set to
+// "fachwerk" or "brezel"; Blaudruck stays the default until Arash picks.
 
 import { useId, type ReactNode } from 'react'
 import { useCourseLook } from '../lib/look'
 import { CarpetTile } from './Carpet'
 import { BlaudruckTile } from './Blaudruck'
+import { BrezelTile, FachwerkTile } from './GermanBorders'
+
+function germanTile(): [ReactNode, string] {
+  let pick: string | null = null
+  try { pick = window.localStorage.getItem('lingua.deBorder') } catch { /* no storage */ }
+  if (pick === 'fachwerk') return [<FachwerkTile />, 'fachwerk']
+  if (pick === 'brezel') return [<BrezelTile />, 'brezel']
+  return [<BlaudruckTile />, 'blaudruck']
+}
 
 function Band({ id, horizontal = false }: { id: string; horizontal?: boolean }) {
   const look = useCourseLook()
-  const [tile, cls]: [ReactNode, string] = look === 'de' ? [<BlaudruckTile />, 'blaudruck'] : [<CarpetTile />, 'carpet']
+  const [tile, cls]: [ReactNode, string] = look === 'de' ? germanTile() : [<CarpetTile />, 'carpet']
   return (
     <svg aria-hidden focusable="false" className={`${cls} block h-full w-full`} xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -17,8 +28,9 @@ function Band({ id, horizontal = false }: { id: string; horizontal?: boolean }) 
           width="48"
           height="72"
           patternUnits="userSpaceOnUse"
-          // The phone band lies the border on its side, small.
-          patternTransform={horizontal ? 'rotate(-90) scale(0.25)' : undefined}
+          // The phone band lies the border on its side, small: the carpet at a quarter (12 px band); German
+          // at half (24 px), since a quarter-size Blaudruck shrank to beads that read as a kilim strip.
+          patternTransform={horizontal ? `rotate(-90) scale(${look === 'de' ? 0.5 : 0.25})` : undefined}
         >
           {tile}
         </pattern>
@@ -42,8 +54,9 @@ export function CourseMargins() {
 /** A slim band for the top of Today on phones and tablets. */
 export function CourseBand({ className = '' }: { className?: string }) {
   const id = useId().replace(/:/g, '')
+  const look = useCourseLook()
   return (
-    <div aria-hidden className={`carpet-band pointer-events-none h-3 overflow-hidden rounded-sm ${className}`}>
+    <div aria-hidden className={`carpet-band pointer-events-none ${look === 'de' ? 'h-6' : 'h-3'} overflow-hidden rounded-sm ${className}`}>
       <Band id={`cb-${id}`} horizontal />
     </div>
   )

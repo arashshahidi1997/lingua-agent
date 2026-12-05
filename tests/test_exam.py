@@ -79,6 +79,7 @@ def test_placement_skip_submission_and_today_routing(client):
     assert all(s["status"] == "unassessed" for s in skipped["signals"])
     assert skipped["recommendation"]["activity_id"] == "rules-drill"
     assert skipped["sessions_done"] == 0
+    assert all(a["attempts"] == 0 for a in skipped["activities"])
 
     activity = _activity(client, "placement")
     incomplete = _body(activity)
@@ -91,6 +92,8 @@ def test_placement_skip_submission_and_today_routing(client):
     overview = _overview(client)
     assert overview["placement"] == "completed"
     assert overview["sessions_done"] == 1  # a resubmitted session counts once
+    attempts = {a["id"]: a["attempts"] for a in overview["activities"]}
+    assert attempts["placement"] == 1 and attempts["lesen-1"] == 0  # the Path road marks walked parts
     connectors = next(s for s in overview["signals"] if s["skill"] == "connectors")
     assert connectors["status"] == "needs practice" and connectors["grammar"] == "g-connectors"
     # Today links the rule card behind the misses (the owner sees draft topics; a guest only approved ones).

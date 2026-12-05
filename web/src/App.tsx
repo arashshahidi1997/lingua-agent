@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useSyncExternalStore, type ReactNode } 
 import { BookOpen, CloudOff, Library as LibraryIcon, MessageCircle, Route, Settings as SettingsIcon } from 'lucide-react'
 import { onSynced, pendingCount, startOfflineSync, subscribeQueue } from './lib/offline'
 import { CourseMargins } from './components/CourseBorder'
+import { UpdateBanner } from './components/UpdateBanner'
 import { useApplyCourseLook } from './lib/look'
 import { SettingsProvider } from './state/SettingsProvider'
 import { NavProvider } from './state/NavProvider'
@@ -72,6 +73,7 @@ function Shell() {
   return (
     <div className="min-h-dvh bg-canvas text-ink">
       <CourseMargins />
+      <UpdateBanner />
       {/* Rail on ≥ md */}
       <nav aria-label="Main" className="fixed inset-y-0 start-0 z-30 hidden w-20 flex-col items-center gap-1 border-e border-line bg-canvas pt-6 md:flex">
         <div className="mb-6 text-[13px] font-semibold tracking-tight text-accent" aria-hidden>lingua</div>

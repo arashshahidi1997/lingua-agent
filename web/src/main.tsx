@@ -18,6 +18,9 @@ import '@fontsource/literata/cyrillic-400.css'
 
 import './index.css'
 import App from './App.tsx'
+import { startServiceWorker } from './lib/sw-update'
+
+startServiceWorker()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -8,6 +8,18 @@
     <meta name="theme-color" content="#0b2b2a" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="Learn languages your way" />
     <title>lingua</title>
+    <script>
+      // The course look before the first paint (lib/look.ts keeps it in step afterwards), so German does
+      // not flash Persian turquoise while the app loads.
+      try {
+        if ((JSON.parse(localStorage.getItem('lingua.pair') || 'null') || {}).target === 'de') {
+          document.documentElement.dataset.course = 'de'
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = m.media.indexOf('dark') >= 0 ? '#071a29' : '#d6e2ec'
+          })
+        }
+      } catch (e) { /* no storage: the default look */ }
+    </script>
   </head>
   <body>
     <div id="root"></div>
