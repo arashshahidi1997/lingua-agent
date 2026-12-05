@@ -86,9 +86,12 @@ A few cross-cutting pieces:
 - **Border** (`components/CourseBorder.tsx`): a decorative band in the page margins at `lg` and wider,
   and a slim band at the top of Today on narrower screens. The tile is the Persian carpet
   (`Carpet.tsx`, `--carpet-*`) or, for German, Blaudruck (`Blaudruck.tsx`, `--bd-*`).
-- **Treats** (`lib/treats.ts`, drawn in `Treats.tsx` and `GermanTreats.tsx`): Persian treats close each
-  unit on the Path; the German course, which has exam activities instead of units, shows a souvenir
-  shelf (`SouvenirShelf.tsx`) filled by finished exam sessions (`sessions_done` in the exam overview).
+- **Road** (`components/Road.tsx`): the winding Path road, shared by the units (`views/Path.tsx`), the
+  remaining Grammatik topics and the German exam parts (`views/ExamPath.tsx`: Einstufung, Lesen, Hören,
+  Schreiben, Sprechen). Each stretch gets `startStep` so the wave flows on; solid where reached, dotted
+  beyond. An exam step counts as walked once it has an attempt (`attempts` in the exam overview).
+- **Treats** (`lib/treats.ts`, drawn in `Treats.tsx` and `GermanTreats.tsx`): a treat closes each unit and
+  each stretch after it; German gets its eight treats in turn (3 units, Grammatik, 4 exam parts).
 
 ## Stack choices and why
 

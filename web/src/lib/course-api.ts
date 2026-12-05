@@ -79,6 +79,7 @@ export interface ExamActivitySummary {
   description: string
   minutes: number
   review: ExamReview
+  attempts?: number           // finished sessions of this activity; the Path road marks it walked
 }
 
 export interface ExamSignal {
@@ -97,7 +98,7 @@ export interface ExamOverview {
   placement: 'unavailable' | 'available' | 'skipped' | 'completed'
   signals: ExamSignal[]
   recommendation: { activity_id: string; title: string; reason: string; kind: 'exam' | 'writing' } | null
-  sessions_done?: number      // finished exam and writing sessions, for the souvenir shelf
+  sessions_done?: number      // finished exam and writing sessions, all exam and writing attempts
   grammar?: GrammarLink[]     // rule cards behind the skills that need practice
 }
 

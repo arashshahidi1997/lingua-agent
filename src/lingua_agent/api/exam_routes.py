@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -24,6 +25,7 @@ class ActivitySummary(BaseModel):
     description: str
     minutes: int
     review: exam.Review
+    attempts: int = 0  # finished sessions of this activity (any version), so the Path road can mark it walked
 
 
 class GrammarLink(BaseModel):
@@ -46,7 +48,7 @@ class Overview(BaseModel):
     placement: PlacementStatus
     signals: list[exam.Signal]
     recommendation: Recommendation | None
-    sessions_done: int = 0  # finished exam and writing sessions, for the souvenir shelf on the Path
+    sessions_done: int = 0  # finished exam and writing sessions, all of them (the Path uses per-activity attempts)
     grammar: list[GrammarLink] = []  # Grammar Lab topics behind the skills that need practice (Today links them)
 
 
@@ -237,6 +239,8 @@ def overview(s: Settings, course: CourseDef, owner: bool) -> Overview | None:
     signals = [writing.signal(writing_attempts) if sig.skill == "writing" else sig
                for sig in exam.profile(progress.attempts)]
     attempted = {a.activity_id for a in progress.attempts}
+    counts = Counter([a.activity_id for a in progress.attempts] + [a.task_id for a in writing_attempts])
+    activities = [a.model_copy(update={"attempts": counts[a.id]}) for a in activities]
     return Overview(activities=activities, placement=placement, signals=signals,
                     recommendation=_recommend(activities, signals, placement, attempted, tasks, progress,
                                               writing_attempts),
