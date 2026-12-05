@@ -1,0 +1,898 @@
+# Redemittel for the German course: common phrases grouped by what they do, each with an original example,
+# and short context exercises. Original wording written for lingua-agent (CC BY 4.0); no exam or textbook
+# sentences. Every set is `review: pending` until Arash approves it in the app (Library → Grammar → the set).
+# `exam: true` marks sets that train a Goethe B1 task (shown with an "Exam" label); the others are general German.
+# `used_in` links to the Schreiben tasks (course YAML `writing:`) and Talk scenarios (talk/de-en-b1/) that use them.
+#
+# Exercise kinds: gap (one ___ in a dialogue; choices, or typed when there are none), register (pick the line
+# that fits), order (parts in the right order; the app scrambles them).
+
+course: de-en-b1
+license: CC BY 4.0, original content for lingua-agent
+
+sets:
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-meinung
+    title: Giving your opinion
+    title_target: Die eigene Meinung sagen
+    review: pending
+    intro: >-
+      Start with a phrase that says "this is my view", then give a reason. After *dass* the verb goes to the end;
+      after *meiner Meinung nach* the verb comes straight next.
+    used_in:
+      writing: [schreiben-sonntag, schreiben-smartphone]
+      talk: [de-b1-sprechen-2, de-b1-sprechen-3]
+    phrases:
+      - id: meinung-finde
+        text: "Ich finde, dass …"
+        gloss: "I think that …"
+        note: "Verb at the end: … dass das Konzert zu teuer ist."
+        example:
+          text: "Ich finde, dass man im Winter mehr Bücher lesen sollte."
+          gloss: "I think people should read more books in winter."
+      - id: meinung-nach
+        text: "Meiner Meinung nach …"
+        gloss: "In my opinion …"
+        note: "Counts as position 1, so the verb follows at once: Meiner Meinung nach ist …"
+        example:
+          text: "Meiner Meinung nach ist das Fahrrad in der Stadt das beste Verkehrsmittel."
+          gloss: "In my opinion the bike is the best way to get around in town."
+      - id: meinung-bin
+        text: "Ich bin der Meinung, dass …"
+        gloss: "I am of the opinion that …"
+        register: formal
+        note: "A little more formal; good for a forum post or a discussion."
+        example:
+          text: "Ich bin der Meinung, dass jede Schule einen Garten haben sollte."
+          gloss: "I believe every school should have a garden."
+      - id: meinung-sicht
+        text: "Aus meiner Sicht …"
+        gloss: "From my point of view …"
+        example:
+          text: "Aus meiner Sicht lohnt sich ein kleines Auto für eine Familie mit drei Kindern nicht."
+          gloss: "From my point of view, a small car isn't worth it for a family with three children."
+      - id: meinung-glaube
+        text: "Ich glaube, …"
+        gloss: "I believe … / I think …"
+        register: informal
+        note: "Can be followed by a main clause: Ich glaube, das klappt."
+        example:
+          text: "Ich glaube, der Zug kommt heute wieder zu spät."
+          gloss: "I think the train will be late again today."
+      - id: meinung-wichtig
+        text: "Für mich ist besonders wichtig, dass …"
+        gloss: "What matters most to me is that …"
+        example:
+          text: "Für mich ist besonders wichtig, dass ich nach der Arbeit noch Zeit für Sport habe."
+          gloss: "What matters most to me is having time for sport after work."
+      - id: meinung-einerseits
+        text: "Einerseits …, andererseits …"
+        gloss: "On the one hand …, on the other hand …"
+        note: "Both start position 1: Einerseits spart man Geld, andererseits braucht man mehr Zeit."
+        example:
+          text: "Einerseits ist das Dorf sehr ruhig, andererseits fährt nur zweimal am Tag ein Bus."
+          gloss: "On the one hand the village is very quiet, on the other hand a bus only runs twice a day."
+    exercises:
+      - id: meinung-x1
+        kind: gap
+        situation: "A neighbourhood forum asks whether the street in front of the school should be closed to cars."
+        lines:
+          - { who: "Forum", text: "Soll die Straße vor der Grundschule für Autos gesperrt werden?" }
+          - { who: "Du", text: "___ ist das eine gute Idee, weil die Kinder dann sicherer sind." }
+        choices: ["Meiner Meinung nach", "Ich finde, dass", "Ich bin der Meinung"]
+        answer: "Meiner Meinung nach"
+        why: "The verb *ist* comes straight after, so you need a phrase that fills position 1: *Meiner Meinung nach*. After *Ich finde, dass* the verb would go to the end."
+      - id: meinung-x2
+        kind: gap
+        situation: "You are writing a forum post about whether shops should open on Sundays. Complete the sentence."
+        lines:
+          - { who: "Du", text: "Ich bin der ___, dass auch Verkäuferinnen einen freien Sonntag brauchen." }
+        answer: "Meinung"
+        why: "*Ich bin der Meinung, dass …* is a fixed phrase."
+      - id: meinung-x3
+        kind: order
+        situation: "A friend asks what you think about learning a language with an app. Put your answer in order."
+        parts: ["Einerseits", "kann man", "überall üben,", "andererseits", "fehlt", "das Gespräch mit echten Menschen."]
+        why: "After *Einerseits* and *andererseits* the verb comes next (*kann*, *fehlt*), then the rest."
+      - id: meinung-x4
+        kind: register
+        situation: "In a discussion at a residents' meeting you want to sound a little more formal. Which start fits best?"
+        choices:
+          - "Ich bin der Meinung, dass wir mehr Fahrradständer brauchen."
+          - "Also, ich glaub, wir brauchen halt mehr Fahrradständer."
+          - "Mehr Fahrradständer, finde ich, oder so."
+        answer: "Ich bin der Meinung, dass wir mehr Fahrradständer brauchen."
+        why: "*Ich bin der Meinung, dass …* is the formal choice. *glaub* (without e), *halt* and *oder so* are casual speech."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-zustimmen
+    title: Agreeing and disagreeing
+    title_target: Zustimmen und widersprechen
+    review: pending
+    intro: >-
+      Disagreeing politely is easier with a softener: first say what you like, then *aber*. Give a reason with
+      *weil* (verb at the end) or *denn* (normal word order).
+    used_in:
+      writing: [schreiben-sonntag, schreiben-smartphone]
+      talk: [de-b1-sprechen-1, de-b1-sprechen-3]
+    phrases:
+      - id: zust-recht
+        text: "Da hast du recht."
+        gloss: "You're right about that."
+        register: informal
+        note: "With Sie: Da haben Sie recht."
+        example:
+          text: "Da hast du recht, mit der S-Bahn sind wir viel schneller."
+          gloss: "You're right, we're much quicker by S-Bahn."
+      - id: zust-genauso
+        text: "Das sehe ich genauso."
+        gloss: "I see it exactly the same way."
+        example:
+          text: "Das sehe ich genauso: Das Café am Markt ist zu laut für ein Gespräch."
+          gloss: "I agree completely: the café on the market square is too loud for a conversation."
+      - id: zust-teilweise
+        text: "Da stimme ich dir nur teilweise zu."
+        gloss: "I only partly agree with you there."
+        note: "zustimmen + Dativ: ich stimme dir / Ihnen zu."
+        example:
+          text: "Da stimme ich dir nur teilweise zu. Der Kurs ist gut, aber er ist sehr früh am Morgen."
+          gloss: "I only partly agree. The course is good, but it's very early in the morning."
+      - id: zust-aber
+        text: "Das ist ein guter Punkt, aber …"
+        gloss: "That's a good point, but …"
+        example:
+          text: "Das ist ein guter Punkt, aber im August sind viele Kollegen im Urlaub."
+          gloss: "That's a good point, but in August many colleagues are on holiday."
+      - id: zust-nicht-sicher
+        text: "Da bin ich nicht so sicher."
+        gloss: "I'm not so sure about that."
+        example:
+          text: "Da bin ich nicht so sicher. Im Park ist es abends oft schon kalt."
+          gloss: "I'm not so sure. It's often already cold in the park in the evening."
+      - id: zust-anders
+        text: "Das sehe ich anders, weil …"
+        gloss: "I see that differently, because …"
+        note: "weil sends the verb to the end."
+        example:
+          text: "Das sehe ich anders, weil viele ältere Menschen kein Smartphone haben."
+          gloss: "I see it differently, because many older people don't have a smartphone."
+      - id: zust-einverstanden
+        text: "Damit bin ich einverstanden."
+        gloss: "I'm fine with that. / I agree to that."
+        example:
+          text: "Damit bin ich einverstanden, wenn wir um sechs Uhr fertig sind."
+          gloss: "I'm fine with that if we're done by six."
+    exercises:
+      - id: zust-x1
+        kind: gap
+        situation: "You and a flatmate are choosing a film for tonight."
+        lines:
+          - { who: "Mira", text: "Lass uns die Komödie anschauen, die ist nur 90 Minuten lang." }
+          - { who: "Du", text: "Das ist ein guter Punkt, ___ ich habe sie letzte Woche schon gesehen." }
+        choices: ["aber", "weil", "dass"]
+        answer: "aber"
+        why: "First agree, then turn with *aber*. *weil* and *dass* would send the verb *habe* to the end."
+      - id: zust-x2
+        kind: gap
+        situation: "A colleague proposes moving the team meeting to Friday afternoon. You agree only in part."
+        lines:
+          - { who: "Herr Brandt", text: "Freitag um 15 Uhr ist doch ideal, oder?" }
+          - { who: "Du", text: "Da stimme ich Ihnen nur ___ zu. Freitags gehen viele schon früher nach Hause." }
+        answer: "teilweise"
+        accept: ["zum Teil"]
+        why: "*Da stimme ich Ihnen nur teilweise zu* = I only partly agree with you."
+      - id: zust-x3
+        kind: register
+        situation: "In a meeting your new manager says the office should switch to paper-free work. You disagree politely."
+        choices:
+          - "Das sehe ich ein bisschen anders, weil nicht alle Kunden E-Mails lesen."
+          - "So ein Quatsch, das klappt doch nie."
+          - "Nee, echt nicht."
+        answer: "Das sehe ich ein bisschen anders, weil nicht alle Kunden E-Mails lesen."
+        why: "Polite disagreement names the difference and gives a reason. *Quatsch* and *Nee, echt nicht* are rude in a meeting."
+      - id: zust-x4
+        kind: order
+        situation: "Your friend says the new bakery is too expensive. You agree. Put the answer in order."
+        parts: ["Das sehe ich genauso,", "denn", "ein Brötchen", "kostet dort", "fast einen Euro."]
+        why: "*denn* keeps normal word order: subject (*ein Brötchen*), then the verb (*kostet*)."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-vorschlagen
+    title: Making suggestions
+    title_target: Vorschläge machen
+    review: pending
+    intro: >-
+      Konjunktiv II (*könnten*, *wäre*) makes a suggestion sound open, not like an order.
+      *Wie wäre es mit* takes the dative: mit dem Zug, mit einem Picknick.
+    used_in:
+      writing: [schreiben-umzug, schreiben-feier]
+      talk: [de-b1-sprechen-1]
+    phrases:
+      - id: vor-koennten
+        text: "Wir könnten …"
+        gloss: "We could …"
+        note: "Infinitive at the end: Wir könnten am Sonntag wandern gehen."
+        example:
+          text: "Wir könnten am Samstag zusammen auf den Flohmarkt gehen."
+          gloss: "We could go to the flea market together on Saturday."
+      - id: vor-waere
+        text: "Wie wäre es mit …?"
+        gloss: "How about …?"
+        note: "mit + Dativ."
+        example:
+          text: "Wie wäre es mit einem kleinen Ausflug an den See?"
+          gloss: "How about a little trip to the lake?"
+      - id: vor-schlage
+        text: "Ich schlage vor, dass …"
+        gloss: "I suggest that …"
+        note: "vorschlagen is separable: ich schlage … vor. After dass the verb goes to the end."
+        example:
+          text: "Ich schlage vor, dass wir uns um halb acht am Bahnhof treffen."
+          gloss: "I suggest we meet at the station at half past seven."
+      - id: vor-lust
+        text: "Hast du Lust, … zu …?"
+        gloss: "Do you feel like …?"
+        speak: "Hast du Lust, etwas zu machen?"
+        register: informal
+        example:
+          text: "Hast du Lust, am Freitag mit mir ins Kino zu gehen?"
+          gloss: "Do you feel like going to the cinema with me on Friday?"
+      - id: vor-lass
+        text: "Lass uns doch …"
+        gloss: "Let's …"
+        register: informal
+        note: "With two or more friends: Lasst uns doch …"
+        example:
+          text: "Lass uns doch heute Abend Pizza bestellen."
+          gloss: "Let's just order pizza tonight."
+      - id: vor-besser
+        text: "Es wäre vielleicht besser, wenn …"
+        gloss: "It might be better if …"
+        note: "wenn sends the verb to the end."
+        example:
+          text: "Es wäre vielleicht besser, wenn wir den Tisch schon heute reservieren."
+          gloss: "It might be better if we book the table today."
+      - id: vor-sie
+        text: "Könnten wir vielleicht …?"
+        gloss: "Could we perhaps …?"
+        register: formal
+        example:
+          text: "Könnten wir vielleicht nächste Woche einen neuen Termin finden?"
+          gloss: "Could we perhaps find a new appointment next week?"
+    exercises:
+      - id: vor-x1
+        kind: gap
+        situation: "You text a friend about the weekend."
+        lines:
+          - { who: "Du", text: "Hast du Lust, am Sonntag mit mir Fahrrad ___ fahren?" }
+        choices: ["zu", "zum", "für"]
+        answer: "zu"
+        why: "*Hast du Lust, … zu + Infinitiv?* – Fahrrad zu fahren."
+      - id: vor-x2
+        kind: gap
+        situation: "You and a colleague are planning a lunch for the team."
+        lines:
+          - { who: "Sara", text: "Wohin gehen wir mit dem Team essen?" }
+          - { who: "Du", text: "Wie wäre es mit ___ italienischen Restaurant am Rathaus?" }
+        choices: ["dem", "das", "den"]
+        answer: "dem"
+        why: "*Wie wäre es mit* + Dativ: mit dem Restaurant (neuter)."
+      - id: vor-x3
+        kind: order
+        situation: "Suggest to your neighbour a time to talk about the garden. Put the sentence in order."
+        parts: ["Ich schlage vor,", "dass", "wir", "am Mittwoch", "kurz", "zusammen sprechen."]
+        why: "After *dass*: subject first, the conjugated verb (*sprechen*) at the very end."
+      - id: vor-x4
+        kind: gap
+        situation: "You write to your landlady to suggest another day for the repair."
+        lines:
+          - { who: "Du", text: "___ wir den Termin vielleicht auf Donnerstag verschieben?" }
+        answer: "Könnten"
+        accept: ["Können"]
+        why: "*Könnten wir …?* is the polite question form. *Können* is correct too, just a little more direct."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-reagieren
+    title: Accepting and declining
+    title_target: Annehmen und ablehnen
+    review: pending
+    intro: >-
+      A good refusal has three parts: thanks or regret, a short reason, and if you can an alternative.
+      *Leider* is the key word.
+    used_in:
+      writing: [schreiben-feier, schreiben-umzug]
+      talk: [de-b1-sprechen-1]
+    phrases:
+      - id: re-gern
+        text: "Gern, das passt mir gut."
+        gloss: "Gladly, that suits me well."
+        example:
+          text: "Gern, das passt mir gut. Ich bringe einen Salat mit."
+          gloss: "Gladly, that suits me. I'll bring a salad."
+      - id: re-gute-idee
+        text: "Das ist eine gute Idee!"
+        gloss: "That's a good idea!"
+        example:
+          text: "Das ist eine gute Idee! Dann muss niemand mit dem Auto fahren."
+          gloss: "Good idea! Then nobody has to drive."
+      - id: re-leider
+        text: "Leider kann ich nicht, weil …"
+        gloss: "Unfortunately I can't, because …"
+        example:
+          text: "Leider kann ich am Samstag nicht, weil meine Schwester Geburtstag hat."
+          gloss: "Unfortunately I can't on Saturday because it's my sister's birthday."
+      - id: re-schade
+        text: "Schade, da habe ich schon etwas vor."
+        gloss: "Shame, I've already got something on then."
+        register: informal
+        note: "etwas vorhaben = to have plans."
+        example:
+          text: "Schade, am Freitag habe ich schon etwas vor. Geht es auch am Sonntag?"
+          gloss: "Shame, I already have plans on Friday. Would Sunday work too?"
+      - id: re-anderes-mal
+        text: "Vielleicht ein anderes Mal?"
+        gloss: "Maybe another time?"
+        register: informal
+        example:
+          text: "Heute bin ich zu müde. Vielleicht ein anderes Mal?"
+          gloss: "I'm too tired today. Maybe another time?"
+      - id: re-bedauern
+        text: "Leider muss ich Ihnen absagen."
+        gloss: "Unfortunately I have to cancel / decline."
+        register: formal
+        note: "absagen + Dativ: Ihnen, dir."
+        example:
+          text: "Leider muss ich Ihnen für Dienstag absagen, da ich krank bin."
+          gloss: "Unfortunately I have to cancel Tuesday, as I'm ill."
+      - id: re-stattdessen
+        text: "Aber wie wäre es stattdessen mit …?"
+        gloss: "But how about … instead?"
+        example:
+          text: "Aber wie wäre es stattdessen mit einem Frühstück am Sonntag?"
+          gloss: "But how about breakfast on Sunday instead?"
+    exercises:
+      - id: re-x1
+        kind: gap
+        situation: "A friend invites you to a concert. You can't go."
+        lines:
+          - { who: "Tim", text: "Kommst du am Donnerstag mit ins Konzert?" }
+          - { who: "Du", text: "___ kann ich am Donnerstag nicht, ich habe einen Abendkurs." }
+        answer: "Leider"
+        why: "*Leider* opens a polite refusal; the verb *kann* follows at once."
+      - id: re-x2
+        kind: register
+        situation: "Your dentist's practice has given you an appointment you can't keep. You reply by email."
+        choices:
+          - "Leider muss ich den Termin am Montag absagen. Könnten Sie mir einen neuen Termin geben?"
+          - "Montag geht bei mir nicht, sorry. Ein anderes Mal?"
+          - "Hey, Montag ist doof. Was anderes?"
+        answer: "Leider muss ich den Termin am Montag absagen. Könnten Sie mir einen neuen Termin geben?"
+        why: "To a practice you write with *Sie* and full sentences. *sorry*, *Hey* and *doof* are for friends."
+      - id: re-x3
+        kind: order
+        situation: "Decline an invitation from a friend and offer another day. Put the reply in order."
+        parts: ["Schade,", "am Samstag", "habe ich", "schon etwas vor.", "Geht es", "auch am Sonntag?"]
+        why: "*am Samstag* takes position 1, so the verb *habe* comes next, then the subject *ich*."
+      - id: re-x4
+        kind: gap
+        situation: "A colleague suggests a walk at lunchtime. You like the idea."
+        lines:
+          - { who: "Lea", text: "Wollen wir in der Mittagspause kurz in den Park gehen?" }
+          - { who: "Du", text: "Gern, das ___ mir gut. Um zwölf?" }
+        choices: ["passt", "gefällt", "geht"]
+        answer: "passt"
+        why: "*Das passt mir gut* = that suits me (time). *gefällt* is about liking something; *geht* works without *mir gut*: Gern, das geht."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-planen
+    title: Planning something together
+    title_target: Gemeinsam etwas planen
+    exam: true
+    review: pending
+    intro: >-
+      The exam task (Sprechen Teil 1): agree with a partner on several points. Ask, propose, react, and
+      close each point before you move on. The same phrases work for any shared plan.
+    used_in:
+      talk: [de-b1-sprechen-1]
+    phrases:
+      - id: plan-anfangen
+        text: "Womit fangen wir an?"
+        gloss: "What shall we start with?"
+        example:
+          text: "Wir haben viel zu planen. Womit fangen wir an?"
+          gloss: "We have a lot to plan. What shall we start with?"
+      - id: plan-zuerst
+        text: "Zuerst sollten wir klären, …"
+        gloss: "First we should sort out …"
+        note: "Often with a question word: … wann wir losfahren."
+        example:
+          text: "Zuerst sollten wir klären, wie viele Leute mitkommen."
+          gloss: "First we should sort out how many people are coming."
+      - id: plan-kuemmert
+        text: "Wer kümmert sich um …?"
+        gloss: "Who takes care of …?"
+        note: "sich kümmern um + Akkusativ."
+        example:
+          text: "Wer kümmert sich um die Getränke?"
+          gloss: "Who's taking care of the drinks?"
+      - id: plan-uebernehme
+        text: "Das übernehme ich."
+        gloss: "I'll take care of that."
+        example:
+          text: "Die Einladungen? Das übernehme ich, ich schreibe heute Abend allen eine Nachricht."
+          gloss: "The invitations? I'll do that, I'll message everyone tonight."
+      - id: plan-meinst
+        text: "Was meinst du dazu?"
+        gloss: "What do you think about that?"
+        register: informal
+        example:
+          text: "Ich würde lieber draußen grillen. Was meinst du dazu?"
+          gloss: "I'd rather have a barbecue outside. What do you think?"
+      - id: plan-also
+        text: "Also, dann machen wir es so."
+        gloss: "Right, then let's do it that way."
+        example:
+          text: "Also, dann machen wir es so: Du holst den Kuchen, ich kaufe die Blumen."
+          gloss: "OK, let's do it like this: you pick up the cake, I'll buy the flowers."
+      - id: plan-zusammen
+        text: "Fassen wir zusammen: …"
+        gloss: "Let's sum up: …"
+        example:
+          text: "Fassen wir zusammen: Wir treffen uns am Freitag um sieben bei mir."
+          gloss: "To sum up: we'll meet on Friday at seven at my place."
+    exercises:
+      - id: plan-x1
+        kind: gap
+        situation: "You and your sister are planning a surprise for your parents' anniversary."
+        lines:
+          - { who: "Nina", text: "Das Restaurant ist gebucht. Und die Torte?" }
+          - { who: "Du", text: "Wer ___ sich um die Torte?" }
+        answer: "kümmert"
+        why: "*sich kümmern um* – Wer kümmert sich um die Torte?"
+      - id: plan-x2
+        kind: gap
+        situation: "Your partner suggests a time for the class trip. You want to close this point and move on."
+        lines:
+          - { who: "Partner", text: "Dann fahren wir also am 12. Mai um acht Uhr los?" }
+          - { who: "Du", text: "Ja, ___ Und was machen wir, wenn es regnet?" }
+        choices: ["dann machen wir es so.", "da bin ich nicht so sicher.", "womit fangen wir an?"]
+        answer: "dann machen wir es so."
+        why: "You agree and close the point, then ask the next question. That is how the planning task moves on."
+      - id: plan-x3
+        kind: order
+        situation: "Start the planning. Put the sentence in order."
+        parts: ["Zuerst", "sollten wir", "klären,", "wann", "die Feier", "beginnt."]
+        why: "*Zuerst* in position 1, verb *sollten* next. In the question clause *wann …* the verb *beginnt* goes to the end."
+      - id: plan-x4
+        kind: gap
+        situation: "At the end of the planning you repeat what you agreed."
+        lines:
+          - { who: "Du", text: "___ wir zusammen: Du bringst die Musik mit, ich backe den Kuchen." }
+        answer: "Fassen"
+        why: "*Fassen wir zusammen* (let's sum up): the verb comes first, like an invitation."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-brief-privat
+    title: Starting and ending a personal email
+    title_target: Persönliche E-Mail – Anfang und Schluss
+    review: pending
+    intro: >-
+      To friends: *Liebe* (woman) / *Lieber* (man) + first name, a comma, and the text starts with a small
+      letter. End with a greeting on its own line and your name.
+    used_in:
+      writing: [schreiben-umzug, schreiben-feier]
+    phrases:
+      - id: privat-liebe
+        text: "Liebe Paula, / Lieber Ben,"
+        gloss: "Dear Paula, / Dear Ben,"
+        register: informal
+        note: "After the comma the text starts with a small letter (nouns keep their capital)."
+        example:
+          text: "Lieber Ben, vielen Dank für die Fotos von deiner Reise!"
+          gloss: "Dear Ben, thanks a lot for the photos from your trip!"
+      - id: privat-hallo
+        text: "Hallo Mia,"
+        gloss: "Hi Mia,"
+        register: informal
+        example:
+          text: "Hallo Mia, wie geht es dir in der neuen Wohnung?"
+          gloss: "Hi Mia, how are you getting on in the new flat?"
+      - id: privat-danke
+        text: "Vielen Dank für deine Nachricht!"
+        gloss: "Thanks a lot for your message!"
+        register: informal
+        example:
+          text: "Vielen Dank für deine Nachricht! Ich habe mich sehr gefreut."
+          gloss: "Thanks a lot for your message! I was really pleased."
+      - id: privat-lange
+        text: "Entschuldige, dass ich so spät antworte."
+        gloss: "Sorry for replying so late."
+        register: informal
+        example:
+          text: "Entschuldige, dass ich so spät antworte, ich hatte eine stressige Woche."
+          gloss: "Sorry for replying so late, I had a stressful week."
+      - id: privat-melde
+        text: "Melde dich bald!"
+        gloss: "Get in touch soon!"
+        register: informal
+        example:
+          text: "Ich freue mich auf das Wochenende. Melde dich bald!"
+          gloss: "I'm looking forward to the weekend. Get in touch soon!"
+      - id: privat-gruesse
+        text: "Viele Grüße / Liebe Grüße"
+        gloss: "Best wishes / Love"
+        register: informal
+        note: "On its own line, no comma; your name goes on the next line."
+        example:
+          text: "Ich freue mich schon auf Samstag! Liebe Grüße"
+          gloss: "I'm already looking forward to Saturday! Love"
+    exercises:
+      - id: privat-x1
+        kind: gap
+        situation: "You start an email to your friend Jonas."
+        lines:
+          - { who: "Du", text: "___ Jonas, danke für die Einladung zu deinem Geburtstag!" }
+        choices: ["Lieber", "Liebe", "Sehr geehrter"]
+        answer: "Lieber"
+        why: "Jonas is a man and a friend: *Lieber Jonas*. *Sehr geehrter* is for formal letters."
+      - id: privat-x2
+        kind: register
+        situation: "You end an email to your cousin. Which ending fits?"
+        choices:
+          - "Bis bald und liebe Grüße"
+          - "Mit freundlichen Grüßen"
+          - "Hochachtungsvoll"
+        answer: "Bis bald und liebe Grüße"
+        why: "Family and friends get *Liebe Grüße*. *Mit freundlichen Grüßen* is formal; *Hochachtungsvoll* is very formal and old-fashioned."
+      - id: privat-x3
+        kind: order
+        situation: "Your reply to a friend's message is late. Put the first sentence in order."
+        parts: ["Entschuldige,", "dass", "ich", "erst heute", "antworte."]
+        why: "After *dass* the verb *antworte* goes to the very end."
+      - id: privat-x4
+        kind: gap
+        situation: "You finish an email to a friend and want them to write back soon."
+        lines:
+          - { who: "Du", text: "Ich hoffe, wir sehen uns bald. ___ dich!" }
+        answer: "Melde"
+        why: "*Melde dich!* = get in touch (du-imperative of *sich melden*)."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-brief-formell
+    title: Starting and ending a formal email
+    title_target: Formelle E-Mail – Anfang und Schluss
+    review: pending
+    intro: >-
+      To an office, a landlord or a teacher: *Sehr geehrte Frau …* / *Sehr geehrter Herr …* with the surname,
+      *Sie* and *Ihnen* with capitals, a clear reason in the first sentence, and *Mit freundlichen Grüßen*.
+    used_in:
+      writing: [schreiben-vermieterin, schreiben-kurs]
+    phrases:
+      - id: formell-geehrte
+        text: "Sehr geehrte Frau Krüger, / Sehr geehrter Herr Yilmaz,"
+        gloss: "Dear Ms Krüger, / Dear Mr Yilmaz,"
+        register: formal
+        example:
+          text: "Sehr geehrter Herr Yilmaz, ich schreibe Ihnen wegen der Heizung in meiner Wohnung."
+          gloss: "Dear Mr Yilmaz, I am writing to you about the heating in my flat."
+      - id: formell-damen
+        text: "Sehr geehrte Damen und Herren,"
+        gloss: "Dear Sir or Madam,"
+        register: formal
+        note: "When you don't know the name."
+        example:
+          text: "Sehr geehrte Damen und Herren, ich möchte mich für den Abendkurs anmelden."
+          gloss: "Dear Sir or Madam, I would like to register for the evening course."
+      - id: formell-wegen
+        text: "Ich schreibe Ihnen, weil …"
+        gloss: "I am writing to you because …"
+        register: formal
+        example:
+          text: "Ich schreibe Ihnen, weil ich nächste Woche nicht zum Termin kommen kann."
+          gloss: "I am writing because I can't come to the appointment next week."
+      - id: formell-bitte
+        text: "Ich möchte Sie bitten, …"
+        gloss: "I would like to ask you to …"
+        register: formal
+        note: "zu + infinitive at the end: … mir die Unterlagen zu schicken."
+        example:
+          text: "Ich möchte Sie bitten, mir die Rechnung noch einmal zu schicken."
+          gloss: "I would like to ask you to send me the invoice again."
+      - id: formell-antwort
+        text: "Ich freue mich auf Ihre Antwort."
+        gloss: "I look forward to your reply."
+        register: formal
+        example:
+          text: "Vielen Dank im Voraus. Ich freue mich auf Ihre Antwort."
+          gloss: "Thank you in advance. I look forward to your reply."
+      - id: formell-gruesse
+        text: "Mit freundlichen Grüßen"
+        gloss: "Kind regards / Yours sincerely"
+        register: formal
+        note: "On its own line, no comma; your full name goes on the next line."
+        example:
+          text: "Für Fragen stehe ich Ihnen gern zur Verfügung. Mit freundlichen Grüßen"
+          gloss: "I am happy to answer any questions. Kind regards"
+    exercises:
+      - id: formell-x1
+        kind: gap
+        situation: "You write to the course office; you don't know who will read it."
+        lines:
+          - { who: "Du", text: "Sehr geehrte ___ und Herren, ich habe eine Frage zum Kurs am Montag." }
+        answer: "Damen"
+        why: "*Sehr geehrte Damen und Herren* is used when you don't know the name."
+      - id: formell-x2
+        kind: gap
+        situation: "You write to your landlady, Frau Schulz."
+        lines:
+          - { who: "Du", text: "Sehr ___ Frau Schulz, leider funktioniert die Waschmaschine im Keller nicht." }
+        choices: ["geehrte", "geehrter", "liebe"]
+        answer: "geehrte"
+        why: "*Frau* → *Sehr geehrte*; *Herr* → *Sehr geehrter*. *Liebe* is for friends."
+      - id: formell-x3
+        kind: order
+        situation: "Ask an office politely to send you a form. Put the sentence in order."
+        parts: ["Ich möchte Sie bitten,", "mir", "das Formular", "per E-Mail", "zu schicken."]
+        why: "*bitten, … zu + Infinitiv*: the infinitive with *zu* closes the sentence."
+      - id: formell-x4
+        kind: register
+        situation: "You end an email to your child's school. Which ending fits?"
+        choices:
+          - "Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen"
+          - "Schreib mir bald! Liebe Grüße"
+          - "Bis dann!"
+        answer: "Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen"
+        why: "To a school: *Ihre* with a capital and *Mit freundlichen Grüßen*, then your full name."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-register
+    title: Formal or informal? du and Sie
+    title_target: Formell oder informell? du oder Sie
+    review: pending
+    intro: >-
+      *du* for friends, family, children and usually colleagues who offer it; *Sie* for strangers, offices,
+      shops and people you address with *Frau/Herr*. Change the verb and the pronouns with it:
+      du hast / Sie haben, dir / Ihnen, dein / Ihr.
+    used_in:
+      writing: [schreiben-umzug, schreiben-feier, schreiben-vermieterin, schreiben-kurs]
+      talk: [de-b1-sprechen-1, de-b1-sprechen-2]
+    phrases:
+      - id: reg-geht
+        text: "Wie geht es dir? / Wie geht es Ihnen?"
+        gloss: "How are you? (du / Sie)"
+        example:
+          text: "Guten Tag, Frau Neumann, wie geht es Ihnen?"
+          gloss: "Good afternoon, Ms Neumann, how are you?"
+      - id: reg-kannst
+        text: "Kannst du …? / Können Sie …?"
+        gloss: "Can you …? (du / Sie)"
+        speak: "Kannst du mir helfen? Können Sie mir helfen?"
+        example:
+          text: "Können Sie mir bitte sagen, wo die Anmeldung ist?"
+          gloss: "Can you please tell me where the reception desk is?"
+      - id: reg-entschuldigung
+        text: "Entschuldigen Sie bitte, …"
+        gloss: "Excuse me, …"
+        register: formal
+        example:
+          text: "Entschuldigen Sie bitte, ist dieser Platz noch frei?"
+          gloss: "Excuse me, is this seat free?"
+      - id: reg-duzen
+        text: "Wollen wir uns duzen?"
+        gloss: "Shall we use du with each other?"
+        note: "Usually offered by the older person or the one with the higher position."
+        example:
+          text: "Wir arbeiten jetzt schon ein Jahr zusammen. Wollen wir uns duzen?"
+          gloss: "We've worked together for a year now. Shall we say du?"
+      - id: reg-wuerden
+        text: "Würden Sie bitte …?"
+        gloss: "Would you please …?"
+        register: formal
+        note: "Very polite; the infinitive goes to the end."
+        example:
+          text: "Würden Sie bitte das Fenster ein bisschen öffnen?"
+          gloss: "Would you open the window a little, please?"
+      - id: reg-danke
+        text: "Danke dir! / Ich danke Ihnen!"
+        gloss: "Thank you! (du / Sie)"
+        example:
+          text: "Ich danke Ihnen für die schnelle Hilfe!"
+          gloss: "Thank you very much for the quick help!"
+    exercises:
+      - id: reg-x1
+        kind: register
+        situation: "You ask a stranger at the bus stop about the next bus."
+        choices:
+          - "Entschuldigen Sie bitte, wissen Sie, wann der nächste Bus kommt?"
+          - "Du, weißt du, wann der nächste Bus kommt?"
+          - "Ey, wann kommt der Bus?"
+        answer: "Entschuldigen Sie bitte, wissen Sie, wann der nächste Bus kommt?"
+        why: "Adults you don't know get *Sie*: *Entschuldigen Sie*, *wissen Sie*."
+      - id: reg-x2
+        kind: gap
+        situation: "You write to your teacher, Herr Fischer, about tomorrow's class."
+        lines:
+          - { who: "Du", text: "Können ___ mir bitte die Hausaufgaben schicken? Ich bin leider krank." }
+        choices: ["Sie", "du", "sie"]
+        answer: "Sie"
+        why: "Polite *Sie* has a capital S. Small *sie* means she or they."
+      - id: reg-x3
+        kind: gap
+        situation: "You change a sentence from du to Sie for a message to your new neighbour."
+        lines:
+          - { who: "du", text: "Hast du am Samstag Zeit für einen Kaffee?" }
+          - { who: "Sie", text: "___ Sie am Samstag Zeit für einen Kaffee?" }
+        answer: "Haben"
+        why: "With *Sie* the verb takes the plural form: *haben*."
+      - id: reg-x4
+        kind: register
+        situation: "Your friend helped you move house. You say thank you."
+        choices:
+          - "Danke dir, ohne dich hätte ich das nicht geschafft!"
+          - "Vielen Dank für Ihre Hilfe."
+          - "Ich danke Ihnen vielmals für Ihre Unterstützung."
+        answer: "Danke dir, ohne dich hätte ich das nicht geschafft!"
+        why: "A friend gets *du*: *dir*, *dich*. The other two use *Sie* and sound distant to a friend."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-praesentieren
+    title: Structuring a short presentation
+    title_target: Eine Präsentation gliedern
+    exam: true
+    review: pending
+    intro: >-
+      The exam task (Sprechen Teil 2): a short talk in five steps. Signposts tell the listener where you are:
+      the topic, your experience, the situation in your country, pros and cons, your opinion, the end.
+    used_in:
+      talk: [de-b1-sprechen-2]
+    phrases:
+      - id: praes-thema
+        text: "In meiner Präsentation geht es um …"
+        gloss: "My presentation is about …"
+        note: "es geht um + Akkusativ."
+        example:
+          text: "In meiner Präsentation geht es um die Frage, ob man in der Stadt ein Auto braucht."
+          gloss: "My presentation is about whether you need a car in the city."
+      - id: praes-erfahrung
+        text: "Ich habe damit folgende Erfahrung gemacht: …"
+        gloss: "My own experience with this is: …"
+        example:
+          text: "Ich habe damit folgende Erfahrung gemacht: Seit zwei Jahren fahre ich nur noch mit dem Rad zur Arbeit."
+          gloss: "My experience: for two years I've only cycled to work."
+      - id: praes-heimat
+        text: "In meinem Heimatland ist es so, dass …"
+        gloss: "In my home country it's the case that …"
+        example:
+          text: "In meinem Heimatland ist es so, dass fast jede Familie ein Auto hat."
+          gloss: "In my home country almost every family has a car."
+      - id: praes-vorteil
+        text: "Ein Vorteil ist, dass … Ein Nachteil ist, dass …"
+        gloss: "One advantage is that … One disadvantage is that …"
+        example:
+          text: "Ein Vorteil ist, dass man flexibel ist. Ein Nachteil ist, dass Parkplätze teuer sind."
+          gloss: "One advantage is that you're flexible. One disadvantage is that parking is expensive."
+      - id: praes-meinung
+        text: "Zum Schluss möchte ich sagen, dass …"
+        gloss: "To finish, I'd like to say that …"
+        example:
+          text: "Zum Schluss möchte ich sagen, dass für mich ein gutes Busnetz wichtiger ist als ein eigenes Auto."
+          gloss: "To finish, I'd like to say that a good bus network matters more to me than a car of my own."
+      - id: praes-danke
+        text: "Vielen Dank fürs Zuhören."
+        gloss: "Thank you for listening."
+        example:
+          text: "Das war meine Präsentation. Vielen Dank fürs Zuhören."
+          gloss: "That was my presentation. Thank you for listening."
+    exercises:
+      - id: praes-x1
+        kind: gap
+        situation: "You open a short talk on working from home."
+        lines:
+          - { who: "Du", text: "In meiner Präsentation geht es ___ das Thema Homeoffice." }
+        answer: "um"
+        why: "*es geht um* + Akkusativ: Es geht um das Thema …"
+      - id: praes-x2
+        kind: order
+        situation: "Your next slide is about your home country. Put the sentence in order."
+        parts: ["In meinem Heimatland", "ist es so,", "dass", "viele Leute", "lange arbeiten."]
+        why: "After *dass* the verb *arbeiten* goes to the end."
+      - id: praes-x3
+        kind: gap
+        situation: "You move from the pros to the cons."
+        lines:
+          - { who: "Du", text: "Ein Vorteil ist, dass man Zeit spart. Ein ___ ist, dass man die Kollegen seltener sieht." }
+        answer: "Nachteil"
+        why: "Vorteil (advantage) ↔ Nachteil (disadvantage)."
+      - id: praes-x4
+        kind: gap
+        situation: "Which sentence marks the end of your talk?"
+        lines:
+          - { who: "Du", text: "___ möchte ich sagen, dass ich zwei Tage Homeoffice pro Woche ideal finde." }
+        choices: ["Zum Schluss", "Zuerst", "Einerseits"]
+        answer: "Zum Schluss"
+        why: "*Zum Schluss* signals the conclusion. *Zuerst* opens; *Einerseits* needs an *andererseits*."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: rm-feedback
+    title: Giving feedback and asking a question
+    title_target: Rückmeldung geben und nachfragen
+    exam: true
+    review: pending
+    intro: >-
+      The exam task (Sprechen Teil 3): after your partner's talk, say one thing you liked, ask one real
+      question, and answer theirs. Also useful after any talk or meeting.
+    used_in:
+      talk: [de-b1-sprechen-3]
+    phrases:
+      - id: fb-gefallen
+        text: "Mir hat besonders gut gefallen, dass …"
+        gloss: "What I particularly liked was that …"
+        note: "gefallen + Dativ; perfect with hat."
+        example:
+          text: "Mir hat besonders gut gefallen, dass du ein Beispiel aus deiner Firma erzählt hast."
+          gloss: "What I liked most was that you told an example from your company."
+      - id: fb-interessant
+        text: "Ich fand interessant, was du über … gesagt hast."
+        gloss: "I found what you said about … interesting."
+        speak: "Ich fand interessant, was du darüber gesagt hast."
+        register: informal
+        example:
+          text: "Ich fand interessant, was du über die Arbeitszeiten in Spanien gesagt hast."
+          gloss: "I found what you said about working hours in Spain interesting."
+      - id: fb-frage
+        text: "Ich habe noch eine Frage: …"
+        gloss: "I've got one more question: …"
+        example:
+          text: "Ich habe noch eine Frage: Wie lange arbeitest du schon von zu Hause?"
+          gloss: "I've got another question: how long have you been working from home?"
+      - id: fb-erklaeren
+        text: "Kannst du noch einmal erklären, …?"
+        gloss: "Could you explain again …?"
+        register: informal
+        note: "With a question word, verb at the end: … wie das funktioniert?"
+        example:
+          text: "Kannst du noch einmal erklären, warum du das Büro besser findest?"
+          gloss: "Could you explain again why you prefer the office?"
+      - id: fb-gute-frage
+        text: "Das ist eine gute Frage."
+        gloss: "That's a good question."
+        note: "Buys you a second to think before you answer."
+        example:
+          text: "Das ist eine gute Frage. Ich denke, es kommt auf den Beruf an."
+          gloss: "Good question. I think it depends on the job."
+      - id: fb-kommt-an
+        text: "Das kommt darauf an, ob …"
+        gloss: "That depends on whether …"
+        example:
+          text: "Das kommt darauf an, ob man Kinder hat oder nicht."
+          gloss: "That depends on whether you have children or not."
+    exercises:
+      - id: fb-x1
+        kind: gap
+        situation: "Your partner has just presented 'Shopping online or in a shop'. Give feedback."
+        lines:
+          - { who: "Du", text: "Mir hat besonders gut ___, dass du über die kleinen Läden gesprochen hast." }
+        answer: "gefallen"
+        why: "*gefallen* in the perfect: *hat … gefallen*."
+      - id: fb-x2
+        kind: order
+        situation: "Ask your partner a follow-up question. Put it in order."
+        parts: ["Kannst du", "noch einmal", "erklären,", "warum", "du", "lieber im Geschäft", "einkaufst?"]
+        why: "In the *warum* clause the verb *einkaufst* goes to the end."
+      - id: fb-x3
+        kind: gap
+        situation: "The examiner asks you a question you need a moment to think about."
+        lines:
+          - { who: "Prüferin", text: "Würden Sie auch Lebensmittel online kaufen?" }
+          - { who: "Du", text: "Das ist eine gute ___. Eigentlich nur, wenn ich krank bin." }
+        answer: "Frage"
+        why: "*Das ist eine gute Frage* gives you time and sounds natural."
+      - id: fb-x4
+        kind: gap
+        situation: "Your partner asks if working from home is better. Your answer depends on the situation."
+        lines:
+          - { who: "Jonas", text: "Findest du Homeoffice also besser?" }
+          - { who: "Du", text: "Das kommt darauf ___, ob man zu Hause einen ruhigen Platz hat." }
+        choices: ["an", "auf", "um"]
+        answer: "an"
+        why: "*ankommen auf*: Das kommt darauf an, ob …"

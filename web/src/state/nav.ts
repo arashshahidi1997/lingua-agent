@@ -22,6 +22,7 @@ export type Overlay =
   | { kind: 'cloze'; storyId: string }
   | { kind: 'voice-review' }
   | { kind: 'grammar'; courseId: string; topicId: string }
+  | { kind: 'phrases'; courseId: string; setId: string }
   | { kind: 'audio'; id: string }
   | { kind: 'unit'; id: string }
   | { kind: 'talk'; scenarioId: string | null }

@@ -14,6 +14,7 @@ import { useSettings } from '../state/settings'
 import { Button, ErrorNote, IconButton, Loading, Screen, SectionLabel, Sheet } from '../components/ui'
 import { ItemText, Target } from '../components/Text'
 import { PlayButton } from '../components/PlayButton'
+import { PhraseLinks } from '../components/PhraseLinks'
 
 export default function TalkChat({ scenarioId }: { scenarioId: string | null }) {
   const nav = useNav()
@@ -362,6 +363,7 @@ function ScenarioHeader({ sc, lang }: { sc: Scenario; lang: string }) {
               {sc.card.map((line) => <li key={line}>{line}</li>)}
             </ul>
           )}
+          <PhraseLinks kind="talk" id={sc.id} className="mt-3" />
         </div>
       )}
     </div>

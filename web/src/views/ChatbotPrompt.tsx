@@ -8,6 +8,7 @@ import { useSettings } from '../state/settings'
 import { Button, ErrorNote, Loading, Screen, SectionLabel, Segmented } from '../components/ui'
 import { Target } from '../components/Text'
 import { PlayButton } from '../components/PlayButton'
+import { PhraseLinks } from '../components/PhraseLinks'
 
 // A role-play to practise in the learner's own AI chatbot: the app writes the prompt (scenario, character,
 // the unit's words, how to correct), the learner copies it into ChatGPT, Claude, Gemini or another chatbot,
@@ -115,6 +116,7 @@ export default function ChatbotPrompt({ scenarioId }: { scenarioId: string }) {
               </pre>
             )}
 
+            <PhraseLinks kind="talk" id={sc.id} className="mt-8" />
             {sc.useful.length > 0 && (
               <>
                 <SectionLabel className="mt-8">Useful phrases</SectionLabel>
