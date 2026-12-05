@@ -201,7 +201,7 @@ def complete(course_id: str, set_id: str, req: CompleteRequest, request: Request
         rec = prog.phrases.get(ps.id)
         return CompleteResponse(score=rec.best_score if rec else 0.0, passed=True, cards_added=0, unlocked=None)
     score = sum(r.correct for r in req.results) / len(req.results) if req.results else 1.0
-    store.record(prog.phrases, ps.id, score)
+    store.record(prog.phrases, ps.id, score, len(req.results) or None)
     prog.updated_at = utcnow()
     store.save_progress(s, prog)
     store.log_activity(s, req.seconds)

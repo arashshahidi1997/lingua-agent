@@ -32,6 +32,7 @@ import GrammarTopicView from './views/GrammarTopic'
 import PhraseSetView from './views/PhraseSet'
 import VoiceReview from './views/VoiceReview'
 import NewsReader from './views/NewsReader'
+import StatsView from './views/Stats'
 import { useTalkEnabled } from './lib/features'
 
 const TABS: { key: Tab; label: string; icon: ReactNode }[] = [
@@ -166,6 +167,7 @@ function OverlayView({ overlay }: { overlay: Overlay }) {
     case 'audio': return <AudioPlayer id={overlay.id} />
     case 'unit': return <UnitReader id={overlay.id} />
     case 'news': return <NewsReader />
+    case 'stats': return <StatsView />
     case 'talk':
       // Built-in Talk is off until a good enough model is set: role-plays open as prompts for your own chatbot.
       if (talkOn === null) return null

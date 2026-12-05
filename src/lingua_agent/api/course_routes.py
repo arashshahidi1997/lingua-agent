@@ -505,7 +505,7 @@ def complete_lesson(course_id: str, lesson_id: str, req: CompleteRequest,
         rec = prog.lessons.get(lesson.id)
         return CompleteResponse(score=rec.best_score if rec else 0.0, passed=True, cards_added=0, unlocked=None)
     score = _apply_results(prog, req.results)
-    store.record(prog.lessons, lesson.id, score)
+    store.record(prog.lessons, lesson.id, score, len(req.results) or None)
     prog.updated_at = utcnow()
     store.save_progress(s, prog)
     store.log_activity(s, req.seconds)
@@ -542,7 +542,7 @@ def complete_unit_quiz(course_id: str, unit_id: str, req: CompleteRequest,
         return CompleteResponse(score=rec.best_score if rec else 0.0,
                                 passed=bool(rec and rec.best_score >= QUIZ_PASS), cards_added=0, unlocked=None)
     score = _apply_results(prog, req.results)
-    store.record(prog.quizzes, unit.id, score)
+    store.record(prog.quizzes, unit.id, score, len(req.results) or None)
     passed = score >= QUIZ_PASS
     if passed:
         # Testing out: a passed checkpoint counts the unit's lessons as done.
@@ -830,7 +830,7 @@ def grammar_complete(course_id: str, topic_id: str, req: CompleteRequest, reques
         rec = prog.grammar.get(t.id)
         return CompleteResponse(score=rec.best_score if rec else 0.0, passed=True, cards_added=0, unlocked=None)
     score = sum(r.correct for r in req.results) / len(req.results) if req.results else 1.0
-    store.record(prog.grammar, t.id, score)
+    store.record(prog.grammar, t.id, score, len(req.results) or None)
     prog.updated_at = utcnow()
     store.save_progress(s, prog)
     store.log_activity(s, req.seconds)
