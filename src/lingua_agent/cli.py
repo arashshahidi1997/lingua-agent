@@ -338,6 +338,43 @@ def review_due(
     console.print(table)
 
 
+@review_app.command("stages")
+def review_stages(
+    target: str = typer.Option(..., "--target"),
+    course: Optional[str] = typer.Option(None, "--course"),
+    migrate: bool = typer.Option(False, "--migrate", help="Write the derived stage into cards made before stages."),
+    sentences: bool = typer.Option(False, "--sentences",
+                                   help="Ask ChatGPT (Codex) for fresh cloze sentences for semi-active cards without any."),
+):
+    """Cards per stage: exposed → passive → semi-active → active (see srs/stages.py)."""
+    from .api.stage_routes import fill_contexts
+    from .srs import stages, use_it
+
+    s = _settings()
+    if migrate:
+        moved = stages.migrate(s)
+        console.print("Migrated: " + ", ".join(f"{k} {v}" for k, v in moved.items()))
+    if sentences:
+        if not use_it.model_available(s, owner=True):
+            console.print("[red]Needs LINGUA_FEEDBACK_PROVIDER=codex and a Codex sign-in.[/red]")
+            raise typer.Exit(1)
+        todo = [c for c in stages.cards_for(s, target, course)
+                if stages.STEPS.index(stages.step_of(c)) >= 2 and not stages.contexts_for(c)]
+        for c in todo:
+            n = fill_contexts(s, c.id)
+            console.print(f"{stages.target_side(c)}: {n} sentence(s)")
+    out = stages.stage_counts(s, target, course)
+    table = Table(title=f"Cards per stage · {target}" + (f" · {course}" if course else ""))
+    table.add_column("source")
+    for st in stages.STAGES:
+        table.add_column(st, justify="right")
+    for src, row in sorted(out["by_source"].items()):
+        table.add_row(src, *(str(row[st]) for st in stages.STAGES))
+    table.add_row("[b]all[/b]", *(f"[b]{out['total'][st]}[/b]" for st in stages.STAGES))
+    table.add_row("due now", *(str(out["due"][st]) for st in stages.STAGES))
+    console.print(table)
+
+
 @review_app.command("answer")
 def review_answer(
     card_id: str = typer.Option(..., "--card-id"),
@@ -351,11 +388,16 @@ def review_answer(
     if not card:
         console.print(f"[red]No such card:[/red] {card_id}")
         raise typer.Exit(code=1)
+    from .srs import stages
+    drill = stages.drill_for(card)
     sched = SM2Scheduler()
     card, event = sched.update(card, quality)
+    before, after = stages.apply_answer(card, drill, quality)
+    event = event.model_copy(update={"drill": drill, "step_before": before, "step_after": after,
+                                      "interval_after": card.interval})
     repo.save(card)
     review_repo.save(event)
-    console.print(f"[green]Recorded[/green]: due now {card.due_at.isoformat()} "
+    console.print(f"[green]Recorded[/green] ({drill}, {stages.STAGE_OF_STEP[before]} → {stages.STAGE_OF_STEP[after]}): due now {card.due_at.isoformat()} "
                   f"(interval={card.interval}d, ease={card.ease_factor:.2f}, reps={card.repetitions}, lapses={card.lapses})")
 
 

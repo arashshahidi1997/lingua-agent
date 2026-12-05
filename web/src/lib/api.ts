@@ -140,10 +140,32 @@ export interface Card {
   tr: string | null
   // Reading-help cards (direction 'recognition': German on the front): the sentence it was looked up in.
   example?: string | null
+  // Stages (src/lingua_agent/srs/stages.py): where the card is and what to ask now.
+  stage?: Stage
+  step?: string
+  drill?: Drill
+  target?: string     // the target-language side alone
+  meaning?: string    // the support-language side
+  cloze?: Cloze | null
+}
+
+export type Stage = 'exposed' | 'passive' | 'semi-active' | 'active'
+export type Drill = 'recognise' | 'recall' | 'cloze'
+
+/** A fresh sentence with one gap: before + [answer] + after. */
+export interface Cloze {
+  before: string
+  answer: string
+  after: string
+  translation: string
+  source: 'authored' | 'model'
+  review: string
 }
 
 export interface ReviewResponse {
   card: Card
+  stage_before?: Stage | null
+  stage_after?: Stage | null
   interval_after: number
   ease_after: number
   repetitions_after: number
@@ -178,12 +200,16 @@ export const api = {
     request<UnitListItem[]>(`/units${target ? `?target=${target}` : ''}`),
   unit: (id: string) => request<LessonUnit>(`/units/${id}`),
   unitDetail: (id: string) => request<UnitDetail>(`/units/${id}/detail`),
-  cardsDue: (target?: string, limit = 50) =>
-    request<Card[]>(`/cards/due?${new URLSearchParams({ ...(target ? { target } : {}), limit: String(limit) })}`),
-  // event_id makes the call idempotent, so an offline queue can replay it safely.
-  reviewCard: (id: string, rating: number, eventId?: string, seconds?: number) =>
+  cardsDue: (target?: string, limit = 50, stage?: Stage) =>
+    request<Card[]>(`/cards/due?${new URLSearchParams({
+      ...(target ? { target } : {}), limit: String(limit), ...(stage ? { stage } : {}),
+    })}`),
+  // event_id makes the call idempotent, so an offline queue can replay it safely. drill (what was asked)
+  // decides whether the card moves to another stage.
+  reviewCard: (id: string, rating: number, eventId?: string, seconds?: number, drill?: Drill) =>
     request<ReviewResponse>(`/cards/${id}/review`, {
-      method: 'POST', body: JSON.stringify({ rating, event_id: eventId ?? null, seconds: seconds ?? 0 }),
+      method: 'POST',
+      body: JSON.stringify({ rating, event_id: eventId ?? null, seconds: seconds ?? 0, drill: drill ?? null }),
     }),
   deleteUnit: (id: string) => fetch(`/api/units/${id}`, { method: 'DELETE' }).then((r) => {
     if (!r.ok) throw new Error(`${r.status} ${r.statusText}`)

@@ -19,9 +19,8 @@ from pydantic import BaseModel, Field
 from ..config import Settings
 from ..dictionary import explain as X
 from ..dictionary import lookup as L
-from ..ids import short_hash
 from ..models import Flashcard
-from ..models.srs import CardDirection, CardType
+from ..srs import stages
 from ..storage import JsonRepository
 from .identity import identify
 from .routes import get_settings
@@ -87,28 +86,15 @@ class CardResult(BaseModel):
 
 
 def look_card_id(lang: str, text: str) -> str:
-    return f"card_look_{short_hash(lang, text.casefold().strip(), length=14)}"
+    return stages.word_card_id(lang, text)
 
 
 @router.post("/cards", response_model=CardResult)
 def add_card(req: CardRequest, s: Settings = Depends(get_settings)) -> CardResult:
-    repo = JsonRepository(s.data_dir, "flashcards", Flashcard)
-    text, sentence = req.text.strip(), " ".join(req.sentence.split())
-    cid = look_card_id(req.lang, text)
-    card = repo.get(cid)
-    if card is not None:
-        if sentence and sentence not in card.examples:
-            card.examples = [sentence, *card.examples][:MAX_EXAMPLES]
-            repo.save(card)
-        return CardResult(id=cid, created=False)
-    repo.save(Flashcard(
-        id=cid, front=text, back=req.meaning.strip(), target_text=text,
-        source_language=req.support, target_language=req.lang,
-        direction=CardDirection.RECOGNITION,
-        card_type=CardType.VOCAB if req.kind == "word" else CardType.SENTENCE,
-        examples=[sentence] if sentence else [],
-        tags=["look", f"look:{req.kind}"]))
-    return CardResult(id=cid, created=True)
+    """A word met while reading: a card at the `exposed` stage (srs/stages.py)."""
+    cid, created = stages.add_word_card(s, lang=req.lang, support=req.support, text=req.text, meaning=req.meaning,
+                                        sentence=req.sentence, stage="exposed", source="look", kind=req.kind)
+    return CardResult(id=cid, created=created)
 
 
 @router.delete("/cards/{card_id}", status_code=204)

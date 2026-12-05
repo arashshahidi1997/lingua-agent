@@ -4,7 +4,7 @@
 // the server can drop a replay it has already seen) in localStorage and replayed in order when the app
 // is back online (the `online` event, and at app start). Everything else still fails loudly.
 
-import { api } from './api'
+import { api, type Drill } from './api'
 import { courseApi, type CompleteRequest } from './course-api'
 import { newEventId } from './ids'
 
@@ -12,7 +12,7 @@ export type QueuedOp =
   | { type: 'lesson'; courseId: string; lessonId: string; body: CompleteRequest }
   | { type: 'quiz'; courseId: string; unitId: string; body: CompleteRequest }
   | { type: 'practice'; courseId: string; body: CompleteRequest }
-  | { type: 'review'; cardId: string; rating: number; eventId: string; seconds: number }
+  | { type: 'review'; cardId: string; rating: number; eventId: string; seconds: number; drill?: Drill }
   | { type: 'activity'; seconds: number; kind: 'story' | 'audio' | 'review' | 'other'; eventId: string }
 
 interface Entry { op: QueuedOp; at: number }
@@ -87,7 +87,7 @@ function send(op: QueuedOp): Promise<unknown> {
     case 'lesson': return courseApi.completeLesson(op.courseId, op.lessonId, op.body)
     case 'quiz': return courseApi.completeUnitQuiz(op.courseId, op.unitId, op.body)
     case 'practice': return courseApi.completePractice(op.courseId, op.body)
-    case 'review': return api.reviewCard(op.cardId, op.rating, op.eventId, op.seconds)
+    case 'review': return api.reviewCard(op.cardId, op.rating, op.eventId, op.seconds, op.drill)
     case 'activity': return courseApi.logActivity(op.seconds, op.kind, op.eventId)
   }
 }

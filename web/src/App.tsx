@@ -19,6 +19,7 @@ import ExamActivityView from './views/ExamActivity'
 import WritingTaskView from './views/WritingTask'
 import Player from './views/Player'
 import Review from './views/Review'
+import UseIt from './views/UseIt'
 import LessonSheet from './views/LessonSheet'
 import StoryReader from './views/StoryReader'
 import AudioPlayer from './views/AudioPlayer'
@@ -151,7 +152,8 @@ function OverlayView({ overlay }: { overlay: Overlay }) {
     case 'exam': return <ExamActivityView courseId={overlay.courseId} activityId={overlay.activityId} review={overlay.review} />
     case 'writing': return <WritingTaskView courseId={overlay.courseId} taskId={overlay.taskId} review={overlay.review} />
     case 'player': return <Player source={overlay.source} />
-    case 'review': return <Review />
+    case 'review': return <Review stage={overlay.stage} />
+    case 'use-it': return <UseIt />
     case 'story': return <StoryReader id={overlay.id} />
     case 'cloze': return <ClozeReader storyId={overlay.storyId} />
     case 'voice-review': return <VoiceReview />

@@ -1,0 +1,289 @@
+# Fresh example sentences for the "use in context" step (STAGE): a cloze in a sentence the learner has not
+# read before. Original sentences for lingua-agent, revision 1, written 2026-12-05, licensed CC BY 4.0
+# (lingua-agent contributors, https://creativecommons.org/licenses/by/4.0/). Not taken from any exam or
+# course book. The word to fill in is in {braces}: one blank per sentence, in the form the sentence needs.
+# review: pending — a fluent German reviewer has not checked these yet.
+lang: de
+support: en
+review: pending
+words:
+  - word: sich beschweren
+    en: to complain
+    sentences:
+      - de: Herr Krause hat sich beim Vermieter über die kaputte Heizung {beschwert}.
+        en: Mr Krause complained to the landlord about the broken heating.
+      - de: Wenn das Essen kalt ist, solltest du dich beim Kellner {beschweren}.
+        en: If the food is cold, you should complain to the waiter.
+  - word: die Erfahrung
+    en: experience
+    sentences:
+      - de: Mit Kindern habe ich schon viel {Erfahrung}, ich war drei Jahre Babysitter.
+        en: I already have a lot of experience with children; I was a babysitter for three years.
+      - de: Diese Reise war eine wichtige {Erfahrung} für mich.
+        en: This trip was an important experience for me.
+  - word: sich bewerben
+    en: to apply (for a job or place)
+    sentences:
+      - de: Meine Schwester möchte sich um einen Platz an der Musikschule {bewerben}.
+        en: My sister wants to apply for a place at the music school.
+      - de: Ich habe mich letzte Woche bei einer Bäckerei {beworben}.
+        en: I applied to a bakery last week.
+  - word: die Ausbildung
+    en: vocational training, apprenticeship
+    sentences:
+      - de: Nach der Schule hat Jonas eine {Ausbildung} als Elektriker gemacht.
+        en: After school Jonas did an apprenticeship as an electrician.
+      - de: Die {Ausbildung} dauert drei Jahre und ist teilweise in der Berufsschule.
+        en: The training takes three years and is partly at vocational school.
+  - word: vorschlagen
+    en: to suggest, to propose
+    sentences:
+      - de: Ich möchte {vorschlagen}, dass wir das Treffen auf Donnerstag legen.
+        en: I'd like to suggest that we move the meeting to Thursday.
+      - de: Was hat deine Kollegin für den Ausflug {vorgeschlagen}?
+        en: What did your colleague suggest for the outing?
+  - word: sich entscheiden
+    en: to decide
+    sentences:
+      - de: Wir können uns nicht {entscheiden}, ob wir ans Meer oder in die Berge fahren.
+        en: We can't decide whether to go to the sea or the mountains.
+      - de: Am Ende hat sie sich für das günstigere Fahrrad {entschieden}.
+        en: In the end she decided on the cheaper bike.
+  - word: verschieben
+    en: to postpone, to move (a date)
+    sentences:
+      - de: Wegen des Sturms mussten wir das Gartenfest um eine Woche {verschieben}.
+        en: Because of the storm we had to postpone the garden party by a week.
+      - de: Der Zahnarzt hat meinen Termin auf nächsten Montag {verschoben}.
+        en: The dentist moved my appointment to next Monday.
+  - word: sich kümmern um
+    en: to take care of, to look after
+    sentences:
+      - de: Während wir im Urlaub sind, {kümmert} sich die Nachbarin um unsere Katze.
+        en: While we are on holiday, the neighbour looks after our cat.
+      - de: Ich muss mich noch um die Getränke für die Feier {kümmern}.
+        en: I still have to take care of the drinks for the party.
+  - word: abholen
+    en: to pick up, to collect
+    sentences:
+      - de: Kannst du mich um sechs Uhr vom Bahnhof {abholen}?
+        en: Can you pick me up from the station at six?
+      - de: Das Paket liegt bei der Post, weil ich es noch nicht {abgeholt} habe.
+        en: The parcel is at the post office because I haven't collected it yet.
+  - word: sich anmelden
+    en: to register, to sign up
+    sentences:
+      - de: Für den Kochkurs muss man sich bis Freitag online {anmelden}.
+        en: You have to sign up for the cooking course online by Friday.
+      - de: Hast du dich schon beim Einwohnermeldeamt {angemeldet}?
+        en: Have you registered at the residents' registration office yet?
+  - word: die Gelegenheit
+    en: opportunity, chance
+    sentences:
+      - de: Im Sprachcafé hast du die {Gelegenheit}, mit Muttersprachlern zu sprechen.
+        en: At the language café you have the chance to talk to native speakers.
+      - de: Bei der nächsten {Gelegenheit} zeige ich dir die Fotos.
+        en: I'll show you the photos at the next opportunity.
+  - word: erledigen
+    en: to get done, to take care of (a task)
+    sentences:
+      - de: Am Samstag will ich alle Einkäufe auf einmal {erledigen}.
+        en: On Saturday I want to get all the shopping done in one go.
+      - de: Die Formulare habe ich schon gestern {erledigt}.
+        en: I already took care of the forms yesterday.
+  - word: vergleichen
+    en: to compare
+    sentences:
+      - de: Bevor ich einen Handyvertrag nehme, {vergleiche} ich die Preise im Internet.
+        en: Before I take a phone contract, I compare the prices online.
+      - de: Man kann die beiden Städte kaum miteinander {vergleichen}.
+        en: You can hardly compare the two cities with each other.
+  - word: unterstützen
+    en: to support
+    sentences:
+      - de: Meine Eltern haben mich während des Studiums finanziell {unterstützt}.
+        en: My parents supported me financially during my studies.
+      - de: Der Verein {unterstützt} Familien, die neu in der Stadt sind.
+        en: The association supports families who are new in town.
+  - word: der Vorteil
+    en: advantage
+    sentences:
+      - de: Ein großer {Vorteil} der Wohnung ist der kurze Weg zur Arbeit.
+        en: A big advantage of the flat is the short way to work.
+      - de: Welchen {Vorteil} hat ein Jahresticket für dich?
+        en: What advantage does an annual pass have for you?
+  - word: der Nachteil
+    en: disadvantage
+    sentences:
+      - de: Der einzige {Nachteil} ist, dass der Bus nur jede Stunde fährt.
+        en: The only disadvantage is that the bus only runs every hour.
+      - de: Der größte {Nachteil} von einem Auto in der Stadt ist die Parkplatzsuche.
+        en: The biggest disadvantage of a car in the city is looking for a parking space.
+  - word: die Umwelt
+    en: the environment
+    sentences:
+      - de: Wer mit dem Fahrrad fährt, schont die {Umwelt}.
+        en: People who cycle protect the environment.
+      - de: Plastiktüten sind schlecht für die {Umwelt}.
+        en: Plastic bags are bad for the environment.
+  - word: sich gewöhnen an
+    en: to get used to
+    sentences:
+      - de: Am Anfang war es schwer, aber jetzt habe ich mich an das frühe Aufstehen {gewöhnt}.
+        en: At first it was hard, but now I've got used to getting up early.
+      - de: Man muss sich erst an den Dialekt {gewöhnen}.
+        en: You first have to get used to the dialect.
+  - word: teilnehmen
+    en: to take part, to participate
+    sentences:
+      - de: Wie viele Leute haben an der Stadtführung {teilgenommen}?
+        en: How many people took part in the city tour?
+      - de: Ich kann leider nicht am Workshop {teilnehmen}, weil ich krank bin.
+        en: Unfortunately I can't take part in the workshop because I'm ill.
+  - word: ausfallen
+    en: to be cancelled, to not take place
+    sentences:
+      - de: Heute muss der Sportunterricht leider {ausfallen}, weil die Halle geschlossen ist.
+        en: Unfortunately PE has to be cancelled today because the hall is closed.
+      - de: Der Zug ist {ausgefallen}, deshalb komme ich später.
+        en: The train was cancelled, so I'll be late.
+  - word: empfehlen
+    en: to recommend
+    sentences:
+      - de: Kannst du mir ein gutes Restaurant in der Altstadt {empfehlen}?
+        en: Can you recommend a good restaurant in the old town?
+      - de: Die Ärztin hat mir viel Bewegung an der frischen Luft {empfohlen}.
+        en: The doctor recommended lots of exercise in the fresh air.
+  - word: kündigen
+    en: to cancel (a contract), to give notice
+    sentences:
+      - de: Ich möchte meinen Vertrag beim Fitnessstudio zum Monatsende {kündigen}.
+        en: I'd like to cancel my gym contract at the end of the month.
+      - de: Sie hat ihre Stelle {gekündigt}, weil sie umzieht.
+        en: She gave notice at her job because she is moving.
+  - word: vereinbaren
+    en: to arrange, to agree on
+    sentences:
+      - de: Für die Besichtigung müssen Sie vorher einen Termin {vereinbaren}.
+        en: You need to arrange an appointment in advance for the viewing.
+      - de: Wir haben {vereinbart}, dass jeder etwas zum Essen mitbringt.
+        en: We agreed that everyone brings something to eat.
+  - word: sich freuen auf
+    en: to look forward to
+    sentences:
+      - de: Die Kinder {freuen} sich schon sehr auf die Sommerferien.
+        en: The children are already really looking forward to the summer holidays.
+      - de: Ich habe mich lange auf dieses Konzert {gefreut}.
+        en: I looked forward to this concert for a long time.
+  - word: die Veranstaltung
+    en: event
+    sentences:
+      - de: Die {Veranstaltung} beginnt um 19 Uhr im Gemeindesaal.
+        en: The event starts at 7 pm in the community hall.
+      - de: Für diese {Veranstaltung} braucht man keine Eintrittskarte.
+        en: You don't need a ticket for this event.
+  - word: zuverlässig
+    en: reliable
+    sentences:
+      - de: Unser neuer Mitbewohner ist sehr {zuverlässig} und zahlt die Miete immer pünktlich.
+        en: Our new flatmate is very reliable and always pays the rent on time.
+      - de: Ich suche einen {zuverlässigen} Babysitter für Freitagabend.
+        en: I'm looking for a reliable babysitter for Friday evening.
+  - word: pünktlich
+    en: on time, punctual
+    sentences:
+      - de: Der Bus kommt hier fast nie {pünktlich}.
+        en: The bus almost never arrives on time here.
+      - de: Bitte seien Sie zur Prüfung {pünktlich} im Raum 204.
+        en: Please be in room 204 on time for the exam.
+  - word: erwähnen
+    en: to mention
+    sentences:
+      - de: In der E-Mail hat er nicht {erwähnt}, wann er ankommt.
+        en: In the email he didn't mention when he arrives.
+      - de: Ich möchte noch {erwähnen}, dass das Frühstück im Preis enthalten ist.
+        en: I'd also like to mention that breakfast is included in the price.
+  - word: trotzdem
+    en: nevertheless, anyway
+    sentences:
+      - de: Es hat den ganzen Tag geregnet. {Trotzdem} sind wir spazieren gegangen.
+        en: It rained all day. We went for a walk anyway.
+      - de: Ich war sehr müde, aber ich bin {trotzdem} zum Training gegangen.
+        en: I was very tired, but I went to training anyway.
+  - word: deshalb
+    en: that's why, therefore
+    sentences:
+      - de: Meine Tochter ist krank, {deshalb} kann ich heute nicht kommen.
+        en: My daughter is ill, that's why I can't come today.
+      - de: Das Museum ist montags geschlossen. {Deshalb} gehen wir am Dienstag hin.
+        en: The museum is closed on Mondays. That's why we're going on Tuesday.
+  - word: die Verspätung
+    en: delay
+    sentences:
+      - de: Der Flug aus Rom hat zwei Stunden {Verspätung}.
+        en: The flight from Rome is two hours late.
+      - de: Entschuldigen Sie bitte die {Verspätung}, ich stand im Stau.
+        en: Please excuse the delay, I was stuck in traffic.
+  - word: beantragen
+    en: to apply for (officially)
+    sentences:
+      - de: Für die Reise nach Kanada muss ich einen neuen Reisepass {beantragen}.
+        en: For the trip to Canada I have to apply for a new passport.
+      - de: Hast du das Wohngeld schon {beantragt}?
+        en: Have you applied for the housing benefit yet?
+  - word: die Miete
+    en: rent
+    sentences:
+      - de: Die {Miete} für die Zweizimmerwohnung beträgt 850 Euro im Monat.
+        en: The rent for the two-room flat is 850 euros a month.
+      - de: Seit Januar ist unsere {Miete} um 40 Euro gestiegen.
+        en: Since January our rent has gone up by 40 euros.
+  - word: ausleihen
+    en: to borrow, to lend
+    sentences:
+      - de: In der Stadtbibliothek kann man auch Spiele {ausleihen}.
+        en: At the city library you can also borrow games.
+      - de: Ich habe mir das Zelt von meinem Bruder {ausgeliehen}.
+        en: I borrowed the tent from my brother.
+  - word: sich erholen
+    en: to recover, to rest
+    sentences:
+      - de: Nach der anstrengenden Woche will ich mich am Wochenende {erholen}.
+        en: After the exhausting week I want to rest at the weekend.
+      - de: Hast du dich gut von der Grippe {erholt}?
+        en: Have you recovered well from the flu?
+  - word: aufhören
+    en: to stop
+    sentences:
+      - de: Mein Vater hat letztes Jahr mit dem Rauchen {aufgehört}.
+        en: My father stopped smoking last year.
+      - de: Wann {hört} der Regen endlich auf?
+        en: When will the rain finally stop?
+  - word: die Rechnung
+    en: bill, invoice
+    sentences:
+      - de: Können wir bitte die {Rechnung} haben? Wir möchten zahlen.
+        en: Can we have the bill, please? We'd like to pay.
+      - de: Die {Rechnung} für die Reparatur kam erst nach zwei Monaten.
+        en: The invoice for the repair only came after two months.
+  - word: der Termin
+    en: appointment
+    sentences:
+      - de: Ich habe morgen früh einen {Termin} beim Augenarzt.
+        en: I have an appointment at the eye doctor tomorrow morning.
+      - de: Leider passt mir der {Termin} am Mittwoch nicht.
+        en: Unfortunately the appointment on Wednesday doesn't suit me.
+  - word: die Wohnung
+    en: flat, apartment
+    sentences:
+      - de: Wir suchen eine {Wohnung} mit Balkon in der Nähe vom Park.
+        en: We're looking for a flat with a balcony near the park.
+      - de: Ihre neue {Wohnung} liegt im dritten Stock ohne Aufzug.
+        en: Her new flat is on the third floor without a lift.
+  - word: eigentlich
+    en: actually
+    sentences:
+      - de: "{Eigentlich} wollte ich heute joggen, aber es ist zu kalt."
+        en: Actually I wanted to go jogging today, but it's too cold.
+      - de: Was machst du {eigentlich} beruflich?
+        en: What do you actually do for a living?

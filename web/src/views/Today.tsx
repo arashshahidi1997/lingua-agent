@@ -1,5 +1,6 @@
-import { BookText, Flag, Layers, Lightbulb, MessageCircle, Play, Plus, Sparkles } from 'lucide-react'
+import { BookText, Flag, Layers, Lightbulb, MessageCircle, PenLine, Play, Plus, Sparkles } from 'lucide-react'
 import { courseApi } from '../lib/course-api'
+import { STAGES, STAGE_INFO, stagesApi } from '../lib/stages-api'
 import { useAsync } from '../lib/hooks'
 import { languageName } from '../lib/rtl'
 import { useNav } from '../state/nav'
@@ -33,6 +34,28 @@ export default function Today() {
     `${pair.target}|${pair.support}|${nav.dataVersion}`,
     () => courseApi.today(pair.target, pair.support),
   )
+
+  // Stages: the due mix for the review row, and today's one "use it" word. Neither blocks Today.
+  const stageData = useAsync(`today-stages|${pair.target}|${nav.dataVersion}`, async () => {
+    const [counts, useIt] = await Promise.all([stagesApi.counts(pair.target), stagesApi.useIt(pair.target)])
+    return { counts, useIt }
+  })
+  const dueMix = stageData.data
+    ? STAGES.filter((st) => stageData.data!.counts.due[st] > 0)
+      .map((st) => `${stageData.data!.counts.due[st]} ${STAGE_INFO[st].label.toLowerCase()}`).join(' · ')
+    : ''
+  const useIt = stageData.data?.useIt
+  const useItRow = useIt && (useIt.card || useIt.done) ? (
+    <Row
+      icon={<PenLine size={18} />}
+      title={useIt.card
+        ? <>Use it · <span lang={useIt.card.target_language}>{useIt.card.target ?? useIt.card.back}</span></>
+        : 'Use it · done for today'}
+      detail={useIt.card ? `Write a sentence with “${useIt.card.meaning ?? useIt.card.front}” to make it active` : 'A new word tomorrow'}
+      onClick={useIt.card ? () => nav.open({ kind: 'use-it' }) : undefined}
+      disabled={!useIt.card}
+    />
+  ) : null
 
   const look = useCourseLook()
   const recommendation = data?.exam?.recommendation
@@ -146,14 +169,15 @@ export default function Today() {
           )}
 
           {/* Exam-only courses have no lesson list; cards (e.g. words looked up while reading) still need a way in. */}
-          {examOnly && data.due_count > 0 && (
+          {examOnly && (data.due_count > 0 || useItRow) && (
             <List>
-              <Row
+              {data.due_count > 0 && <Row
                 icon={<Layers size={18} />}
                 title={`${data.due_count} word${data.due_count === 1 ? '' : 's'} to review`}
-                detail="Words and phrases you looked up while reading"
+                detail={dueMix || 'Words and phrases you looked up while reading'}
                 onClick={() => nav.open({ kind: 'review' })}
-              />
+              />}
+              {useItRow}
             </List>
           )}
 
@@ -173,12 +197,13 @@ export default function Today() {
               <Row
                 icon={<Layers size={18} />}
                 title={`${data.due_count} word${data.due_count === 1 ? '' : 's'} to review`}
-                detail="Flashcards, a few minutes"
+                detail={dueMix || 'Flashcards, a few minutes'}
                 onClick={() => nav.open({ kind: 'review' })}
               />
             ) : (
               <Row icon={<Layers size={18} />} title="No words due" detail={`${data.learned_count} learned so far`} />
             )}
+            {useItRow}
             <Row
               icon={<Sparkles size={18} />}
               title="Practice"
