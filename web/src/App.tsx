@@ -28,6 +28,7 @@ import TalkChat from './views/TalkChat'
 import ChatbotPrompt from './views/ChatbotPrompt'
 import ClozeReader from './views/ClozeReader'
 import GrammarTopicView from './views/GrammarTopic'
+import PhraseSetView from './views/PhraseSet'
 import VoiceReview from './views/VoiceReview'
 import NewsReader from './views/NewsReader'
 import { useTalkEnabled } from './lib/features'
@@ -159,6 +160,7 @@ function OverlayView({ overlay }: { overlay: Overlay }) {
     case 'cloze': return <ClozeReader storyId={overlay.storyId} />
     case 'voice-review': return <VoiceReview />
     case 'grammar': return <GrammarTopicView courseId={overlay.courseId} topicId={overlay.topicId} />
+    case 'phrases': return <PhraseSetView courseId={overlay.courseId} setId={overlay.setId} />
     case 'audio': return <AudioPlayer id={overlay.id} />
     case 'unit': return <UnitReader id={overlay.id} />
     case 'news': return <NewsReader />

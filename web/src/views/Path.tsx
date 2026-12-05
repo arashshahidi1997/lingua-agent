@@ -9,6 +9,7 @@ import { Button, Empty, ErrorNote, ExamTag, Loading, Page, ProgressLine, Toggle 
 import { Target } from '../components/Text'
 import { Treat } from '../components/Treats'
 import ExamPath, { GrammarSection } from './ExamPath'
+import { PhraseSetsSection } from './PhraseSet'
 import { TREATS, treatFor } from '../lib/treats'
 import { useCourseLook } from '../lib/look'
 import SouvenirShelf from '../components/SouvenirShelf'
@@ -95,6 +96,7 @@ export default function PathView() {
               <GrammarSection courseId={c.id} topics={looseGrammar} />
             </div>
           )}
+          <div className="mt-12"><PhraseSetsSection courseId={c.id} /></div>
           {c.exam && (
             <div className="mt-12 border-t border-line pt-8">
               <ExamPath key={c.id} courseId={c.id} exam={c.exam} />

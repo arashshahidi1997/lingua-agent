@@ -7,6 +7,7 @@ import { errorMessage, formatTime, isStatus, useAsync, useSecondsSince } from '.
 import { newEventId } from '../lib/ids'
 import { useActivityClock } from '../lib/activity'
 import { useNav } from '../state/nav'
+import { PhraseLinks } from '../components/PhraseLinks'
 import { Button, ErrorNote, Loading, Screen } from '../components/ui'
 
 // Mirrors writing.count_words on the server: letter/digit runs, hyphenated compounds count once.
@@ -155,6 +156,7 @@ function Intro({ task, onBegin, onOpen }: {
       <div className="mx-auto max-w-3xl space-y-4 p-4 pb-8">
         <h1 lang="de" className="text-2xl font-semibold">{task.title}</h1>
         <TaskCard task={task} />
+        <PhraseLinks kind="writing" id={task.id} />
         <p className="text-sm text-ink-2">
           {task.minutes} min pacing target; you can keep writing when it runs out. Your draft is kept on this
           device until you submit. After submitting you rate your text with a checklist and rubric, see a model

@@ -601,6 +601,29 @@ def voices_render_listening(
                     console.print(f"  [yellow]{' '.join(a)!r} → {' '.join(b)!r}[/yellow]")
 
 
+@voices_app.command("render-phrases")
+def voices_render_phrases(
+    course_id: str = typer.Argument("de-en-b1", help="Course whose Redemittel (phrases and examples) to render."),
+):
+    """Pre-render (and cache) the Piper audio of the Lab's phrases and their examples, the same files /api/tts plays."""
+    from .course import phrases
+    from .voice import piper
+    s = _settings()
+    book = phrases.load(course_id)
+    if book is None:
+        raise typer.BadParameter(f"no phrases for {course_id!r}")
+    lang = course_id.split("-")[0]
+    if not piper.tts_available(s, lang):
+        raise typer.BadParameter(f"no Piper voice for {lang}: lingua-agent voices download {lang}")
+    texts = [t for ps in book.sets for p in ps.phrases for t in (p.say, p.example.text)]
+    new = 0
+    for text in texts:
+        if not piper.is_cached(s, text, lang):
+            piper.synthesize(s, text, lang)
+            new += 1
+    console.print(f"{len(texts)} phrase clips for {course_id}: {new} rendered, {len(texts) - new} already cached")
+
+
 # --- materials ------------------------------------------------------------
 
 @materials_app.command("list")
