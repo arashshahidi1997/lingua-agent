@@ -92,11 +92,12 @@ export function ExamTag({ className = '' }: { className?: string }) {
   )
 }
 
-/** A quiet list row: icon, title, detail, chevron. Renders as a real button. */
-export function Row({ icon, title, detail, onClick, disabled, trailing }: {
+/** A quiet list row: icon, title, detail, chevron. Renders as a real button. `note` wraps (up to two lines). */
+export function Row({ icon, title, detail, note, onClick, disabled, trailing }: {
   icon?: ReactNode
   title: ReactNode
   detail?: ReactNode
+  note?: ReactNode
   onClick?: () => void
   disabled?: boolean
   trailing?: ReactNode
@@ -107,6 +108,7 @@ export function Row({ icon, title, detail, onClick, disabled, trailing }: {
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[15px] text-ink">{title}</span>
         {detail && <span className="mt-0.5 block truncate text-[13px] text-ink-3">{detail}</span>}
+        {note && <span className="mt-0.5 line-clamp-2 block text-[13px] text-ink-2">{note}</span>}
       </span>
       {trailing ?? (onClick && <ChevronRight size={18} className="shrink-0 text-ink-3 rtl:rotate-180" aria-hidden />)}
     </>

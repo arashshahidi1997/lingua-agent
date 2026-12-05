@@ -1,11 +1,11 @@
 # German B1 Sprechen: the three Goethe tasks as Talk scenarios, for practice with a model partner.
-# Original content (CC BY 4.0), not yet reviewed by Arash. Not tied to a unit (`unit: ""`), so always open.
+# Original content (CC BY 4.0), not yet reviewed by Arash (LIBDE's 1b, 1c, 2b–2d, 3b carry review: pending). Not tied to a unit (`unit: ""`), so always open.
 # `instructions` go to the model only; `card` is shown to the learner above the conversation.
 
 - id: de-b1-sprechen-1
   unit: ""
   exam: true
-  title: "Sprechen Teil 1 · Plan something together"
+  title: "Sprechen Teil 1 · Plan a farewell party"
   title_target: "Gemeinsam etwas planen"
   setting: >-
     You and a colleague, Jonas, want to organise a small farewell party for your colleague Frau Albers, who
@@ -38,10 +38,84 @@
     - { text: "Wer kümmert sich um …?", gloss: "Who takes care of …?" }
     - { text: "Einverstanden. Dann machen wir das so.", gloss: "Agreed. Let's do it that way." }
 
+- id: de-b1-sprechen-1b
+  unit: ""
+  exam: true
+  review: pending
+  title: "Sprechen Teil 1 · Plan a course outing"
+  title_target: "Einen Kursausflug planen"
+  setting: >-
+    Your German course ends in three weeks. You and Lena, who sits next to you in class, want to organise
+    a day trip for the whole group (twelve people). Plan it together and agree on each point.
+  persona: >-
+    Lena, about 28, a classmate from Spain who works as a nurse. Practical and careful with money; she
+    prefers trips that aren't expensive and don't start too early. Uses "du".
+  goal: "Agree with Lena on where to go, how to get there, the date and time, the cost, and what to do if it rains."
+  card:
+    - "Wohin? (Stadt, See, Berge, Museum, …)"
+    - "Wie fahren wir? (Zug, Bus, Fahrrad, …)"
+    - "Wann? (Tag, Treffpunkt, Uhrzeit)"
+    - "Was kostet es? Wer bezahlt was?"
+    - "Was machen wir, wenn es regnet?"
+  instructions: |-
+    This is Goethe-Zertifikat B1, Sprechen Teil 1 (about 3 minutes in the exam). Work through the card
+    points one by one, roughly in order. Make your own concrete proposals and disagree politely with a
+    reason at least twice (for example: too expensive, too early, too far for some classmates), so the
+    learner has to negotiate and find a compromise. Use "du". Accept a good proposal after a turn or two.
+    When all five points are agreed, sum up the plan in two sentences and say goodbye. Keep turns short.
+  opener:
+    text: "Hey! Unser Kurs ist ja bald zu Ende. Sollen wir zum Abschluss einen Ausflug mit der ganzen Gruppe machen?"
+    gloss: "Hey! Our course ends soon. Shall we do a trip with the whole group to finish?"
+  useful:
+    - { text: "Was hältst du davon, wenn wir …?", gloss: "What do you think about us …?" }
+    - { text: "Das ist eine gute Idee, aber …", gloss: "That's a good idea, but …" }
+    - { text: "Das ist mir ein bisschen zu teuer.", gloss: "That's a bit too expensive for me." }
+    - { text: "Wir könnten auch …", gloss: "We could also …" }
+    - { text: "Lass uns lieber …", gloss: "Let's … instead." }
+    - { text: "Und falls es regnet, …", gloss: "And in case it rains, …" }
+    - { text: "Gut, dann haben wir alles.", gloss: "Good, then we've got everything." }
+
+- id: de-b1-sprechen-1c
+  unit: ""
+  exam: true
+  review: pending
+  title: "Sprechen Teil 1 · Visit a colleague in hospital"
+  title_target: "Einen Krankenbesuch planen"
+  setting: >-
+    Your colleague Herr Brandt has broken his leg and will be in hospital for another week. You and your
+    colleague Sophie want to visit him together. Plan the visit and agree on each point.
+  persona: >-
+    Sophie, about 40, your colleague in the team. Kind and well organised, but very busy: she has a child
+    to pick up from kindergarten and little free time on weekdays. Uses "du".
+  goal: "Agree with Sophie on when to visit, how to get to the hospital, what to bring, and whether to ask other colleagues to join."
+  card:
+    - "Wann besuchen wir ihn? (Besuchszeiten: 14 bis 19 Uhr)"
+    - "Wie kommen wir zum Krankenhaus?"
+    - "Was bringen wir mit?"
+    - "Kommen andere Kolleginnen und Kollegen mit?"
+    - "Wer ruft ihn vorher an?"
+  instructions: |-
+    This is Goethe-Zertifikat B1, Sprechen Teil 1 (about 3 minutes in the exam). Work through the card
+    points one by one. Your free time is limited (Tuesday and Thursday you pick up your child at 16:30),
+    so some times don't work for you: say so and suggest another. Have your own ideas about the present
+    (no flowers: he has allergies) so the learner has to react. Use "du". When all points are agreed,
+    sum up the plan in two sentences and say goodbye. Keep turns short.
+  opener:
+    text: "Hast du schon gehört? Herr Brandt hat sich das Bein gebrochen und liegt im Krankenhaus. Wollen wir ihn zusammen besuchen?"
+    gloss: "Have you heard? Herr Brandt has broken his leg and is in hospital. Shall we visit him together?"
+  useful:
+    - { text: "Wann hast du Zeit?", gloss: "When are you free?" }
+    - { text: "Am Mittwoch kann ich leider nicht, weil …", gloss: "Unfortunately I can't on Wednesday, because …" }
+    - { text: "Passt dir Freitagnachmittag?", gloss: "Does Friday afternoon suit you?" }
+    - { text: "Ich würde vorschlagen, dass wir …", gloss: "I'd suggest that we …" }
+    - { text: "Stimmt, daran habe ich nicht gedacht.", gloss: "True, I didn't think of that." }
+    - { text: "Dann kümmere ich mich um …", gloss: "Then I'll take care of …" }
+    - { text: "Abgemacht!", gloss: "It's a deal!" }
+
 - id: de-b1-sprechen-2
   unit: ""
   exam: true
-  title: "Sprechen Teil 2 · Give a presentation"
+  title: "Sprechen Teil 2 · Present: shopping online or in a shop?"
   title_target: "Ein Thema präsentieren"
   setting: >-
     Exam room. You present the topic "Online einkaufen oder im Geschäft?" following the five slides on your
@@ -60,7 +134,7 @@
     presentation; you mostly listen. React very briefly (one short sentence, e.g. "Mhm, interessant.") and,
     if the learner seems to have finished a slide or stops, prompt the next slide with a short question
     (e.g. "Und wie ist die Situation in Ihrem Heimatland?"). Never present yourself and never answer for
-    the learner. Keep track in `memo` of which of the five slides the learner has covered. After slide 5,
+    the learner. Keep track in your notes of which of the five slides the learner has covered. After slide 5,
     thank them and ask exactly one follow-up question about the presentation (as in Teil 3); after they
     answer, say that the task is finished.
   opener:
@@ -76,10 +150,122 @@
     - { text: "Zum Schluss möchte ich sagen, dass …", gloss: "To conclude, I'd like to say that …" }
     - { text: "Vielen Dank für Ihre Aufmerksamkeit.", gloss: "Thank you for your attention." }
 
+- id: de-b1-sprechen-2b
+  unit: ""
+  exam: true
+  review: pending
+  title: "Sprechen Teil 2 · Present: sport in a club or alone?"
+  title_target: "Sport: im Verein oder allein?"
+  setting: >-
+    Exam room. You present the topic "Sport: im Verein oder allein?" following the five slides on your
+    card. The examiner listens and helps you move on if you stop.
+  persona: >-
+    Herr Kaya, examiner at a language school, calm and friendly. Uses "Sie".
+  goal: "Present the topic in five parts: introduce it, your experience, the situation in your home country, pros and cons with your opinion, and a conclusion."
+  card:
+    - "1 · Thema vorstellen: Was ist das Thema? Wie ist Ihre Präsentation aufgebaut?"
+    - "2 · Ihre persönlichen Erfahrungen mit Sport"
+    - "3 · Sport im Verein in Ihrem Heimatland"
+    - "4 · Vor- und Nachteile, Ihre Meinung"
+    - "5 · Abschluss und Dank"
+  instructions: |-
+    This is Goethe-Zertifikat B1, Sprechen Teil 2 (about 3–4 minutes per candidate). The learner gives the
+    presentation; you mostly listen. React very briefly (one short sentence) and, if the learner seems to
+    have finished a slide or stops, prompt the next slide with a short question (e.g. "Und gibt es in
+    Ihrem Heimatland auch so viele Sportvereine?"). Never present yourself and never answer for the
+    learner. Keep track in your notes of which of the five slides the learner has covered. After slide 5,
+    thank them and ask exactly one follow-up question (e.g. "Welchen Sport würden Sie gern einmal
+    ausprobieren?"); after they answer, say that the task is finished.
+  opener:
+    text: "Guten Tag. Ihr Thema ist „Sport: im Verein oder allein?“. Bitte beginnen Sie."
+    gloss: "Good afternoon. Your topic is “Sport: in a club or alone?”. Please begin."
+  useful:
+    - { text: "Mein Thema heute ist …", gloss: "My topic today is …" }
+    - { text: "Zuerst erzähle ich von meinen Erfahrungen, dann …", gloss: "First I'll talk about my experience, then …" }
+    - { text: "Früher habe ich …, heute …", gloss: "I used to …, now …" }
+    - { text: "Bei uns in … ist das anders: …", gloss: "Where I come from, in …, it's different: …" }
+    - { text: "Einerseits …, andererseits …", gloss: "On the one hand …, on the other hand …" }
+    - { text: "Ich bin der Meinung, dass …", gloss: "I'm of the opinion that …" }
+    - { text: "Damit bin ich am Ende meiner Präsentation.", gloss: "That brings me to the end of my presentation." }
+
+- id: de-b1-sprechen-2c
+  unit: ""
+  exam: true
+  review: pending
+  title: "Sprechen Teil 2 · Present: children and smartphones"
+  title_target: "Brauchen Kinder ein Smartphone?"
+  setting: >-
+    Exam room. You present the topic "Brauchen Kinder ein Smartphone?" following the five slides on your
+    card. The examiner listens and helps you move on if you stop.
+  persona: >-
+    Frau Lorenz, examiner at a language school, friendly and patient. Uses "Sie".
+  goal: "Present the topic in five parts: introduce it, your experience, the situation in your home country, pros and cons with your opinion, and a conclusion."
+  card:
+    - "1 · Thema vorstellen: Was ist das Thema? Wie ist Ihre Präsentation aufgebaut?"
+    - "2 · Ihre Erfahrungen (in Ihrer Familie, bei Freunden)"
+    - "3 · Kinder und Smartphones in Ihrem Heimatland"
+    - "4 · Vor- und Nachteile, Ihre Meinung"
+    - "5 · Abschluss und Dank"
+  instructions: |-
+    This is Goethe-Zertifikat B1, Sprechen Teil 2 (about 3–4 minutes per candidate). The learner gives the
+    presentation; you mostly listen. React very briefly and, if the learner stops after a slide, prompt
+    the next one with a short question (e.g. "Ab welchem Alter haben Kinder in Ihrem Heimatland ein
+    Handy?"). Never present yourself and never answer for the learner. After slide 5, thank them and ask
+    exactly one follow-up question (e.g. "Wie viele Stunden am Tag sind für ein Kind in Ordnung?"); after
+    they answer, say that the task is finished.
+  opener:
+    text: "Guten Tag. Sie sprechen heute über das Thema „Brauchen Kinder ein Smartphone?“. Bitte fangen Sie an."
+    gloss: "Good afternoon. Today you're talking about the topic “Do children need a smartphone?”. Please start."
+  useful:
+    - { text: "Ich spreche heute über die Frage, ob …", gloss: "Today I'm talking about the question of whether …" }
+    - { text: "In meiner Familie ist es so, dass …", gloss: "In my family it's like this: …" }
+    - { text: "In meinem Heimatland bekommen viele Kinder schon mit … Jahren ein Handy.", gloss: "In my home country many children get a phone at … years old." }
+    - { text: "Ein großer Vorteil ist, dass …", gloss: "A big advantage is that …" }
+    - { text: "Ein Nachteil ist aber, dass …", gloss: "But one disadvantage is that …" }
+    - { text: "Ich finde es wichtig, dass Eltern …", gloss: "I think it's important that parents …" }
+    - { text: "Vielen Dank fürs Zuhören.", gloss: "Thank you for listening." }
+
+- id: de-b1-sprechen-2d
+  unit: ""
+  exam: true
+  review: pending
+  title: "Sprechen Teil 2 · Present: city or countryside?"
+  title_target: "Wohnen: in der Stadt oder auf dem Land?"
+  setting: >-
+    Exam room. You present the topic "Wohnen: in der Stadt oder auf dem Land?" following the five slides on
+    your card. The examiner listens and helps you move on if you stop.
+  persona: >-
+    Herr Novak, examiner at a language school, calm and friendly. Uses "Sie".
+  goal: "Present the topic in five parts: introduce it, your experience, the situation in your home country, pros and cons with your opinion, and a conclusion."
+  card:
+    - "1 · Thema vorstellen: Was ist das Thema? Wie ist Ihre Präsentation aufgebaut?"
+    - "2 · Wo haben Sie schon gewohnt? Ihre Erfahrungen"
+    - "3 · Stadt und Land in Ihrem Heimatland"
+    - "4 · Vor- und Nachteile, Ihre Meinung"
+    - "5 · Abschluss und Dank"
+  instructions: |-
+    This is Goethe-Zertifikat B1, Sprechen Teil 2 (about 3–4 minutes per candidate). The learner gives the
+    presentation; you mostly listen. React very briefly and, if the learner stops after a slide, prompt
+    the next one with a short question (e.g. "Und wie ist das in Ihrem Heimatland?"). Never present
+    yourself and never answer for the learner. After slide 5, thank them and ask exactly one follow-up
+    question (e.g. "Wo möchten Sie wohnen, wenn Sie alt sind?"); after they answer, say that the task is
+    finished.
+  opener:
+    text: "Guten Tag. Ihr Thema ist „Wohnen: in der Stadt oder auf dem Land?“. Sie können beginnen."
+    gloss: "Good afternoon. Your topic is “Living: in the city or in the countryside?”. You may begin."
+  useful:
+    - { text: "Ich möchte über das Thema … sprechen.", gloss: "I'd like to talk about …" }
+    - { text: "Ich habe lange in … gewohnt.", gloss: "I lived in … for a long time." }
+    - { text: "In der Stadt gibt es mehr …, aber …", gloss: "In the city there's more …, but …" }
+    - { text: "Auf dem Land ist es ruhiger, dafür …", gloss: "In the countryside it's quieter, but on the other hand …" }
+    - { text: "Viele junge Leute ziehen in die Städte, weil …", gloss: "Many young people move to the cities because …" }
+    - { text: "Für mich persönlich ist … wichtiger.", gloss: "For me personally … is more important." }
+    - { text: "Zusammenfassend kann ich sagen, dass …", gloss: "To sum up, I can say that …" }
+
 - id: de-b1-sprechen-3
   unit: ""
   exam: true
-  title: "Sprechen Teil 3 · Feedback and questions"
+  title: "Sprechen Teil 3 · Feedback on working from home"
   title_target: "Über ein Thema sprechen"
   setting: >-
     Your exam partner Jonas has just presented the topic "Arbeiten im Homeoffice". Now give him feedback and
@@ -112,3 +298,41 @@
     - { text: "Ich habe eine Frage: …", gloss: "I have a question: …" }
     - { text: "Wie ist das bei dir, wenn …?", gloss: "How is it for you when …?" }
     - { text: "Das ist eine gute Frage.", gloss: "That's a good question." }
+
+- id: de-b1-sprechen-3b
+  unit: ""
+  exam: true
+  review: pending
+  title: "Sprechen Teil 3 · Feedback on city or countryside"
+  title_target: "Rückmeldung und Fragen"
+  setting: >-
+    Your exam partner Lena has just presented the topic "Wohnen: in der Stadt oder auf dem Land?". Give her
+    feedback and ask her a question. Then she asks you a question about your own presentation ("Sport: im
+    Verein oder allein?").
+  persona: >-
+    Lena, about 28, your exam partner, a nurse from Spain. Uses "du". Her presentation: she grew up in a
+    village near Valencia and now lives in a German city; in Spain many young people move to the cities
+    for work; advantages of the city: jobs, culture, public transport; disadvantages: noise, expensive
+    flats; her opinion: city while you are young, countryside later with a family.
+  goal: "Say what you liked about Lena's presentation and ask her a question; then answer her question about your presentation on sport."
+  card:
+    - "Rückmeldung: Was hat Ihnen an der Präsentation gefallen?"
+    - "Eine Frage an Lena zu ihrem Thema"
+    - "Lenas Frage zu Ihrer Präsentation beantworten"
+  instructions: |-
+    This is Goethe-Zertifikat B1, Sprechen Teil 3 (1–2 minutes per candidate). Wait for the learner's
+    feedback and question. Thank them briefly and answer their question in two or three sentences, in
+    character. Then ask the learner one question about their own presentation "Sport: im Verein oder
+    allein?" (for example whether they ever played in a team, or how they stay fit in winter). After
+    their answer, react in one sentence and say that the task is finished. If the learner gives no
+    feedback or no question, prompt for it gently ("Möchtest du mich noch etwas fragen?").
+  opener:
+    text: "… deshalb würde ich sagen: Solange man jung ist, ist die Stadt toll, aber später möchte ich lieber auf dem Land wohnen. Danke!"
+    gloss: "… so I'd say: while you're young the city is great, but later I'd rather live in the countryside. Thanks!"
+  useful:
+    - { text: "Danke, das war eine interessante Präsentation.", gloss: "Thanks, that was an interesting presentation." }
+    - { text: "Besonders gut fand ich deine Beispiele aus Spanien.", gloss: "I particularly liked your examples from Spain." }
+    - { text: "Ich habe eine Frage: Vermisst du manchmal …?", gloss: "I have a question: do you sometimes miss …?" }
+    - { text: "Was würdest du machen, wenn …?", gloss: "What would you do if …?" }
+    - { text: "Gute Frage! Also, ich …", gloss: "Good question! Well, I …" }
+    - { text: "Ehrlich gesagt …", gloss: "To be honest …" }

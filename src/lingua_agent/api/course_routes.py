@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
 from ..config import Settings
-from ..course import cloze
+from ..course import cloze, listening
 from ..course import grammar as G
 from ..course import exercises as X
 from ..course.cloze import Cloze
@@ -33,7 +33,8 @@ from ..course.models import (
     StoryDef,
 )
 from ..ai.base import GenerationError
-from ..course.talk import TalkMessage, TalkSession, chatbot_prompt, opener_turn, persona_name, summarize, take_turn
+from ..course.talk import (TalkMessage, TalkSession, chatbot_prompt, opener_turn, persona_name, prompt_format_note,
+                           summarize, take_turn)
 from ..course.talk_provider import talk_allowed, talk_provider
 from ..ids import make_id, short_hash
 from ..materials import MaterialsError, build_provider
@@ -155,10 +156,14 @@ class StorySummary(BaseModel):
     title_gloss: str
     line_count: int
     unlocked: bool
+    level: str = ""
+    intro: str = ""
+    difficulty: str = ""
     review: Literal["pending", "approved"] | None = None
 
 
 class StoryOut(StorySummary):
+    source: dict | None = None
     speakers: dict[str, dict]
     lines: list[dict]
 
@@ -612,7 +617,8 @@ def _profile(s: Settings) -> LearnerProfile:
 def _story_summary(course: CourseDef, prog: CourseProgress, st: StoryDef) -> StorySummary:
     return StorySummary(id=st.id, course_id=course.id, unit_id=st.unit, kind=st.kind, title=st.title,
                         title_gloss=st.title_gloss, line_count=len(st.lines),
-                        unlocked=_unit_unlocked(course, prog, st.unit), review=st.review)
+                        unlocked=_unit_unlocked(course, prog, st.unit), level=st.level, intro=st.intro,
+                        difficulty=st.difficulty, review=st.review)
 
 
 def _scenario_summary(course: CourseDef, prog: CourseProgress, sc: ScenarioDef) -> ScenarioSummary:
@@ -681,7 +687,8 @@ def get_story(story_id: str, s: Settings = Depends(get_settings)) -> StoryOut:
         raise HTTPException(404, f"story not found: {story_id}")
     course, st = found
     summ = _story_summary(course, store.load_progress(s, course.id), st)
-    return StoryOut(**summ.model_dump(), speakers={k: v.model_dump() for k, v in st.speakers.items()},
+    return StoryOut(**summ.model_dump(), source=st.source.model_dump() if st.source else None,
+                    speakers={k: v.model_dump() for k, v in st.speakers.items()},
                     lines=[ln.model_dump() for ln in st.lines])
 
 
@@ -853,6 +860,7 @@ def list_scenarios(target: str, support: str = "en", s: Settings = Depends(get_s
 class ChatbotPrompt(BaseModel):
     prompt: str
     voice: bool
+    format_note: str = ""  # what the chatbot's replies will look like, for the line above the prompt
 
 
 @router.get("/scenarios/{scenario_id}/prompt", response_model=ChatbotPrompt)
@@ -862,7 +870,8 @@ def scenario_prompt(scenario_id: str, voice: bool = False, s: Settings = Depends
     if not found:
         raise HTTPException(404, f"scenario not found: {scenario_id}")
     course, sc = found
-    return ChatbotPrompt(prompt=chatbot_prompt(course, sc, voice=voice), voice=voice)
+    return ChatbotPrompt(prompt=chatbot_prompt(course, sc, voice=voice), voice=voice,
+                         format_note=prompt_format_note(course, voice=voice))
 
 
 @router.get("/scenarios/{scenario_id}", response_model=ScenarioOut)
@@ -1130,7 +1139,8 @@ def speech_info(s: Settings = Depends(get_settings)) -> SpeechInfo:
 
 
 @router.get("/tts")
-def tts(lang: str, text: str, request: Request, s: Settings = Depends(get_settings)) -> FileResponse:
+def tts(lang: str, text: str, request: Request, voice: str = "", s: Settings = Depends(get_settings)) -> FileResponse:
+    """Speech for `text`. `voice=female` uses the language's female extra voice when installed (story narrators)."""
     if not re.fullmatch(r"[a-z]{2,3}", lang):
         raise HTTPException(400, "bad language code")
     # A native speaker's take wins when one exists: a random one of the takes each time, so learners hear
@@ -1142,11 +1152,12 @@ def tts(lang: str, text: str, request: Request, s: Settings = Depends(get_settin
                             headers={"Cache-Control": "no-store", "X-Voice": take.get("speaker", "native")})
     if not piper.tts_available(s, lang):
         raise HTTPException(404, f"no local voice for {lang}")
-    if not piper.is_cached(s, text, lang):
+    model = listening.female_voice(s, lang) if voice == "female" else None
+    if not piper.is_cached(s, text, lang, model):
         # Course text is synthesised once and shared; a guest's new text counts against their daily cap.
         charge_model_call(request, s)
     try:
-        path = piper.synthesize(s, text, lang)
+        path = piper.synthesize(s, text, lang, model)
     except piper.SpeechError as exc:
         raise HTTPException(400, str(exc)) from exc
     return FileResponse(path, media_type="audio/wav", headers={"Cache-Control": "public, max-age=86400"})  # a day: native takes may replace it

@@ -300,13 +300,26 @@ export interface StorySummary {
   title: string
   title_gloss: string
   line_count: number
-  unlocked: boolean           // its unit has at least one lesson done (or it is unit 1)
-  review?: 'pending' | 'approved' | null
+  unlocked: boolean           // its unit has at least one lesson done (or it is unit 1), or it has no unit
+  level: string               // CEFR estimate for a Library text ("A2", "B1+"), else ""
+  intro: string               // one line about the text, in the support language
+  difficulty: string          // what makes it easy or hard
+  review: 'pending' | 'approved' | null
+}
+
+export interface StorySource {
+  author: string
+  work: string
+  year: string
+  url: string
+  licence: string
+  changes: string
 }
 
 export interface StoryLine extends Item { speaker: string }
 
 export interface Story extends StorySummary {
+  source: StorySource | null
   speakers: Record<string, Speaker>
   lines: StoryLine[]
 }
@@ -409,7 +422,7 @@ export interface AudioTrackDetail extends AudioTrack {
 
 export type ClozeFocus = 'mixed' | 'verbs' | 'prepositions' | 'vocab'
 
-export interface ClozeGap { id: string; answer: string; tr: string | null; kind: 'verb' | 'preposition' | 'ra' | 'vocab' }
+export interface ClozeGap { id: string; answer: string; tr: string | null; kind: 'verb' | 'preposition' | 'ra' | 'vocab' | 'article' | 'connector' }
 export interface ClozePart { text: string | null; gap: ClozeGap | null }
 export interface ClozeLine { speaker: string | null; parts: ClozePart[]; tr: string | null; gloss: string }
 
@@ -589,7 +602,7 @@ export const courseApi = {
   scenario: (id: string) => req<Scenario>(`/scenarios/${id}`),
   // A role-play prompt to paste into the learner's own AI chatbot; voice = for a spoken voice mode.
   scenarioPrompt: (id: string, voice = false) =>
-    req<{ prompt: string; voice: boolean }>(`/scenarios/${id}/prompt${q({ voice: voice ? 'true' : undefined })}`),
+    req<{ prompt: string; voice: boolean; format_note: string }>(`/scenarios/${id}/prompt${q({ voice: voice ? 'true' : undefined })}`),
   openTalk: (body: { target: string; support: string; scenario_id?: string | null }) =>
     post<TalkSession>('/talk/sessions', body),
   // The latest conversation that hasn't ended, to resume it (404 when there is none).
@@ -611,7 +624,8 @@ export const courseApi = {
   // speech. ttsUrl returns 404 when no server voice is installed: fall back to speechSynthesis.
   speech: () => req<SpeechInfo>('/speech'),
   // v: bumped when cached speech must be refetched (2 = native takes may replace synthetic speech).
-  ttsUrl: (text: string, lang: string) => `/api/tts${q({ lang, text, v: 2 })}`,
+  ttsUrl: (text: string, lang: string, voice?: 'male' | 'female') =>
+    `/api/tts${q({ lang, text, voice: voice === 'female' ? voice : undefined, v: 2 })}`,
 
   // recordings (the learner's own voice)
   recordings: (ref?: string, refPrefix?: string, language?: string) =>

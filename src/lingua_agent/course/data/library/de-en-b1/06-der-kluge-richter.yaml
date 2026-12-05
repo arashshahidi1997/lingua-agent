@@ -1,0 +1,92 @@
+# German Library text. Public-domain original; English glosses, intro and notes are original (CC BY 4.0).
+# Glosses not yet checked by Arash (review: pending).
+id: de-lib-kluger-richter
+unit: ""
+title: "Der kluge Richter"
+title_gloss: "The wise judge"
+level: "B1"
+intro: "A rich man loses a purse of money, and when an honest man brings it back, he invents a lie to avoid paying the reward. A judge settles it."
+difficulty: "A good B1 text for money, numbers and arguing a case. Many verb-final clauses with \"dass\" and indirect speech in Konjunktiv I (\"versicherte, dass er das Päcklein so gefunden habe\"). The narrator talks to the reader, as in a calendar story."
+source:
+  author: "Johann Peter Hebel"
+  work: "Schatzkästlein des rheinischen Hausfreundes"
+  year: "1811"
+  url: "https://de.wikisource.org/wiki/Der_kluge_Richter"
+  licence: "Public domain (published 1811; the author died in 1826)"
+  changes: "Spelling and punctuation modernised (sey → sei, seyn → sein, verlohren → verloren, eingenähet → eingenäht, thun → tun, Thaler → Taler, \"800 Thlr.\" → \"achthundert Taler\" (numbers and abbreviations written out for the audio), Rath → Rat, theuer → teuer, Beyde → beide, dieß → dies, zurük → zurück, Päklein → Päcklein, nemliche → nämliche, Ihr/Euch capitalised as a form of address); a misplaced quotation mark and \"Versicherung gehen\" (read as \"geben\") corrected from the transcription; wording unchanged."
+review: pending
+speakers:
+  narrator: {name: "", voice: male}
+lines:
+  - speaker: narrator
+    text: "Dass nicht alles so uneben sei, was im Morgenlande geschieht, das haben wir schon einmal gehört."
+    gloss: "We have heard before that not everything that happens in the East is so bad."
+  - speaker: narrator
+    text: "Auch folgende Begebenheit soll sich daselbst zugetragen haben:"
+    gloss: "The following event is also said to have taken place there:"
+  - speaker: narrator
+    text: "Ein reicher Mann hatte eine beträchtliche Geldsumme, welche in ein Tuch eingenäht war, aus Unvorsichtigkeit verloren."
+    gloss: "A rich man had carelessly lost a considerable sum of money that was sewn into a cloth."
+  - speaker: narrator
+    text: "Er machte daher seinen Verlust bekannt und bot, wie man zu tun pflegt, dem ehrlichen Finder eine Belohnung, und zwar von hundert Talern, an."
+    gloss: "So he announced his loss and, as people usually do, offered the honest finder a reward, namely a hundred thalers."
+  - speaker: narrator
+    text: "Da kam bald ein guter und ehrlicher Mann dahergegangen."
+    gloss: "Soon a good and honest man came along."
+  - speaker: narrator
+    text: "„Dein Geld habe ich gefunden. Dies wird's wohl sein! So nimm dein Eigentum zurück!“"
+    gloss: "“I have found your money. This must be it! Here, take back what is yours!”"
+  - speaker: narrator
+    text: "So sprach er mit dem heitern Blick eines ehrlichen Mannes und eines guten Gewissens, und das war schön."
+    gloss: "He said this with the cheerful look of an honest man with a clear conscience, and that was a fine thing."
+  - speaker: narrator
+    text: "Der andere machte auch ein fröhliches Gesicht, aber nur, weil er sein verloren geschätztes Geld wieder hatte."
+    gloss: "The other man looked happy too, but only because he had his money back, which he had given up for lost."
+  - speaker: narrator
+    text: "Denn wie es um seine Ehrlichkeit aussah, das wird sich bald zeigen."
+    gloss: "For what his honesty was like will soon become clear."
+  - speaker: narrator
+    text: "Er zählte das Geld und dachte unterdessen geschwinde nach, wie er den treuen Finder um seine versprochene Belohnung bringen könnte."
+    gloss: "He counted the money, and meanwhile thought quickly about how he could cheat the honest finder out of the promised reward."
+  - speaker: narrator
+    text: "„Guter Freund“, sprach er hierauf, „es waren eigentlich achthundert Taler in dem Tuch eingenäht. Ich finde aber nur noch siebenhundert Taler."
+    gloss: "“My good friend,” he then said, “there were actually eight hundred thalers sewn into the cloth. But I only find seven hundred."
+  - speaker: narrator
+    text: "Ihr werdet also wohl eine Naht aufgetrennt und Eure hundert Taler Belohnung schon herausgenommen haben. Da habt Ihr wohl daran getan. Ich danke Euch.“"
+    gloss: "So you must have opened a seam and already taken out your hundred-thaler reward. You were quite right to do so. I thank you.”"
+  - speaker: narrator
+    text: "Das war nicht schön. Aber wir sind auch noch nicht am Ende."
+    gloss: "That was not nice. But we haven't reached the end yet."
+  - speaker: narrator
+    text: "Ehrlich währt am längsten, und Unrecht schlägt seinen eigenen Herrn."
+    gloss: "Honesty is the best policy, and a wrong turns on the one who does it."
+  - speaker: narrator
+    text: "Der ehrliche Finder, dem es weniger um die hundert Taler als um seine unbescholtene Rechtschaffenheit zu tun war, versicherte, dass er das Päcklein so gefunden habe, wie er es bringe, und es so bringe, wie er's gefunden habe."
+    gloss: "The honest finder, who cared less about the hundred thalers than about his spotless good name, assured him that he had found the little packet just as he was bringing it, and was bringing it just as he had found it."
+  - speaker: narrator
+    text: "Am Ende kamen sie vor den Richter."
+    gloss: "In the end they went before the judge."
+  - speaker: narrator
+    text: "Beide bestunden auch hier noch auf ihrer Behauptung: der eine, dass achthundert Taler seien eingenäht gewesen, der andere, dass er von dem Gefundenen nichts genommen und das Päcklein nicht versehrt habe."
+    gloss: "Even there both insisted on what they had said: the one that eight hundred thalers had been sewn in, the other that he had taken nothing from what he found and had not damaged the packet."
+  - speaker: narrator
+    text: "Da war guter Rat teuer."
+    gloss: "Now good advice was hard to come by."
+  - speaker: narrator
+    text: "Aber der kluge Richter, der die Ehrlichkeit des einen und die schlechte Gesinnung des andern zum Voraus zu kennen schien, griff die Sache so an:"
+    gloss: "But the wise judge, who seemed to know in advance the honesty of the one and the bad character of the other, tackled the matter like this:"
+  - speaker: narrator
+    text: "Er ließ sich von beiden über das, was sie aussagten, eine feste und feierliche Versicherung geben und tat hierauf folgenden Ausspruch:"
+    gloss: "He had both of them give him a firm and solemn assurance about what they had stated, and then gave the following verdict:"
+  - speaker: narrator
+    text: "„Demnach, und wenn der eine von euch achthundert Taler verloren, der andere aber nur ein Päcklein mit siebenhundert Talern gefunden hat, so kann auch das Geld des Letztern nicht das nämliche sein, auf welches der Erstere ein Recht hat."
+    gloss: "“Accordingly, if one of you lost eight hundred thalers but the other found only a packet with seven hundred thalers, then the latter's money cannot be the same money the former has a right to."
+  - speaker: narrator
+    text: "Du, ehrlicher Freund, nimmst also das Geld, welches du gefunden hast, wieder zurück und behältst es in guter Verwahrung, bis der kommt, welcher nur siebenhundert Taler verloren hat."
+    gloss: "So you, honest friend, take back the money you found and keep it safe until the person comes who lost only seven hundred thalers."
+  - speaker: narrator
+    text: "Und dir da weiß ich keinen Rat, als du geduldest dich, bis derjenige sich meldet, der deine achthundert Taler findet.“"
+    gloss: "And as for you there, I have no advice for you except to be patient until whoever finds your eight hundred thalers comes forward.”"
+  - speaker: narrator
+    text: "So sprach der Richter, und dabei blieb es."
+    gloss: "So spoke the judge, and that was that."

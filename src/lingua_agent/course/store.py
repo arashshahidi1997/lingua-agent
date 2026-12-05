@@ -39,8 +39,13 @@ def _unit_files(path: Path) -> list[Path]:
     return sorted((path.parent / "units" / path.stem).glob("*.yaml"))
 
 
+def _library_files(path: Path) -> list[Path]:
+    """Extra Library stories for a course file `<id>.yaml`, one per file in `library/<id>/*.yaml` beside it."""
+    return sorted((path.parent / "library" / path.stem).glob("*.yaml"))
+
+
 def _extra_files(path: Path) -> list[Path]:
-    return [*_exam_files(path), *_talk_files(path), *_unit_files(path)]
+    return [*_exam_files(path), *_talk_files(path), *_unit_files(path), *_library_files(path)]
 
 
 def _load_file(path: Path) -> CourseDef:
@@ -53,6 +58,9 @@ def _load_file(path: Path) -> CourseDef:
         data.setdefault("exam", []).extend(yaml.safe_load(extra.read_text("utf-8")))
     for extra in _talk_files(path):
         data.setdefault("scenarios", []).extend(yaml.safe_load(extra.read_text("utf-8")))
+    for extra in _library_files(path):
+        story = yaml.safe_load(extra.read_text("utf-8"))
+        data.setdefault("stories", []).extend(story if isinstance(story, list) else [story])
     course = CourseDef.model_validate(data)
     for story in course.stories:
         for i, line in enumerate(story.lines):

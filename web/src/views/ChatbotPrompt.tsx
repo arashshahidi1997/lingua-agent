@@ -69,11 +69,16 @@ export default function ChatbotPrompt({ scenarioId }: { scenarioId: string }) {
             </h1>
             <p className="mt-3 text-[15px] text-ink-2">{sc.setting}</p>
             <p className="mt-2 text-[15px] text-ink"><span className="text-ink-3">Your goal · </span>{sc.goal}</p>
+            {sc.card.length > 0 && (
+              <ul lang={pair.target} className="mt-4 space-y-1 rounded-2xl border border-line bg-surface p-4 text-[15px] text-ink">
+                {sc.card.map((c) => <li key={c}>{c}</li>)}
+              </ul>
+            )}
 
             <SectionLabel className="mt-8">Practise it with your AI chatbot</SectionLabel>
             <p className="text-[15px] text-ink-2">
-              Copy this prompt into the chatbot you use. It plays the character in simple {languageName(pair.target)}, corrects you gently, and sums
-              up when you say “end”.
+              Copy this prompt into the chatbot you use. It plays the character in {languageName(pair.target)} at your level, corrects you gently, and gives
+              feedback when you say “end”.
             </p>
             <div className="mt-4">
               <Segmented<Mode>
@@ -82,11 +87,7 @@ export default function ChatbotPrompt({ scenarioId }: { scenarioId: string }) {
                 onChange={setMode}
                 options={[{ value: 'text', label: 'Typing' }, { value: 'voice', label: 'Voice chat' }]}
               />
-              <p className="mt-2 text-[13px] text-ink-3">
-                {mode === 'voice'
-                  ? `For a voice mode: the character only speaks ${languageName(pair.target)}, without transliteration or translations read aloud. Paste it, then switch the chatbot to voice.`
-                  : `Each reply comes as ${languageName(pair.target)}, transliteration and meaning, with a “Better:” line when you make a mistake.`}
-              </p>
+              {prompt.data?.format_note && <p className="mt-2 text-[13px] text-ink-3">{prompt.data.format_note}</p>}
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2">

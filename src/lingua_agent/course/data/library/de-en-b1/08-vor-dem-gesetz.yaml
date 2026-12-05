@@ -1,0 +1,116 @@
+# German Library text. Public-domain original; English glosses, intro and notes are original (CC BY 4.0).
+# Glosses not yet checked by Arash (review: pending).
+id: de-lib-vor-dem-gesetz
+unit: ""
+title: "Vor dem Gesetz"
+title_gloss: "Before the Law"
+level: "B1+"
+intro: "A man from the country asks to be let into the Law. The doorkeeper says \"not now\", and the man waits for the rest of his life."
+difficulty: "Simple words and the present tense, but long sentences and a puzzling meaning. Good for indirect speech (\"sagt, dass er … nicht gewähren könne\", \"fragt, ob er … werde eintreten dürfen\") and for um … zu, damit and während."
+source:
+  author: "Franz Kafka"
+  work: "Selbstwehr. Unabhängige jüdische Wochenschrift, vol. 9, no. 34 (Prague)"
+  year: "1915"
+  url: "https://de.wikisource.org/wiki/Vor_dem_Gesetz"
+  licence: "Public domain (first published 1915; the author died in 1924)"
+  changes: "Spelling and punctuation modernised (daß → dass, läßt → lässt, vergißt → vergisst, muß → muss, tartarischen → tatarischen, zu ungunsten → zuungunsten, Dritten → dritten, commas before infinitive and subordinate clauses); three long sentences split into lines at a comma or semicolon; wording unchanged."
+review: pending
+speakers:
+  narrator: {name: "", voice: male}
+lines:
+  - speaker: narrator
+    text: "Vor dem Gesetz steht ein Türhüter."
+    gloss: "Before the Law stands a doorkeeper."
+  - speaker: narrator
+    text: "Zu diesem Türhüter kommt ein Mann vom Lande und bittet um Eintritt in das Gesetz."
+    gloss: "A man from the country comes to this doorkeeper and asks to be admitted into the Law."
+  - speaker: narrator
+    text: "Aber der Türhüter sagt, dass er ihm jetzt den Eintritt nicht gewähren könne."
+    gloss: "But the doorkeeper says that he cannot grant him admittance now."
+  - speaker: narrator
+    text: "Der Mann überlegt und fragt dann, ob er also später werde eintreten dürfen."
+    gloss: "The man thinks about it and then asks whether he will be allowed to enter later, then."
+  - speaker: narrator
+    text: "„Es ist möglich“, sagt der Türhüter, „jetzt aber nicht.“"
+    gloss: "“It is possible,” says the doorkeeper, “but not now.”"
+  - speaker: narrator
+    text: "Da das Tor zum Gesetz offen steht wie immer und der Türhüter beiseite tritt, bückt sich der Mann, um durch das Tor in das Innere zu sehen."
+    gloss: "Since the gate to the Law stands open as always and the doorkeeper steps aside, the man bends down to look through the gate into the inside."
+  - speaker: narrator
+    text: "Als der Türhüter das merkt, lacht er und sagt: „Wenn es dich so lockt, versuche es doch, trotz meines Verbotes hineinzugehen."
+    gloss: "When the doorkeeper notices this, he laughs and says: “If it tempts you so much, go on, try to go in despite my ban."
+  - speaker: narrator
+    text: "Merke aber: Ich bin mächtig. Und ich bin nur der unterste Türhüter."
+    gloss: "But note this: I am powerful. And I am only the lowest doorkeeper."
+  - speaker: narrator
+    text: "Von Saal zu Saal stehen aber Türhüter, einer mächtiger als der andere."
+    gloss: "From hall to hall, though, there are doorkeepers, each more powerful than the last."
+  - speaker: narrator
+    text: "Schon den Anblick des dritten kann nicht einmal ich mehr ertragen.“"
+    gloss: "Even I can no longer bear the mere sight of the third.”"
+  - speaker: narrator
+    text: "Solche Schwierigkeiten hat der Mann vom Lande nicht erwartet; das Gesetz soll doch jedem und immer zugänglich sein, denkt er."
+    gloss: "The man from the country did not expect such difficulties; surely the Law should be open to everyone and at all times, he thinks."
+  - speaker: narrator
+    text: "Aber als er jetzt den Türhüter in seinem Pelzmantel genauer ansieht, seine große Spitznase, den langen, dünnen, schwarzen tatarischen Bart, entschließt er sich, doch lieber zu warten, bis er die Erlaubnis zum Eintritt bekommt."
+    gloss: "But when he now looks more closely at the doorkeeper in his fur coat, his big pointed nose, his long, thin, black Tartar beard, he decides that he would rather wait until he gets permission to enter."
+  - speaker: narrator
+    text: "Der Türhüter gibt ihm einen Schemel und lässt ihn seitwärts von der Tür sich niedersetzen."
+    gloss: "The doorkeeper gives him a stool and lets him sit down at the side of the door."
+  - speaker: narrator
+    text: "Dort sitzt er Tage und Jahre."
+    gloss: "There he sits for days and years."
+  - speaker: narrator
+    text: "Er macht viele Versuche, eingelassen zu werden, und ermüdet den Türhüter durch seine Bitten."
+    gloss: "He makes many attempts to be let in, and wears the doorkeeper out with his requests."
+  - speaker: narrator
+    text: "Der Türhüter stellt öfters kleine Verhöre mit ihm an, fragt ihn über seine Heimat aus und nach vielem andern, es sind aber teilnahmslose Fragen, wie sie große Herren stellen, und zum Schlusse sagt er ihm immer wieder, dass er ihn noch nicht einlassen könne."
+    gloss: "The doorkeeper often questions him briefly, asks him about his home and many other things, but they are indifferent questions, the kind great lords ask, and at the end he always tells him again that he cannot let him in yet."
+  - speaker: narrator
+    text: "Der Mann, der sich für seine Reise mit vielem ausgerüstet hat, verwendet alles, und sei es noch so wertvoll, um den Türhüter zu bestechen."
+    gloss: "The man, who equipped himself with many things for his journey, uses everything, however valuable, to bribe the doorkeeper."
+  - speaker: narrator
+    text: "Dieser nimmt zwar alles an, aber sagt dabei: „Ich nehme es nur an, damit du nicht glaubst, etwas versäumt zu haben.“"
+    gloss: "The doorkeeper accepts everything, but says as he does so: “I am only taking it so that you don't think you have left anything undone.”"
+  - speaker: narrator
+    text: "Während der vielen Jahre beobachtet der Mann den Türhüter fast ununterbrochen."
+    gloss: "During the many years the man watches the doorkeeper almost without a break."
+  - speaker: narrator
+    text: "Er vergisst die andern Türhüter, und dieser erste scheint ihm das einzige Hindernis für den Eintritt in das Gesetz."
+    gloss: "He forgets the other doorkeepers, and this first one seems to him the only obstacle to entering the Law."
+  - speaker: narrator
+    text: "Er verflucht den unglücklichen Zufall, in den ersten Jahren rücksichtslos und laut, später, als er alt wird, brummt er nur noch vor sich hin."
+    gloss: "He curses his bad luck, loudly and without restraint in the first years; later, as he grows old, he only grumbles to himself."
+  - speaker: narrator
+    text: "Er wird kindisch, und da er in dem jahrelangen Studium des Türhüters auch die Flöhe in seinem Pelzkragen erkannt hat, bittet er auch die Flöhe, ihm zu helfen und den Türhüter umzustimmen."
+    gloss: "He becomes childish, and since in his years of studying the doorkeeper he has come to know even the fleas in his fur collar, he begs the fleas too to help him and change the doorkeeper's mind."
+  - speaker: narrator
+    text: "Schließlich wird sein Augenlicht schwach, und er weiß nicht, ob es um ihn wirklich dunkler wird oder ob ihn nur seine Augen täuschen."
+    gloss: "Finally his eyesight grows weak, and he doesn't know whether it is really getting darker around him or whether his eyes are just deceiving him."
+  - speaker: narrator
+    text: "Wohl aber erkennt er jetzt im Dunkel einen Glanz, der unverlöschlich aus der Türe des Gesetzes bricht."
+    gloss: "But now, in the darkness, he does see a radiance that breaks out, inextinguishable, from the door of the Law."
+  - speaker: narrator
+    text: "Nun lebt er nicht mehr lange."
+    gloss: "Now he does not have much longer to live."
+  - speaker: narrator
+    text: "Vor seinem Tode sammeln sich in seinem Kopfe alle Erfahrungen der ganzen Zeit zu einer Frage, die er bisher an den Türhüter noch nicht gestellt hat."
+    gloss: "Before his death, all his experiences of the whole time gather in his head into one question that he has not yet asked the doorkeeper."
+  - speaker: narrator
+    text: "Er winkt ihm zu, da er seinen erstarrenden Körper nicht mehr aufrichten kann."
+    gloss: "He beckons to him, since he can no longer raise his stiffening body."
+  - speaker: narrator
+    text: "Der Türhüter muss sich tief zu ihm hinunterneigen, denn der Größenunterschied hat sich sehr zuungunsten des Mannes verändert."
+    gloss: "The doorkeeper has to bend down low to him, because the difference in their height has changed very much to the man's disadvantage."
+  - speaker: narrator
+    text: "„Was willst du denn jetzt noch wissen?“, fragt der Türhüter, „du bist unersättlich.“"
+    gloss: "“What do you still want to know now?” asks the doorkeeper. “You are insatiable.”"
+  - speaker: narrator
+    text: "„Alle streben doch nach dem Gesetz“, sagt der Mann, „wieso kommt es, dass in den vielen Jahren niemand außer mir Einlass verlangt hat?“"
+    gloss: "“Everyone strives to reach the Law,” says the man, “so how is it that in all these years nobody but me has asked to be let in?”"
+  - speaker: narrator
+    text: "Der Türhüter erkennt, dass der Mann schon an seinem Ende ist, und, um sein vergehendes Gehör noch zu erreichen, brüllt er ihn an:"
+    gloss: "The doorkeeper sees that the man is already at his end, and, to reach his failing hearing, he roars at him:"
+  - speaker: narrator
+    text: "„Hier konnte niemand sonst Einlass erhalten, denn dieser Eingang war nur für dich bestimmt. Ich gehe jetzt und schließe ihn.“"
+    gloss: "“No one else could ever be admitted here, since this entrance was meant only for you. I am now going to shut it.”"

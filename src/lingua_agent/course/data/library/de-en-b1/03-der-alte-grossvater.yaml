@@ -1,0 +1,53 @@
+# German Library text. Public-domain original; English glosses, intro and notes are original (CC BY 4.0).
+# Glosses not yet checked by Arash (review: pending).
+id: de-lib-grossvater
+unit: ""
+title: "Der alte Großvater und der Enkel"
+title_gloss: "The old grandfather and his grandson"
+level: "A2"
+intro: "A family makes the old grandfather eat alone behind the stove, until their four-year-old son shows them what he has learned from them."
+difficulty: "Short, everyday words (Tisch, Löffel, Suppe, essen). Past tense throughout, with one switch to the present (\"Wie sie da so sitzen\"); \"müssen\" and \"sollen\" in the past."
+source:
+  author: "Jacob und Wilhelm Grimm"
+  work: "Kinder- und Hausmärchen, 7th edition (Ausgabe letzter Hand), no. 78"
+  year: "1857"
+  url: "https://de.wikisource.org/wiki/Der_alte_Gro%C3%9Fvater_und_der_Enkel_(1857)"
+  licence: "Public domain (published 1857; the authors died in 1859 and 1863)"
+  changes: "Spelling and punctuation modernised (floß → floss, mußte → musste, naß → nass, fiengen → fingen, fest halten → festhalten, mit essen → mitessen, commas); one long sentence split into lines at a semicolon; wording otherwise unchanged."
+review: pending
+speakers:
+  narrator: {name: "", voice: female}
+lines:
+  - speaker: narrator
+    text: "Es war einmal ein steinalter Mann, dem waren die Augen trüb geworden, die Ohren taub, und die Knie zitterten ihm."
+    gloss: "Once upon a time there was a very old man whose eyes had grown dim and his ears deaf, and his knees trembled."
+  - speaker: narrator
+    text: "Wenn er nun bei Tische saß und den Löffel kaum halten konnte, schüttete er Suppe auf das Tischtuch, und es floss ihm auch etwas wieder aus dem Mund."
+    gloss: "When he sat at the table and could hardly hold the spoon, he spilled soup on the tablecloth, and some of it ran back out of his mouth."
+  - speaker: narrator
+    text: "Sein Sohn und dessen Frau ekelten sich davor, und deswegen musste sich der alte Großvater endlich hinter den Ofen in die Ecke setzen, und sie gaben ihm sein Essen in ein irdenes Schüsselchen und noch dazu nicht einmal satt."
+    gloss: "His son and his son's wife were disgusted by it, so in the end the old grandfather had to sit in the corner behind the stove, and they gave him his food in a little earthenware bowl, and not even enough of it."
+  - speaker: narrator
+    text: "Da sah er betrübt nach dem Tisch, und die Augen wurden ihm nass."
+    gloss: "He looked sadly over at the table, and his eyes filled with tears."
+  - speaker: narrator
+    text: "Einmal auch konnten seine zitterigen Hände das Schüsselchen nicht festhalten, es fiel zur Erde und zerbrach."
+    gloss: "Once his shaky hands couldn't hold the little bowl, and it fell to the floor and broke."
+  - speaker: narrator
+    text: "Die junge Frau schalt, er sagte aber nichts und seufzte nur."
+    gloss: "The young woman scolded him, but he said nothing and only sighed."
+  - speaker: narrator
+    text: "Da kaufte sie ihm ein hölzernes Schüsselchen für ein paar Heller, daraus musste er nun essen."
+    gloss: "So she bought him a little wooden bowl for a few pennies, and he had to eat out of that from then on."
+  - speaker: narrator
+    text: "Wie sie da so sitzen, so trägt der kleine Enkel von vier Jahren auf der Erde kleine Brettlein zusammen."
+    gloss: "As they are sitting there, their little grandson, four years old, is gathering small pieces of wood on the floor."
+  - speaker: narrator
+    text: "„Was machst du da?“, fragte der Vater."
+    gloss: "“What are you doing there?” asked the father."
+  - speaker: narrator
+    text: "„Ich mache ein Tröglein“, antwortete das Kind, „daraus sollen Vater und Mutter essen, wenn ich groß bin.“"
+    gloss: "“I'm making a little trough,” answered the child, “for Father and Mother to eat out of when I'm grown up.”"
+  - speaker: narrator
+    text: "Da sahen sich Mann und Frau eine Weile an, fingen endlich an zu weinen, holten alsofort den alten Großvater an den Tisch und ließen ihn von nun an immer mitessen, sagten auch nichts, wenn er ein wenig verschüttete."
+    gloss: "Then husband and wife looked at each other for a while, finally began to cry, fetched the old grandfather to the table at once, and from then on always let him eat with them, and said nothing when he spilled a little."

@@ -95,6 +95,15 @@ def extra_path(settings: Settings, lang: str, name: str) -> Path:
     return piper.voices_dir(settings) / lang / "extra" / f"{name}.onnx"
 
 
+def female_voice(settings: Settings, lang: str) -> Path | None:
+    """The installed female extra voice for `lang` (e.g. kerstin for German), for female story narrators."""
+    for rel in EXTRA_VOICES.get(lang, []):
+        path = extra_path(settings, lang, rel.rsplit("/", 1)[-1])
+        if path.exists() and path.with_suffix(".onnx.json").exists():
+            return path
+    return None
+
+
 def missing_extras(settings: Settings, lang: str) -> list[str]:
     """Extra voices the listening profiles want for `lang` that aren't installed (rhasspy paths)."""
     paths = {rel: extra_path(settings, lang, rel.rsplit("/", 1)[-1]) for rel in EXTRA_VOICES.get(lang, [])}

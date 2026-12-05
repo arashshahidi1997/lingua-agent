@@ -53,15 +53,30 @@ class StoryLine(CourseItem):
     speaker: str
 
 
+class StorySource(BaseModel):
+    """Where a reading text comes from, for texts that are not original to the course."""
+
+    author: str
+    work: str = ""        # the book or periodical it appeared in
+    year: str = ""        # year of the edition used
+    url: str = ""         # the transcription used (e.g. Wikisource)
+    licence: str          # e.g. "Public domain (author died 1826)"
+    changes: str = ""     # what was changed: spelling modernised, abbreviations written out, a part left out
+
+
 class StoryDef(BaseModel):
     id: str
-    unit: str
+    unit: str             # "" = not tied to a unit, always open (e.g. the German Library texts)
     kind: Literal["story", "dialogue"] = "story"
     title: str
     title_gloss: str = ""
+    level: str = ""       # CEFR estimate for the reader, e.g. "A2", "B1", "B1+"
+    intro: str = ""       # one line in the support language: what the text is about
+    difficulty: str = ""  # one line in the support language: what makes it easy or hard
+    source: StorySource | None = None
     speakers: dict[str, Speaker]
     lines: list[StoryLine]
-    review: Review | None = None
+    review: Review | None = None  # authored content (glosses, notes) awaiting the owner's check
 
 
 class ScenarioPhrase(BaseModel):

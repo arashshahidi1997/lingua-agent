@@ -1,12 +1,12 @@
 import { BookText, Check, FileText, Lightbulb, Lock, MessagesSquare, Plus } from 'lucide-react'
 import { api } from '../lib/api'
-import { courseApi } from '../lib/course-api'
+import { courseApi, type StorySummary } from '../lib/course-api'
 import { useAsync } from '../lib/hooks'
 import { useIngestJob } from '../lib/pending-ingest'
 import { languageName } from '../lib/rtl'
 import { useNav, type LibrarySection } from '../state/nav'
 import { useSettings } from '../state/settings'
-import { Button, Empty, ErrorNote, List, Loading, Page, PageTitle, Row, Segmented, Spinner } from '../components/ui'
+import { Button, Empty, ErrorNote, List, Loading, Page, PageTitle, Row, SectionLabel, Segmented, Spinner } from '../components/ui'
 import { Target } from '../components/Text'
 import AudioSection from './AudioSection'
 import AddText from './AddText'
@@ -96,19 +96,36 @@ function Stories() {
   if (!data?.length) {
     return <Empty title="No stories yet">Stories come with a course for {languageName(pair.target)}. They appear here as you work through the Path.</Empty>
   }
+  // Course stories unlock with their unit; Library texts (with a level) are always open, easiest first.
+  const unitStories = data.filter((s) => !s.level)
+  const classics = data.filter((s) => s.level)
+  const row = (s: StorySummary) => (
+    <Row
+      key={s.id}
+      icon={s.unlocked ? (s.kind === 'dialogue' ? <MessagesSquare size={18} /> : <BookText size={18} />) : <Lock size={16} />}
+      title={<span className={s.unlocked ? '' : 'text-ink-3'}><Target text={s.title} lang={pair.target} /></span>}
+      detail={s.level
+        ? [s.level, s.title_gloss, `${s.line_count} lines`].join(' · ')
+        : `${s.title_gloss} · ${s.kind} · ${s.line_count} lines${s.unlocked ? '' : ' · locked'}`}
+      note={s.intro || undefined}
+      onClick={s.unlocked ? () => nav.open({ kind: 'story', id: s.id }) : undefined}
+      trailing={s.unlocked ? undefined : <span />}
+    />
+  )
   return (
-    <List>
-      {data.map((s) => (
-        <Row
-          key={s.id}
-          icon={s.unlocked ? (s.kind === 'dialogue' ? <MessagesSquare size={18} /> : <BookText size={18} />) : <Lock size={16} />}
-          title={<span className={s.unlocked ? '' : 'text-ink-3'}><Target text={s.title} lang={pair.target} /></span>}
-          detail={`${s.title_gloss} · ${s.kind} · ${s.line_count} lines${s.unlocked ? '' : ' · locked'}`}
-          onClick={s.unlocked ? () => nav.open({ kind: 'story', id: s.id }) : undefined}
-          trailing={s.unlocked ? undefined : <span />}
-        />
-      ))}
-    </List>
+    <>
+      {unitStories.length > 0 && <List>{unitStories.map(row)}</List>}
+      {classics.length > 0 && (
+        <>
+          <SectionLabel className={unitStories.length ? 'mt-10' : ''}>Classic stories</SectionLabel>
+          <p className="mb-4 text-[15px] text-ink-2">
+            Short public-domain stories, easiest first, with English line by line and audio. Spelling is modernised; each
+            story says what changed.
+          </p>
+          <List>{classics.map(row)}</List>
+        </>
+      )}
+    </>
   )
 }
 

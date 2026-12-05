@@ -1,0 +1,62 @@
+# German Library text. Public-domain original; English glosses, intro and notes are original (CC BY 4.0).
+# Glosses not yet checked by Arash (review: pending).
+id: de-lib-sterntaler
+unit: ""
+title: "Die Sterntaler"
+title_gloss: "The star coins"
+level: "A2"
+intro: "An orphan girl gives away everything she has, piece by piece, and the stars fall from the sky as silver coins."
+difficulty: "Short, with a clear repeating pattern (someone asks, she gives). Old diminutives (Kämmerchen, Hemdlein, Röcklein) and a few dative constructions (\"es friert mich\", \"dem war Vater und Mutter gestorben\")."
+source:
+  author: "Jacob und Wilhelm Grimm"
+  work: "Kinder- und Hausmärchen, 7th edition (Ausgabe letzter Hand), no. 153 (\"Die Sternthaler\")"
+  year: "1857"
+  url: "https://de.wikisource.org/wiki/Die_Sternthaler_(1857)"
+  licence: "Public domain (published 1857; the authors died in 1859 and 1863)"
+  changes: "Spelling and punctuation modernised (Sternthaler → Sterntaler, gieng → ging, that → tat, daß → dass, hungerig → hungrig, weg geben → weggeben, commas around speech); long sentences split into lines at a colon or semicolon; wording otherwise unchanged."
+review: pending
+speakers:
+  narrator: {name: "", voice: female}
+lines:
+  - speaker: narrator
+    text: "Es war einmal ein kleines Mädchen, dem war Vater und Mutter gestorben, und es war so arm, dass es kein Kämmerchen mehr hatte, darin zu wohnen, und kein Bettchen mehr, darin zu schlafen, und endlich gar nichts mehr als die Kleider auf dem Leib und ein Stückchen Brot in der Hand, das ihm ein mitleidiges Herz geschenkt hatte."
+    gloss: "Once upon a time there was a little girl whose father and mother had died, and she was so poor that she no longer had a little room to live in or a little bed to sleep in, and in the end nothing at all but the clothes on her body and a piece of bread in her hand, which a kind-hearted person had given her."
+  - speaker: narrator
+    text: "Es war aber gut und fromm."
+    gloss: "But she was good and devout."
+  - speaker: narrator
+    text: "Und weil es so von aller Welt verlassen war, ging es im Vertrauen auf den lieben Gott hinaus ins Feld."
+    gloss: "And because she was so abandoned by all the world, she went out into the fields, trusting in God."
+  - speaker: narrator
+    text: "Da begegnete ihm ein armer Mann, der sprach: „Ach, gib mir etwas zu essen, ich bin so hungrig.“"
+    gloss: "There she met a poor man, who said: “Oh, give me something to eat, I'm so hungry.”"
+  - speaker: narrator
+    text: "Es reichte ihm das ganze Stückchen Brot und sagte: „Gott segne dir's“, und ging weiter."
+    gloss: "She handed him the whole piece of bread, said “God bless it for you”, and walked on."
+  - speaker: narrator
+    text: "Da kam ein Kind, das jammerte und sprach: „Es friert mich so an meinem Kopfe, schenk mir etwas, womit ich ihn bedecken kann.“"
+    gloss: "Then came a child who wailed and said: “My head is so cold, give me something to cover it with.”"
+  - speaker: narrator
+    text: "Da tat es seine Mütze ab und gab sie ihm."
+    gloss: "So she took off her cap and gave it to the child."
+  - speaker: narrator
+    text: "Und als es noch eine Weile gegangen war, kam wieder ein Kind und hatte kein Leibchen an und fror: da gab es ihm seins."
+    gloss: "And when she had walked a while longer, another child came who had no bodice on and was freezing: so she gave it hers."
+  - speaker: narrator
+    text: "Und noch weiter, da bat eins um ein Röcklein, das gab es auch von sich hin."
+    gloss: "And further on, one asked for a little skirt, and she gave that away too."
+  - speaker: narrator
+    text: "Endlich gelangte es in einen Wald, und es war schon dunkel geworden, da kam noch eins und bat um ein Hemdlein."
+    gloss: "At last she came into a forest, and it had already grown dark, when one more came and asked for a little shirt."
+  - speaker: narrator
+    text: "Und das fromme Mädchen dachte: „Es ist dunkle Nacht, da sieht dich niemand, du kannst wohl dein Hemd weggeben“, und zog das Hemd ab und gab es auch noch hin."
+    gloss: "And the good girl thought: “It's dark night, nobody can see you, you can give your shirt away”, and she took off the shirt and gave that away as well."
+  - speaker: narrator
+    text: "Und wie es so stand und gar nichts mehr hatte, fielen auf einmal die Sterne vom Himmel und waren lauter harte, blanke Taler."
+    gloss: "And as she stood there with nothing left at all, the stars suddenly fell from the sky, and they were all hard, shiny silver coins."
+  - speaker: narrator
+    text: "Und ob es gleich sein Hemdlein weggegeben, so hatte es ein neues an, und das war vom allerfeinsten Linnen."
+    gloss: "And although she had given away her shirt, she was wearing a new one, made of the very finest linen."
+  - speaker: narrator
+    text: "Da sammelte es sich die Taler hinein und war reich für sein Lebtag."
+    gloss: "She gathered the coins into it and was rich for the rest of her life."

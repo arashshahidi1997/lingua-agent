@@ -624,6 +624,41 @@ def voices_render_phrases(
     console.print(f"{len(texts)} phrase clips for {course_id}: {new} rendered, {len(texts) - new} already cached")
 
 
+@voices_app.command("render-stories")
+def voices_render_stories(
+    course_id: str = typer.Argument("de-en-b1", help="Course whose Library stories to render."),
+):
+    """Pre-render (and cache) every story line with Piper, so Play all starts at once on the tablet.
+
+    Female narrators use the language's female extra voice when it is installed (kerstin for German).
+    """
+    import time
+
+    from .course import listening, store
+    from .voice import piper
+    s = _settings()
+    course = store.get_course(s, course_id)
+    if course is None:
+        raise typer.BadParameter(f"unknown course {course_id!r}")
+    if not piper.tts_available(s, course.target):
+        raise typer.BadParameter(f"no Piper voice for {course.target!r}: lingua-agent voices download {course.target}")
+    female = listening.female_voice(s, course.target)
+    if female is None and any(sp.voice == "female" for st in course.stories for sp in st.speakers.values()):
+        console.print(f"[yellow]No female extra voice installed: female narrators use the default voice.[/yellow] "
+                      f"Install: lingua-agent voices download {course.target} --listening")
+    default = piper.find_voice(s, course.target)
+    for story in course.stories:
+        t0, new, used = time.monotonic(), 0, set()
+        for line in story.lines:
+            model = (female if story.speakers[line.speaker].voice == "female" else None) or default
+            used.add(model.stem)
+            if not piper.is_cached(s, line.text, course.target, model):
+                piper.synthesize(s, line.text, course.target, model)
+                new += 1
+        console.print(f"{story.id}: {len(story.lines)} lines, {new} new, {', '.join(sorted(used))} "
+                      f"({time.monotonic() - t0:.1f} s)")
+
+
 # --- materials ------------------------------------------------------------
 
 @materials_app.command("list")

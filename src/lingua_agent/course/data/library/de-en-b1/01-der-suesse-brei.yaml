@@ -1,0 +1,50 @@
+# German Library text. Public-domain original; English glosses, intro and notes are original (CC BY 4.0).
+# Glosses not yet checked by Arash (review: pending).
+id: de-lib-suesser-brei
+unit: ""
+title: "Der süße Brei"
+title_gloss: "The sweet porridge"
+level: "A2"
+intro: "A poor girl gets a magic pot that cooks sweet porridge, but her mother doesn't know the word that stops it."
+difficulty: "Short and easy to follow. Old storytelling style: the verb sometimes comes first (\"sprach die Mutter\"), and the middle switches to the present tense for excitement."
+source:
+  author: "Jacob und Wilhelm Grimm"
+  work: "Kinder- und Hausmärchen, 7th edition (Ausgabe letzter Hand), no. 103"
+  year: "1857"
+  url: "https://de.wikisource.org/wiki/Der_s%C3%BC%C3%9Fe_Brei_(1857)"
+  licence: "Public domain (published 1857; the authors died in 1859 and 1863)"
+  changes: "Spelling and punctuation modernised (gieng → ging, Noth → Not, daß → dass, Hirsenbrei → Hirsebrei, ß/ss after the 1996 rules, commas around speech); two long sentences split into lines at a comma or semicolon; wording otherwise unchanged."
+review: pending
+speakers:
+  narrator: {name: "", voice: female}
+lines:
+  - speaker: narrator
+    text: "Es war einmal ein armes frommes Mädchen, das lebte mit seiner Mutter allein, und sie hatten nichts mehr zu essen."
+    gloss: "Once upon a time there was a poor, devout girl who lived alone with her mother, and they had nothing left to eat."
+  - speaker: narrator
+    text: "Da ging das Kind hinaus in den Wald, und begegnete ihm da eine alte Frau, die wusste seinen Jammer schon und schenkte ihm ein Töpfchen."
+    gloss: "So the child went out into the forest, and there it met an old woman who already knew of its misery and gave it a little pot."
+  - speaker: narrator
+    text: "Zu dem sollt es sagen „Töpfchen, koche“, so kochte es guten süßen Hirsebrei, und wenn es sagte „Töpfchen, steh“, so hörte es wieder auf zu kochen."
+    gloss: "If she said to it “Little pot, cook”, it cooked good sweet millet porridge, and when she said “Little pot, stop”, it stopped cooking again."
+  - speaker: narrator
+    text: "Das Mädchen brachte den Topf seiner Mutter heim, und nun waren sie ihrer Armut und ihres Hungers ledig und aßen süßen Brei, so oft sie wollten."
+    gloss: "The girl took the pot home to her mother, and now they were free of their poverty and hunger and ate sweet porridge as often as they liked."
+  - speaker: narrator
+    text: "Auf eine Zeit war das Mädchen ausgegangen, da sprach die Mutter „Töpfchen, koche“, da kocht es, und sie isst sich satt."
+    gloss: "One day the girl had gone out, and the mother said “Little pot, cook”; it cooks, and she eats her fill."
+  - speaker: narrator
+    text: "Nun will sie, dass das Töpfchen wieder aufhören soll, aber sie weiß das Wort nicht."
+    gloss: "Now she wants the little pot to stop again, but she doesn't know the word."
+  - speaker: narrator
+    text: "Also kocht es fort, und der Brei steigt über den Rand hinaus und kocht immer zu, die Küche und das ganze Haus voll, und das zweite Haus und dann die Straße, als wollt's die ganze Welt satt machen."
+    gloss: "So it keeps cooking, and the porridge rises over the rim and cooks on and on, filling the kitchen and the whole house, and the next house and then the street, as if it wanted to feed the whole world."
+  - speaker: narrator
+    text: "Und ist die größte Not, und kein Mensch weiß sich da zu helfen."
+    gloss: "And there is the greatest distress, and nobody knows what to do."
+  - speaker: narrator
+    text: "Endlich, wie nur noch ein einziges Haus übrig ist, da kommt das Kind heim und spricht nur „Töpfchen, steh“, da steht es und hört auf zu kochen."
+    gloss: "At last, when only a single house is left, the child comes home and just says “Little pot, stop”, and it stops and cooks no more."
+  - speaker: narrator
+    text: "Und wer wieder in die Stadt wollte, der musste sich durchessen."
+    gloss: "And anyone who wanted to get back into the town had to eat their way through."

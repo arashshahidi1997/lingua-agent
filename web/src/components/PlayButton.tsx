@@ -4,7 +4,7 @@ import { speak, stopSpeech, playUrl } from '../lib/speech'
 import { useSettings } from '../state/settings'
 
 /** Speaks `text` in `lang` (or plays `url`). Tap again to stop. */
-export function PlayButton({ text, lang, url, size = 'md', label, tone = 'accent', pitch }: {
+export function PlayButton({ text, lang, url, size = 'md', label, tone = 'accent', pitch, voice }: {
   text?: string
   lang?: string
   url?: string
@@ -12,6 +12,8 @@ export function PlayButton({ text, lang, url, size = 'md', label, tone = 'accent
   label?: string
   tone?: 'accent' | 'plain' | 'solid'
   pitch?: number
+  /** 'female' asks the server for the language's female voice (story narrators); browser voices use `pitch`. */
+  voice?: 'male' | 'female'
 }) {
   const { settings } = useSettings()
   const [playing, setPlaying] = useState(false)
@@ -28,7 +30,7 @@ export function PlayButton({ text, lang, url, size = 'md', label, tone = 'accent
     setPlaying(true)
     try {
       if (url) await playUrl(url)
-      else if (text && lang) await speak(text, lang, { pitch })
+      else if (text && lang) await speak(text, lang, { pitch, voice })
     } catch {
       // nothing to play; the speech module already hinted
     } finally {
