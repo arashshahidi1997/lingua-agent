@@ -10,6 +10,13 @@ for German) is never written to disk; the index keeps only what the reading popo
 - `forms`: inflected form → lemma, from the lemma's inflection table and from Wiktionary's "form of" entries
   ("Häusern: dative plural of Haus"). A multi-word form ("fängt an") is keyed on its main word with the rest
   kept, so the lookup can recognise a separable verb when the rest is in the same sentence.
+- `etym` (ETYM): the entry's etymology text (cleaned of the "Etymology tree" block) and what its templates say:
+  where the word came from (inherited, borrowed from Latin/French …), the chain of older forms, English
+  cognates, the PIE root, the parts it was formed from (ver- + stehen) and Wiktionary's derived/related terms.
+- `parts`: root word → words formed from it, from those templates, for the word family.
+
+The etym and parts tables came later (meta `etym` = 1); an index built before them still serves lookups, the
+Origin panel then asks for a re-download. They do not change `SCHEMA_VERSION`.
 
 Wiktionary content is CC BY-SA 4.0 (and GFDL); `ATTRIBUTION` is stored in the index and shown with every
 lookup.
@@ -78,7 +85,19 @@ CREATE TABLE forms (
     explicit INTEGER NOT NULL,  -- 1: Wiktionary has a "form of" page for it (ranks above table forms)
     PRIMARY KEY (key, word, pos, rest)
 ) WITHOUT ROWID;
+CREATE TABLE etym (
+    word TEXT NOT NULL,
+    pos TEXT NOT NULL,
+    text TEXT NOT NULL,         -- Wiktionary etymology text, cleaned
+    info TEXT NOT NULL          -- JSON, see etym_info()
+);
+CREATE TABLE parts (
+    part TEXT NOT NULL,         -- casefolded root word ("stehen")
+    word TEXT NOT NULL,         -- a word formed from it ("verstehen")
+    PRIMARY KEY (part, word)
+) WITHOUT ROWID;
 """
+ETYM_VERSION = 1
 
 
 def fold(s: str) -> str:
@@ -231,6 +250,121 @@ def _keyed(form: str, lemma: str, pos: str, note: str) -> Iterator[tuple[str, st
     yield fold(tokens[main[0]]), lemma, pos, rest, note
 
 
+# ---- etymology (ETYM) ---------------------------------------------------------------------------------------
+
+# Templates that name an older form or a source word: kind of link → template names.
+CHAIN_TEMPLATES = {"inh": {"inh", "inh+", "inherited"}, "der": {"der", "der+", "derived", "uder"},
+                   "bor": {"bor", "bor+", "borrowed", "lbor", "ubor", "slbor", "learned borrowing"},
+                   "cal": {"cal", "calque", "clq"}}
+AFFIX_TEMPLATES = {"af", "affix", "compound", "com", "com+", "surf", "surface analysis", "confix", "blend"}
+BASE_TEMPLATES = {"verbal noun of", "deverbal", "back-form", "clipping"}
+MAX_CHAIN = 6
+MAX_RELATED = 60
+
+
+def clean_etymology(text: str) -> str:
+    """Drop the "Etymology tree" / "PIE word" blocks (bare "Language form" lines) kaikki puts before the prose."""
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    if len(lines) <= 1:
+        return lines[0] if lines else ""
+    keep = [ln for ln in lines if ln not in ("Etymology tree", "PIE word")
+            and (re.search(r'[.,;:(“”"]', ln) or len(ln.split()) > 6 or "+" in ln)]
+    return "\n".join(keep or lines[-1:])
+
+
+def _args(t: dict) -> list[str]:
+    a = t.get("args") or {}
+    return [str(a[str(i)]).strip() for i in range(1, 12) if str(i) in a and str(a[str(i)]).strip()]
+
+
+def _template_parts(t: dict, lang: str) -> list[str] | None:
+    """The parts a word was formed from, hyphens marking affixes ("ver-", "stehen"), or None."""
+    name = t.get("name") or ""
+    args = _args(t)
+    if not args or args[0] != lang:
+        return None
+    rest = args[1:]
+    if name in ("prefix", "pre") and len(rest) >= 2:
+        return [p if p.endswith("-") else p + "-" for p in rest[:-1]] + [rest[-1]]
+    if name in ("suffix", "suf") and len(rest) >= 2:
+        return [rest[0]] + [p if p.startswith("-") else "-" + p for p in rest[1:]]
+    if name in AFFIX_TEMPLATES and len(rest) >= 2:
+        return rest
+    if name == "ety" and rest and rest[0] in (":af", ":affix", ":compound", ":surf") and len(rest) >= 3:
+        return [p.split(":", 1)[-1] if ":" in p and not p.startswith(":") else p for p in rest[1:]]
+    return None
+
+
+def _chain_kind(name: str) -> str | None:
+    for kind, names in CHAIN_TEMPLATES.items():
+        if name in names:
+            return kind
+    return None
+
+
+def etym_info(entry: dict) -> dict:
+    """What an entry's etymology templates and term lists say, compactly:
+
+    o: language code of the first source (gmh, la, fr …), k: inh/der/bor/cal, ch: chain of older forms
+    ("Middle High German hërze"), en: English cognates, root: PIE root, p: parts (["ver-", "stehen"]),
+    b: base word (Abfahrt → abfahren), d: derived terms, r: related terms. Empty keys are left out.
+    """
+    lang = entry.get("lang_code") or ""
+    info: dict = {}
+    chain: list[str] = []
+    en: list[str] = []
+    for t in entry.get("etymology_templates") or []:
+        name = t.get("name") or ""
+        args = _args(t)
+        kind = _chain_kind(name)
+        if kind and len(args) >= 3 and args[0] == lang:
+            if "o" not in info:
+                info["o"], info["k"] = args[1], kind
+            exp = (t.get("expansion") or "").strip()
+            exp = re.sub(r"^(Borrowed|Learned borrowing|Calque|Inherited|Derived)( from| of)? ", "", exp, flags=re.I)
+            if exp and exp not in chain and len(exp) < 80:
+                chain.append(exp)
+        elif name == "ety" and len(args) >= 3 and args[1] in (":inh", ":bor", ":der", ":lbor", ":bor+"):
+            src = args[2]
+            if ":" in src and "o" not in info:
+                info["o"], info["k"] = src.split(":", 1)[0], {":inh": "inh", ":der": "der"}.get(args[1], "bor")
+        elif name in ("cog", "cognate", "ncog", "noncog") and len(args) >= 2 and args[0] == "en":
+            if args[1] not in en and name in ("cog", "cognate"):
+                en.append(args[1])
+        elif name == "root" and len(args) >= 3 and args[1] == "ine-pro" and "root" not in info:
+            info["root"] = args[2]
+        elif name in BASE_TEMPLATES and len(args) >= 2 and args[0] == lang and "b" not in info:
+            info["b"] = args[1]
+        if "p" not in info and (parts := _template_parts(t, lang)):
+            info["p"] = parts[:5]
+    if chain:
+        info["ch"] = chain[:MAX_CHAIN]
+    if en:
+        info["en"] = en[:4]
+    for key, field in (("d", "derived"), ("r", "related")):
+        words = [d["word"] for d in entry.get(field) or [] if isinstance(d, dict) and d.get("word")
+                 and " " not in d["word"].strip() and len(d["word"]) <= 40]
+        if words:
+            info[key] = list(dict.fromkeys(words))[:MAX_RELATED]
+    return info
+
+
+def etym_rows(entry: dict) -> tuple[tuple[str, str, str, str] | None, list[tuple[str, str]]]:
+    """(etym row or None, parts rows) for an entry."""
+    word, pos = entry.get("word") or "", entry.get("pos") or ""
+    text = clean_etymology(entry.get("etymology_text") or "")
+    info = etym_info(entry)
+    row = (word, pos, text[:2000], json.dumps(info, ensure_ascii=False, separators=(",", ":"))) \
+        if text or info else None
+    roots = [p for p in info.get("p", []) if not p.startswith("-") and not p.endswith("-")]
+    if "b" in info:
+        roots.append(info["b"])
+    links = [(fold(r), word) for r in dict.fromkeys(roots) if r and r != word and " " not in r]
+    # Wiktionary's "derived terms" of a word are formed from it too.
+    links += [(fold(word), d) for d in info.get("d", []) if d != word]
+    return row, links
+
+
 def entry_row(entry: dict) -> dict | None:
     """The `entries` row for a lemma, or None (form-of-only entries, names, symbols)."""
     pos = entry.get("pos") or ""
@@ -291,6 +425,12 @@ def build(lines: Iterable[bytes | str], out: Path, *, lang: str, source: str = "
             n_entries += 1
         if entry.get("pos") in SKIP_POS:
             continue
+        if row is not None:
+            erow, links = etym_rows(entry)
+            if erow:
+                db.execute("INSERT INTO etym VALUES (?, ?, ?, ?)", erow)
+            if links:
+                db.executemany("INSERT OR IGNORE INTO parts VALUES (?, ?)", links)
         rows = []
         for key, lemma, pos, rest, note, explicit in _form_rows(entry):
             nid = None
@@ -310,9 +450,10 @@ def build(lines: Iterable[bytes | str], out: Path, *, lang: str, source: str = "
             progress(n_lines, n_entries)
     db.execute("CREATE INDEX entries_key ON entries (key)")
     db.execute("CREATE INDEX entries_word ON entries (word)")
+    db.execute("CREATE INDEX etym_word ON etym (word)")
     n_forms = db.execute("SELECT count(*) FROM forms").fetchone()[0]
     meta = {"schema": str(SCHEMA_VERSION), "lang": lang, "source": source, "attribution": ATTRIBUTION,
-            "entries": str(n_entries), "forms": str(n_forms)}
+            "entries": str(n_entries), "forms": str(n_forms), "etym": str(ETYM_VERSION)}
     db.executemany("INSERT INTO meta VALUES (?, ?)", meta.items())
     db.commit()
     db.execute("VACUUM")

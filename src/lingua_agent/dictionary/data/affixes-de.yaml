@@ -1,0 +1,509 @@
+# German prefixes and suffixes for the Origin panel's word breakdown (ETYM).
+# Original wording written for lingua-agent (CC BY 4.0). Not copied from any book or website; the meanings
+# are the general, textbook-level facts about German word formation, put in our own words.
+# review: pending (Arash, or a fluent reviewer, checks the wording)
+#
+# form:      with a hyphen where the rest of the word attaches ("ver-", "-ung", "-s-")
+# kind:      prefix | suffix | interfix
+# separable: prefixes only: true (stressed, splits off: "ich stehe auf"), false (unstressed, stays on),
+#            both (depends on the verb: "übersetzen" vs "übersetzen")
+# idea:      the picture behind it, in a few words
+# does:      what it does to the word it attaches to
+# makes:     suffixes: what kind of word comes out (and the gender for nouns)
+# english:   an English relative, where there is a real one (shown as "compare English …")
+# origin:    germanic | latin | french | greek
+# examples:  common words that show it
+
+review: pending
+license: CC BY 4.0, original content for lingua-agent
+
+affixes:
+  # --- inseparable prefixes (never stressed, never split off; participle without ge-) -------------------------
+  - form: be-
+    kind: prefix
+    separable: false
+    idea: "aim at, cover"
+    does: "points the action at an object and makes the verb transitive: you don't just talk, you talk *something* through."
+    english: "be- (befriend, bewitch)"
+    origin: germanic
+    examples: [besprechen, bezahlen, bestellen, beantworten]
+  - form: ver-
+    kind: prefix
+    separable: false
+    idea: "away, wrong, through to the end"
+    does: "has several jobs: something goes away or is used up (verbrauchen), goes wrong (sich verlaufen), changes state (verbessern), or is done to the end."
+    english: "for- (forget, forgive)"
+    origin: germanic
+    examples: [verstehen, verkaufen, vergessen, verbessern, sich verlaufen]
+  - form: ent-
+    kind: prefix
+    separable: false
+    idea: "away from, out of; the start of something"
+    does: "removes or releases (entfernen, entlassen) or marks something coming into being (entstehen, entwickeln)."
+    origin: germanic
+    examples: [entscheiden, entwickeln, entstehen, entschuldigen]
+  - form: emp-
+    kind: prefix
+    separable: false
+    idea: "a form of ent- before f"
+    does: "the same prefix as ent-, changed by the f after it: empfehlen, empfangen, empfinden."
+    origin: germanic
+    examples: [empfehlen, empfangen, empfinden]
+  - form: er-
+    kind: prefix
+    separable: false
+    idea: "out, up, to the result"
+    does: "focuses on reaching a result or getting something by an action (erreichen, erfahren), or on a new state (erwachen)."
+    origin: germanic
+    examples: [erklären, erreichen, erzählen, erfahren, erinnern]
+  - form: zer-
+    kind: prefix
+    separable: false
+    idea: "apart, to pieces"
+    does: "breaks something into pieces or destroys it: zerbrechen, zerstören, zerreißen."
+    origin: germanic
+    examples: [zerstören, zerbrechen, zerreißen]
+  - form: ge-
+    kind: prefix
+    separable: false
+    idea: "together; completed"
+    does: "in verbs it is often worn down to a fixed part (gehören, gefallen); in nouns it can mean a group or a repeated action (Gebirge, Gerede). Not to be confused with the ge- of the past participle."
+    origin: germanic
+    examples: [gefallen, gehören, gewinnen, Gebäude]
+  - form: miss-
+    kind: prefix
+    separable: false
+    idea: "wrongly, badly"
+    does: "says the action goes wrong or is done badly."
+    english: "mis- (misunderstand)"
+    origin: germanic
+    examples: [missverstehen, misslingen, Misserfolg]
+
+  # --- separable prefixes (stressed; split off in main clauses; ge- goes in the middle: aufgestanden) -------
+  - form: ab-
+    kind: prefix
+    separable: true
+    idea: "off, away, down"
+    does: "takes something off or away (abnehmen, abfahren), brings something to an end (abschließen), or copies a model (abschreiben)."
+    english: "off (cognate)"
+    origin: germanic
+    examples: [abfahren, abholen, abschließen, absagen]
+  - form: an-
+    kind: prefix
+    separable: true
+    idea: "on, at, towards; starting"
+    does: "brings something into contact or towards someone (anrufen, ansprechen) or starts it (anfangen, anmachen)."
+    english: "on (cognate)"
+    origin: germanic
+    examples: [ankommen, anrufen, anfangen, anmelden]
+  - form: auf-
+    kind: prefix
+    separable: true
+    idea: "up, open"
+    does: "moves upwards (aufstehen), opens (aufmachen), or finishes something completely (aufessen)."
+    english: "up (related)"
+    origin: germanic
+    examples: [aufstehen, aufmachen, aufhören, aufpassen]
+  - form: aus-
+    kind: prefix
+    separable: true
+    idea: "out"
+    does: "goes out of something (aussteigen, ausgehen), stops or switches off (ausmachen), or does something thoroughly (ausschlafen)."
+    english: "out (cognate)"
+    origin: germanic
+    examples: [aussteigen, ausfüllen, ausgeben, aussehen]
+  - form: bei-
+    kind: prefix
+    separable: true
+    idea: "by, beside, adding"
+    does: "puts something beside or adds it (beilegen, beitragen) or helps (beistehen)."
+    english: "by (cognate)"
+    origin: germanic
+    examples: [beitragen, beibringen, beilegen]
+  - form: ein-
+    kind: prefix
+    separable: true
+    idea: "in, into"
+    does: "goes into something (einsteigen, einziehen) or starts a state (einschlafen)."
+    english: "in (cognate)"
+    origin: germanic
+    examples: [einkaufen, einladen, einsteigen, einziehen]
+  - form: fest-
+    kind: prefix
+    separable: true
+    idea: "firm, fixed"
+    does: "fixes something in place or settles it: festhalten, feststellen, festlegen."
+    english: "fast (hold fast)"
+    origin: germanic
+    examples: [feststellen, festhalten, festlegen]
+  - form: fort-
+    kind: prefix
+    separable: true
+    idea: "away, onward"
+    does: "continues (fortsetzen) or goes away (fortgehen)."
+    english: "forth (cognate)"
+    origin: germanic
+    examples: [fortsetzen, fortfahren]
+  - form: her-
+    kind: prefix
+    separable: true
+    idea: "towards the speaker"
+    does: "points towards the person speaking; in herstellen it has become 'produce'."
+    english: "here (related)"
+    origin: germanic
+    examples: [herstellen, herkommen, herausfinden]
+  - form: hin-
+    kind: prefix
+    separable: true
+    idea: "away from the speaker, there"
+    does: "points away from the person speaking, to a place: hinfahren, hinlegen, hingehen."
+    origin: germanic
+    examples: [hinfahren, hinlegen, hinweisen]
+  - form: los-
+    kind: prefix
+    separable: true
+    idea: "loose, off, start"
+    does: "starts moving or sets free: losgehen, losfahren, loslassen."
+    english: "loose (related)"
+    origin: germanic
+    examples: [losgehen, loslassen, losfahren]
+  - form: mit-
+    kind: prefix
+    separable: true
+    idea: "with, along"
+    does: "does something together with others or takes something along: mitkommen, mitbringen, mitmachen."
+    origin: germanic
+    examples: [mitbringen, mitkommen, mitmachen, mitnehmen]
+  - form: nach-
+    kind: prefix
+    separable: true
+    idea: "after, behind; copying, checking"
+    does: "follows (nachgehen), copies (nachmachen) or checks again (nachsehen, nachdenken)."
+    origin: germanic
+    examples: [nachdenken, nachfragen, nachsehen, nachholen]
+  - form: vor-
+    kind: prefix
+    separable: true
+    idea: "before, in front, forward"
+    does: "happens beforehand (vorbereiten), in front of others (vorstellen, vorlesen) or forward (vorgehen)."
+    english: "fore- (foresee)"
+    origin: germanic
+    examples: [vorbereiten, vorstellen, vorschlagen, vorhaben]
+  - form: weg-
+    kind: prefix
+    separable: true
+    idea: "away, gone"
+    does: "moves something away or makes it disappear: weggehen, wegwerfen, wegnehmen."
+    english: "away (from 'on way')"
+    origin: germanic
+    examples: [wegfahren, wegwerfen, wegnehmen]
+  - form: zu-
+    kind: prefix
+    separable: true
+    idea: "to, towards; closed"
+    does: "moves towards or adds (zuhören, zunehmen) or closes (zumachen)."
+    english: "to (cognate)"
+    origin: germanic
+    examples: [zuhören, zumachen, zunehmen, zustimmen]
+  - form: zurück-
+    kind: prefix
+    separable: true
+    idea: "back"
+    does: "goes or gives back: zurückkommen, zurückgeben, zurückrufen."
+    origin: germanic
+    examples: [zurückkommen, zurückgeben, zurückrufen]
+  - form: zusammen-
+    kind: prefix
+    separable: true
+    idea: "together"
+    does: "brings things or people together: zusammenarbeiten, zusammenfassen."
+    origin: germanic
+    examples: [zusammenarbeiten, zusammenfassen, zusammenstellen]
+  - form: weiter-
+    kind: prefix
+    separable: true
+    idea: "further, on"
+    does: "goes on doing something: weitermachen, weitergeben, weiterbilden."
+    origin: germanic
+    examples: [weitermachen, weitergeben]
+  - form: wieder-
+    kind: prefix
+    separable: both
+    idea: "again, back"
+    does: "repeats (wiedersehen); as an inseparable prefix in wiederholen it means 'repeat'."
+    origin: germanic
+    examples: [wiederholen, wiedersehen, wiederkommen]
+
+  # --- two-way prefixes (separable when stressed and literal, inseparable when unstressed and figurative) ---
+  - form: durch-
+    kind: prefix
+    separable: both
+    idea: "through"
+    does: "goes through something, literally (durchgehen) or to the end (durchlesen, durchhalten). Inseparable when it means going all over or through and through (durchsuchen)."
+    english: "through (cognate)"
+    origin: germanic
+    examples: [durchlesen, durchführen, durchsuchen, durchhalten]
+  - form: über-
+    kind: prefix
+    separable: both
+    idea: "over, across, beyond"
+    does: "separable and literal: across (übersetzen = ferry over); inseparable and figurative: translate (übersetzen), hand over (übergeben), check (überprüfen), overdo."
+    english: "over (cognate)"
+    origin: germanic
+    examples: [übersetzen, überlegen, übernachten, überraschen]
+  - form: um-
+    kind: prefix
+    separable: both
+    idea: "around; changing"
+    does: "separable: change or turn (umziehen, umsteigen, umbauen); inseparable: go around something (umfahren = drive round it)."
+    origin: germanic
+    examples: [umziehen, umsteigen, umtauschen, umgeben]
+  - form: unter-
+    kind: prefix
+    separable: both
+    idea: "under, between, among"
+    does: "separable: under, down (untergehen); inseparable and often figurative: interrupt (unterbrechen), sign (unterschreiben), support (unterstützen)."
+    english: "under (cognate)"
+    origin: germanic
+    examples: [unterschreiben, unterstützen, unterbrechen, sich unterhalten]
+  - form: wider-
+    kind: prefix
+    separable: both
+    idea: "against"
+    does: "goes against something: widersprechen, sich widersetzen. Not the same as wieder (again)."
+    english: "with- (withstand)"
+    origin: germanic
+    examples: [widersprechen, widerstehen]
+
+  # --- other prefixes ---------------------------------------------------------------------------------------
+  - form: un-
+    kind: prefix
+    idea: "not"
+    does: "turns an adjective or noun into its opposite: unmöglich, unbekannt, Unglück."
+    english: "un- (cognate)"
+    origin: germanic
+    examples: [unmöglich, unbekannt, unzufrieden, Unglück]
+  - form: ur-
+    kind: prefix
+    idea: "original, very old"
+    does: "points back to the origin: Urlaub (once: permission to leave), Ursache, Urgroßvater."
+    origin: germanic
+    examples: [Ursache, Urlaub, Urgroßmutter]
+
+  # --- noun suffixes ----------------------------------------------------------------------------------------
+  - form: -ung
+    kind: suffix
+    makes: "feminine noun (die) from a verb"
+    idea: "the action or its result"
+    does: "turns a verb into the action or what comes out of it: bestellen → die Bestellung."
+    english: "-ing (related)"
+    origin: germanic
+    examples: [Bestellung, Wohnung, Meinung, Lösung]
+  - form: -heit
+    kind: suffix
+    makes: "feminine noun (die), mostly from adjectives"
+    idea: "the state or quality"
+    does: "names the quality of being something: frei → die Freiheit."
+    english: "-hood (cognate)"
+    origin: germanic
+    examples: [Freiheit, Gesundheit, Gelegenheit, Sicherheit]
+  - form: -keit
+    kind: suffix
+    makes: "feminine noun (die) from adjectives"
+    idea: "the state or quality"
+    does: "a form of -heit used mostly after -ig, -lich, -bar, -sam: möglich → die Möglichkeit."
+    origin: germanic
+    examples: [Möglichkeit, Freundlichkeit, Pünktlichkeit]
+  - form: -schaft
+    kind: suffix
+    makes: "feminine noun (die)"
+    idea: "a group, a relationship, a state"
+    does: "names a group of people or a relationship: Freund → die Freundschaft, Mann → die Mannschaft."
+    english: "-ship (cognate)"
+    origin: germanic
+    examples: [Freundschaft, Gesellschaft, Mannschaft, Wirtschaft]
+  - form: -nis
+    kind: suffix
+    makes: "feminine or neuter noun (die/das)"
+    idea: "result or state"
+    does: "names a result or state: erleben → das Erlebnis, verstehen → das Verständnis."
+    origin: germanic
+    examples: [Erlebnis, Ergebnis, Verständnis, Erlaubnis]
+  - form: -tum
+    kind: suffix
+    makes: "neuter noun (das), sometimes masculine"
+    idea: "domain, status"
+    does: "names a domain or status: reich → der Reichtum, Eigen → das Eigentum."
+    english: "-dom (cognate)"
+    origin: germanic
+    examples: [Eigentum, Reichtum, Wachstum]
+  - form: -er
+    kind: suffix
+    makes: "masculine noun (der)"
+    idea: "the one who does it; a tool"
+    does: "makes the person (or thing) that does the action: lehren → der Lehrer, bohren → der Bohrer."
+    english: "-er (cognate)"
+    origin: germanic
+    examples: [Lehrer, Fahrer, Besucher, Wecker]
+  - form: -in
+    kind: suffix
+    makes: "feminine noun (die)"
+    idea: "female person"
+    does: "makes the female form of a person noun: der Lehrer → die Lehrerin."
+    origin: germanic
+    examples: [Lehrerin, Ärztin, Freundin]
+  - form: -chen
+    kind: suffix
+    makes: "neuter noun (das), always"
+    idea: "small, dear"
+    does: "makes something small or cute; the noun becomes das and often gets an umlaut: das Haus → das Häuschen."
+    origin: germanic
+    examples: [Mädchen, Brötchen, Häuschen]
+  - form: -lein
+    kind: suffix
+    makes: "neuter noun (das), always"
+    idea: "small"
+    does: "an older or southern form of -chen: das Büchlein, das Fräulein."
+    origin: germanic
+    examples: [Büchlein, Fräulein]
+  - form: -ling
+    kind: suffix
+    makes: "masculine noun (der)"
+    idea: "a person or thing marked by something"
+    does: "names someone characterised by something: lehren → der Lehrling, früh → der Frühling."
+    english: "-ling (duckling)"
+    origin: germanic
+    examples: [Frühling, Lehrling, Liebling]
+  - form: -ei
+    kind: suffix
+    makes: "feminine noun (die)"
+    idea: "a workplace, or a (tiresome) activity"
+    does: "names a place of work (die Bäckerei) or an activity, often with a negative note (die Raserei)."
+    origin: french
+    examples: [Bäckerei, Bücherei, Polizei]
+  - form: -ität
+    kind: suffix
+    makes: "feminine noun (die)"
+    idea: "quality (Latin)"
+    does: "Latin -itas, as in English -ity: die Universität, die Qualität, die Realität."
+    english: "-ity (same Latin source)"
+    origin: latin
+    examples: [Universität, Qualität, Realität]
+  - form: -ion
+    kind: suffix
+    makes: "feminine noun (die)"
+    idea: "action or result (Latin)"
+    does: "Latin -io, as in English -ion; mostly words shared with English: die Information, die Situation."
+    english: "-ion (same Latin source)"
+    origin: latin
+    examples: [Information, Situation, Diskussion]
+  - form: -ur
+    kind: suffix
+    makes: "feminine noun (die)"
+    idea: "result (Latin)"
+    does: "Latin -ura, as in English -ure: die Kultur, die Natur, die Reparatur."
+    english: "-ure (same Latin source)"
+    origin: latin
+    examples: [Kultur, Natur, Reparatur]
+  - form: -ment
+    kind: suffix
+    makes: "neuter noun (das)"
+    idea: "result (Latin, via French)"
+    does: "as in English -ment: das Dokument, das Instrument."
+    english: "-ment (same source)"
+    origin: french
+    examples: [Dokument, Argument, Apartment]
+  - form: -ismus
+    kind: suffix
+    makes: "masculine noun (der)"
+    idea: "a doctrine or movement"
+    does: "as in English -ism: der Tourismus, der Journalismus."
+    english: "-ism (same Greek source)"
+    origin: greek
+    examples: [Tourismus, Journalismus]
+
+  # --- adjective suffixes -----------------------------------------------------------------------------------
+  - form: -bar
+    kind: suffix
+    makes: "adjective from a verb"
+    idea: "can be done"
+    does: "says that the action can be done to it: essen → essbar (edible), erreichen → erreichbar."
+    english: "like English -able (not related)"
+    origin: germanic
+    examples: [essbar, erreichbar, machbar, sichtbar]
+  - form: -lich
+    kind: suffix
+    makes: "adjective (or adverb)"
+    idea: "like, having the nature of"
+    does: "makes an adjective from a noun, verb or adjective: Freund → freundlich, verstehen → verständlich."
+    english: "-ly / like (cognate)"
+    origin: germanic
+    examples: [freundlich, möglich, verständlich, täglich]
+  - form: -ig
+    kind: suffix
+    makes: "adjective"
+    idea: "having, full of"
+    does: "makes an adjective meaning 'having it' or 'like it': Sonne → sonnig, Lust → lustig."
+    english: "-y (cognate: sunny)"
+    origin: germanic
+    examples: [sonnig, lustig, wichtig, fertig]
+  - form: -isch
+    kind: suffix
+    makes: "adjective"
+    idea: "belonging to, typical of"
+    does: "makes adjectives of origin or type: Japan → japanisch, Typ → typisch."
+    english: "-ish (cognate)"
+    origin: germanic
+    examples: [typisch, praktisch, europäisch]
+  - form: -los
+    kind: suffix
+    makes: "adjective"
+    idea: "without"
+    does: "means 'without it': Arbeit → arbeitslos, Kosten → kostenlos."
+    english: "-less (cognate)"
+    origin: germanic
+    examples: [kostenlos, arbeitslos, hilflos]
+  - form: -sam
+    kind: suffix
+    makes: "adjective"
+    idea: "tending to"
+    does: "means 'inclined to' or 'full of': langsam, einsam, sparsam."
+    english: "-some (cognate: lonesome)"
+    origin: germanic
+    examples: [langsam, einsam, sparsam]
+  - form: -haft
+    kind: suffix
+    makes: "adjective"
+    idea: "having the nature of"
+    does: "means 'like' or 'having': Fehler → fehlerhaft, Ernst → ernsthaft."
+    origin: germanic
+    examples: [ernsthaft, fehlerhaft, lebhaft]
+  - form: -voll
+    kind: suffix
+    makes: "adjective"
+    idea: "full of"
+    does: "means 'full of it': wertvoll, sinnvoll, liebevoll."
+    english: "-ful (same idea)"
+    origin: germanic
+    examples: [wertvoll, sinnvoll]
+
+  # --- verb suffix and linking sounds -----------------------------------------------------------------------
+  - form: -ieren
+    kind: suffix
+    makes: "verb (no ge- in the participle: studiert)"
+    idea: "verbs from French and Latin"
+    does: "marks a borrowed verb; the participle has no ge-: telefonieren → telefoniert."
+    origin: french
+    examples: [studieren, telefonieren, reparieren, organisieren]
+  - form: -s-
+    kind: interfix
+    idea: "linking s"
+    does: "a linking sound between two parts of a compound, especially after -ung, -heit, -keit, -ion: die Wohnungstür."
+    origin: germanic
+    examples: [Wohnungstür, Arbeitszeit]
+  - form: -n-
+    kind: interfix
+    idea: "linking n"
+    does: "a linking sound between two parts of a compound: der Straßenname."
+    origin: germanic
+    examples: [Straßenbahn, Sonnenbrille]
