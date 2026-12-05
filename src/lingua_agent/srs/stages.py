@@ -272,8 +272,11 @@ def add_word_card(settings: Settings, *, lang: str, support: str, text: str, mea
 # ---- counts (Review, Today, STATS) --------------------------------------------------------
 
 def source_of(card: Flashcard) -> str:
-    """Where a card came from: `course:<id>`, `reading` (reading help), `src:<name>` (NEWS…), `talk`, `own`."""
+    """Where a card came from: `course:<id>`, `reading` (reading help), `src:<name>` (NEWS…), `talk`,
+    `phrases` (Redemittel in the Lab), `own`."""
     for t in card.tags:
+        if t.startswith("course:talk-"):  # Talk's words go in through a deck called talk-<lang> (course_routes)
+            return "talk"
         if t.startswith("course:"):
             return t
     for t in card.tags:
@@ -283,6 +286,8 @@ def source_of(card: Flashcard) -> str:
         return "reading"
     if any(t.startswith("talk") for t in card.tags):
         return "talk"
+    if "phrase" in card.tags:
+        return "phrases"
     return "own"
 
 

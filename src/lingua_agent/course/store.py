@@ -16,7 +16,7 @@ import yaml
 
 from ..config import Settings
 from . import exam, writing
-from .models import ActivityDay, CourseDef, CourseProgress, LessonRecord
+from .models import ActivityDay, CourseDef, CourseProgress, LessonRecord, ScorePoint
 
 PACKAGE_DATA = Path(__file__).parent / "data"
 
@@ -134,13 +134,18 @@ def save_progress(settings: Settings, progress: CourseProgress) -> None:
     _write_json(_progress_path(settings, progress.course_id), progress.model_dump(mode="json"))
 
 
-def record(records: dict[str, LessonRecord], key: str, score: float) -> None:
+HISTORY_MAX = 50
+
+
+def record(records: dict[str, LessonRecord], key: str, score: float, n: int | None = None) -> None:
     prev = records.get(key)
+    point = ScorePoint(score=score, n=n)
     if prev is None:
-        records[key] = LessonRecord(best_score=score)
+        records[key] = LessonRecord(best_score=score, completed_at=point.at, history=[point])
     else:
         prev.best_score = max(prev.best_score, score)
         prev.attempts += 1
+        prev.history = [*prev.history, point][-HISTORY_MAX:]
 
 
 # ---- activity -----------------------------------------------------------------

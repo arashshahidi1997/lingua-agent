@@ -27,6 +27,7 @@ export type Overlay =
   | { kind: 'unit'; id: string }
   | { kind: 'talk'; scenarioId: string | null }
   | { kind: 'news' }
+  | { kind: 'stats' }
 
 export interface NavCtx {
   tab: Tab

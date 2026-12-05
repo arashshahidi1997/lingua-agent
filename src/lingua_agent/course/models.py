@@ -148,10 +148,19 @@ class CourseDef(BaseModel):
 
 # ---- progress -----------------------------------------------------------------
 
+class ScorePoint(BaseModel):
+    """One completed attempt, for the trend in Stats. `n`: how many answers the score came from, if known."""
+    at: datetime = Field(default_factory=utcnow)
+    score: float
+    n: int | None = None
+
+
 class LessonRecord(BaseModel):
     best_score: float
     attempts: int = 1
     completed_at: datetime = Field(default_factory=utcnow)
+    # Every attempt's score (since STATS, 2026-12-05; older records have only the first completion and best).
+    history: list[ScorePoint] = Field(default_factory=list)
 
 
 class ItemStats(BaseModel):

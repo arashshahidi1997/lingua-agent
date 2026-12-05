@@ -1,4 +1,4 @@
-import { BookText, Flag, Layers, Lightbulb, MessageCircle, PenLine, Play, Plus, Sparkles } from 'lucide-react'
+import { BarChart3, BookText, Flag, Layers, Lightbulb, MessageCircle, PenLine, Play, Plus, Sparkles } from 'lucide-react'
 import { courseApi } from '../lib/course-api'
 import { STAGES, STAGE_INFO, stagesApi } from '../lib/stages-api'
 import { useAsync } from '../lib/hooks'
@@ -228,6 +228,15 @@ export default function Today() {
               />
             )}
           </List>}
+
+          <List>
+            <Row
+              icon={<BarChart3 size={18} />}
+              title="Stats · where you stand"
+              detail={data.exam ? 'Words by stage, vocabulary estimate, skills against the B1 pass mark' : 'Words by stage and skills'}
+              onClick={() => nav.open({ kind: 'stats' })}
+            />
+          </List>
         </div>
       )}
     </Page>
