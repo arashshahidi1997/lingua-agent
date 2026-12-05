@@ -1,0 +1,113 @@
+# German Library text. Public-domain original; English glosses, intro and notes are original (CC BY 4.0).
+# Glosses not yet checked by Arash (review: pending).
+id: de-lib-kannitverstan
+unit: ""
+title: "Kannitverstan"
+title_gloss: "Kannitverstan (\"I can't understand\")"
+level: "B1+"
+intro: "A young German craftsman in Amsterdam asks who owns a grand house and a ship full of goods. Every answer is \"Kannitverstan\", and he takes it for a rich man's name."
+difficulty: "The longest and hardest text here: long sentences with several clauses, a few old words (Tulipanen = Tulpen, Gaß = Gasse, ward = wurde) and the narrator's comments. Read it in parts, with translations on, and listen line by line."
+source:
+  author: "Johann Peter Hebel"
+  work: "Schatzkästlein des rheinischen Hausfreundes"
+  year: "1811"
+  url: "https://de.wikisource.org/wiki/Kannitverstan"
+  licence: "Public domain (published 1811; the author died in 1826)"
+  changes: "Spelling and punctuation modernised (seyn → sein, sey → sei, gieng → ging, jezt → jetzt, Lezten → Letzten, drey → drei, zwey → zwei, bey → bei, Thür → Tür, Irrthum → Irrtum, Thränen → Tränen, Todten → Toten, Reichthum → Reichtum, dieß → dies, Caffee → Kaffee, Camine → Kamine, Waaren → Waren, vermeynten → vermeinten, verstehn → verstehen, zugesehn → zugesehen, Levkoien → Levkojen, Excüse → Exküse, Handels-Stadt → Handelsstadt, acht gab → achtgab, schwer fallen → schwerfallen, Ihr/Euch capitalised as a form of address, quotation marks added around direct speech); the last sentence split in two after \"Käse\"; \"6 Camine\" and \"10 Gulden\" written out for the audio; wording unchanged."
+review: pending
+speakers:
+  narrator: {name: "", voice: male}
+lines:
+  - speaker: narrator
+    text: "Der Mensch hat wohl täglich Gelegenheit, in Emmendingen und Gundelfingen, so gut als in Amsterdam, Betrachtungen über den Unbestand aller irdischen Dinge anzustellen, wenn er will, und zufrieden zu werden mit seinem Schicksal, wenn auch nicht viel gebratene Tauben für ihn in der Luft herumfliegen."
+    gloss: "Every day, in Emmendingen and Gundelfingen just as much as in Amsterdam, a person has the chance to reflect on how nothing on earth lasts, if he wants to, and to become content with his lot, even if not many roast pigeons fly about in the air for him."
+  - speaker: narrator
+    text: "Aber auf dem seltsamsten Umweg kam ein deutscher Handwerksbursche in Amsterdam durch den Irrtum zur Wahrheit und zu ihrer Erkenntnis."
+    gloss: "But a young German craftsman in Amsterdam came to the truth, and to understanding it, by the strangest detour: through a mistake."
+  - speaker: narrator
+    text: "Denn als er in diese große und reiche Handelsstadt, voll prächtiger Häuser, wogender Schiffe und geschäftiger Menschen, gekommen war, fiel ihm sogleich ein großes und schönes Haus in die Augen, wie er auf seiner ganzen Wanderschaft von Duttlingen bis nach Amsterdam noch keines erlebt hatte."
+    gloss: "For when he had come to this great, rich trading city, full of splendid houses, rocking ships and busy people, a large and beautiful house caught his eye at once, the like of which he had not seen on his whole journey from Duttlingen to Amsterdam."
+  - speaker: narrator
+    text: "Lange betrachtete er mit Verwunderung dies kostbare Gebäude, die sechs Kamine auf dem Dach, die schönen Gesimse und die hohen Fenster, größer als an des Vaters Haus daheim die Tür."
+    gloss: "For a long time he gazed in wonder at this splendid building, the six chimneys on the roof, the fine cornices and the tall windows, bigger than the door of his father's house back home."
+  - speaker: narrator
+    text: "Endlich konnte er sich nicht entbrechen, einen Vorübergehenden anzureden."
+    gloss: "At last he couldn't help speaking to a passer-by."
+  - speaker: narrator
+    text: "„Guter Freund“, redete er ihn an, „könnt Ihr mir nicht sagen, wie der Herr heißt, dem dieses wunderschöne Haus gehört mit den Fenstern voll Tulipanen, Sternenblumen und Levkojen?“"
+    gloss: "“My good friend,” he said to him, “can't you tell me the name of the gentleman who owns this beautiful house with its windows full of tulips, asters and stocks?”"
+  - speaker: narrator
+    text: "Der Mann aber, der vermutlich etwas Wichtigeres zu tun hatte und zum Unglück gerade so viel von der deutschen Sprache verstand als der Fragende von der holländischen, nämlich nichts, sagte kurz und schnauzig: „Kannitverstan“, und schnurrte vorüber."
+    gloss: "But the man, who probably had something more important to do and, unluckily, understood exactly as much German as the questioner understood Dutch, namely nothing, said curtly and gruffly: “Kannitverstan”, and hurried past."
+  - speaker: narrator
+    text: "Dies war ein holländisches Wort, oder drei, wenn man's recht betrachtet, und heißt auf Deutsch so viel als: Ich kann Euch nicht verstehen."
+    gloss: "This was a Dutch word, or three if you look at it properly, and in German it means roughly: I can't understand you."
+  - speaker: narrator
+    text: "Aber der gute Fremdling glaubte, es sei der Name des Mannes, nach dem er gefragt hatte."
+    gloss: "But the good stranger believed it was the name of the man he had asked about."
+  - speaker: narrator
+    text: "Das muss ein grundreicher Mann sein, der Herr Kannitverstan, dachte er und ging weiter."
+    gloss: "He must be an extremely rich man, this Mr Kannitverstan, he thought, and walked on."
+  - speaker: narrator
+    text: "Gass aus, Gass ein kam er endlich an den Meerbusen, der da heißt: Het Ey, oder auf Deutsch: das Ypsilon."
+    gloss: "Down one lane and up another, he finally came to the bay that is called Het Ey, or in German: the Ypsilon."
+  - speaker: narrator
+    text: "Da stand nun Schiff an Schiff und Mastbaum an Mastbaum, und er wusste anfänglich nicht, wie er es mit seinen zwei einzigen Augen durchfechten werde, alle diese Merkwürdigkeiten genug zu sehen und zu betrachten, bis endlich ein großes Schiff seine Aufmerksamkeit an sich zog, das vor kurzem aus Ostindien angelangt war und jetzt eben ausgeladen wurde."
+    gloss: "Ship stood next to ship and mast next to mast, and at first he didn't know how he would manage, with only his two eyes, to see and take in all these sights, until at last a large ship caught his attention, which had recently arrived from the East Indies and was just being unloaded."
+  - speaker: narrator
+    text: "Schon standen ganze Reihen von Kisten und Ballen auf- und nebeneinander am Lande."
+    gloss: "Whole rows of crates and bales already stood on the quay, stacked on top of and next to each other."
+  - speaker: narrator
+    text: "Noch immer wurden mehrere herausgewälzt, und Fässer voll Zucker und Kaffee, voll Reis und Pfeffer, und salveni Mausdreck darunter."
+    gloss: "More were still being rolled out, and barrels full of sugar and coffee, of rice and pepper, and, begging your pardon, mouse droppings in among them."
+  - speaker: narrator
+    text: "Als er aber lange zugesehen hatte, fragte er endlich einen, der eben eine Kiste auf der Achsel heraustrug, wie der glückliche Mann heiße, dem das Meer alle diese Waren an das Land bringe."
+    gloss: "When he had watched for a long time, he finally asked a man who was just carrying a crate out on his shoulder what the lucky man was called to whom the sea brought all these goods ashore."
+  - speaker: narrator
+    text: "„Kannitverstan“, war die Antwort."
+    gloss: "“Kannitverstan,” was the answer."
+  - speaker: narrator
+    text: "Da dachte er: Haha, schaut's da heraus? Kein Wunder, wem das Meer solche Reichtümer an das Land schwemmt, der hat gut, solche Häuser in die Welt stellen und solcherlei Tulipanen vor die Fenster in vergoldeten Scherben."
+    gloss: "Then he thought: Aha, so that's how it is? No wonder: if the sea washes such riches ashore for you, it's easy to put houses like that into the world, and tulips like those in gilded pots in front of the windows."
+  - speaker: narrator
+    text: "Jetzt ging er wieder zurück und stellte eine recht traurige Betrachtung bei sich selbst an, was er für ein armer Mensch sei unter so viel reichen Leuten in der Welt."
+    gloss: "Now he went back again and reflected sadly to himself what a poor man he was among so many rich people in the world."
+  - speaker: narrator
+    text: "Aber als er eben dachte: Wenn ich's doch nur auch einmal so gut bekäme, wie dieser Herr Kannitverstan es hat, kam er um eine Ecke und erblickte einen großen Leichenzug."
+    gloss: "But just as he was thinking: If only I could have it as good as this Mr Kannitverstan for once, he came round a corner and saw a large funeral procession."
+  - speaker: narrator
+    text: "Vier schwarz vermummte Pferde zogen einen ebenfalls schwarz überzogenen Leichenwagen langsam und traurig, als ob sie wüssten, dass sie einen Toten in seine Ruhe führten."
+    gloss: "Four horses draped in black slowly and sadly pulled a hearse that was also covered in black, as if they knew they were taking a dead man to his rest."
+  - speaker: narrator
+    text: "Ein langer Zug von Freunden und Bekannten des Verstorbenen folgte nach, Paar und Paar, verhüllt in schwarze Mäntel, und stumm."
+    gloss: "A long line of the dead man's friends and acquaintances followed, two by two, wrapped in black coats, and silent."
+  - speaker: narrator
+    text: "In der Ferne läutete ein einsames Glöcklein."
+    gloss: "In the distance a lonely little bell was ringing."
+  - speaker: narrator
+    text: "Jetzt ergriff unsern Fremdling ein wehmütiges Gefühl, das an keinem guten Menschen vorübergeht, wenn er eine Leiche sieht, und blieb mit dem Hut in den Händen andächtig stehen, bis alles vorüber war."
+    gloss: "Now our stranger was seized by a melancholy feeling that no good person escapes when he sees a funeral, and he stood still reverently with his hat in his hands until it had all passed."
+  - speaker: narrator
+    text: "Doch machte er sich an den Letzten vom Zug, der eben in der Stille ausrechnete, was er an seiner Baumwolle gewinnen könnte, wenn der Zentner um zehn Gulden aufschlüge, ergriff ihn sachte am Mantel und bat ihn treuherzig um Exküse."
+    gloss: "But he went up to the last man in the procession, who was quietly working out what he could make on his cotton if the price per hundredweight went up by ten guilders, took him gently by the coat and sincerely begged his pardon."
+  - speaker: narrator
+    text: "„Das muss wohl auch ein guter Freund von Euch gewesen sein“, sagte er, „dem das Glöcklein läutet, dass Ihr so betrübt und nachdenklich mitgeht.“"
+    gloss: "“The man the bell is ringing for must have been a good friend of yours,” he said, “since you walk along so sad and thoughtful.”"
+  - speaker: narrator
+    text: "„Kannitverstan!“, war die Antwort."
+    gloss: "“Kannitverstan!” was the answer."
+  - speaker: narrator
+    text: "Da fielen unserm guten Duttlinger ein paar große Tränen aus den Augen, und es ward ihm auf einmal schwer und wieder leicht ums Herz."
+    gloss: "Then a couple of big tears fell from the eyes of our good man from Duttlingen, and his heart felt suddenly heavy and then light again."
+  - speaker: narrator
+    text: "„Armer Kannitverstan“, rief er aus, „was hast du nun von allem deinem Reichtum? Was ich einst von meiner Armut auch bekomme: ein Totenkleid und ein Leintuch, und von allen deinen schönen Blumen vielleicht einen Rosmarin auf die kalte Brust, oder eine Raute.“"
+    gloss: "“Poor Kannitverstan,” he cried, “what do you have now from all your riches? The same as I will one day get from my poverty: a shroud and a linen sheet, and of all your beautiful flowers perhaps a sprig of rosemary on your cold chest, or some rue.”"
+  - speaker: narrator
+    text: "Mit diesen Gedanken begleitete er die Leiche, als wenn er dazu gehörte, bis ans Grab, sah den vermeinten Herrn Kannitverstan hinabsenken in seine Ruhestätte und ward von der holländischen Leichenpredigt, von der er kein Wort verstand, mehr gerührt als von mancher deutschen, auf die er nicht achtgab."
+    gloss: "With these thoughts he followed the coffin to the grave as if he belonged with the mourners, watched the supposed Mr Kannitverstan being lowered to his resting place, and was more moved by the Dutch funeral sermon, of which he didn't understand a word, than by many a German one he hadn't paid attention to."
+  - speaker: narrator
+    text: "Endlich ging er leichten Herzens mit den andern wieder fort, verzehrte in einer Herberge, wo man Deutsch verstand, mit gutem Appetit ein Stück Limburger Käse."
+    gloss: "At last he left again with the others with a light heart, and in an inn where they understood German he ate a piece of Limburger cheese with a good appetite."
+  - speaker: narrator
+    text: "Und wenn es ihm wieder einmal schwerfallen wollte, dass so viele Leute in der Welt so reich seien und er so arm, so dachte er nur an den Herrn Kannitverstan in Amsterdam, an sein großes Haus, an sein reiches Schiff und an sein enges Grab."
+    gloss: "And whenever it weighed on him again that so many people in the world were so rich and he so poor, he simply thought of Mr Kannitverstan in Amsterdam, of his big house, his rich ship and his narrow grave."

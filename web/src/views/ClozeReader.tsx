@@ -11,7 +11,8 @@ import { Target } from '../components/Text'
 import { PlayButton } from '../components/PlayButton'
 
 // Fill in the blanks over a whole story or dialogue: the gaps follow a grammar focus (verbs, prepositions,
-// words, or a mix), you type the missing word (Persian script or transliteration) or pick it from the word
+// words, or a mix; for German: articles and connectors), you type the missing word (Persian script or
+// transliteration; German with ae/oe/ue/ss allowed) or pick it from the word
 // bank, then check. "New gaps" gives the same text with different blanks.
 
 const FOCUS: { value: ClozeFocus; label: string }[] = [
@@ -21,8 +22,12 @@ const FOCUS: { value: ClozeFocus; label: string }[] = [
   { value: 'vocab', label: 'Words' },
 ]
 
+// The course's face: Vazirmatn for right-to-left scripts, Literata for German and other Latin scripts.
+const faceOf = (lang: string) => (dirOf(lang) === 'rtl' ? 'font-fa' : 'font-serif')
+
 const KIND_HINT: Record<ClozeGap['kind'], string> = {
   verb: 'a verb', preposition: 'a preposition', ra: 'the object marker', vocab: 'a word',
+  article: 'an article (der, ein …)', connector: 'a connecting word (dass, weil …)',
 }
 
 export default function ClozeReader({ storyId }: { storyId: string }) {
@@ -45,7 +50,9 @@ export default function ClozeReader({ storyId }: { storyId: string }) {
           </h1>
         )}
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Segmented<ClozeFocus> label="Gaps" value={focus} options={FOCUS} onChange={(f) => { setFocus(f); setSeed(0) }} />
+          <Segmented<ClozeFocus> label="Gaps" value={focus}
+            options={pair.target === 'de' ? FOCUS.map((f) => f.value === 'vocab' ? { ...f, label: 'Articles & connectors' } : f) : FOCUS}
+            onChange={(f) => { setFocus(f); setSeed(0) }} />
           <Button variant="ghost" onClick={() => setSeed((n) => n + 1)}>
             <RefreshCw size={16} aria-hidden /> New gaps
           </Button>
@@ -109,7 +116,7 @@ function Exercise({ cloze, focus, seed, lang }: { cloze: Cloze; focus: ClozeFocu
         <div className="min-w-[13rem]"><Toggle label="Show translations" checked={showGloss} onChange={setShowGloss} /></div>
       </div>
       <p className="mt-2 text-[13px] text-ink-3">
-        Type in Persian or in transliteration. Tap <HelpCircle size={13} className="inline" aria-hidden /> for a hint.
+        {lang === 'fa' ? 'Type in Persian or in transliteration.' : 'Capitals don’t matter; ae, oe, ue and ss count for ä, ö, ü and ß.'} Tap <HelpCircle size={13} className="inline" aria-hidden /> for a hint.
       </p>
 
       {showBank && (
@@ -121,7 +128,7 @@ function Exercise({ cloze, focus, seed, lang }: { cloze: Cloze; focus: ClozeFocu
               onClick={() => pickFromBank(w)}
               className={`rounded-xl border px-3 py-1.5 text-[17px] transition-colors ${used.has(w) ? 'border-line text-ink-3' : 'border-line-strong bg-surface-2 text-ink hover:bg-hover'}`}
             >
-              <span lang={lang} className="font-fa">{w}</span>
+              <span lang={lang} className={faceOf(lang)}>{w}</span>
             </button>
           ))}
         </div>
@@ -132,11 +139,12 @@ function Exercise({ cloze, focus, seed, lang }: { cloze: Cloze; focus: ClozeFocu
           <li key={li} className="rounded-2xl bg-surface px-4 py-3">
             {line.speaker && <p className="mb-1 text-[12px] text-ink-3">{line.speaker}</p>}
             <div className="flex items-start gap-2">
-              <p dir={dir} lang={lang} className="font-fa min-w-0 flex-1 text-[20px] leading-[2.4] text-ink">
+              <p dir={dir} lang={lang} className={`${faceOf(lang)} min-w-0 flex-1 text-[20px] leading-[2.4] text-ink`}>
                 {line.parts.map((p, pi) => p.gap ? (
                   <GapInput
                     key={pi}
                     gap={p.gap}
+                    lang={lang}
                     value={answers[p.gap.id] ?? ''}
                     onChange={(v) => set(p.gap!.id, v)}
                     onFocus={() => setActive(p.gap!.id)}
@@ -168,8 +176,9 @@ function Exercise({ cloze, focus, seed, lang }: { cloze: Cloze; focus: ClozeFocu
   )
 }
 
-function GapInput({ gap, value, onChange, onFocus, status, hint, onHint, inputRef }: {
+function GapInput({ gap, lang, value, onChange, onFocus, status, hint, onHint, inputRef }: {
   gap: ClozeGap
+  lang: string
   value: string
   onChange: (v: string) => void
   onFocus: () => void
@@ -206,7 +215,7 @@ function GapInput({ gap, value, onChange, onFocus, status, hint, onHint, inputRe
       </span>
       {(hint || status === 'wrong') && (
         <span dir="ltr" className="font-sans text-[12px] leading-tight text-ink-3">
-          {status === 'wrong' ? <span lang="fa" className="font-fa text-[15px] text-ink-2">{gap.answer}</span> : (gap.tr ?? KIND_HINT[gap.kind])}
+          {status === 'wrong' ? <span lang={lang} className={`${faceOf(lang)} text-[15px] text-ink-2`}>{gap.answer}</span> : (gap.tr ?? KIND_HINT[gap.kind])}
           {status === 'wrong' && gap.tr ? ` · ${gap.tr}` : ''}
         </span>
       )}

@@ -131,6 +131,8 @@ export interface SpeakOptions {
   /** Slight pitch change so two speakers in a dialogue sound different with browser voices. */
   pitch?: number
   rate?: number
+  /** 'female' asks the server for the language's female voice when it has one (e.g. kerstin for German). */
+  voice?: 'male' | 'female'
 }
 
 async function speakBrowser(text: string, lang: string, opts: SpeakOptions): Promise<boolean> {
@@ -167,7 +169,7 @@ export async function speak(text: string, lang: string, opts: SpeakOptions = {})
     const info = await getSpeechInfo()
     if (info?.server_tts[lang]) {
       try {
-        await playUrl(courseApi.ttsUrl(text, lang), opts.rate ?? config.rate)
+        await playUrl(courseApi.ttsUrl(text, lang, opts.voice), opts.rate ?? config.rate)
         return
       } catch {
         // fall through to the browser voice

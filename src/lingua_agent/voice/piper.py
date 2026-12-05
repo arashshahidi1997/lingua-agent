@@ -87,21 +87,23 @@ def _cache_path(settings: Settings, text: str, model: Path) -> Path:
     return settings.shared_data_dir / "tts_cache" / f"{key}.wav"
 
 
-def is_cached(settings: Settings, text: str, lang: str) -> bool:
-    model = find_voice(settings, lang)
+def is_cached(settings: Settings, text: str, lang: str, model: Path | None = None) -> bool:
+    model = model or find_voice(settings, lang)
     path = _cache_path(settings, " ".join(text.split()), model) if model else None
     return bool(path and path.exists() and path.stat().st_size > 44)
 
 
-def synthesize(settings: Settings, text: str, lang: str) -> Path:
-    """Return the path of a cached WAV for `text`; synthesise it on first request."""
+def synthesize(settings: Settings, text: str, lang: str, model: Path | None = None) -> Path:
+    """Return the path of a cached WAV for `text`; synthesise it on first request.
+
+    `model` picks another installed voice than the language's default (e.g. a female extra voice)."""
     text = " ".join(text.split())
     if not text:
         raise SpeechError("empty text")
     if len(text) > 1000:
         raise SpeechError("text too long (max 1000 characters)")
     backend = _piper_backend()
-    model = find_voice(settings, lang)
+    model = model or find_voice(settings, lang)
     if backend is None or model is None:
         raise SpeechError(f"no local voice for {lang!r}")
     out = _cache_path(settings, text, model)

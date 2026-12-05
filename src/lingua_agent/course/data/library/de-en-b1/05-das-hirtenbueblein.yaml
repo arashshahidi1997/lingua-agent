@@ -1,0 +1,62 @@
+# German Library text. Public-domain original; English glosses, intro and notes are original (CC BY 4.0).
+# Glosses not yet checked by Arash (review: pending).
+id: de-lib-hirtenbueblein
+unit: ""
+title: "Das Hirtenbüblein"
+title_gloss: "The little shepherd boy"
+level: "A2–B1"
+intro: "A king asks a clever shepherd boy three impossible questions: how many drops are in the sea, how many stars are in the sky, and how many seconds eternity has."
+difficulty: "Mostly dialogue, easy to follow. The king's offer is a conditional without \"wenn\" (\"Kannst du mir … Antwort geben, so will ich …\"), and the boy answers with old imperatives (\"lasst\", \"gebt\") because he addresses the king as \"Ihr\"."
+source:
+  author: "Jacob und Wilhelm Grimm"
+  work: "Kinder- und Hausmärchen, 7th edition (Ausgabe letzter Hand), no. 152"
+  year: "1857"
+  url: "https://de.wikisource.org/wiki/Das_Hirtenb%C3%BCblein_(1857)"
+  licence: "Public domain (published 1857; the authors died in 1859 and 1863)"
+  changes: "Spelling and punctuation modernised (laßt → lasst, lauft → läuft, daß → dass, vergiengen → vergingen, Secunden → Sekunden, Schloß → Schloss, colons and capitals before speech, \"Euch\" capitalised as a form of address); wording unchanged."
+review: pending
+speakers:
+  narrator: {name: "", voice: male}
+lines:
+  - speaker: narrator
+    text: "Es war einmal ein Hirtenbübchen, das war wegen seiner weisen Antworten, die es auf alle Fragen gab, weit und breit berühmt."
+    gloss: "Once upon a time there was a little shepherd boy who was famous far and wide for the wise answers he gave to every question."
+  - speaker: narrator
+    text: "Der König des Landes hörte auch davon, glaubte es nicht und ließ das Bübchen kommen."
+    gloss: "The king of the country heard about it too, didn't believe it, and sent for the boy."
+  - speaker: narrator
+    text: "Da sprach er zu ihm: „Kannst du mir auf drei Fragen, die ich dir vorlegen will, Antwort geben, so will ich dich ansehen wie mein eigen Kind, und du sollst bei mir in meinem königlichen Schloss wohnen.“"
+    gloss: "He said to him: “If you can answer three questions that I will put to you, I will look on you as my own child, and you shall live with me in my royal palace.”"
+  - speaker: narrator
+    text: "Sprach das Büblein: „Wie lauten die drei Fragen?“"
+    gloss: "The boy said: “What are the three questions?”"
+  - speaker: narrator
+    text: "Der König sagte: „Die erste lautet: Wie viel Tropfen Wasser sind in dem Weltmeer?“"
+    gloss: "The king said: “The first is: how many drops of water are there in the ocean?”"
+  - speaker: narrator
+    text: "Das Hirtenbüblein antwortete: „Herr König, lasst alle Flüsse auf der Erde verstopfen, damit kein Tröpflein mehr daraus ins Meer läuft, das ich nicht erst gezählt habe, so will ich Euch sagen, wie viel Tropfen im Meere sind.“"
+    gloss: "The shepherd boy answered: “Lord King, have all the rivers on earth dammed up, so that not one more drop runs from them into the sea that I haven't counted first, and then I will tell you how many drops there are in the sea.”"
+  - speaker: narrator
+    text: "Sprach der König: „Die andere Frage lautet: Wie viel Sterne stehen am Himmel?“"
+    gloss: "The king said: “The second question is: how many stars are there in the sky?”"
+  - speaker: narrator
+    text: "Das Hirtenbübchen sagte: „Gebt mir einen großen Bogen weiß Papier“, und dann machte es mit der Feder so viel feine Punkte darauf, dass sie kaum zu sehen und fast gar nicht zu zählen waren und einem die Augen vergingen, wenn man darauf blickte."
+    gloss: "The shepherd boy said: “Give me a big sheet of white paper”, and then with his pen he made so many tiny dots on it that they could hardly be seen and could almost not be counted at all, and your eyes swam if you looked at them."
+  - speaker: narrator
+    text: "Darauf sprach es: „So viel Sterne stehen am Himmel, als hier Punkte auf dem Papier; zählt sie nur.“"
+    gloss: "Then he said: “There are as many stars in the sky as there are dots on this paper; go ahead and count them.”"
+  - speaker: narrator
+    text: "Aber niemand war dazu im Stand."
+    gloss: "But nobody was able to."
+  - speaker: narrator
+    text: "Sprach der König: „Die dritte Frage lautet: Wie viel Sekunden hat die Ewigkeit?“"
+    gloss: "The king said: “The third question is: how many seconds does eternity have?”"
+  - speaker: narrator
+    text: "Da sagte das Hirtenbüblein: „In Hinterpommern liegt der Demantberg, der hat eine Stunde in die Höhe, eine Stunde in die Breite und eine Stunde in die Tiefe."
+    gloss: "Then the shepherd boy said: “In Farther Pomerania there is the Diamond Mountain; it is an hour's walk high, an hour wide and an hour deep."
+  - speaker: narrator
+    text: "Dahin kommt alle hundert Jahr ein Vögelein und wetzt sein Schnäblein daran, und wenn der ganze Berg abgewetzt ist, dann ist die erste Sekunde von der Ewigkeit vorbei.“"
+    gloss: "Every hundred years a little bird comes there and sharpens its beak on it, and when the whole mountain has been worn away, the first second of eternity is over.”"
+  - speaker: narrator
+    text: "Sprach der König: „Du hast die drei Fragen aufgelöst wie ein Weiser und sollst fortan bei mir in meinem königlichen Schlosse wohnen, und ich will dich ansehen wie mein eigenes Kind.“"
+    gloss: "The king said: “You have solved the three questions like a wise man, and from now on you shall live with me in my royal palace, and I will look on you as my own child.”"

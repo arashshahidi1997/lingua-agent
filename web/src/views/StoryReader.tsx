@@ -51,6 +51,9 @@ function Reader({ story }: { story: Story }) {
     const v = story.speakers[speaker]?.voice
     return v === 'female' ? 1.12 : v === 'male' ? 0.88 : undefined
   }
+  const voiceOf = (speaker: string) => story.speakers[speaker]?.voice
+  const sayLine = (i: number) =>
+    speak(story.lines[i].text, lang, { pitch: pitchOf(story.lines[i].speaker), voice: voiceOf(story.lines[i].speaker) })
 
   const playAll = async () => {
     if (playingAll) { cancel.current = true; stopSpeech(); return }
@@ -63,7 +66,7 @@ function Reader({ story }: { story: Story }) {
       setCurrent(i)
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       lineRefs.current[i]?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
-      await speak(story.lines[i].text, lang, { pitch: pitchOf(story.lines[i].speaker) })
+      await sayLine(i)
       if (cancel.current) break
       await new Promise((r) => window.setTimeout(r, 450))
     }
@@ -81,7 +84,7 @@ function Reader({ story }: { story: Story }) {
     setCurrent(i)
     setShadow({ line: i, phase: 'listen' })
     clock.start()
-    await speak(story.lines[i].text, lang, { pitch: pitchOf(story.lines[i].speaker) })
+    await sayLine(i)
     const ok = await rec.start()
     if (!ok) { setShadow(null); clock.stop(); return }
     setShadow({ line: i, phase: 'record' })
@@ -93,7 +96,7 @@ function Reader({ story }: { story: Story }) {
     const take = await rec.stop()
     if (!take) { setShadow(null); clock.stop(); return }
     setShadow({ line: i, phase: 'compare' })
-    await speak(story.lines[i].text, lang, { pitch: pitchOf(story.lines[i].speaker) })
+    await sayLine(i)
     try { await playUrl(take.url) } catch { /* ignore */ }
     setShadow({ line: i, phase: 'saving' })
     try {
@@ -126,6 +129,18 @@ function Reader({ story }: { story: Story }) {
         </h1>
         <p lang={pair.support} className="mt-1 text-[15px] text-ink-2">{story.title_gloss}</p>
         </div>
+        {(story.intro || story.level) && (
+          <div lang={pair.support} className="mt-4 space-y-1 text-[15px]">
+            {story.intro && <p className="text-ink">{story.intro}</p>}
+            {(story.level || story.difficulty) && (
+              <p className="text-ink-2">
+                {story.level && <span className="font-medium text-ink">{story.level}</span>}
+                {story.level && story.difficulty && ' · '}
+                {story.difficulty}
+              </p>
+            )}
+          </div>
+        )}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <Button onClick={playAll} variant={playingAll ? 'secondary' : 'primary'} disabled={!!shadow}>
             {playingAll ? <Pause size={18} aria-hidden /> : <Play size={18} fill="currentColor" aria-hidden />}
@@ -166,7 +181,7 @@ function Reader({ story }: { story: Story }) {
                 showGloss={showAll}
               />
               <div dir="ltr" className={`mt-2 flex items-center gap-1 ${dir === 'rtl' ? 'justify-end' : ''}`}>
-                <PlayButton text={line.text} lang={lang} size="sm" pitch={pitchOf(line.speaker)} />
+                <PlayButton text={line.text} lang={lang} size="sm" pitch={pitchOf(line.speaker)} voice={voiceOf(line.speaker)} />
                 {canRecord() && (
                   sh === 'record' ? (
                     <Button size="sm" variant="secondary" onClick={stopShadow}>
@@ -200,6 +215,25 @@ function Reader({ story }: { story: Story }) {
           )
         })}
       </ol>
+      {story.source && <SourceNote story={story} />}
     </article>
+  )
+}
+
+function SourceNote({ story }: { story: Story }) {
+  const src = story.source!
+  return (
+    <footer className="mt-10 border-t border-line pt-4 text-[13px] leading-relaxed text-ink-3">
+      <p>
+        <span className="text-ink-2">{src.author}</span>
+        {src.work && <>, {src.work}</>}
+        {src.year && <> ({src.year})</>}. {src.licence}.
+        {src.url && <> <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source text</a>.</>}
+      </p>
+      {src.changes && <p className="mt-1">Changes: {src.changes}</p>}
+      <p className="mt-1">
+        English translations and notes written for lingua{story.review === 'pending' ? ', not yet reviewed' : ''}.
+      </p>
+    </footer>
   )
 }

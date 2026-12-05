@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from ..ai.base import AIProvider
 from ..languages import get_language
+from ..languages.registry import Script
 from ..models.base import utcnow
 from .models import CourseDef, ScenarioDef
 
@@ -192,16 +193,49 @@ def summarize(provider: AIProvider, session: TalkSession, scenario: ScenarioDef 
 
 # ---- prompts for the learner's own chatbot ---------------------------------------------
 
+def _uses_translit(code: str) -> bool:
+    """Whether replies should carry a Latin transliteration (Persian, Russian, …; not German or Italian)."""
+    if code in TRANSLIT_HINT:
+        return True
+    try:
+        return get_language(code).script != Script.LATIN
+    except KeyError:
+        return False
+
+
+def _beginner(level: str) -> bool:
+    return not level or level.upper().startswith("A")
+
+
+def prompt_format_note(course: CourseDef, *, voice: bool = False) -> str:
+    """One line for the learner on what the chatbot's replies will look like (shown above the prompt)."""
+    target = _lang_name(course.target)
+    if voice:
+        return (f"For a voice mode: the character only speaks {target}, without "
+                f"{'transliteration or ' if _uses_translit(course.target) else ''}translations read aloud. "
+                "Paste it, then switch the chatbot to voice.")
+    if _uses_translit(course.target):
+        return f"Each reply comes as {target}, transliteration and meaning, with a “Better:” line when you make a mistake."
+    if _beginner(course.level):
+        return f"Each reply comes in {target} with its meaning, and a “Better:” line when you make a mistake."
+    return (f"Replies are in {target} only, with the meaning of a hard word in brackets, and a “Better:” line "
+            "when you make a mistake. Say “end” for feedback.")
+
+
 def chatbot_prompt(course: CourseDef, scenario: ScenarioDef, *, voice: bool = False) -> str:
     """A role-play prompt to paste into any AI chatbot (ChatGPT, Claude, Gemini, …).
 
     Written in the support language so every chatbot follows it; built from the scenario and the words of
     its unit and the units before it, so the conversation stays at the learner's level. `voice` drops the
-    transliteration and translation lines, which a voice mode would otherwise read aloud.
+    transliteration and translation lines, which a voice mode would otherwise read aloud. Exam scenarios
+    (with `instructions` and a `card`) carry their task rules, and a course at B1 or above gets replies in
+    the target language only, with exam-style feedback at the end.
     """
     target, support = _lang_name(course.target), _lang_name(course.support)
+    translit, beginner = _uses_translit(course.target), _beginner(course.level)
     order = [u.id for u in course.units]
-    upto = order[: order.index(scenario.unit) + 1] if scenario.unit in order else order
+    # A scenario outside the units (an exam task) brings only its own phrases.
+    upto = order[: order.index(scenario.unit) + 1] if scenario.unit in order else (order if scenario.unit else [])
     words: list[str] = []
     for unit in course.units:
         if unit.id not in upto:
@@ -219,32 +253,66 @@ def chatbot_prompt(course: CourseDef, scenario: ScenarioDef, *, voice: bool = Fa
     words = words[-40:]
     hint = TRANSLIT_HINT.get(course.target, "")
     if voice:
-        format_rules = (f"- We're talking by voice: speak only {target}, slowly and clearly. No transliteration, "
-                        f"no translations, unless I ask \"what does that mean?\".\n"
+        format_rules = (f"- We're talking by voice: speak only {target}, slowly and clearly. No "
+                        f"{'transliteration, no ' if translit else ''}translations, unless I ask "
+                        f"\"what does that mean?\".\n"
                         f"- If I make a mistake, answer in character first, then say the better version once, "
                         f"briefly, in {support}.")
         opener = scenario.opener.text
-    else:
+    elif translit:
         format_rules = (f"- Write each of your turns as three lines: the {target} sentence, its transliteration in "
                         f"Latin letters, and the {support} meaning in brackets. {hint}\n"
                         f"- If my message has a real mistake, reply in character first, then add one short line "
                         f"starting with \"Better:\" giving the corrected {target}, with a few words of "
                         f"explanation in {support}. Don't correct informal spoken forms that are fine.")
         opener = f"{scenario.opener.text}\n{scenario.opener.tr or ''}\n({scenario.opener.gloss})".strip()
+    else:
+        meaning = (f"- Write each of your turns as two lines: the {target} sentence and the {support} meaning in "
+                   f"brackets.\n" if beginner else
+                   f"- Write only {target}. If you use a word I probably don't know at {course.level}, add its "
+                   f"{support} meaning in brackets right after it.\n")
+        format_rules = (meaning +
+                        f"- If my message has a real mistake, reply in character first, then add one short line "
+                        f"starting with \"Better:\" giving the corrected {target}, with a few words of "
+                        f"explanation in {support}. Don't correct informal spoken forms that are fine.")
+        opener = f"{scenario.opener.text}\n({scenario.opener.gloss})" if beginner else scenario.opener.text
+    if beginner:
+        who = f"I'm a beginner ({course.level})"
+        style = (f"- Stay in character. Use simple, natural, everyday spoken {target}: one or two short sentences "
+                 f"per turn, and usually end with a simple question so I can answer.\n")
+        vocab_rule = "- Mostly use words I already know (list below). Bring in at most one new word per turn.\n"
+        end_rule = ("- When I say \"end\", step out of the role and give me: what went well, up to five mistakes "
+                    "with better versions, and five useful new words with their meanings.\n\n")
+    else:
+        who = f"I'm an intermediate learner ({course.level})"
+        style = (f"- Stay in character. Use natural spoken {target} at {course.level} level: short turns (one to "
+                 f"three sentences), so I do most of the talking.\n")
+        vocab_rule = (f"- Keep to {course.level} vocabulary and grammar. "
+                      f"{'Give me chances to use the words and phrases below.' if words else ''}"
+                      .rstrip() + "\n")
+        end_rule = ("- When I say \"end\", step out of the role and give me feedback in "
+                    f"{support}: did I complete the task, how well did I interact (react, agree, disagree, ask), "
+                    "range of words and phrases, up to five grammar or wording mistakes with better versions, "
+                    "and two phrases I could have used.\n\n")
+    task = ""
+    if scenario.instructions.strip():
+        task += f"Task rules\n{scenario.instructions.strip()}\n\n"
+    if scenario.card:
+        task += "My task card\n" + "\n".join(f"- {c}" for c in scenario.card) + "\n\n"
+    word_head = "Words I know" if beginner else "Words and phrases to practise"
     return (
-        f"Let's practise {target} conversation. I'm learning at level {course.level}; my own language is {support}.\n\n"
+        f"Let's practise {target} conversation. {who}; my own language is {support}.\n\n"
         f"Role-play\n"
         f"- Setting: {scenario.setting.strip()}\n"
         f"- You play: {scenario.persona.strip()}\n"
         f"- My goal: {scenario.goal.strip()}\n\n"
+        f"{task}"
         f"How to talk with me\n"
-        f"- Stay in character. Use simple, natural, everyday spoken {target}: one or two short sentences per "
-        f"turn, and usually end with a simple question so I can answer.\n"
+        f"{style}"
         f"{format_rules}\n"
-        f"- Mostly use words I already know (list below). Bring in at most one new word per turn.\n"
+        f"{vocab_rule}"
         f"- If I write in {support} or seem stuck, give me the {target} sentence I could say.\n"
-        f"- When I say \"end\", step out of the role and give me: what went well, up to five mistakes with "
-        f"better versions, and five useful new words with their meanings.\n\n"
-        f"Words I know\n" + "\n".join(f"- {w}" for w in words) + "\n\n"
-        f"Start now, in character, with this line:\n{opener}"
+        f"{end_rule}"
+        + (f"{word_head}\n" + "\n".join(f"- {w}" for w in words) + "\n\n" if words else "")
+        + f"Start now, in character, with this line:\n{opener}"
     )
