@@ -23,6 +23,7 @@ export type Overlay =
   | { kind: 'voice-review' }
   | { kind: 'grammar'; courseId: string; topicId: string }
   | { kind: 'phrases'; courseId: string; setId: string }
+  | { kind: 'family'; courseId: string; familyId: string }
   | { kind: 'audio'; id: string }
   | { kind: 'unit'; id: string }
   | { kind: 'talk'; scenarioId: string | null }

@@ -30,6 +30,7 @@ import ChatbotPrompt from './views/ChatbotPrompt'
 import ClozeReader from './views/ClozeReader'
 import GrammarTopicView from './views/GrammarTopic'
 import PhraseSetView from './views/PhraseSet'
+import WordFamilyView from './views/WordFamily'
 import VoiceReview from './views/VoiceReview'
 import NewsReader from './views/NewsReader'
 import StatsView from './views/Stats'
@@ -164,6 +165,7 @@ function OverlayView({ overlay }: { overlay: Overlay }) {
     case 'voice-review': return <VoiceReview />
     case 'grammar': return <GrammarTopicView courseId={overlay.courseId} topicId={overlay.topicId} />
     case 'phrases': return <PhraseSetView courseId={overlay.courseId} setId={overlay.setId} />
+    case 'family': return <WordFamilyView courseId={overlay.courseId} familyId={overlay.familyId} />
     case 'audio': return <AudioPlayer id={overlay.id} />
     case 'unit': return <UnitReader id={overlay.id} />
     case 'news': return <NewsReader />

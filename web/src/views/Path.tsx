@@ -7,6 +7,7 @@ import { useSettings } from '../state/settings'
 import { Button, Empty, ErrorNote, ExamTag, Loading, Page, ProgressLine, Toggle } from '../components/ui'
 import ExamPath, { GrammarRoad, GrammarSection } from './ExamPath'
 import { PhraseSetsSection } from './PhraseSet'
+import { WordFamiliesSection } from './WordFamily'
 import { treatFor } from '../lib/treats'
 import { useCourseLook } from '../lib/look'
 import { Road, type RoadStep } from '../components/Road'
@@ -97,6 +98,7 @@ export default function PathView() {
           </div>
           {looseGrammar.length > 0 && c.units.length === 0 && <GrammarSection courseId={c.id} topics={looseGrammar} />}
           <div className="mt-12"><PhraseSetsSection courseId={c.id} /></div>
+          <div className="mt-12"><WordFamiliesSection courseId={c.id} /></div>
           {c.exam && (
             <div className="mt-12 border-t border-line pt-8">
               <ExamPath

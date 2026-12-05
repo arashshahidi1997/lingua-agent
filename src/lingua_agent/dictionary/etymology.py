@@ -120,7 +120,7 @@ class Link(BaseModel):
 
 class Source(BaseModel):
     group: str                      # germanic | latin | french | greek | english | formed | other
-    label: str                      # "Germanic · inherited from Middle High German"
+    label: str                      # "inherited, back through Middle High German" (the chip shows the group)
     further: str | None = None      # "Latin" when the text says the older form came from Latin
 
 
@@ -200,7 +200,7 @@ def _source(info: dict, text: str) -> Source | None:
     group = _group(code)
     name = LANG_NAMES.get(code) or (info.get("ch") or [""])[0].rsplit(" ", 1)[0] or "another language"
     if kind == "inh":
-        label = f"Germanic · inherited, back through {name}" if group == "germanic" else f"Inherited from {name}"
+        label = f"inherited, back through {name}" if group == "germanic" else f"Inherited from {name}"
     elif kind == "bor":
         label = f"Borrowed from {name}"
     elif kind == "cal":
@@ -211,7 +211,7 @@ def _source(info: dict, text: str) -> Source | None:
     if group == "germanic" and (m := FURTHER.search(text or "")):
         further = m.group(1)
     if group == "germanic" and kind == "der":
-        label = f"Germanic · from {name}"
+        label = f"from {name}"
     return Source(group=group, label=label, further=further)
 
 

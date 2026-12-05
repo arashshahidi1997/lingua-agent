@@ -1,0 +1,1217 @@
+# Wortfamilien for the German course: twelve big verb roots with their common B1 prefix verbs and nouns, an
+# original example sentence for each, and context drills (pick the right prefix verb in a sentence).
+# Original wording written for lingua-agent (CC BY 4.0); no exam, textbook or website sentences. The English
+# relatives are standard etymology (stand, hold, speak …), checked against the Wiktionary entries in the index.
+# Every family is `review: pending` until Arash approves it in the app (Library → Grammar → the family).
+#
+# word.exam: true marks words that come up again and again in B1 exam tasks (letters, ads, appointments,
+#   discussions); shown with an "Exam" label. This is an editorial choice, not a copy of an official list.
+# word.sep: separable (true) or not (false), verbs only. word.note: forms, case, a false friend …
+# drill: a sentence with one ___ and choices from the same family; `why` is shown after answering.
+# Drills avoid splitting separable verbs: the gap is an infinitive, a participle or a verb-final clause.
+
+course: de-en-b1
+license: CC BY 4.0, original content for lingua-agent
+
+families:
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-stehen
+    root: stehen
+    gloss: to stand
+    english: stand
+    idea: upright and in place
+    review: pending
+    intro: >-
+      Something that *stands* is upright and stays where it is. Get up and stand (*aufstehen*), stand firm under
+      a test (*bestehen*), come to stand where nothing was (*entstehen*). *Verstehen* is old: people already said
+      it a thousand years ago, and its image is much debated, so just learn it as "understand".
+    words:
+      - id: aufstehen
+        text: aufstehen
+        gloss: to get up, to stand up
+        pos: verb
+        sep: true
+        exam: true
+        note: "ist aufgestanden"
+        example:
+          text: "Am Wochenende stehe ich erst um neun Uhr auf."
+          gloss: "At the weekend I don't get up until nine."
+      - id: verstehen
+        text: verstehen
+        gloss: to understand
+        pos: verb
+        sep: false
+        exam: true
+        note: "verstand, hat verstanden"
+        example:
+          text: "Entschuldigung, ich habe die Frage nicht verstanden."
+          gloss: "Sorry, I didn't understand the question."
+      - id: bestehen
+        text: bestehen
+        gloss: to pass (a test); bestehen aus = to consist of
+        pos: verb
+        sep: false
+        exam: true
+        note: "eine Prüfung bestehen · bestehen aus + Dativ"
+        example:
+          text: "Ich hoffe, dass ich die Prüfung beim ersten Mal bestehe."
+          gloss: "I hope I pass the exam the first time."
+      - id: entstehen
+        text: entstehen
+        gloss: to come about, to arise
+        pos: verb
+        sep: false
+        note: "ist entstanden"
+        example:
+          text: "Durch den Regen sind auf dem Weg große Pfützen entstanden."
+          gloss: "The rain has left big puddles on the path."
+      - id: gestehen
+        text: gestehen
+        gloss: to confess, to admit
+        pos: verb
+        sep: false
+        example:
+          text: "Er hat gestanden, dass er den letzten Keks gegessen hat."
+          gloss: "He admitted that he ate the last biscuit."
+      - id: zustand
+        text: der Zustand
+        gloss: condition, state
+        pos: noun
+        exam: true
+        note: "die Zustände"
+        example:
+          text: "Die Wohnung ist in einem sehr guten Zustand."
+          gloss: "The flat is in very good condition."
+      - id: verstaendnis
+        text: das Verständnis
+        gloss: understanding
+        pos: noun
+        exam: true
+        example:
+          text: "Vielen Dank für Ihr Verständnis."
+          gloss: "Thank you for your understanding."
+      - id: einverstanden
+        text: einverstanden
+        gloss: agreed, in agreement
+        pos: adj
+        exam: true
+        note: "mit etwas einverstanden sein"
+        example:
+          text: "Bist du einverstanden, wenn wir uns um acht treffen?"
+          gloss: "Is it OK with you if we meet at eight?"
+    drills:
+      - id: stehen-d1
+        sentence: "Ich habe die Anleitung dreimal gelesen, aber ich habe sie immer noch nicht ___."
+        gloss: "I've read the instructions three times but I still haven't understood them."
+        choices: [verstanden, bestanden, entstanden, gestanden]
+        answer: verstanden
+        why: "Understanding a text: *verstehen*. *Bestehen* is for tests, *entstehen* for things coming about."
+      - id: stehen-d2
+        sentence: "Morgen muss ich schon um fünf Uhr ___, mein Zug fährt um sechs."
+        gloss: "Tomorrow I have to get up at five, my train leaves at six."
+        choices: [aufstehen, bestehen, verstehen, entstehen]
+        answer: aufstehen
+        why: "Out of bed and up on your feet: *auf-* (up) + *stehen*. After *muss* the whole verb stays together at the end."
+      - id: stehen-d3
+        sentence: "Sie hat die Führerscheinprüfung beim ersten Versuch ___."
+        gloss: "She passed her driving test at the first attempt."
+        choices: [bestanden, verstanden, aufgestanden, entstanden]
+        answer: bestanden
+        why: "A test you *stand* through to the end: *eine Prüfung bestehen*."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-legen
+    root: legen
+    gloss: to lay, to put (flat)
+    english: lay
+    idea: put down so it lies flat
+    review: pending
+    intro: >-
+      *Legen* is what you do to make something *liegen*: lay it down flat. Lay yourself down (*sich hinlegen*), lay
+      a date down firmly (*festlegen*), lay something before someone (*vorlegen*). In *überlegen* you turn a
+      thought over and over, as if laying it from one side to the other.
+    words:
+      - id: hinlegen
+        text: sich hinlegen
+        gloss: to lie down
+        pos: verb
+        sep: true
+        example:
+          text: "Ich bin müde und lege mich kurz hin."
+          gloss: "I'm tired and I'm going to lie down for a bit."
+      - id: ueberlegen
+        text: überlegen
+        gloss: to think about, to consider
+        pos: verb
+        sep: false
+        exam: true
+        note: "sich (Dativ) etwas überlegen · hat überlegt"
+        example:
+          text: "Ich muss mir das Angebot noch einmal überlegen."
+          gloss: "I need to think the offer over again."
+      - id: festlegen
+        text: festlegen
+        gloss: to fix, to set (a date, a rule)
+        pos: verb
+        sep: true
+        example:
+          text: "Wir haben den Termin für das Treffen schon festgelegt."
+          gloss: "We've already set the date for the meeting."
+      - id: vorlegen
+        text: vorlegen
+        gloss: to present, to show (documents)
+        pos: verb
+        sep: true
+        exam: true
+        example:
+          text: "Bei der Anmeldung müssen Sie Ihren Ausweis vorlegen."
+          gloss: "When you register you have to show your ID."
+      - id: ablegen
+        text: ablegen
+        gloss: to take off (a coat); eine Prüfung ablegen = to take an exam
+        pos: verb
+        sep: true
+        example:
+          text: "Sie können Ihren Mantel hier ablegen."
+          gloss: "You can leave your coat here."
+      - id: verlegen
+        text: verlegen
+        gloss: to move (to another date or place); to mislay
+        pos: verb
+        sep: false
+        example:
+          text: "Das Konzert wird auf nächsten Freitag verlegt."
+          gloss: "The concert is being moved to next Friday."
+      - id: gelegenheit
+        text: die Gelegenheit
+        gloss: opportunity, occasion
+        pos: noun
+        exam: true
+        example:
+          text: "Bei dieser Gelegenheit möchte ich mich bei allen bedanken."
+          gloss: "I'd like to take this opportunity to thank everyone."
+      - id: ueberlegung
+        text: die Überlegung
+        gloss: consideration, thought
+        pos: noun
+        example:
+          text: "Nach langer Überlegung hat er die neue Stelle angenommen."
+          gloss: "After a lot of thought he took the new job."
+    drills:
+      - id: legen-d1
+        sentence: "Kannst du mir bis morgen Bescheid geben? Ich möchte es mir noch einmal ___."
+        gloss: "Can you let me know by tomorrow? I'd like to think about it once more."
+        choices: [überlegen, hinlegen, ablegen, verlegen]
+        answer: überlegen
+        why: "*Sich etwas überlegen*: to think something over. *Über-* is unstressed here, so it stays on the verb."
+      - id: legen-d2
+        sentence: "Bei der Anmeldung im Bürgeramt müssen Sie Ihren Pass ___."
+        gloss: "When you register at the citizens' office you have to show your passport."
+        choices: [vorlegen, überlegen, festlegen, verlegen]
+        answer: vorlegen
+        why: "You lay the passport *before* the official: *vor-* + *legen*."
+      - id: legen-d3
+        sentence: "Wegen des Sturms wurde das Fußballspiel von Samstag auf Sonntag ___."
+        gloss: "Because of the storm, the football match was moved from Saturday to Sunday."
+        choices: [verlegt, überlegt, abgelegt, hingelegt]
+        answer: verlegt
+        why: "*Von … auf …* with a date: moved, *verlegt*. *Ver-* often means a change of place or state."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-setzen
+    root: setzen
+    gloss: to set, to put (so it sits)
+    english: set
+    idea: make it sit
+    review: pending
+    intro: >-
+      *Setzen* makes something *sitzen*. Set yourself down (*sich setzen*), set a text over into another language
+      (*übersetzen*), set something forth again (*fortsetzen*), set something in place before you start
+      (*voraussetzen*). A seat that someone has "set" themselves on is *besetzt*.
+    words:
+      - id: sichsetzen
+        text: sich setzen
+        gloss: to sit down
+        pos: verb
+        sep: false
+        example:
+          text: "Setzen Sie sich bitte, die Ärztin kommt gleich."
+          gloss: "Please take a seat, the doctor will be with you shortly."
+      - id: uebersetzen
+        text: übersetzen
+        gloss: to translate
+        pos: verb
+        sep: false
+        exam: true
+        note: "hat übersetzt (also: übersetzen, separable, to ferry across)"
+        example:
+          text: "Kannst du mir diesen Brief ins Englische übersetzen?"
+          gloss: "Can you translate this letter into English for me?"
+      - id: fortsetzen
+        text: fortsetzen
+        gloss: to continue
+        pos: verb
+        sep: true
+        example:
+          text: "Nach der Pause setzen wir den Kurs fort."
+          gloss: "After the break we'll carry on with the course."
+      - id: einsetzen
+        text: sich einsetzen für
+        gloss: to stand up for, to campaign for
+        pos: verb
+        sep: true
+        note: "sich für + Akkusativ einsetzen"
+        example:
+          text: "Sie setzt sich für mehr Radwege in der Stadt ein."
+          gloss: "She campaigns for more cycle lanes in the town."
+      - id: voraussetzen
+        text: voraussetzen
+        gloss: to require, to take for granted
+        pos: verb
+        sep: true
+        exam: true
+        example:
+          text: "Für diese Stelle werden gute Englischkenntnisse vorausgesetzt."
+          gloss: "Good English is required for this job."
+      - id: voraussetzung
+        text: die Voraussetzung
+        gloss: requirement, condition
+        pos: noun
+        exam: true
+        example:
+          text: "Ein Führerschein ist Voraussetzung für diesen Job."
+          gloss: "A driving licence is a requirement for this job."
+      - id: gegensatz
+        text: der Gegensatz
+        gloss: contrast, opposite
+        pos: noun
+        note: "im Gegensatz zu + Dativ"
+        example:
+          text: "Im Gegensatz zu meinem Bruder stehe ich gern früh auf."
+          gloss: "Unlike my brother, I like getting up early."
+      - id: besetzt
+        text: besetzt
+        gloss: taken, occupied; engaged (phone)
+        pos: adj
+        exam: true
+        example:
+          text: "Ist dieser Platz noch frei? – Nein, leider besetzt."
+          gloss: "Is this seat free? – No, sorry, it's taken."
+    drills:
+      - id: setzen-d1
+        sentence: "Ich verstehe den Text nicht. Kannst du ihn mir ___?"
+        gloss: "I don't understand the text. Can you translate it for me?"
+        choices: [übersetzen, fortsetzen, besetzen, voraussetzen]
+        answer: übersetzen
+        why: "Setting a text over into another language: *übersetzen* (inseparable, stress on *-set-*)."
+      - id: setzen-d2
+        sentence: "Ich habe dreimal angerufen, aber die Leitung war immer ___."
+        gloss: "I rang three times, but the line was always engaged."
+        choices: [besetzt, übersetzt, gesetzt, fortgesetzt]
+        answer: besetzt
+        why: "A line, a seat, a toilet that someone else is using: *besetzt*."
+      - id: setzen-d3
+        sentence: "Nach dem Mittagessen wollen wir die Besprechung ___."
+        gloss: "After lunch we want to continue the meeting."
+        choices: [fortsetzen, übersetzen, besetzen, voraussetzen]
+        answer: fortsetzen
+        why: "*Fort* = onward: *fortsetzen* means to carry on with something that was interrupted."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-stellen
+    root: stellen
+    gloss: to put, to place (upright)
+    english: stall (related, via "a place to stand")
+    idea: make it stand
+    review: pending
+    intro: >-
+      *Stellen* makes something *stehen*: you put it in place, upright. Put an order in place (*bestellen*), put
+      yourself in front of someone (*sich vorstellen*), put something firmly on record (*feststellen*), put a
+      product into being (*herstellen*). Most of these verbs have a noun in *-ung*: *die Bestellung*,
+      *die Vorstellung*.
+    words:
+      - id: bestellen
+        text: bestellen
+        gloss: to order
+        pos: verb
+        sep: false
+        exam: true
+        example:
+          text: "Ich möchte bitte eine Gemüsepizza bestellen."
+          gloss: "I'd like to order a vegetable pizza, please."
+      - id: vorstellen
+        text: sich vorstellen
+        gloss: to introduce oneself; sich (Dativ) etwas vorstellen = to imagine
+        pos: verb
+        sep: true
+        exam: true
+        note: "Ich stelle mich vor (Akk.) · Ich stelle mir das vor (Dat.)"
+        example:
+          text: "Darf ich mich kurz vorstellen? Ich heiße Mira und komme aus Graz."
+          gloss: "May I introduce myself? I'm Mira and I'm from Graz."
+      - id: feststellen
+        text: feststellen
+        gloss: to notice, to find out
+        pos: verb
+        sep: true
+        example:
+          text: "Zu Hause habe ich festgestellt, dass mein Schlüssel fehlt."
+          gloss: "At home I noticed that my key was missing."
+      - id: herstellen
+        text: herstellen
+        gloss: to produce, to make
+        pos: verb
+        sep: true
+        example:
+          text: "Die Firma stellt Möbel aus Holz her."
+          gloss: "The company makes wooden furniture."
+      - id: einstellen
+        text: einstellen
+        gloss: to hire; to adjust
+        pos: verb
+        sep: true
+        example:
+          text: "Das Restaurant stellt im Sommer zwei neue Köche ein."
+          gloss: "The restaurant is taking on two new cooks in the summer."
+      - id: ausstellen
+        text: ausstellen
+        gloss: to exhibit; to issue (a document)
+        pos: verb
+        sep: true
+        example:
+          text: "Das Museum stellt Bilder von jungen Künstlerinnen aus."
+          gloss: "The museum is showing pictures by young women artists."
+      - id: bestellung
+        text: die Bestellung
+        gloss: order
+        pos: noun
+        exam: true
+        example:
+          text: "Ihre Bestellung kommt in drei bis fünf Tagen."
+          gloss: "Your order will arrive in three to five days."
+      - id: vorstellung
+        text: die Vorstellung
+        gloss: performance, showing; idea
+        pos: noun
+        example:
+          text: "Die Vorstellung beginnt um 20 Uhr."
+          gloss: "The performance starts at 8 pm."
+      - id: angestellte
+        text: der/die Angestellte
+        gloss: employee
+        pos: noun
+        exam: true
+        note: "an adjective used as a noun: ein Angestellter, eine Angestellte"
+        example:
+          text: "Sie arbeitet als Angestellte bei einer Versicherung."
+          gloss: "She works as an employee at an insurance company."
+    drills:
+      - id: stellen-d1
+        sentence: "Im Vorstellungsgespräch sollen Sie sich zuerst kurz ___."
+        gloss: "In the interview you should start by briefly introducing yourself."
+        choices: [vorstellen, bestellen, herstellen, feststellen]
+        answer: vorstellen
+        why: "You put yourself *in front of* the others: *sich vorstellen*."
+      - id: stellen-d2
+        sentence: "Hast du schon das Essen für die Party ___?"
+        gloss: "Have you ordered the food for the party yet?"
+        choices: [bestellt, vorgestellt, hergestellt, ausgestellt]
+        answer: bestellt
+        why: "Ordering food or goods: *bestellen* (inseparable, so no *-ge-*: *bestellt*)."
+      - id: stellen-d3
+        sentence: "Diese Schokolade wird in einer kleinen Fabrik in den Alpen ___."
+        gloss: "This chocolate is made in a small factory in the Alps."
+        choices: [hergestellt, bestellt, festgestellt, eingestellt]
+        answer: hergestellt
+        why: "Making a product: *herstellen*, and its passive *wird hergestellt*."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-kommen
+    root: kommen
+    gloss: to come
+    english: come
+    idea: arriving, getting somewhere
+    review: pending
+    intro: >-
+      *Kommen* and English *come* are the same old word. Come *to* a place (*ankommen*), come *along*
+      (*mitkommen*), come *out* with someone (*auskommen mit*: manage, get on). Careful with *bekommen*: it means
+      *get*, never *become* (that is *werden*). The nouns hide the past: *die Ankunft*, *die Zukunft* (what is
+      still to come).
+    words:
+      - id: ankommen
+        text: ankommen
+        gloss: to arrive
+        pos: verb
+        sep: true
+        exam: true
+        note: "ist angekommen"
+        example:
+          text: "Wann kommt der Zug in Hamburg an?"
+          gloss: "When does the train get to Hamburg?"
+      - id: bekommen
+        text: bekommen
+        gloss: to get, to receive (not "become"!)
+        pos: verb
+        sep: false
+        exam: true
+        note: "false friend: become = werden · hat bekommen"
+        example:
+          text: "Ich habe gestern deine Nachricht bekommen."
+          gloss: "I got your message yesterday."
+      - id: mitkommen
+        text: mitkommen
+        gloss: to come along
+        pos: verb
+        sep: true
+        exam: true
+        example:
+          text: "Wir gehen heute Abend ins Kino. Kommst du mit?"
+          gloss: "We're going to the cinema tonight. Are you coming?"
+      - id: vorkommen
+        text: vorkommen
+        gloss: to happen, to occur; to seem
+        pos: verb
+        sep: true
+        example:
+          text: "So ein Fehler darf nicht noch einmal vorkommen."
+          gloss: "A mistake like that must not happen again."
+      - id: auskommen
+        text: auskommen mit
+        gloss: to get on with (someone); to manage on
+        pos: verb
+        sep: true
+        note: "mit + Dativ"
+        example:
+          text: "Ich komme gut mit meinen Kolleginnen und Kollegen aus."
+          gloss: "I get on well with my colleagues."
+      - id: ankunft
+        text: die Ankunft
+        gloss: arrival
+        pos: noun
+        exam: true
+        example:
+          text: "Die Ankunft des Fluges verspätet sich um zwanzig Minuten."
+          gloss: "The flight's arrival is delayed by twenty minutes."
+      - id: zukunft
+        text: die Zukunft
+        gloss: future
+        pos: noun
+        exam: true
+        note: "in Zukunft = from now on"
+        example:
+          text: "In Zukunft möchte ich mehr Sport machen."
+          gloss: "From now on I want to do more sport."
+      - id: einkommen
+        text: das Einkommen
+        gloss: income
+        pos: noun
+        example:
+          text: "Mit ihrem Einkommen kann sie die Miete gut bezahlen."
+          gloss: "On her income she can easily pay the rent."
+    drills:
+      - id: kommen-d1
+        sentence: "Ich habe zum Geburtstag ein schönes Buch ___."
+        gloss: "I got a lovely book for my birthday."
+        choices: [bekommen, angekommen, mitgekommen, vorgekommen]
+        answer: bekommen
+        why: "Receiving a present: *bekommen* (= get). It has an object, so the perfect is with *haben*."
+      - id: kommen-d2
+        sentence: "Wir sind nach einer langen Fahrt endlich in Berlin ___."
+        gloss: "After a long journey we finally arrived in Berlin."
+        choices: [angekommen, bekommen, ausgekommen, vorgekommen]
+        answer: angekommen
+        why: "Arriving at a place: *ankommen*, perfect with *sein*: *wir sind angekommen*."
+      - id: kommen-d3
+        sentence: "Er ist sehr freundlich, deshalb kann man gut mit ihm ___."
+        gloss: "He's very friendly, so it's easy to get on with him."
+        choices: [auskommen, ankommen, bekommen, vorkommen]
+        answer: auskommen
+        why: "*Mit jemandem gut auskommen*: to get on well with someone."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-gehen
+    root: gehen
+    gloss: to go, to walk
+    english: go
+    idea: moving along on foot
+    review: pending
+    intro: >-
+      *Gehen* is English *go*. Go *out* (*ausgehen*), go *on* (*weitergehen*), go *down* like the sun
+      (*untergehen*), go *around* something, and so handle it (*umgehen mit*). Time that has gone by has
+      *vergangen*. The nouns end in *-gang*: *der Eingang*, *der Ausgang*, the way in and the way out.
+    words:
+      - id: ausgehen
+        text: ausgehen
+        gloss: to go out (in the evening)
+        pos: verb
+        sep: true
+        example:
+          text: "Am Freitagabend gehen wir oft mit Freunden aus."
+          gloss: "On Friday evenings we often go out with friends."
+      - id: umgehen
+        text: umgehen mit
+        gloss: to handle, to deal with
+        pos: verb
+        sep: true
+        note: "mit + Dativ · ist umgegangen"
+        example:
+          text: "Sie kann sehr gut mit kleinen Kindern umgehen."
+          gloss: "She's very good with small children."
+      - id: vergehen
+        text: vergehen
+        gloss: to pass (time)
+        pos: verb
+        sep: false
+        example:
+          text: "Im Urlaub vergeht die Zeit immer so schnell."
+          gloss: "On holiday time always goes by so quickly."
+      - id: weitergehen
+        text: weitergehen
+        gloss: to go on, to continue
+        pos: verb
+        sep: true
+        example:
+          text: "Und wie geht es jetzt mit deinem Studium weiter?"
+          gloss: "And what happens next with your studies?"
+      - id: untergehen
+        text: untergehen
+        gloss: to set (sun); to sink
+        pos: verb
+        sep: true
+        example:
+          text: "Im Sommer geht die Sonne erst spät unter."
+          gloss: "In summer the sun doesn't set until late."
+      - id: eingang
+        text: der Eingang
+        gloss: entrance
+        pos: noun
+        exam: true
+        example:
+          text: "Wir treffen uns um zehn am Eingang des Museums."
+          gloss: "We're meeting at ten at the museum entrance."
+      - id: ausgang
+        text: der Ausgang
+        gloss: exit
+        pos: noun
+        exam: true
+        example:
+          text: "Der Ausgang ist am Ende des Gangs auf der linken Seite."
+          gloss: "The exit is at the end of the corridor on the left."
+      - id: vergangen
+        text: vergangen
+        gloss: past, last (week, year)
+        pos: adj
+        exam: true
+        example:
+          text: "In der vergangenen Woche hat es fast jeden Tag geregnet."
+          gloss: "Last week it rained nearly every day."
+    drills:
+      - id: gehen-d1
+        sentence: "Im Urlaub ___ die Tage immer viel zu schnell."
+        gloss: "On holiday the days always pass far too quickly."
+        choices: [vergehen, ausgehen, untergehen, umgehen]
+        answer: vergehen
+        why: "Time passing: *vergehen*. The past participle *vergangen* is also the adjective 'past'."
+      - id: gehen-d2
+        sentence: "Heute Abend möchte ich nicht ___, ich bin zu müde."
+        gloss: "I don't want to go out tonight, I'm too tired."
+        choices: [ausgehen, vergehen, umgehen, untergehen]
+        answer: ausgehen
+        why: "Going out for the evening: *ausgehen*."
+      - id: gehen-d3
+        sentence: "Er weiß noch nicht, wie er mit dem Stress im neuen Job ___ soll."
+        gloss: "He doesn't know yet how to deal with the stress in his new job."
+        choices: [umgehen, ausgehen, vergehen, weitergehen]
+        answer: umgehen
+        why: "*Mit etwas umgehen*: to handle it. In a clause with *wie … soll* the verb goes to the end, all in one piece."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-nehmen
+    root: nehmen
+    gloss: to take
+    english: nimble, numb (old relatives of "take")
+    idea: taking hold of something
+    review: pending
+    intro: >-
+      *Nehmen* is taking. Take *part* (*teilnehmen*), take something *on* (*annehmen*: accept, or assume), take
+      *off* weight (*abnehmen*) or put it *on* (*zunehmen*), take something *along* (*mitnehmen*). What you take
+      on as a project is *unternehmen*, and a business is *ein Unternehmen*.
+    words:
+      - id: teilnehmen
+        text: teilnehmen an
+        gloss: to take part in
+        pos: verb
+        sep: true
+        exam: true
+        note: "an + Dativ · hat teilgenommen"
+        example:
+          text: "Ich möchte gern an dem Deutschkurs am Abend teilnehmen."
+          gloss: "I'd like to take part in the evening German class."
+      - id: annehmen
+        text: annehmen
+        gloss: to accept; to assume
+        pos: verb
+        sep: true
+        exam: true
+        example:
+          text: "Sie hat das Jobangebot sofort angenommen."
+          gloss: "She accepted the job offer straight away."
+      - id: abnehmen
+        text: abnehmen
+        gloss: to lose weight; to take off; to answer (the phone)
+        pos: verb
+        sep: true
+        example:
+          text: "Er hat in drei Monaten fünf Kilo abgenommen."
+          gloss: "He lost five kilos in three months."
+      - id: zunehmen
+        text: zunehmen
+        gloss: to put on weight; to increase
+        pos: verb
+        sep: true
+        example:
+          text: "Der Verkehr in der Stadt hat stark zugenommen."
+          gloss: "Traffic in the town has increased a lot."
+      - id: mitnehmen
+        text: mitnehmen
+        gloss: to take along
+        pos: verb
+        sep: true
+        exam: true
+        example:
+          text: "Vergiss nicht, einen Regenschirm mitzunehmen."
+          gloss: "Don't forget to take an umbrella."
+      - id: unternehmen
+        text: unternehmen
+        gloss: to do (something fun), to undertake
+        pos: verb
+        sep: false
+        exam: true
+        example:
+          text: "Was wollen wir am Wochenende unternehmen?"
+          gloss: "What shall we do at the weekend?"
+      - id: unternehmen-n
+        text: das Unternehmen
+        gloss: company, business
+        pos: noun
+        exam: true
+        example:
+          text: "Sie arbeitet seit fünf Jahren in einem großen Unternehmen."
+          gloss: "She has worked at a big company for five years."
+      - id: ausnahme
+        text: die Ausnahme
+        gloss: exception
+        pos: noun
+        example:
+          text: "Heute mache ich eine Ausnahme und esse ein zweites Stück Kuchen."
+          gloss: "Today I'm making an exception and having a second piece of cake."
+    drills:
+      - id: nehmen-d1
+        sentence: "Wie viele Leute haben an dem Ausflug ___?"
+        gloss: "How many people took part in the trip?"
+        choices: [teilgenommen, angenommen, zugenommen, unternommen]
+        answer: teilgenommen
+        why: "*An etwas teilnehmen*: to take part in it. The *ge-* goes between *teil* and *nommen*."
+      - id: nehmen-d2
+        sentence: "Hast du Lust, am Sonntag etwas zusammen zu ___?"
+        gloss: "Do you fancy doing something together on Sunday?"
+        choices: [unternehmen, benehmen, teilnehmen, annehmen]
+        answer: unternehmen
+        why: "*Etwas unternehmen*: to go and do something for fun. Inseparable, so *zu* stands before it."
+      - id: nehmen-d3
+        sentence: "Seit ich jeden Tag Sport mache, habe ich drei Kilo ___. Die alte Hose ist mir jetzt zu groß."
+        gloss: "Since I've been doing sport every day I've lost three kilos. My old trousers are too big now."
+        choices: [abgenommen, zugenommen, angenommen, mitgenommen]
+        answer: abgenommen
+        why: "Trousers too big: weight came *off* (*ab*). *Zunehmen* would be the opposite."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-ziehen
+    root: ziehen
+    gloss: to pull, to move
+    english: tug, tow (relatives)
+    idea: pulling along
+    review: pending
+    intro: >-
+      *Ziehen* is pulling, and Germans "pull" when they move house: you pull *around* to a new flat (*umziehen*),
+      pull *in* (*einziehen*) and pull *out* (*ausziehen*). Clothes are pulled *on* and *off* too: *anziehen*,
+      *ausziehen*. *Erziehen* pulls a child up; *sich beziehen auf* pulls a line back to something said before.
+    words:
+      - id: umziehen
+        text: umziehen
+        gloss: to move (house); sich umziehen = to get changed
+        pos: verb
+        sep: true
+        exam: true
+        note: "ist umgezogen (move) · hat sich umgezogen (clothes)"
+        example:
+          text: "Nächsten Monat ziehen wir nach Köln um."
+          gloss: "Next month we're moving to Cologne."
+      - id: einziehen
+        text: einziehen
+        gloss: to move in
+        pos: verb
+        sep: true
+        exam: true
+        example:
+          text: "Die neuen Nachbarn sind letzte Woche eingezogen."
+          gloss: "The new neighbours moved in last week."
+      - id: anziehen
+        text: anziehen
+        gloss: to put on (clothes); sich anziehen = to get dressed
+        pos: verb
+        sep: true
+        exam: true
+        example:
+          text: "Zieh dich warm an, draußen sind es minus fünf Grad."
+          gloss: "Wrap up warm, it's minus five outside."
+      - id: ausziehen
+        text: ausziehen
+        gloss: to take off (clothes); to move out
+        pos: verb
+        sep: true
+        example:
+          text: "Bitte zieh die Schuhe aus, bevor du ins Wohnzimmer gehst."
+          gloss: "Please take your shoes off before you go into the living room."
+      - id: erziehen
+        text: erziehen
+        gloss: to bring up, to raise
+        pos: verb
+        sep: false
+        example:
+          text: "Sie haben ihre Kinder zweisprachig erzogen."
+          gloss: "They brought their children up bilingual."
+      - id: beziehen
+        text: sich beziehen auf
+        gloss: to refer to
+        pos: verb
+        sep: false
+        exam: true
+        note: "auf + Akkusativ; a classic first line of a formal letter"
+        example:
+          text: "Ich beziehe mich auf Ihre Anzeige vom 3. Mai."
+          gloss: "I am writing with reference to your advertisement of 3 May."
+      - id: umzug
+        text: der Umzug
+        gloss: move (house)
+        pos: noun
+        exam: true
+        example:
+          text: "Für den Umzug brauchen wir einen großen Transporter."
+          gloss: "We need a big van for the move."
+      - id: beziehung
+        text: die Beziehung
+        gloss: relationship
+        pos: noun
+        example:
+          text: "Sie hat eine sehr gute Beziehung zu ihren Eltern."
+          gloss: "She has a very good relationship with her parents."
+    drills:
+      - id: ziehen-d1
+        sentence: "Unsere Wohnung ist zu klein für vier Personen. Wir wollen bald ___."
+        gloss: "Our flat is too small for four people. We want to move soon."
+        choices: [umziehen, anziehen, erziehen, beziehen]
+        answer: umziehen
+        why: "Moving house: *umziehen*, literally pulling around to a new place."
+      - id: ziehen-d2
+        sentence: "Sehr geehrte Damen und Herren, ich ___ mich auf Ihre Anzeige in der Zeitung."
+        gloss: "Dear Sir or Madam, I am writing with reference to your advertisement in the newspaper."
+        choices: [beziehe, erziehe, ziehe, entziehe]
+        answer: beziehe
+        why: "*Sich auf etwas beziehen*: to refer to it. Useful for the formal email in Schreiben."
+      - id: ziehen-d3
+        sentence: "Es regnet, du solltest lieber eine Jacke ___."
+        gloss: "It's raining, you'd better put a jacket on."
+        choices: [anziehen, ausziehen, einziehen, umziehen]
+        answer: anziehen
+        why: "Putting clothes on: *anziehen*; taking them off: *ausziehen*."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-halten
+    root: halten
+    gloss: to hold; to stop
+    english: hold
+    idea: keeping hold, keeping still
+    review: pending
+    intro: >-
+      *Halten* is *hold*: keep something in your hand, or keep still and stop. Hold on to something you were
+      given (*behalten*), hold it as it arrives (*erhalten*: receive), hold a conversation between you
+      (*sich unterhalten*), hold yourself in a certain way (*sich verhalten*). A bus *hält* at the *Haltestelle*.
+    words:
+      - id: erhalten
+        text: erhalten
+        gloss: to receive (formal)
+        pos: verb
+        sep: false
+        exam: true
+        example:
+          text: "Vielen Dank, wir haben Ihre E-Mail erhalten."
+          gloss: "Thank you, we have received your email."
+      - id: behalten
+        text: behalten
+        gloss: to keep
+        pos: verb
+        sep: false
+        example:
+          text: "Du kannst das Buch behalten, ich brauche es nicht mehr."
+          gloss: "You can keep the book, I don't need it any more."
+      - id: unterhalten
+        text: sich unterhalten
+        gloss: to chat, to talk
+        pos: verb
+        sep: false
+        exam: true
+        note: "sich mit jemandem über etwas unterhalten"
+        example:
+          text: "Wir haben uns lange über unseren Urlaub unterhalten."
+          gloss: "We talked for a long time about our holiday."
+      - id: verhalten
+        text: sich verhalten
+        gloss: to behave
+        pos: verb
+        sep: false
+        example:
+          text: "Er hat sich in der schwierigen Situation sehr ruhig verhalten."
+          gloss: "He behaved very calmly in the difficult situation."
+      - id: anhalten
+        text: anhalten
+        gloss: to stop (a vehicle)
+        pos: verb
+        sep: true
+        example:
+          text: "Kannst du bitte an der nächsten Tankstelle anhalten?"
+          gloss: "Can you stop at the next petrol station, please?"
+      - id: festhalten
+        text: sich festhalten
+        gloss: to hold on
+        pos: verb
+        sep: true
+        example:
+          text: "Bitte halten Sie sich gut fest, der Bus fährt gleich los."
+          gloss: "Please hold on tight, the bus is about to leave."
+      - id: haltestelle
+        text: die Haltestelle
+        gloss: (bus, tram) stop
+        pos: noun
+        exam: true
+        example:
+          text: "Die nächste Haltestelle ist „Rathaus“."
+          gloss: "The next stop is 'Town Hall'."
+      - id: verhalten-n
+        text: das Verhalten
+        gloss: behaviour
+        pos: noun
+        example:
+          text: "Sein Verhalten im Unterricht hat sich sehr verbessert."
+          gloss: "His behaviour in class has improved a lot."
+    drills:
+      - id: halten-d1
+        sentence: "Vielen Dank für Ihren Brief, den ich gestern ___ habe."
+        gloss: "Thank you for your letter, which I received yesterday."
+        choices: [erhalten, behalten, unterhalten, verhalten]
+        answer: erhalten
+        why: "Receiving post in a formal letter: *erhalten* (in everyday talk: *bekommen*)."
+      - id: halten-d2
+        sentence: "Die Jacke war ihr eigentlich zu groß, aber sie wollte sie trotzdem ___."
+        gloss: "The jacket was actually too big for her, but she wanted to keep it anyway."
+        choices: [behalten, erhalten, anhalten, verhalten]
+        answer: behalten
+        why: "Keeping something instead of giving it back: *behalten*."
+      - id: halten-d3
+        sentence: "In der Pause haben wir uns nett ___."
+        gloss: "In the break we had a nice chat."
+        choices: [unterhalten, verhalten, behalten, erhalten]
+        answer: unterhalten
+        why: "*Sich unterhalten*: to chat. *Sich verhalten* is to behave."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-sprechen
+    root: sprechen
+    gloss: to speak
+    english: speak
+    idea: words going out
+    review: pending
+    intro: >-
+      *Sprechen* is *speak* (English lost the r). Speak something *through* together (*besprechen*), give your word
+      for the future (*versprechen*), speak *against* someone (*widersprechen*), speak a sound *out*
+      (*aussprechen*). The noun for a meeting is *die Besprechung*; a doctor's surgery hours are
+      *die Sprechstunde*.
+    words:
+      - id: besprechen
+        text: besprechen
+        gloss: to discuss
+        pos: verb
+        sep: false
+        exam: true
+        example:
+          text: "Das besprechen wir am besten morgen im Team."
+          gloss: "We'd better discuss that tomorrow as a team."
+      - id: versprechen
+        text: versprechen
+        gloss: to promise
+        pos: verb
+        sep: false
+        exam: true
+        example:
+          text: "Ich verspreche dir, dass ich diesmal pünktlich bin."
+          gloss: "I promise I'll be on time this time."
+      - id: widersprechen
+        text: widersprechen
+        gloss: to contradict, to disagree with
+        pos: verb
+        sep: false
+        exam: true
+        note: "+ Dativ: jemandem widersprechen"
+        example:
+          text: "Da muss ich Ihnen leider widersprechen."
+          gloss: "I'm afraid I have to disagree with you there."
+      - id: aussprechen
+        text: aussprechen
+        gloss: to pronounce
+        pos: verb
+        sep: true
+        example:
+          text: "Wie spricht man dieses Wort richtig aus?"
+          gloss: "How do you pronounce this word properly?"
+      - id: ansprechen
+        text: ansprechen
+        gloss: to speak to (someone); to raise (a topic)
+        pos: verb
+        sep: true
+        example:
+          text: "Ein Tourist hat mich auf der Straße angesprochen."
+          gloss: "A tourist spoke to me in the street."
+      - id: entsprechen
+        text: entsprechen
+        gloss: to correspond to, to match
+        pos: verb
+        sep: false
+        note: "+ Dativ"
+        example:
+          text: "Das Zimmer entspricht nicht der Beschreibung im Internet."
+          gloss: "The room doesn't match the description online."
+      - id: besprechung
+        text: die Besprechung
+        gloss: meeting
+        pos: noun
+        exam: true
+        example:
+          text: "Ich bin bis zehn Uhr in einer Besprechung."
+          gloss: "I'm in a meeting until ten."
+      - id: sprechstunde
+        text: die Sprechstunde
+        gloss: office hours, surgery hours
+        pos: noun
+        exam: true
+        example:
+          text: "Die Sprechstunde ist montags von acht bis zwölf Uhr."
+          gloss: "Surgery hours are Mondays from eight to twelve."
+    drills:
+      - id: sprechen-d1
+        sentence: "Du hast mir ___, dass du heute abwäschst!"
+        gloss: "You promised me you'd do the washing-up today!"
+        choices: [versprochen, besprochen, widersprochen, ausgesprochen]
+        answer: versprochen
+        why: "Giving your word: *versprechen*."
+      - id: sprechen-d2
+        sentence: "Ich bin nicht deiner Meinung, da muss ich dir ___."
+        gloss: "I don't agree with you, I have to contradict you there."
+        choices: [widersprechen, versprechen, besprechen, aussprechen]
+        answer: widersprechen
+        why: "Speaking *against* someone: *wider-* (against) + *sprechen*, with the dative *dir*."
+      - id: sprechen-d3
+        sentence: "Die Wohnung ___ leider nicht den Fotos in der Anzeige."
+        gloss: "Unfortunately the flat doesn't match the photos in the ad."
+        choices: [entspricht, bespricht, verspricht, spricht]
+        answer: entspricht
+        why: "*Einer Sache entsprechen*: to match it (dative *den Fotos*)."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-fallen
+    root: fallen
+    gloss: to fall
+    english: fall
+    idea: dropping down
+    review: pending
+    intro: >-
+      *Fallen* is *fall*. Something can fall *on* your eyes and catch your attention (*auffallen*), fall *into*
+      your head (*einfallen*: occur to you), fall *out* of the timetable (*ausfallen*: be cancelled). Things
+      that fall *to* you by chance are a *Zufall*; something that falls badly is an *Unfall*. Things that
+      please you: *Das gefällt mir*.
+    words:
+      - id: gefallen
+        text: gefallen
+        gloss: to please, to like
+        pos: verb
+        sep: false
+        exam: true
+        note: "+ Dativ: Das Buch gefällt mir (I like the book)"
+        example:
+          text: "Wie gefällt dir die neue Wohnung?"
+          gloss: "How do you like the new flat?"
+      - id: einfallen
+        text: einfallen
+        gloss: to occur to (someone)
+        pos: verb
+        sep: true
+        note: "+ Dativ: Mir fällt nichts ein."
+        example:
+          text: "Mir fällt sein Name gerade nicht ein."
+          gloss: "I can't think of his name right now."
+      - id: ausfallen
+        text: ausfallen
+        gloss: to be cancelled; to break down
+        pos: verb
+        sep: true
+        exam: true
+        example:
+          text: "Der Unterricht fällt heute wegen Krankheit aus."
+          gloss: "Class is cancelled today because of illness."
+      - id: auffallen
+        text: auffallen
+        gloss: to be noticeable, to strike (someone)
+        pos: verb
+        sep: true
+        note: "+ Dativ: Mir ist aufgefallen, dass …"
+        example:
+          text: "Mir ist aufgefallen, dass du in letzter Zeit sehr müde bist."
+          gloss: "I've noticed you've been very tired lately."
+      - id: hinfallen
+        text: hinfallen
+        gloss: to fall over, to fall down
+        pos: verb
+        sep: true
+        example:
+          text: "Das Kind ist auf dem Eis hingefallen, aber es hat nicht geweint."
+          gloss: "The child fell over on the ice, but didn't cry."
+      - id: unfall
+        text: der Unfall
+        gloss: accident
+        pos: noun
+        exam: true
+        example:
+          text: "Auf der Autobahn gab es heute Morgen einen Unfall."
+          gloss: "There was an accident on the motorway this morning."
+      - id: zufall
+        text: der Zufall
+        gloss: coincidence, chance
+        pos: noun
+        example:
+          text: "Was für ein Zufall, dass wir uns hier treffen!"
+          gloss: "What a coincidence that we meet here!"
+      - id: zufaellig
+        text: zufällig
+        gloss: by chance
+        pos: adj
+        exam: true
+        example:
+          text: "Ich habe meine alte Lehrerin zufällig im Supermarkt getroffen."
+          gloss: "I ran into my old teacher in the supermarket by chance."
+    drills:
+      - id: fallen-d1
+        sentence: "Heute findet der Kurs nicht statt, er ist leider ___."
+        gloss: "The class isn't on today, it's been cancelled, unfortunately."
+        choices: [ausgefallen, eingefallen, aufgefallen, gefallen]
+        answer: ausgefallen
+        why: "Dropping out of the timetable: *ausfallen*."
+      - id: fallen-d2
+        sentence: "Wie hat dir der Film ___?"
+        gloss: "How did you like the film?"
+        choices: [gefallen, eingefallen, aufgefallen, ausgefallen]
+        answer: gefallen
+        why: "Liking something: *etwas gefällt mir*; the thing you like is the subject."
+      - id: fallen-d3
+        sentence: "Ich kenne das Wort, aber es ist mir gerade nicht ___."
+        gloss: "I know the word, but I can't think of it right now."
+        choices: [eingefallen, ausgefallen, aufgefallen, hingefallen]
+        answer: eingefallen
+        why: "Something coming into your head: *einfallen* (with the dative *mir*)."
+
+  # ---------------------------------------------------------------------------------------------------------
+  - id: wf-schlagen
+    root: schlagen
+    gloss: to hit, to strike
+    english: slay (an old relative)
+    idea: a strike, a blow
+    review: pending
+    intro: >-
+      *Schlagen* is striking, and a lot of everyday words come from the image of a stroke. You strike a proposal
+      out in front of everyone (*vorschlagen*), strike after a word in a book until you find it
+      (*nachschlagen*), strike a book open (*aufschlagen*). A *Ratschlag* is a piece of advice; an envelope
+      is folded around a letter: *der Umschlag*.
+    words:
+      - id: vorschlagen
+        text: vorschlagen
+        gloss: to suggest
+        pos: verb
+        sep: true
+        exam: true
+        note: "Ich schlage vor, dass … (Sprechen 1: planning together)"
+        example:
+          text: "Ich schlage vor, dass wir am Samstag zusammen kochen."
+          gloss: "I suggest we cook together on Saturday."
+      - id: nachschlagen
+        text: nachschlagen
+        gloss: to look up
+        pos: verb
+        sep: true
+        example:
+          text: "Wenn du ein Wort nicht kennst, schlag es im Wörterbuch nach."
+          gloss: "If you don't know a word, look it up in the dictionary."
+      - id: aufschlagen
+        text: aufschlagen
+        gloss: to open (a book)
+        pos: verb
+        sep: true
+        example:
+          text: "Schlagt bitte das Buch auf Seite zwanzig auf."
+          gloss: "Please open your books at page twenty."
+      - id: abschlagen
+        text: abschlagen
+        gloss: to turn down (a request)
+        pos: verb
+        sep: true
+        example:
+          text: "Diese Einladung kann ich wirklich nicht abschlagen."
+          gloss: "I really can't turn this invitation down."
+      - id: vorschlag
+        text: der Vorschlag
+        gloss: suggestion
+        pos: noun
+        exam: true
+        example:
+          text: "Das ist ein guter Vorschlag, so machen wir es!"
+          gloss: "That's a good suggestion, let's do it that way!"
+      - id: ratschlag
+        text: der Ratschlag
+        gloss: piece of advice
+        pos: noun
+        example:
+          text: "Danke für deinen Ratschlag, er hat mir sehr geholfen."
+          gloss: "Thanks for your advice, it really helped me."
+      - id: umschlag
+        text: der Umschlag
+        gloss: envelope
+        pos: noun
+        example:
+          text: "Steck den Brief bitte in einen Umschlag und schreib die Adresse drauf."
+          gloss: "Please put the letter in an envelope and write the address on it."
+    drills:
+      - id: schlagen-d1
+        sentence: "Was machen wir am Samstag? Anna hat ___, an den See zu fahren."
+        gloss: "What shall we do on Saturday? Anna suggested going to the lake."
+        choices: [vorgeschlagen, nachgeschlagen, aufgeschlagen, abgeschlagen]
+        answer: vorgeschlagen
+        why: "Making a suggestion: *vorschlagen*. A key verb for planning together in Sprechen."
+      - id: schlagen-d2
+        sentence: "Ich kannte das Wort nicht und habe es im Wörterbuch ___."
+        gloss: "I didn't know the word and looked it up in the dictionary."
+        choices: [nachgeschlagen, vorgeschlagen, aufgeschlagen, abgeschlagen]
+        answer: nachgeschlagen
+        why: "Looking something up: *nachschlagen*."
+      - id: schlagen-d3
+        sentence: "Danke für die Einladung! So ein Angebot kann man nicht ___."
+        gloss: "Thanks for the invitation! You can't say no to an offer like that."
+        choices: [abschlagen, vorschlagen, nachschlagen, aufschlagen]
+        answer: abschlagen
+        why: "Turning a request or offer down: *abschlagen*."
