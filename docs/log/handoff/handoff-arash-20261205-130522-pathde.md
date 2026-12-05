@@ -44,8 +44,11 @@ needed). Not pushed, not built into web/dist, no live restart.
 2. **Service worker**: the build injected the plugin's bare `registerSW.js` (`navigator.serviceWorker.register`
    only). The installed PWA on the tablet, kept alive in the background, went on running the old cached
    build after a deploy, which for German still had the Persian carpet (pre-STYLE). Fixed: `lib/sw-update.ts`
-   registers through `virtual:pwa-register` (autoUpdate: the new worker takes over and the page reloads) and
-   checks for a new build when the app returns to the foreground.
+   registers through `virtual:pwa-register` and checks for a new build when the app opens or returns to the
+   foreground. At lingua-manager's request the SW is in **prompt** mode (`registerType: 'prompt'`): a new
+   build waits and `components/UpdateBanner.tsx` shows "New version of lingua · Reload · Later"; nothing
+   reloads until the learner taps Reload, so an exam, lesson, Schreiben draft or Talk is never cut off.
+   (A fully closed app starts on the new build anyway, as before.)
 3. **The page started turquoise**: `data-course` was set only after React rendered. `index.html` now sets it
    from `lingua.pair` before the first paint.
 4. **Blaudruck itself reads like a carpet runner**: in landscape it is a vertical band of medallions with
@@ -73,11 +76,12 @@ turns the placement step done; Persian Path unchanged (chai/anaar/peste, carpets
 The build ran with 2.5 GB free (under the ~3 GB guideline); it finished without trouble.
 
 ## Not verified
-- The SW update on the real tablet PWA (deploy → reopen): needs a ship. One risk: a reload when the app
-  returns to the foreground right after a deploy would drop an exam in progress.
+- The SW update on the real tablet PWA (deploy → reopen) needs a ship. Tested with a production build on a
+  static server in Playwright: build A controlling, a changed sw.js deployed, update check → new worker
+  waiting, page not reloaded (in-page marker kept), banner shown; Reload → new worker in control, banner gone.
 - Dark mode of the two alternatives (tokens set, not screenshotted); landscape Path road at 1204 wide.
 
 ## For the merge
 Touches `views/Path.tsx`, `views/ExamPath.tsx` (rewritten), `components/CourseBorder.tsx`, `index.css`,
-`main.tsx`, `index.html`, `exam_routes.py`, `course-api.ts`, `docs/web-dev.md`. COURSEDE's jump button
+`main.tsx`, `index.html`, `App.tsx` (one line), `vite.config.ts` (registerType), `exam_routes.py`, `course-api.ts`, `docs/web-dev.md`. COURSEDE's jump button
 still finds `#goethe-b1`. `vite dev` writes an untracked `web/dev-dist/` (devOptions.enabled); not committed.
