@@ -5,6 +5,7 @@ import { errorMessage } from '../lib/hooks'
 import { useMe } from '../lib/me'
 import { useNav } from '../state/nav'
 import { Button, ErrorNote, ExamTag, List, Row } from '../components/ui'
+import { DwNews } from '../components/DwNews'
 
 export function SkillProfile({ signals }: { signals: ExamSignal[] }) {
   return (
@@ -115,6 +116,7 @@ export default function ExamPath({ courseId, exam }: { courseId: string; exam: E
         ))}
         <ErrorNote error={error} />
       </div>
+      <DwNews />
       <a
         href="https://www.goethe.de/ins/de/de/prf/gzb1/ueb.html"
         className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"

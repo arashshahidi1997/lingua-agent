@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A made-up feed in the shape of DW's podcast RSS (rss.dw.com/xml/DKpodcast_lgn_de), for tests only.
+     Titles, ids and URLs are invented; no DW text. -->
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+ <channel>
+  <title>Langsam Gesprochene Nachrichten | Audios | DW Deutsch lernen</title>
+  <link>http://www.dw.com/langsamenachrichten?maca=test</link>
+  <language>de</language>
+  <ttl>10</ttl>
+  <item>
+   <guid isPermaLink="false">90000001</guid>
+   <pubDate>Thu, 3 Dec 2026 10:30:00 GMT</pubDate>
+   <title>03.12.2026 – Langsam Gesprochene Nachrichten</title>
+   <link>https://learngerman.dw.com/de/03-12-2026-test/a-90000001?maca=test</link>
+   <description>Ein erfundener Eintrag.</description>
+   <enclosure url="https://radiodownloaddw-a.akamaihd.net/test/90000001.mp3" type="audio/mpeg" length="1000"/>
+   <itunes:duration>09:10</itunes:duration>
+  </item>
+  <item>
+   <guid isPermaLink="false">90000002</guid>
+   <pubDate>Fri, 4 Dec 2026 10:34:00 GMT</pubDate>
+   <title>04.12.2026 – Langsam Gesprochene Nachrichten</title>
+   <link>http://learngerman.dw.com/de/04-12-2026-test/a-90000002?maca=test</link>
+   <description>Ein erfundener Eintrag.</description>
+   <enclosure url="https://radiodownloaddw-a.akamaihd.net/test/90000002.mp3" type="audio/mpeg" length="1000"/>
+   <itunes:duration>09:41</itunes:duration>
+  </item>
+  <item>
+   <guid isPermaLink="false">90000003</guid>
+   <pubDate>Sat, 5 Dec 2026 10:34:00 GMT</pubDate>
+   <title>Ein Link woanders hin</title>
+   <link>https://example.com/a-90000003</link>
+  </item>
+ </channel>
+</rss>
