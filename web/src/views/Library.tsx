@@ -11,6 +11,7 @@ import { Target } from '../components/Text'
 import AudioSection from './AudioSection'
 import AddText from './AddText'
 import { PhraseSetsSection } from './PhraseSet'
+import { WordFamiliesSection } from './WordFamily'
 
 const SECTIONS: { value: Exclude<LibrarySection, 'add'>; label: string }[] = [
   { value: 'stories', label: 'Stories' },
@@ -78,6 +79,7 @@ function Grammar() {
         ))}
       </List>
       <div className="mt-6"><PhraseSetsSection courseId={courseId!} /></div>
+      <div className="mt-6"><WordFamiliesSection courseId={courseId!} /></div>
     </>
   )
 }

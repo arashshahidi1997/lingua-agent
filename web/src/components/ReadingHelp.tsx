@@ -8,11 +8,12 @@
 // are left alone. Overlays are position: fixed, so the text never moves.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { BookPlus, Check, Sparkles, Undo2, X } from 'lucide-react'
+import { BookPlus, Check, Sparkles, Sprout, Undo2, X } from 'lucide-react'
 import { cardMeaning, cardText, lookApi, type CardResult, type DictEntry, type Explanation, type LookupResult } from '../lib/look-api'
 import { errorMessage, useAsync } from '../lib/hooks'
 import { useSettings } from '../state/settings'
 import { PlayButton } from './PlayButton'
+import { OriginPanel, type OriginTarget } from './OriginPanel'
 import { IconButton } from './ui'
 
 const SKIP = 'button, a, input, textarea, select, label, summary, [role="button"], [role="switch"], [role="radio"], '
@@ -128,6 +129,7 @@ export function ReadingHelp() {
   const [look, setLook] = useState<Look | null>(null)
   const [chip, setChip] = useState<Chip | null>(null)
   const [panel, setPanel] = useState<Panel | null>(null)
+  const [origin, setOrigin] = useState<(OriginTarget & { id: number }) | null>(null)
   const lookRef = useRef(look)
   useEffect(() => { lookRef.current = look })
   const overPop = useRef(false)
@@ -232,12 +234,19 @@ export function ReadingHelp() {
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [panel])
+  useEffect(() => {
+    if (!origin) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !lookRef.current) setOrigin(null) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [origin])
 
 
   const explain = (phrase: string, context: string) => {
     close()
     setChip(null)
     window.getSelection()?.removeAllRanges()
+    setOrigin(null)
     setPanel({ phrase, context, id: nextId.current++ })
   }
 
@@ -252,6 +261,7 @@ export function ReadingHelp() {
           autoAdd={settings.lookAutoAdd && look.mode === 'pin'}
           canExplain={explainOn}
           onExplain={() => explain(look.word, look.context)}
+          onOrigin={(e) => { close(); setPanel(null); setOrigin({ word: e.word, pos: e.pos, id: nextId.current++ }) }}
           onClose={close}
           onHover={(over) => {
             overPop.current = over
@@ -287,6 +297,9 @@ export function ReadingHelp() {
           autoAdd={settings.lookAutoAdd}
           onClose={() => setPanel(null)}
         />
+      )}
+      {origin && wordsOn && (
+        <OriginPanel key={origin.id} start={origin} lang={lang} support={pair.support} onClose={() => setOrigin(null)} />
       )}
     </>
   )
@@ -346,13 +359,14 @@ function CardControl({ state, onAdd, onUndo }: { state: CardState; onAdd: () => 
 
 const cache = new Map<string, LookupResult>()
 
-function WordPopover({ look, lang, support, autoAdd, canExplain, onExplain, onClose, onHover }: {
+function WordPopover({ look, lang, support, autoAdd, canExplain, onExplain, onOrigin, onClose, onHover }: {
   look: Look
   lang: string
   support: string
   autoAdd: boolean
   canExplain: boolean
   onExplain: () => void
+  onOrigin: (entry: DictEntry) => void
   onClose: () => void
   onHover: (over: boolean) => void
 }) {
@@ -415,6 +429,12 @@ function WordPopover({ look, lang, support, autoAdd, canExplain, onExplain, onCl
             <button type="button" onClick={onExplain}
               className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[14px] font-medium text-accent hover:bg-accent-soft">
               <Sparkles size={15} aria-hidden /> Explain
+            </button>
+          )}
+          {entry && (
+            <button type="button" onClick={() => onOrigin(entry)}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[14px] font-medium text-accent hover:bg-accent-soft">
+              <Sprout size={15} aria-hidden /> Origin
             </button>
           )}
         </div>

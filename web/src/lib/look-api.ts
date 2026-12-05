@@ -55,6 +55,63 @@ export interface Explanation {
 
 export interface CardResult { id: string; created: boolean }
 
+// ---- Origin panel (ETYM): src/lingua_agent/dictionary/{etymology,story}.py ----
+
+export type OriginGroup = 'germanic' | 'latin' | 'french' | 'greek' | 'english' | 'formed' | 'other'
+
+export interface WordPart {
+  text: string                       // "ver-", "stehen", "-ung"
+  kind: 'prefix' | 'suffix' | 'interfix' | 'root'
+  meaning: string
+  does: string
+  makes: string
+  separable: boolean | 'both' | null
+  english: string
+  origin: string
+}
+
+export interface FamilyWord { word: string; pos: string; pos_label: string; article: string | null; gloss: string }
+export interface OriginSource { group: OriginGroup; label: string; further: string | null }
+export interface OriginLink { label: string; url: string; note: string }
+
+export interface Origin {
+  word: string
+  pos: string
+  available: boolean                 // false: the installed index predates ETYM (re-download needed)
+  gloss: string
+  found: boolean
+  text: string                       // Wiktionary's etymology
+  source: OriginSource | null
+  chain: string[]
+  english: string[]
+  english_of: string | null
+  pie_root: string | null
+  parts: WordPart[]
+  parts_guessed: boolean
+  base: string | null
+  root: string | null
+  root_source: OriginSource | null
+  family: FamilyWord[]
+  links: OriginLink[]
+  attribution: string
+  affix_note: string
+  story: boolean                     // "Tell me the story" can run here (owner + Codex)
+  story_cached: boolean
+}
+
+export interface WordStory {
+  word: string
+  title: string
+  story: string
+  words: { word: string; note: string }[]
+  hook: string
+  sources_note: string
+  provider: string
+  model: string | null
+  latency_seconds: number
+  cached: boolean
+}
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api/look${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
   if (!res.ok) {
@@ -73,6 +130,12 @@ export const lookApi = {
     call<Explanation>('/explain', { method: 'POST', body: JSON.stringify(body) }),
   addCard: (body: { kind: 'word' | 'phrase'; lang: string; support: string; text: string; meaning: string; sentence: string }) =>
     call<CardResult>('/cards', { method: 'POST', body: JSON.stringify(body) }),
+  origin: (lang: string, word: string, pos: string, support: string) =>
+    call<Origin>(`/origin?${new URLSearchParams({ lang, word, pos, support })}`),
+  savedStory: (lang: string, word: string, pos: string, support: string) =>
+    call<WordStory>(`/story?${new URLSearchParams({ lang, word, pos, support })}`),
+  story: (body: { lang: string; support: string; word: string; pos: string; gloss: string }) =>
+    call<WordStory>('/story', { method: 'POST', body: JSON.stringify(body) }),
   removeCard: (id: string) => call<void>(`/cards/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 }
 
