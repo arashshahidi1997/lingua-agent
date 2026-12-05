@@ -15,7 +15,8 @@ Branch `claude/libde-00496c` (worktree `.claude/worktrees/libde-00496c`). Not pu
 lingua-manager merges and builds.
 
 ## What Arash gets
-- **Library → Stories (German)**: eight short classic texts, easiest first. Each row shows the level, the English
+- **Library → Stories (German)**: COURSEDE's unit stories first (they unlock with their unit), then a
+  **Classic stories** section: eight short public-domain texts, easiest first, always open. Each row shows the level, the English
   title and a one-line intro. The reader shows the intro, a difficulty note, English line by line (toggle), audio
   per line and Play all, shadowing, and at the bottom the source, the licence and exactly what was changed.
 
@@ -43,7 +44,7 @@ lingua-manager merges and builds.
   HOR installed for Hören) and falls back to thorsten. Stories with a female narrator send it; Persian is unchanged.
   `lingua-agent voices render-stories [course]` pre-renders every line into the TTS cache.
 - **Talk (copyable prompts; Talk stays off by default)**: six more Goethe B1 Sprechen scenarios added to TALK's
-  `sprechen.yaml` (no duplicates): Teil 1 plan a course outing (Lena), visit a colleague in hospital (Sophie);
+  `sprechen.yaml` (no duplicates; `exam: true` so COURSEDE's Exam tag shows, `review: pending`): Teil 1 plan a course outing (Lena), visit a colleague in hospital (Sophie);
   Teil 2 present "Sport: im Verein oder allein?", "Brauchen Kinder ein Smartphone?", "Wohnen: in der Stadt oder auf
   dem Land?"; Teil 3 feedback and a question on Lena's city/countryside talk, then answer her question about sport.
   TALK's three got clearer list titles ("Plan a farewell party", "Present: shopping online or in a shop?",
@@ -64,8 +65,15 @@ lingua-manager merges and builds.
   changes), `review`. `StorySummary`/`StoryOut` carry them; `Row` got an optional wrapping `note` line.
 - `piper.synthesize/is_cached` take an optional `model`; `listening.female_voice()` finds the extra voice.
 
+## Rebase onto main b8de1e6 (COURSEDE, STAGE, NEWS, PHRASE merged)
+- Conflicts resolved, keeping both sides: `store.py` loads `units/` and `library/`; `cli.py` has `render-phrases`
+  and `render-stories`; `StoryDef.review` uses COURSEDE's `Review` type; `ui.tsx` keeps `ExamTag` and adds
+  `Row.note`; `chatbot_prompt` keeps my level-aware opening line instead of COURSEDE's "I'm learning at level B1".
+- COURSEDE's tests pinned three Sprechen scenarios and "every story has a unit"; updated for nine and for
+  Library stories (`unit: ""` with a `source`).
+
 ## Checks
-- `ruff` clean; new `tests/test_library_de.py` (5 tests) pass; full pytest: see the report line below.
+- After the rebase: `ruff` clean; full pytest 252 passed (5 new in `tests/test_library_de.py`); tsc, eslint, vite build clean.
 - `tsc -b`, `eslint src`, `vite build` (worktree `web/dist`, node_modules symlinked from the main checkout) clean.
 - Scratch server :8013 (`.scratch/dev-data`, voices copied from the live data dir, read only): Library list and
   reader at desktop and Tab S7 portrait (753×1036), TTS request carries `voice=female` and returns kerstin audio,
@@ -81,16 +89,15 @@ lingua-manager merges and builds.
 - Shared files touched lightly: `course_routes.py` (story fields, tts `voice`, prompt `format_note`), `store.py`
   (library loader), `cloze.py`, `talk.py` (`chatbot_prompt`), `ui.tsx` (`Row.note`), `PlayButton.tsx`, `speech.ts`,
   `course-api.ts`, `ClozeReader.tsx`, `ChatbotPrompt.tsx`, `StoryReader.tsx`, `Library.tsx`.
-- `.claude/launch.json` has a local `libde` entry (port 8013) that is not committed.
+- Dev server for this branch: port 8013 with `LINGUA_DATA_DIR=.scratch/dev-data PYTHONPATH=src` (no launch.json change committed).
 
 ## Decisions for Arash
 1. Review the eight stories' English glosses and notes (and whether Kannitverstan, the longest, should be cut).
 2. Review the six new Sprechen scenarios' German (du/Sie choices as in TALK's).
-3. Today for the German exam course still shows only the exam recommendation, not a story; say if a Library
-   story should appear there (and which: the next unread, not the hardest).
+3. Today suggests the current unit's story (COURSEDE); the classics are only in the Library. Say if Today should
+   also offer the next unread classic.
 
 ## Follow-ups (not done)
-- Story progress (read / not read) and a "next story" pick for German; the API's Today pick returns the last
-  unlocked story, which for German is the hardest one (hidden today because Today shows exam items).
+- Story progress (read / not read) for the classics, and a "next classic" pick.
 - Comprehension questions per story (Lesen-style true/false with evidence lines).
 - More texts if wanted: Hebel "Unverhofftes Wiedersehen" (B1+), Grimm "Die Bremer Stadtmusikanten" (B1).

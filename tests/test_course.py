@@ -174,7 +174,7 @@ def test_packaged_courses_are_valid():
             assert unit.story is None or course.story(unit.story), f"{unit.id}: missing story {unit.story}"
             assert unit.scenario is None or course.scenario(unit.scenario), f"{unit.id}: missing scenario"
         for st in course.stories:
-            assert course.unit(st.unit), f"story {st.id}: unknown unit"
+            assert course.unit(st.unit) or (st.unit == "" and st.source), f"story {st.id}: unknown unit"  # "" = Library
             assert all(line.speaker in st.speakers for line in st.lines), f"story {st.id}: unknown speaker"
 
 
@@ -192,7 +192,7 @@ def test_german_course_units_and_exam_labels():
         assert course.story(unit.story).review == "pending" and not course.scenario(unit.scenario).exam
     assert course.exam and course.writing   # exam activities untouched
     sprechen = [s for s in course.scenarios if s.id.startswith("de-b1-sprechen")]
-    assert len(sprechen) == 3 and all(s.exam and s.unit == "" for s in sprechen)
+    assert len(sprechen) == 9 and all(s.exam and s.unit == "" for s in sprechen)   # TALK's three + LIBDE's six
     # Grammar topics hang off a unit only if that unit exists; the rest stay in the Grammatik section.
     unit_ids = {u.id for u in course.units}
     topics = G.load("de-en-b1").topics
@@ -732,7 +732,8 @@ def test_german_course_api_units_and_exam(tmp_path: Path, monkeypatch: pytest.Mo
     assert today["next_lesson"]["lesson_id"] == "de-u1-l1" and today["exam"] is not None
     assert today["scenario"]["id"] == "t-de-u1-nachbarin" and today["story"]["id"] == "s-de-u1-besichtigung"
     scen = c.get("/api/scenarios", params={"target": "de"}).json()
-    assert {s["id"] for s in scen if s["exam"]} == {"de-b1-sprechen-1", "de-b1-sprechen-2", "de-b1-sprechen-3"}
+    assert {s["id"] for s in scen if s["exam"]} >= {"de-b1-sprechen-1", "de-b1-sprechen-2", "de-b1-sprechen-3"}
+    assert all(s["id"].startswith("de-b1-sprechen") for s in scen if s["exam"])
     session = c.get("/api/courses/de-en-b1/lessons/de-u1-l2/session").json()
     assert session["exercises"] and not any(ex["kind"] == "type_tr" for ex in session["exercises"])
     assert c.get("/api/courses/de-en-b1/units/de-u1/quiz").json()["exercises"]
