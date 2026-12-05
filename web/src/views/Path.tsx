@@ -5,10 +5,10 @@ import { useAsync } from '../lib/hooks'
 import { languageName } from '../lib/rtl'
 import { useNav } from '../state/nav'
 import { useSettings } from '../state/settings'
-import { Button, Empty, ErrorNote, Loading, Page, ProgressLine, Toggle } from '../components/ui'
+import { Button, Empty, ErrorNote, ExamTag, Loading, Page, ProgressLine, Toggle } from '../components/ui'
 import { Target } from '../components/Text'
 import { Treat } from '../components/Treats'
-import ExamPath from './ExamPath'
+import ExamPath, { GrammarSection } from './ExamPath'
 import { TREATS, treatFor } from '../lib/treats'
 import { useCourseLook } from '../lib/look'
 import SouvenirShelf from '../components/SouvenirShelf'
@@ -22,11 +22,13 @@ export default function PathView() {
   )
   const courseId = selectable?.find((c) => c.target === pair.target && c.support === pair.support)?.id ?? null
   const course = useAsync(courseId ? `${courseId}|${nav.dataVersion}` : null, () => courseApi.course(courseId!))
-  // Grammar topics belong to a unit, or (exam courses such as German B1) to their own Grammatik section;
+  // Grammar topics belong to a unit; the rest (no unit, or one not written yet) go in a Grammatik section.
   // 404 (no grammar lab for this course) just means none.
   const grammar = useAsync(course.data?.units.length || course.data?.exam ? `grammar|${courseId}|${nav.dataVersion}` : null, () => courseApi.grammarTopics(courseId!).catch(() => []))
 
   const c = course.data
+  const unitIds = new Set(c?.units.map((u) => u.id) ?? [])
+  const looseGrammar = (grammar.data ?? []).filter((g) => !g.unit || !unitIds.has(g.unit))
   return (
     <Page>
       {(selectable?.length ?? 0) > 1 && (
@@ -71,15 +73,34 @@ export default function PathView() {
                 </div>
               </>
             )}
+            {c.exam && c.units.length > 0 && (
+              <button
+                type="button"
+                onClick={() => document.getElementById('goethe-b1')?.closest('section')?.scrollIntoView({ block: 'start' })}
+                className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4"
+              >
+                <ExamTag /> Goethe-Zertifikat B1 practice, after the units
+              </button>
+            )}
           </div>
-          {c.exam && <ExamPath key={c.id} courseId={c.id} exam={c.exam} grammar={grammar.data ?? []} />}
-          {c.exam && <SouvenirShelf sessions={c.exam.sessions_done ?? 0} />}
+          {/* Everyday units first (the road), then grammar no unit carries yet, then the optional exam section. */}
           <div className="space-y-6">
             {c.units.map((u, i) => (
               <UnitSection key={u.id} course={c} unit={u} index={i} startStep={stepsBefore(c, i, grammar.data ?? [])}
                 grammar={(grammar.data ?? []).filter((g) => g.unit === u.id)} />
             ))}
           </div>
+          {looseGrammar.length > 0 && (
+            <div className={c.units.length ? 'mt-12' : ''}>
+              <GrammarSection courseId={c.id} topics={looseGrammar} />
+            </div>
+          )}
+          {c.exam && (
+            <div className="mt-12 border-t border-line pt-8">
+              <ExamPath key={c.id} courseId={c.id} exam={c.exam} />
+              <SouvenirShelf sessions={c.exam.sessions_done ?? 0} />
+            </div>
+          )}
         </>
       )}
     </Page>
@@ -220,6 +241,7 @@ function UnitSection({ course, unit, index, startStep, grammar }: {
       <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-3">Unit {index + 1}</p>
       <h2 id={`unit-${unit.id}`} className="mt-0.5 text-xl font-semibold tracking-tight">{unit.title}</h2>
       {unit.goal && <p className="mt-1 text-sm text-ink-2">{unit.goal}</p>}
+      {unit.review === 'pending' && <p className="mt-0.5 text-[13px] text-ink-3">New unit · pending review</p>}
 
       <div ref={ref} className="relative mt-6" style={{ height }}>
         <svg className="pointer-events-none absolute inset-0" width={width} height={height} aria-hidden="true">

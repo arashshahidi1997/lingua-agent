@@ -1,4 +1,10 @@
-# lingua-content · GB1 · German B1 exam prep (Goethe)
+# lingua-content · GB1 · German course and Goethe B1 exam prep
+
+> **5 December 2026 · COURSEDE.** The course `de-en-b1` is now a general German course, **German · Deutsch**
+> (shown as A2–B2; `level: B1` stays the working level for Talk). Everyday units come first on the Path; the
+> exam work below lives in a labelled **Goethe-Zertifikat B1** section after them. See
+> [Everyday units](#everyday-units) at the end. The id `de-en-b1` is unchanged, so progress, cards, exam
+> reviews and the grammar, talk and exam data files keep working.
 
 **2 December 2026 · Plan for approval**
 
@@ -67,3 +73,34 @@ Each slice should be accessible from German Path or Today with enough reviewed m
 
 1. What is the exam date or target window?
 2. Which slice should come first? The proposed starting point is Lesen plus a short placement.
+
+## Everyday units
+
+Arash (5 December 2026): broaden the course beyond exam prep. Units live in
+`src/lingua_agent/course/data/units/de-en-b1/`, one file per unit (`units`, `stories`, `scenarios`), loaded after
+the course file. Each unit: three lessons (words with articles, then two phrase lessons; notes in English),
+a story or dialogue, a role-play for Talk and the generated checkpoint quiz. Every German line is spoken by
+Piper on demand (`/tts`, cached). Everything is original (CC BY 4.0) and `review: pending` until Arash checks
+it. Grammar Lab topics hang off a unit with `unit:` in `grammar/de-en-b1.yaml`; topics without a unit stay in
+the **Grammatik** section after the units. Exam items carry an **Exam** label: the activity cards in the
+Goethe-Zertifikat B1 section, the Sprechen tasks in Talk (`exam: true`) and the exam row on Today.
+
+| # | Unit | Status | Lessons | Story · role-play | Grammar |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Wohnen** | written | Die Wohnung · Eine Wohnung suchen · Im Haus | *Die Besichtigung* (viewing, dialogue) · the neighbour at the door | case after prepositions (Wo?/Wohin?), adjective endings |
+| 2 | **Arbeit** | written | Im Job · Über die Arbeit sprechen · Absprachen im Team | *Die erste Woche* (Leyla's new job, story) · asking for a day off | main/subordinate clause order, zu-infinitive |
+| 3 | **Gesundheit** | written | In der Praxis · Beim Arzt · Ratschläge | *Ein Termin für heute* (phone call to the practice) · at the pharmacy | Konjunktiv II for requests and advice |
+| 4 | **Reisen** | sketch | Unterwegs (Bahn, Verspätung, Anschluss) · Unterkunft buchen · Wenn etwas schiefgeht | a delayed train and a missed connection · changing a hotel booking | Plusquamperfekt with nachdem |
+| 5 | **Behörden und Termine** | sketch | Anmelden und Ummelden · Formulare · Am Schalter | registering at the Bürgeramt · asking what documents you need | passive with werden, indirect questions (ob, wann …) |
+| 6 | **Medien** | sketch | Nachrichten und Apps · Meinungen äußern · Online einkaufen und reklamieren | a family argues about screen time · returning a faulty order | relative clauses |
+| 7 | **Freizeit** | sketch | Hobbys und Vereine · Verabredungen · Kultur und Veranstaltungen | joining a sports club · planning a weekend with a friend | verbs with fixed prepositions |
+| 8 | **Beziehungen** | sketch | Familie und Freunde · Gefühle und Konflikte · Einladungen und Feste | a misunderstanding between flatmates · inviting someone and declining politely | modal particles, weak masculine nouns (n-Deklination) |
+
+When a sketched unit is written, move its grammar topics onto it (`unit: de-u<n>`); the course test checks that
+every `unit:` names a real unit. Content for later units follows the same rules as the exam material: original
+texts only, no Goethe passages and no publisher-licensed courses; practical facts (rent law, sick notes,
+registration) are general information and are worded as such.
+
+**Open for later sessions.** PATHDE puts the Goethe section on the road and fixes the course border.
+LIBDE (Library texts), NEWS (DW slow news), STAGE (vocabulary stages) and PHRASE (Redemittel in the Lab) run
+separately and can link to these units by theme.

@@ -39,6 +39,7 @@ export interface UnitSummary {
   scenario_unlocked: boolean
   quiz_state: LessonState     // 'current' once the unit is reached: before its lessons are done it's a test-out
   done: boolean               // all lessons done
+  review?: 'pending' | 'approved' | null  // authored unit not yet checked by the owner
 }
 
 export interface CourseSummary {
@@ -300,6 +301,7 @@ export interface StorySummary {
   title_gloss: string
   line_count: number
   unlocked: boolean           // its unit has at least one lesson done (or it is unit 1)
+  review?: 'pending' | 'approved' | null
 }
 
 export interface StoryLine extends Item { speaker: string }
@@ -319,6 +321,8 @@ export interface ScenarioSummary {
   title_target: string
   goal: string
   unlocked: boolean
+  exam?: boolean              // an exam task (Goethe B1 Sprechen), labelled "Exam"
+  review?: 'pending' | 'approved' | null
 }
 
 export interface Scenario extends ScenarioSummary {

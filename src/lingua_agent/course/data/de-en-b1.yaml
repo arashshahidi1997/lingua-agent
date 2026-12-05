@@ -1,3 +1,4 @@
+# German course (id kept from the B1 exam course, so progress and data files stay linked).
 # Original practice material for lingua-agent, revision 1.
 # Texts, questions and explanations licensed CC BY 4.0 (lingua-agent contributors).
 # https://creativecommons.org/licenses/by/4.0/
@@ -5,9 +6,11 @@
 id: de-en-b1
 target: de
 support: en
-level: B1
-title: German B1 · Goethe exam prep
-description: Train for the Lesen and Schreiben modules with German tasks and English explanations.
+level: B1          # the working level: Talk pitches the tutor at it
+level_label: A2–B2 # what the course selector and Path show
+title: German · Deutsch
+description: Everyday German in themed units, with English support. Goethe-Zertifikat B1 practice has its own section.
+# Units (lessons, story, role-play, checkpoint) live in units/de-en-b1/*.yaml, one file per unit.
 units: []
 exam:
   - id: placement

@@ -83,6 +83,7 @@ class UnitSummary(BaseModel):
     scenario_unlocked: bool
     quiz_state: Literal["locked", "current", "done"]
     done: bool
+    review: Literal["pending", "approved"] | None = None  # authored content not yet checked by the owner
 
 
 class CourseSummary(BaseModel):
@@ -154,6 +155,7 @@ class StorySummary(BaseModel):
     title_gloss: str
     line_count: int
     unlocked: bool
+    review: Literal["pending", "approved"] | None = None
 
 
 class StoryOut(StorySummary):
@@ -169,6 +171,8 @@ class ScenarioSummary(BaseModel):
     title_target: str
     goal: str
     unlocked: bool
+    exam: bool = False  # an exam task (Goethe B1 Sprechen), labelled "Exam"
+    review: Literal["pending", "approved"] | None = None
 
 
 class ScenarioOut(ScenarioSummary):
@@ -336,7 +340,7 @@ def _summary(course: CourseDef, prog: CourseProgress) -> CourseSummary:
     total = len(_ordered_lessons(course))
     done = sum(1 for lid in _ordered_lessons(course) if lid in prog.lessons)
     return CourseSummary(id=course.id, title=course.title, description=course.description,
-                         target=course.target, support=course.support, level=course.level,
+                         target=course.target, support=course.support, level=course.level_label or course.level,
                          progress=done / total if total else 0.0, lessons_done=done, lessons_total=total)
 
 
@@ -365,7 +369,7 @@ def _course_out(course: CourseDef, prog: CourseProgress) -> CourseOut:
                                  story_id=unit.story, scenario_id=unit.scenario,
                                  story_unlocked=_unit_unlocked(course, prog, unit.id),
                                  scenario_unlocked=_unit_unlocked(course, prog, unit.id),
-                                 quiz_state=quiz_state, done=all_done))
+                                 quiz_state=quiz_state, done=all_done, review=unit.review))
     return CourseOut(**_summary(course, prog).model_dump(), units=units, next_lesson=_next_lesson(course, prog))
 
 
@@ -608,13 +612,13 @@ def _profile(s: Settings) -> LearnerProfile:
 def _story_summary(course: CourseDef, prog: CourseProgress, st: StoryDef) -> StorySummary:
     return StorySummary(id=st.id, course_id=course.id, unit_id=st.unit, kind=st.kind, title=st.title,
                         title_gloss=st.title_gloss, line_count=len(st.lines),
-                        unlocked=_unit_unlocked(course, prog, st.unit))
+                        unlocked=_unit_unlocked(course, prog, st.unit), review=st.review)
 
 
 def _scenario_summary(course: CourseDef, prog: CourseProgress, sc: ScenarioDef) -> ScenarioSummary:
     return ScenarioSummary(id=sc.id, course_id=course.id, unit_id=sc.unit, title=sc.title,
                            title_target=sc.title_target, goal=sc.goal,
-                           unlocked=_unit_unlocked(course, prog, sc.unit))
+                           unlocked=_unit_unlocked(course, prog, sc.unit), exam=sc.exam, review=sc.review)
 
 
 def _current_unit_id(course: CourseDef, prog: CourseProgress) -> str | None:

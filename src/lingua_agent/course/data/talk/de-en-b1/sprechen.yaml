@@ -4,6 +4,7 @@
 
 - id: de-b1-sprechen-1
   unit: ""
+  exam: true
   title: "Sprechen Teil 1 · Plan something together"
   title_target: "Gemeinsam etwas planen"
   setting: >-
@@ -39,6 +40,7 @@
 
 - id: de-b1-sprechen-2
   unit: ""
+  exam: true
   title: "Sprechen Teil 2 · Give a presentation"
   title_target: "Ein Thema präsentieren"
   setting: >-
@@ -76,6 +78,7 @@
 
 - id: de-b1-sprechen-3
   unit: ""
+  exam: true
   title: "Sprechen Teil 3 · Feedback and questions"
   title_target: "Über ein Thema sprechen"
   setting: >-

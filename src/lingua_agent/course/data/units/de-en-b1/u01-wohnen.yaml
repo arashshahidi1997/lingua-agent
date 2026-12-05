@@ -1,0 +1,111 @@
+# German course, unit 1: Wohnen. Original material for lingua-agent (CC BY 4.0, lingua-agent contributors).
+# Not yet checked by Arash (`review: pending`). Items: text (German), gloss (English), optional note.
+# Audio: Piper renders every German line on demand (/tts), cached; no recordings ship with this file.
+
+units:
+  - id: de-u1
+    title: Wohnen
+    goal: Find a flat, ask the right questions at a viewing, and get on with the neighbours and the house rules.
+    review: pending
+    lessons:
+      - id: de-u1-l1
+        title: Die Wohnung
+        kind: words
+        note: >
+          Flat ads count the rooms without kitchen and bathroom: a **Zweizimmerwohnung** has a living room and a
+          bedroom. **Kaltmiete** is the rent alone; with the **Nebenkosten** (heating, water, rubbish, caretaker)
+          it becomes the **Warmmiete**. Learn every noun with its article: *die* Miete, *der* Mietvertrag.
+        items:
+          - {id: de-miete, text: "die Miete", gloss: "the rent"}
+          - {id: de-nebenkosten, text: "die Nebenkosten", gloss: "the service charges (heating, water, rubbish)", note: "Plural only."}
+          - {id: de-kaution, text: "die Kaution", gloss: "the deposit"}
+          - {id: de-vermieterin, text: "die Vermieterin", gloss: "the landlady", note: "der Vermieter: the landlord. Mieter / Mieterin: tenant."}
+          - {id: de-mietvertrag, text: "der Mietvertrag", gloss: "the tenancy agreement"}
+          - {id: de-zweizimmerwohnung, text: "die Zweizimmerwohnung", gloss: "the two-room flat (living room + bedroom)"}
+          - {id: de-hausmeister, text: "der Hausmeister", gloss: "the caretaker"}
+          - {id: de-moebliert, text: "möbliert", gloss: "furnished"}
+          - {id: de-umziehen, text: "umziehen", gloss: "to move (house)", note: "Separable: Ich ziehe im März um. Perfect: Ich bin umgezogen."}
+      - id: de-u1-l2
+        title: Eine Wohnung suchen
+        kind: phrases
+        note: >
+          At a viewing (**Besichtigung**) you ask with **Sie**. **Ich würde gern …** and **Wäre … ?** are the polite
+          forms (Konjunktiv II): softer than *Ich will* or *Ist …?*.
+        items:
+          - {id: de-noch-frei, text: "Ist die Wohnung noch frei?", gloss: "Is the flat still available?"}
+          - {id: de-besichtigen, text: "Wann kann ich sie besichtigen?", gloss: "When can I view it?"}
+          - {id: de-termin-vereinbaren, text: "Ich würde gern einen Termin vereinbaren.", gloss: "I'd like to arrange an appointment."}
+          - {id: de-wie-hoch-nk, text: "Wie hoch sind die Nebenkosten?", gloss: "How much are the service charges?"}
+          - {id: de-ab-wann-frei, text: "Ab wann wäre die Wohnung frei?", gloss: "From when would the flat be available?"}
+          - {id: de-haustiere, text: "Sind Haustiere erlaubt?", gloss: "Are pets allowed?"}
+          - {id: de-liegt-ruhig, text: "Die Wohnung liegt sehr ruhig.", gloss: "The flat is in a very quiet spot."}
+      - id: de-u1-l3
+        title: Im Haus
+        kind: phrases
+        note: >
+          **Wohin?** takes the accusative, **Wo?** the dative: *Ich stelle das Rad **in den** Keller* (where to),
+          *Das Rad steht **im** Keller* (where). **Ruhezeit** is the quiet time in the house rules
+          (**Hausordnung**), usually at night and often at lunchtime and on Sundays.
+        items:
+          - {id: de-neu-im-haus, text: "Ich bin neu hier im Haus.", gloss: "I'm new in the building."}
+          - {id: de-muelltonnen, text: "Die Mülltonnen stehen im Hof.", gloss: "The bins are in the courtyard."}
+          - {id: de-ruhezeit, text: "Ab 22 Uhr ist Ruhezeit.", gloss: "Quiet time starts at 10 p.m."}
+          - {id: de-leiser, text: "Könnten Sie die Musik leiser machen?", gloss: "Could you turn the music down?"}
+          - {id: de-heizung, text: "Die Heizung funktioniert nicht.", gloss: "The heating isn't working."}
+          - {id: de-in-den-keller, text: "Ich stelle das Fahrrad in den Keller.", gloss: "I'm putting the bike in the cellar."}
+          - {id: de-im-keller, text: "Das Fahrrad steht im Keller.", gloss: "The bike is in the cellar."}
+          - {id: de-paket, text: "Ich habe ein Paket für Sie angenommen.", gloss: "I took in a parcel for you."}
+    story: s-de-u1-besichtigung
+    scenario: t-de-u1-nachbarin
+
+stories:
+  - id: s-de-u1-besichtigung
+    unit: de-u1
+    kind: dialogue
+    review: pending
+    title: Die Besichtigung
+    title_gloss: The viewing
+    speakers:
+      kessler: {name: Frau Kessler, voice: female}
+      daniel: {name: Daniel, voice: male}
+    lines:
+      - {speaker: kessler, text: "Guten Tag! Sie sind Herr Brandt, oder? Kommen Sie herein.", gloss: "Hello! You're Mr Brandt, aren't you? Come in."}
+      - {speaker: daniel, text: "Guten Tag, Frau Kessler. Danke, dass ich die Wohnung schon heute sehen kann.", gloss: "Hello, Ms Kessler. Thank you for letting me see the flat today already."}
+      - {speaker: kessler, text: "Gern. Links ist das Wohnzimmer, und das Schlafzimmer liegt zum Hof.", gloss: "You're welcome. On the left is the living room, and the bedroom faces the courtyard."}
+      - {speaker: daniel, text: "Schön hell! Ist es nachts ruhig hier?", gloss: "Nice and bright! Is it quiet here at night?"}
+      - {speaker: kessler, text: "Ja, sehr. Die Straße ist klein, und ab 22 Uhr ist im Haus Ruhezeit.", gloss: "Yes, very. The street is small, and quiet time in the building starts at 10 p.m."}
+      - {speaker: daniel, text: "Wie hoch ist die Miete genau?", gloss: "How much is the rent exactly?"}
+      - {speaker: kessler, text: "Die Kaltmiete beträgt 680 Euro, dazu kommen 170 Euro Nebenkosten.", gloss: "The basic rent is 680 euros, plus 170 euros of service charges."}
+      - {speaker: daniel, text: "Und wie hoch ist die Kaution?", gloss: "And how much is the deposit?"}
+      - {speaker: kessler, text: "Drei Kaltmieten. Sie können sie aber in drei Raten zahlen.", gloss: "Three months' basic rent. But you can pay it in three instalments."}
+      - {speaker: daniel, text: "Gibt es auch einen Keller? Ich habe nämlich ein Fahrrad.", gloss: "Is there a cellar too? You see, I have a bike."}
+      - {speaker: kessler, text: "Ja, zu jeder Wohnung gehört ein Kellerraum. Ihr Fahrrad können Sie aber auch in den Hof stellen.", gloss: "Yes, every flat has a cellar room. But you can also put your bike in the courtyard."}
+      - {speaker: daniel, text: "Ab wann wäre die Wohnung frei?", gloss: "From when would the flat be available?"}
+      - {speaker: kessler, text: "Ab dem ersten März. Wenn Sie Interesse haben, schicke ich Ihnen den Mietvertrag per E-Mail.", gloss: "From the first of March. If you're interested, I'll send you the tenancy agreement by email."}
+      - {speaker: daniel, text: "Sehr gern. Ich melde mich bis Freitag bei Ihnen.", gloss: "Yes, please. I'll get back to you by Friday."}
+
+scenarios:
+  - id: t-de-u1-nachbarin
+    unit: de-u1
+    review: pending
+    title: The neighbour at the door
+    title_target: Die neue Nachbarin
+    setting: >
+      You moved into a flat in an apartment building last week. Your neighbour from across the landing,
+      Frau Yilmaz, rings your bell: she took in a parcel for you.
+    persona: >
+      Frau Yilmaz, about 60, has lived in the building for twenty years. Friendly and talkative, she knows
+      every rule of the Hausordnung and likes to explain them. Uses "Sie".
+    goal: Thank her for the parcel, introduce yourself, and find out where the bins go, when the quiet times are and who to call when something breaks.
+    instructions: |-
+      Speak natural, everyday B1 German with "Sie". Answer the learner's questions with concrete details
+      (bins in the courtyard, paper on Tuesdays; quiet time 22–6 Uhr and on Sundays; the caretaker Herr Lenz,
+      his number is on the notice board). Ask the learner one or two friendly questions too (where they come
+      from, whether they live alone). Keep turns short.
+    opener: {text: "Guten Tag! Ich bin Frau Yilmaz von gegenüber. Ich habe gestern ein Paket für Sie angenommen.", gloss: "Hello! I'm Mrs Yilmaz from across the landing. I took in a parcel for you yesterday."}
+    useful:
+      - {text: "Vielen Dank, das ist sehr nett von Ihnen!", gloss: "Thank you very much, that's very kind of you!"}
+      - {text: "Ich bin neu hier im Haus.", gloss: "I'm new in the building."}
+      - {text: "Wo stehen denn die Mülltonnen?", gloss: "Where are the bins, then?"}
+      - {text: "Wann ist hier Ruhezeit?", gloss: "When is quiet time here?"}
+      - {text: "Wen kann ich anrufen, wenn etwas kaputt ist?", gloss: "Who can I call if something is broken?"}

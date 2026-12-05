@@ -12,7 +12,7 @@ from lingua_agent.api.main import build_app
 from lingua_agent.config import Settings
 from lingua_agent.course import exercises as X
 from lingua_agent.course import store
-from lingua_agent.course.models import CourseDef, CourseItem
+from lingua_agent.course.models import CourseItem
 from lingua_agent.voice.subtitles import parse_transcript
 
 COURSE = {
@@ -165,7 +165,7 @@ def test_parse_srt_vtt_and_text():
 
 def test_packaged_courses_are_valid():
     for path in sorted(Path(store.__file__).parent.joinpath("data").glob("*.yaml")):
-        course = CourseDef.model_validate(yaml.safe_load(path.read_text("utf-8")))
+        course = store._load_file(path)  # with its exam, talk and unit files
         ids = [i.id for _, lesson in course.lessons() for i in lesson.items]
         ids += [lesson.id for _, lesson in course.lessons()] + [u.id for u in course.units]
         ids += [s.id for s in course.stories] + [s.id for s in course.scenarios]
@@ -176,6 +176,40 @@ def test_packaged_courses_are_valid():
         for st in course.stories:
             assert course.unit(st.unit), f"story {st.id}: unknown unit"
             assert all(line.speaker in st.speakers for line in st.lines), f"story {st.id}: unknown speaker"
+
+
+def test_german_course_units_and_exam_labels():
+    """de-en-b1 keeps its id and exam data, gains everyday units from units/de-en-b1/, and labels exam items."""
+    from lingua_agent.course import grammar as G
+    path = Path(store.__file__).parent / "data" / "de-en-b1.yaml"
+    course = store._load_file(path)
+    assert course.id == "de-en-b1" and course.title == "German · Deutsch"
+    assert course.level == "B1" and course.level_label == "A2–B2"   # Talk pitches at B1; Path shows the range
+    assert [u.title for u in course.units][:3] == ["Wohnen", "Arbeit", "Gesundheit"]
+    for unit in course.units:
+        assert unit.review == "pending" and len(unit.lessons) >= 3 and unit.story and unit.scenario, unit.id
+        assert all(item.tr is None for _, lesson in [(unit, x) for x in unit.lessons] for item in lesson.items)
+        assert course.story(unit.story).review == "pending" and not course.scenario(unit.scenario).exam
+    assert course.exam and course.writing   # exam activities untouched
+    sprechen = [s for s in course.scenarios if s.id.startswith("de-b1-sprechen")]
+    assert len(sprechen) == 3 and all(s.exam and s.unit == "" for s in sprechen)
+    # Grammar topics hang off a unit only if that unit exists; the rest stay in the Grammatik section.
+    unit_ids = {u.id for u in course.units}
+    topics = G.load("de-en-b1").topics
+    assert all(t.unit is None or t.unit in unit_ids for t in topics)
+    assert {t.unit for t in topics} >= {"de-u1", "de-u2", "de-u3"} and any(t.unit is None for t in topics)
+
+
+def test_unit_files_extend_a_course(course_dir: Path):
+    extra = course_dir / "units" / "test"
+    extra.mkdir(parents=True)
+    (extra / "u9.yaml").write_text(yaml.safe_dump({
+        "units": [{"id": "u9", "title": "Extra", "review": "pending", "lessons": [
+            {"id": "u9-l1", "title": "More", "items": [{"id": "x9", "text": "x", "gloss": "x"}]}]}],
+    }), "utf-8")
+    course = store._load_file(course_dir / "test.yaml")
+    assert [u.id for u in course.units] == ["u1", "u2", "u9"] and course.unit("u9").review == "pending"
+    assert len(course.stories) == 1 and len(course.scenarios) == 1
 
 
 # ---- API: Path ---------------------------------------------------------------------
@@ -683,6 +717,27 @@ def test_german_grammar_lab_api(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     assert r["correct"] and r["answer"] == "hätte" and r["answer_tr"] is None and "ae" in r["note"]
     assert c.put("/api/courses/de-en-b1/grammar/g-passive/status", json={"status": "reviewed"}).status_code == 204
     assert [t["id"] for t in c.get("/api/courses/de-en-b1/grammar", headers=guest).json()] == ["g-passive"]
+
+
+def test_german_course_api_units_and_exam(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Path gets units and the exam section together; Today leads with the lesson; Talk labels exam tasks."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("LINGUA_DATA_DIR", str(tmp_path / "data"))
+    c = TestClient(build_app(Settings.load(cwd=tmp_path)))
+    course = c.get("/api/courses/de-en-b1").json()
+    assert course["title"] == "German · Deutsch" and course["level"] == "A2–B2" and course["lessons_total"] >= 9
+    assert course["units"][0]["review"] == "pending" and course["units"][0]["lessons"][0]["state"] == "current"
+    assert course["exam"]["activities"]
+    today = c.get("/api/today", params={"target": "de"}).json()
+    assert today["next_lesson"]["lesson_id"] == "de-u1-l1" and today["exam"] is not None
+    assert today["scenario"]["id"] == "t-de-u1-nachbarin" and today["story"]["id"] == "s-de-u1-besichtigung"
+    scen = c.get("/api/scenarios", params={"target": "de"}).json()
+    assert {s["id"] for s in scen if s["exam"]} == {"de-b1-sprechen-1", "de-b1-sprechen-2", "de-b1-sprechen-3"}
+    session = c.get("/api/courses/de-en-b1/lessons/de-u1-l2/session").json()
+    assert session["exercises"] and not any(ex["kind"] == "type_tr" for ex in session["exercises"])
+    assert c.get("/api/courses/de-en-b1/units/de-u1/quiz").json()["exercises"]
+    # Persian is untouched.
+    assert c.get("/api/today", params={"target": "fa"}).json()["exam"] is None
 
 
 def test_voice_review_and_bad_takes(client: TestClient, tmp_path: Path):

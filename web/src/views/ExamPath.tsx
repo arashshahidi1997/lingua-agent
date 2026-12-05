@@ -4,12 +4,12 @@ import { courseApi, type ExamOverview, type ExamSignal, type GrammarTopicSummary
 import { errorMessage } from '../lib/hooks'
 import { useMe } from '../lib/me'
 import { useNav } from '../state/nav'
-import { Button, ErrorNote, List, Row } from '../components/ui'
+import { Button, ErrorNote, ExamTag, List, Row } from '../components/ui'
 
 export function SkillProfile({ signals }: { signals: ExamSignal[] }) {
   return (
     <section aria-labelledby="skill-profile">
-      <h2 id="skill-profile" className="text-xl font-semibold">Skill profile</h2>
+      <h3 id="skill-profile" className="text-xl font-semibold">Skill profile</h3>
       <dl className="mt-2 grid gap-2 sm:grid-cols-2">
         {signals.map((signal) => (
           <div key={signal.skill} className="rounded-2xl border border-line bg-surface p-3">
@@ -24,13 +24,13 @@ export function SkillProfile({ signals }: { signals: ExamSignal[] }) {
   )
 }
 
-/** The Grammar Lab topics of an exam course (no units to hang them on): discover, rule, practice. */
-function GrammarSection({ courseId, topics }: { courseId: string; topics: GrammarTopicSummary[] }) {
+/** Grammar Lab topics that no unit carries yet: discover, rule, practice. */
+export function GrammarSection({ courseId, topics }: { courseId: string; topics: GrammarTopicSummary[] }) {
   const nav = useNav()
   return (
-    <section aria-labelledby="exam-grammar">
-      <h2 id="exam-grammar" className="pt-3 text-xl font-semibold">Grammatik</h2>
-      <p className="mt-1 mb-2 text-sm text-ink-2">Find the pattern in examples, check the rule, then practise. The B1 structures the exam expects.</p>
+    <section aria-labelledby="course-grammar">
+      <h2 id="course-grammar" className="pt-3 text-xl font-semibold">Grammatik</h2>
+      <p className="mt-1 mb-2 text-sm text-ink-2">Find the pattern in examples, check the rule, then practise. More topics sit in the units above.</p>
       <List>
         {topics.map((t) => (
           <Row
@@ -46,9 +46,8 @@ function GrammarSection({ courseId, topics }: { courseId: string; topics: Gramma
   )
 }
 
-export default function ExamPath({ courseId, exam, grammar = [] }: {
-  courseId: string; exam: ExamOverview; grammar?: GrammarTopicSummary[]
-}) {
+/** The Goethe-Zertifikat B1 section: exam-format activities, kept apart from the everyday units. */
+export default function ExamPath({ courseId, exam }: { courseId: string; exam: ExamOverview }) {
   const nav = useNav()
   const me = useMe()
   const [busy, setBusy] = useState(false)
@@ -67,16 +66,26 @@ export default function ExamPath({ courseId, exam, grammar = [] }: {
   }
 
   return (
-    <div className="space-y-6">
-      <section aria-label="German B1 activities" className="space-y-3">
-        {exam.activities.length === 0 && <p className="text-sm text-ink-2">German B1 activities are awaiting review.</p>}
+    <section aria-labelledby="goethe-b1" className="scroll-mt-20 space-y-6">
+      <header>
+        <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-ink-3">Exam practice</p>
+        <h2 id="goethe-b1" className="mt-0.5 flex flex-wrap items-center gap-2 text-xl font-semibold tracking-tight">
+          Goethe-Zertifikat B1 <ExamTag />
+        </h2>
+        <p className="mt-1 text-sm text-ink-2">
+          Placement, Lesen, Hören and Schreiben in the exam format, timed, with a skill profile. Optional: skip this
+          section if you are learning German for everyday life. Sprechen is in Talk.
+        </p>
+      </header>
+      <div className="space-y-3">
+        {exam.activities.length === 0 && <p className="text-sm text-ink-2">Exam activities are awaiting review.</p>}
         {exam.activities.map((activity, i) => (
           <Fragment key={activity.id}>
           {activity.kind === 'writing' && exam.activities[i - 1]?.kind !== 'writing' && (
-            <h2 className="pt-3 text-xl font-semibold">Schreiben</h2>
+            <h3 className="pt-3 text-xl font-semibold">Schreiben</h3>
           )}
           <article className="rounded-2xl border border-line bg-surface p-4">
-            <h2 className="text-lg font-semibold">{activity.title}</h2>
+            <h3 className="flex flex-wrap items-center gap-2 text-lg font-semibold"><ExamTag />{activity.title}</h3>
             <p className="mt-1 text-sm text-ink-2">{activity.description}</p>
             <p className="mt-1 text-sm text-ink-3">
               {activity.kind === 'reading' || activity.kind === 'writing' ? `${activity.minutes} min pacing target` : `About ${activity.minutes} min`}
@@ -105,8 +114,7 @@ export default function ExamPath({ courseId, exam, grammar = [] }: {
           </Fragment>
         ))}
         <ErrorNote error={error} />
-      </section>
-      {grammar.length > 0 && <GrammarSection courseId={courseId} topics={grammar} />}
+      </div>
       <a
         href="https://www.goethe.de/ins/de/de/prf/gzb1/ueb.html"
         className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"
@@ -114,6 +122,6 @@ export default function ExamPath({ courseId, exam, grammar = [] }: {
         Official Goethe B1 practice materials
       </a>
       <SkillProfile signals={exam.signals} />
-    </div>
+    </section>
   )
 }

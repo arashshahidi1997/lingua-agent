@@ -4,6 +4,7 @@ course: de-en-b1
 topics:
   - id: g-connectors
     title: Main-clause and subordinate-clause word order
+    unit: de-u2
     status: draft
     review: pending
     intro: Follow the highlighted finite verbs. Compare a time phrase, a connector between two statements, and a subordinate clause at the start.
@@ -40,6 +41,7 @@ topics:
 
   - id: g-konjunktiv-ii
     title: Konjunktiv II for requests, wishes and advice
+    unit: de-u3
     status: draft
     review: pending
     intro: A customer makes a request, a commuter imagines a better routine, and a friend gives advice. What do the highlighted forms have in common?
@@ -146,6 +148,7 @@ topics:
 
   - id: g-prepositions-case
     title: Case after prepositions
+    unit: de-u1
     status: draft
     review: pending
     intro: Compare the two sentences with in. Then see what happens with durch, mit and wegen.
@@ -244,6 +247,7 @@ topics:
 
   - id: g-adjective-endings
     title: Adjective endings with and without articles
+    unit: de-u1
     status: draft
     review: pending
     intro: The soup stays the same. Compare the endings on heiß as the article and the role of the phrase change.
@@ -308,6 +312,7 @@ topics:
 
   - id: g-zu-infinitive
     title: Zu-infinitives and ways to express purpose
+    unit: de-u2
     status: draft
     review: pending
     intro: The first three examples show infinitives after a plan, an attempt or a modal. The last two both express a goal. Who is meant to do what?
