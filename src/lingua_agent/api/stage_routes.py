@@ -13,13 +13,15 @@ The contract lives in web/src/lib/stages-api.ts; keep the two in step.
 from __future__ import annotations
 
 import logging
+from datetime import datetime
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from ..config import Settings
-from ..ids import make_id
+from ..course.store import clamp_time
+from ..ids import make_id, short_hash
 from ..models import Flashcard
 from ..models.base import utcnow
 from ..models.srs import ReviewEvent
@@ -132,6 +134,8 @@ class UseItRequest(BaseModel):
 
 class SelfCheck(UseItRequest):
     ok: bool
+    event_id: str | None = Field(None, max_length=80, description="Idempotency key: a replay is ignored.")
+    at: datetime | None = None   # when it happened (an offline replay)
 
 
 class UseItOut(U.UseItResult):
@@ -139,11 +143,12 @@ class UseItOut(U.UseItResult):
     checklist: list[str] = []
 
 
-def _record(s: Settings, card: Flashcard, accepted: bool, before: str, after: str) -> None:
-    now = utcnow()
+def _record(s: Settings, card: Flashcard, accepted: bool, before: str, after: str, *,
+            event_id: str | None = None, at: datetime | None = None) -> None:
+    now = at or utcnow()
     JsonRepository(s.data_dir, "flashcards", Flashcard).save(card)
     JsonRepository(s.data_dir, "reviews", ReviewEvent).save(ReviewEvent(
-        id=make_id("rev", card.id, now.isoformat(), "use"), card_id=card.id, rating=4 if accepted else 1,
+        id=event_id or make_id("rev", card.id, now.isoformat(), "use"), card_id=card.id, rating=4 if accepted else 1,
         reviewed_at=now, interval_before=card.interval, interval_after=card.interval,
         ease_before=card.ease_factor, ease_after=card.ease_factor, repetitions_before=card.repetitions,
         repetitions_after=card.repetitions, drill="use", step_before=before, step_after=after))
@@ -177,8 +182,15 @@ def use_it_check(card_id: str, req: UseItRequest, request: Request, s: Settings 
 @router.post("/stages/use-it/{card_id}/self", response_model=UseItOut)
 def use_it_self(card_id: str, req: SelfCheck, s: Settings = Depends(get_settings)) -> UseItOut:
     card = _card(s, card_id)
-    before, after = stages.promote_use(card, req.ok)
-    _record(s, card, req.ok, before, after)
+    event_id = f"rev_{short_hash('use', req.event_id, length=20)}" if req.event_id else None
+    if event_id and JsonRepository(s.data_dir, "reviews", ReviewEvent).get(event_id) is not None:
+        step = stages.step_of(card)
+        return UseItOut(accepted=req.ok, verdict="good" if req.ok else "not yet", checker="self",
+                        stage_before=stages.STAGE_OF_STEP[step], stage_after=stages.STAGE_OF_STEP[step],
+                        step_after=step, example=U.example(card), checklist=U.checklist(card))
+    at = clamp_time(req.at)
+    before, after = stages.promote_use(card, req.ok, now=at)
+    _record(s, card, req.ok, before, after, event_id=event_id, at=at)
     return UseItOut(accepted=req.ok, verdict="good" if req.ok else "not yet", checker="self",
                     stage_before=stages.STAGE_OF_STEP[before], stage_after=stages.STAGE_OF_STEP[after],
                     step_after=after, example=U.example(card), checklist=U.checklist(card))

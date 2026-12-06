@@ -168,7 +168,7 @@ def complete(course_id: str, family_id: str, req: CompleteRequest, request: Requ
     store.record(prog.families, f.id, score)
     prog.updated_at = utcnow()
     store.save_progress(s, prog)
-    store.log_activity(s, req.seconds)
+    store.log_activity(s, req.seconds, today=store.event_day(req.at))
     return CompleteResponse(score=score, passed=True, cards_added=0, unlocked=None)
 
 
