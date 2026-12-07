@@ -8,6 +8,7 @@ import { useNav } from '../state/nav'
 import { useSettings } from '../state/settings'
 import { Button, Empty, ErrorNote, IconButton, Loading, Screen, inputCls } from '../components/ui'
 import { PlayButton } from '../components/PlayButton'
+import { isOnline } from '../lib/net'
 
 /**
  * Today's "use it" task: write (or say) one sentence of your own with a semi-active word. ChatGPT checks it
@@ -34,7 +35,8 @@ export default function UseIt() {
   const check = async () => {
     if (!card || busy || sentence.length < 2) return
     if (dictation.listening) dictation.stop()
-    if (t?.checker !== 'model') { setSelfMode(true); return }
+    // No connection: the model check runs on the server, so use the checklist (it syncs later).
+    if (t?.checker !== 'model' || !isOnline()) { setSelfMode(true); return }
     setBusy(true); setError(null)
     try {
       setResult(await stagesApi.check(card.id, sentence))

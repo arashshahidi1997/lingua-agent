@@ -2,6 +2,9 @@
 // Path, exercises, practice, Today, stories, Talk, speech, recordings, and audio.
 // Mirrors src/lingua_agent/api/course_routes.py and course_schemas.py.
 
+import { apiFetch, syncHost } from './net'
+import { checkGrammar, gradeExam, loadPack } from './offline-check'
+import { orLocal, orQueue, scoreOf } from './offline'
 import type { Card } from './api'
 
 // ---- shared ---------------------------------------------------------------
@@ -159,6 +162,8 @@ export interface ExamSubmission {
 export interface ExamAttempt {
   elapsed_seconds: number
   pacing_seconds: number | null
+  offline?: boolean           // marked on the tablet (no connection); the server marks it when it syncs
+  unmarked?: boolean          // offline and the answer pack doesn't have this activity: marked on sync
   items: (ExamKey & { question_id: string; selected: string | null; correct: boolean })[]
   plays?: Record<string, number>
 }
@@ -264,6 +269,7 @@ export interface CompleteRequest {
   results: ItemResult[]
   seconds: number             // time spent, for the daily goal
   event_id?: string | null    // makes the call idempotent (offline queue replays)
+  at?: string                 // an offline replay: when it happened (ISO), so its minutes go to that day
 }
 
 export interface CompleteResponse {
@@ -500,7 +506,7 @@ export interface WhoAmI { login: string; name: string; owner: boolean }
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const isForm = init?.body instanceof FormData
-  const res = await fetch(`/api${path}`, {
+  const res = await apiFetch(`/api${path}`, {
     ...init,
     headers: isForm ? init?.headers : { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
   })
@@ -541,11 +547,22 @@ export const courseApi = {
 
   examActivity: (courseId: string, activityId: string, review?: boolean) =>
     req<ExamActivity>(`/courses/${courseId}/exam/${activityId}${review ? '?review=true' : ''}`),
-  skipPlacement: (courseId: string) => post<void>(`/courses/${courseId}/exam/placement/skip`),
+  skipPlacement: (courseId: string) => orQueue<void>({ type: 'http', method: 'POST', path: `/courses/${courseId}/exam/placement/skip`,
+    body: {}, kind: 'exam', label: 'Placement skipped' }, () => undefined),
   examTranscripts: (courseId: string, activityId: string) =>
     req<ExamTranscripts>(`/courses/${courseId}/exam/${activityId}/transcripts`),
-  submitExam: (courseId: string, activityId: string, body: ExamSubmission) =>
-    post<ExamAttempt>(`/courses/${courseId}/exam/${activityId}/submit`, body),
+  // Offline: marked on the tablet from the answer pack (offline: true) and sent when back online; the
+  // server marks the same submission (same id) the same way.
+  submitExam: (courseId: string, activityId: string, body: ExamSubmission, minutes?: number) =>
+    orQueue<ExamAttempt>({ type: 'http', method: 'POST', path: `/courses/${courseId}/exam/${activityId}/submit`,
+      body: body as unknown as Record<string, unknown>, kind: 'exam', label: 'Exam practice submitted', ref: `exam:${courseId}:${activityId}` },
+    async () => {
+      const keys = (await loadPack(courseId)).exam[activityId]
+      if (!keys || keys.version !== body.version) {
+        return { elapsed_seconds: body.elapsed_seconds, pacing_seconds: null, items: [], plays: body.plays, offline: true, unmarked: true }
+      }
+      return { ...gradeExam(keys.keys, body), pacing_seconds: minutes ? minutes * 60 : null, offline: true }
+    }),
   setExamReview: (courseId: string, activityId: string, version: number, review: ExamReview) =>
     req<void>(`/courses/${courseId}/exam/${activityId}/status`, {
       method: 'PUT', body: JSON.stringify({ version, review }),
@@ -588,10 +605,20 @@ export const courseApi = {
   // Owner only: approve a draft topic for everyone, or take it back to draft.
   setGrammarStatus: (courseId: string, topicId: string, status: 'draft' | 'reviewed') =>
     req<void>(`/courses/${courseId}/grammar/${topicId}/status`, { method: 'PUT', body: JSON.stringify({ status }) }),
-  grammarCheck: (courseId: string, topicId: string, task: number, answer: string) =>
-    post<GrammarCheck>(`/courses/${courseId}/grammar/${topicId}/check`, { task, answer }),
+  // Offline: checked against the downloaded answer pack; finishing waits in the outbox.
+  grammarCheck: (courseId: string, topicId: string, task: number, answer: string) => orLocal(
+    () => post<GrammarCheck>(`/courses/${courseId}/grammar/${topicId}/check`, { task, answer }),
+    async () => {
+      const pack = await loadPack(courseId)
+      const t = pack.grammar[topicId]?.[task]
+      if (!t) throw new Error('This task isn’t in the downloaded course. Download it again in Settings → Offline.')
+      const [correct, note] = checkGrammar(t, answer, pack.lang)
+      return { correct, answer: t.answer, answer_tr: t.answer_tr, note }
+    }),
   grammarComplete: (courseId: string, topicId: string, body: CompleteRequest) =>
-    post<CompleteResponse>(`/courses/${courseId}/grammar/${topicId}/complete`, body),
+    orQueue<CompleteResponse>({ type: 'http', method: 'POST', path: `/courses/${courseId}/grammar/${topicId}/complete`,
+      body: body as unknown as Record<string, unknown>, kind: 'lab', label: 'Grammar topic finished', stamp: 'at' },
+    () => ({ score: scoreOf(body.results), passed: true, cards_added: 0, unlocked: null })),
 
   // A story with gaps chosen by a grammar focus; a new seed gives new gaps.
   cloze: (id: string, focus: ClozeFocus, seed: number) => req<Cloze>(`/stories/${id}/cloze${q({ focus, seed })}`),
@@ -619,14 +646,14 @@ export const courseApi = {
     f.append('audio', blob, `turn.${ext}`)
     return req<TalkTranscript>(`/talk/sessions/${id}/transcribe`, { method: 'POST', body: f })
   },
-  talkAudioUrl: (id: string, name: string) => `/api/talk/sessions/${encodeURIComponent(id)}/audio/${encodeURIComponent(name)}`,
+  talkAudioUrl: (id: string, name: string) => `${syncHost()}/api/talk/sessions/${encodeURIComponent(id)}/audio/${encodeURIComponent(name)}`,
   endTalk: (id: string) => post<TalkSummary>(`/talk/sessions/${id}/end`),
 
   // speech. ttsUrl returns 404 when no server voice is installed: fall back to speechSynthesis.
   speech: () => req<SpeechInfo>('/speech'),
   // v: bumped when cached speech must be refetched (2 = native takes may replace synthetic speech).
   ttsUrl: (text: string, lang: string, voice?: 'male' | 'female') =>
-    `/api/tts${q({ lang, text, voice: voice === 'female' ? voice : undefined, v: 2 })}`,
+    `${syncHost()}/api/tts${q({ lang, text, voice: voice === 'female' ? voice : undefined, v: 2 })}`,
 
   // recordings (the learner's own voice)
   recordings: (ref?: string, refPrefix?: string, language?: string) =>

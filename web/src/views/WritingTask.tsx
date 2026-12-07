@@ -5,6 +5,9 @@ import {
 } from '../lib/course-api'
 import { errorMessage, formatTime, isStatus, useAsync, useSecondsSince } from '../lib/hooks'
 import { newEventId } from '../lib/ids'
+import { useOnline } from '../lib/net'
+import { onSynced, pendingRef, sendOrQueue, usePending } from '../lib/offline'
+import { NeedsConnection } from '../components/NeedsConnection'
 import { useActivityClock } from '../lib/activity'
 import { useNav } from '../state/nav'
 import { PhraseLinks } from '../components/PhraseLinks'
@@ -125,14 +128,24 @@ function Run({ courseId, task }: { courseId: string; task: WritingTask }) {
   const key = draftKey(courseId, task)
   const [draft, setDraft] = useState<Draft | null>(() => loadDraft(key))
   const [result, setResult] = useState<{ attempt: WritingAttempt; answer: WritingAnswer } | null>(null)
+  const ref = writingRef(courseId, task.id)
+  const pending = usePending()
+  const waiting = pending.find((e) => e.op.type === 'http' && e.op.ref === ref)
 
   useEffect(() => { saveDraft(key, draft) }, [key, draft])
+  // A text submitted offline: once it has synced, reload the task (it is among the earlier texts then).
+  useEffect(() => onSynced(() => { if (!pendingRef(ref)) nav.bumpData() }), [ref, nav])
+
+  if (waiting && !draft && waiting.op.type === 'http') {
+    return <Waiting task={task} text={String(waiting.op.body.text ?? '')} at={waiting.at} />
+  }
 
   if (draft) {
     return (
       <Editor
         courseId={courseId} task={task} draft={draft} onChange={setDraft}
         onSubmitted={(r) => { setDraft(null); setResult(r); nav.bumpData() }}
+        onQueued={() => setDraft(null)}
       />
     )
   }
@@ -145,6 +158,26 @@ function Run({ courseId, task }: { courseId: string; task: WritingTask }) {
   }
   return <Intro task={task} onBegin={() => setDraft({ text: '', startedAt: Date.now(), revisionOf: null })}
     onOpen={(attempt) => task.answer && setResult({ attempt, answer: task.answer })} />
+}
+
+const writingRef = (courseId: string, taskId: string) => `writing:${courseId}:${taskId}`
+
+/** Submitted with no connection: the text is kept in the outbox and sent when the server can be reached. */
+function Waiting({ task, text, at }: { task: WritingTask; text: string; at: number }) {
+  const nav = useNav()
+  return (
+    <Screen title={task.title} onBack={nav.close} backIcon="close">
+      <div className="mx-auto max-w-3xl space-y-4 p-4 pb-8">
+        <h1 lang="de" className="text-2xl font-semibold">{task.title}</h1>
+        <p role="status" className="rounded-xl bg-surface-2 px-3 py-2 text-sm text-ink-2">
+          Submitted with no connection on {new Date(at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.
+          Your text is kept on this tablet and goes to the server when you’re back online; then you rate it with the
+          checklist, see the model answer{task.feedback_available ? ' and can ask for feedback' : ''}.
+        </p>
+        <div lang="de" className="whitespace-pre-wrap rounded-2xl border border-line bg-surface p-4 font-serif text-[17px] leading-relaxed">{text}</div>
+      </div>
+    </Screen>
+  )
 }
 
 function Intro({ task, onBegin, onOpen }: {
@@ -183,9 +216,10 @@ function Intro({ task, onBegin, onOpen }: {
   )
 }
 
-function Editor({ courseId, task, draft, onChange, onSubmitted }: {
+function Editor({ courseId, task, draft, onChange, onSubmitted, onQueued }: {
   courseId: string; task: WritingTask; draft: Draft; onChange: (d: Draft) => void
   onSubmitted: (r: { attempt: WritingAttempt; answer: WritingAnswer }) => void
+  onQueued: () => void
 }) {
   const nav = useNav()
   const clock = useActivityClock('other')
@@ -205,11 +239,15 @@ function Editor({ courseId, task, draft, onChange, onSubmitted }: {
     setBusy(true)
     setError(undefined)
     try {
-      const r = await courseApi.submitWriting(courseId, task.id, {
-        id: submissionId, version: task.version, text: draft.text, elapsed_seconds: elapsed, revision_of: draft.revisionOf,
+      // Offline the text waits in the outbox (the submission id makes a replay safe) and stays readable.
+      const sent = await sendOrQueue<{ attempt: WritingAttempt; answer: WritingAnswer }>({
+        type: 'http', method: 'POST', path: `/courses/${courseId}/writing/${task.id}/submit`,
+        body: { id: submissionId, version: task.version, text: draft.text, elapsed_seconds: elapsed, revision_of: draft.revisionOf },
+        kind: 'writing', label: `Schreiben: ${task.title}`, ref: writingRef(courseId, task.id),
       })
       clock.stop()
-      onSubmitted(r)
+      if (sent.queued) onQueued()
+      else onSubmitted(sent.data)
     } catch (e) {
       setError(isStatus(e, 409) ? 'This task changed. Copy your text, then reopen the task.' : errorMessage(e))
     } finally {
@@ -277,6 +315,7 @@ function Review({ courseId, task, initial, answer, onRevise }: {
   const [askedAt, setAskedAt] = useState<number | null>(null)
   const asking = askedAt !== null
   const [feedbackError, setFeedbackError] = useState<string>()
+  const online = useOnline()
   const complete = task.criteria.every((c) => ratings[c.id])
   const asked = useSecondsSince(askedAt)
 
@@ -363,7 +402,9 @@ function Review({ courseId, task, initial, answer, onRevise }: {
 
         <section aria-labelledby="feedback" className="space-y-3">
           <h2 id="feedback" className="text-xl font-semibold">Model feedback</h2>
-          {attempt.feedback ? <FeedbackView attempt={attempt} task={task} /> : task.feedback_available ? (
+          {attempt.feedback ? <FeedbackView attempt={attempt} task={task} /> : task.feedback_available && !online ? (
+            <NeedsConnection what="Model feedback">Your text is saved; ask for feedback when you’re back online.</NeedsConnection>
+          ) : task.feedback_available ? (
             <>
               <p className="text-sm text-ink-2">A language model reads your text and quotes each sentence it corrects. It can be wrong; your self-review stays the record.</p>
               <Button variant="secondary" disabled={asking} onClick={() => void askFeedback()}>

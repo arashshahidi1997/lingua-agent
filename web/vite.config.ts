@@ -38,10 +38,17 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
-            // Audio (TTS, recordings, imported tracks) streams with range
-            // requests; keep it out of the cache.
-            urlPattern: ({ request }) => request.destination === 'audio' || request.destination === 'video',
-            handler: 'NetworkOnly',
+            // Speech (OFF, docs/adr/0001-offline-first.md): "Download for offline" puts a course's speech in
+            // this cache (lib/download.ts); played from here with range support, so <audio> works offline.
+            // Other speech comes from the network; <audio> asks with a Range header, so the server answers 206,
+            // which is never cached: the cache holds what was downloaded (plus any full 200 answer).
+            urlPattern: /\/api\/tts\?/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'lingua-audio',
+              rangeRequests: true,
+              cacheableResponse: { statuses: [200] },
+            },
           },
           {
             // Hören clips: fetched whole (not streamed) before an activity starts. The URL carries a
@@ -50,26 +57,20 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'lingua-exam-audio',
-              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 60 },
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 60 },
               cacheableResponse: { statuses: [200] },
             },
           },
           {
-            // Exam details may contain owner-only drafts or review keys.
-            urlPattern: /\/api\/courses\/[^/]+\/exam\//i,
+            // Other audio (recordings, imported tracks) streams with range requests; keep it out of the cache.
+            urlPattern: ({ request }) => request.destination === 'audio' || request.destination === 'video',
             handler: 'NetworkOnly',
           },
           {
-            // Network-first for API: always prefer fresh data, fall back to
-            // cached responses when offline so SRS review keeps working
-            // on the train.
+            // API reads are kept by the app itself, in IndexedDB (lib/net.ts), and served from there when
+            // offline; writes wait in the outbox (lib/offline.ts). The service worker stays out of the way.
             urlPattern: /\/api\/.*/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'lingua-api',
-              networkTimeoutSeconds: 5,
-              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 14 },
-            },
+            handler: 'NetworkOnly',
           },
         ],
       },

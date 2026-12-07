@@ -9,6 +9,7 @@ import { lookApi, type FamilyWord, type Origin, type OriginGroup, type OriginSou
 import { errorMessage, useAsync } from '../lib/hooks'
 import { PlayButton } from './PlayButton'
 import { IconButton } from './ui'
+import { useOnline } from '../lib/net'
 
 export interface OriginTarget { word: string; pos: string }
 
@@ -212,13 +213,15 @@ function StoryBlock({ o, lang, support }: { o: Origin; lang: string; support: st
   const [err, setErr] = useState<string | null>(null)
   const saved = useAsync(o.story_cached ? `story|${lang}|${o.word}|${o.pos}` : null, () => lookApi.savedStory(lang, o.word, o.pos, support))
   const shown = story ?? saved.data ?? null
+  const online = useOnline()
   const ask = async () => {
     setBusy(true); setErr(null)
     try { setStory(await lookApi.story({ lang, support, word: o.word, pos: o.pos, gloss: o.gloss })) } catch (e) { setErr(errorMessage(e)) } finally { setBusy(false) }
   }
   return (
     <Block title="The story">
-      {!shown && o.story && (
+      {!shown && o.story && !online && <p className="text-[13.5px] text-ink-3">Tell me the story needs a connection.</p>}
+      {!shown && o.story && online && (
         <button type="button" disabled={busy} onClick={ask}
           className="mt-1 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-accent-soft px-3 text-[14px] font-medium text-accent disabled:opacity-60">
           <Sparkles size={15} aria-hidden /> {busy ? 'Asking ChatGPT… (10–30 s)' : 'Tell me the story'}

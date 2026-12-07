@@ -1,6 +1,9 @@
 // Vocabulary stages: counts per stage and the "use it" task.
 // Mirrors src/lingua_agent/api/stage_routes.py and src/lingua_agent/srs/{stages,use_it}.py.
 
+import { apiFetch } from './net'
+import { newEventId } from './ids'
+import { orQueue } from './offline'
 import type { Card, Stage } from './api'
 
 export const STAGES: Stage[] = ['exposed', 'passive', 'semi-active', 'active']
@@ -49,7 +52,7 @@ export interface UseItResult {
 }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
+  const res = await apiFetch(`/api${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
   if (!res.ok) {
     let detail = res.statusText
     try { detail = (await res.json()).detail ?? detail } catch { /* ignore */ }
@@ -64,8 +67,16 @@ export const stagesApi = {
   useIt: (target: string) => call<UseItTask>(`/stages/use-it?${new URLSearchParams({ target })}`),
   check: (cardId: string, sentence: string) =>
     call<UseItResult>(`/stages/use-it/${cardId}`, { method: 'POST', body: JSON.stringify({ sentence }) }),
+  // A self-check needs no model, so it works offline: it waits in the outbox (idempotent by event_id).
   selfCheck: (cardId: string, sentence: string, ok: boolean) =>
-    call<UseItResult>(`/stages/use-it/${cardId}/self`, { method: 'POST', body: JSON.stringify({ sentence, ok }) }),
+    orQueue<UseItResult>({ type: 'http', method: 'POST', path: `/stages/use-it/${cardId}/self`,
+      body: { sentence, ok, event_id: newEventId() }, kind: 'review', label: 'Use it: self-check', stamp: 'at' },
+    (): UseItResult => ({
+      accepted: ok, verdict: ok ? 'good' : 'not yet', corrected: '', better: '', checker: 'self',
+      feedback: 'Saved on this tablet. The card moves on when it syncs.', provider: null, model: null,
+      latency_seconds: null, stage_before: 'semi-active', stage_after: 'semi-active', step_after: '', example: null,
+      checklist: [],
+    })),
 }
 
 // ---- the cloze answer ------------------------------------------------------------

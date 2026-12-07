@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ExamClip } from './course-api'
 import { errorMessage } from './hooks'
+import { apiUrl } from './net'
 
 /** State kept in localStorage under `key` (null = plain state). Survives a reload mid-activity. */
 export function useStored<T>(key: string | null, initial: T) {
@@ -48,7 +49,7 @@ export function useClipAudio(clips: ExamClip[], enabled: boolean) {
           return
         }
         try {
-          const res = await fetch(clip.audio_url)
+          const res = await fetch(apiUrl(clip.audio_url))
           if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
           const url = URL.createObjectURL(await res.blob())
           made.push(url)

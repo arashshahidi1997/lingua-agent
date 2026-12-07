@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
-import { BookOpen, CloudOff, Library as LibraryIcon, MessageCircle, Route, Settings as SettingsIcon } from 'lucide-react'
+import { BookOpen, CloudOff, RefreshCw, Library as LibraryIcon, MessageCircle, Route, Settings as SettingsIcon } from 'lucide-react'
 import { onSynced, pendingCount, startOfflineSync, subscribeQueue } from './lib/offline'
 import { CourseMargins } from './components/CourseBorder'
 import { UpdateBanner } from './components/UpdateBanner'
@@ -35,6 +35,8 @@ import VoiceReview from './views/VoiceReview'
 import NewsReader from './views/NewsReader'
 import StatsView from './views/Stats'
 import { useTalkEnabled } from './lib/features'
+import { useOnline } from './lib/net'
+import { OnlineOnlyScreen } from './components/NeedsConnection'
 
 const TABS: { key: Tab; label: string; icon: ReactNode }[] = [
   { key: 'today', label: 'Today', icon: <BookOpen size={22} strokeWidth={1.75} /> },
@@ -100,13 +102,7 @@ function Shell() {
           <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
             <span className="text-[15px] font-semibold tracking-tight text-ink md:invisible">lingua</span>
             <div className="flex items-center gap-1.5">
-              {pending > 0 && (
-                <span role="status" title="Saved offline — will sync" className="inline-flex items-center gap-1.5 text-[12px] text-ink-3">
-                  <CloudOff size={16} aria-hidden />
-                  <span className="hidden sm:inline">Saved offline — will sync</span>
-                  <span className="sr-only sm:hidden">Saved offline — will sync</span>
-                </span>
-              )}
+              <SyncChip pending={pending} onOpen={() => open({ kind: 'settings' })} />
               <PairChip />
               <IconButton size="lg" label="Settings" onClick={() => open({ kind: 'settings' })}>
                 <SettingsIcon size={20} strokeWidth={1.75} />
@@ -150,8 +146,28 @@ function Shell() {
   )
 }
 
+/** "n changes waiting to sync" / "Offline" in the header; opens Settings → Offline. */
+function SyncChip({ pending, onOpen }: { pending: number; onOpen: () => void }) {
+  const online = useOnline()
+  if (online && pending === 0) return null
+  const text = pending > 0
+    ? `${pending} ${pending === 1 ? 'change' : 'changes'} waiting to sync`
+    : 'Offline'
+  return (
+    <button type="button" onClick={onOpen} title={online ? 'Syncing…' : 'Offline: your work is kept on this device'}
+      className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-[12px] text-ink-3 hover:bg-hover">
+      {online ? <RefreshCw size={15} aria-hidden /> : <CloudOff size={16} aria-hidden />}
+      <span className="hidden sm:inline">{online ? text : pending > 0 ? `Offline · ${text}` : text}</span>
+      <span className="sm:hidden" aria-hidden>{pending > 0 ? pending : ''}</span>
+      <span className="sr-only sm:hidden">{online ? text : `Offline. ${text}`}</span>
+    </button>
+  )
+}
+
 function OverlayView({ overlay }: { overlay: Overlay }) {
   const talkOn = useTalkEnabled()
+  const online = useOnline()
+  const { close } = useNav()
   switch (overlay.kind) {
     case 'settings': return <Settings />
     case 'lesson-sheet': return <LessonSheet courseId={overlay.courseId} lessonId={overlay.lessonId} locked={overlay.locked} />
@@ -171,6 +187,7 @@ function OverlayView({ overlay }: { overlay: Overlay }) {
     case 'news': return <NewsReader />
     case 'stats': return <StatsView />
     case 'talk':
+      if (!online) return <OnlineOnlyScreen what="Talk" title="Talk" onClose={close} />
       // Built-in Talk is off until a good enough model is set: role-plays open as prompts for your own chatbot.
       if (talkOn === null) return null
       if (!talkOn) return overlay.scenarioId ? <ChatbotPrompt scenarioId={overlay.scenarioId} /> : null

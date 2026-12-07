@@ -1,6 +1,9 @@
 // Redemittel in the Lab: phrase sets by function, context exercises, phrases as Review cards.
 // Mirrors src/lingua_agent/api/phrase_routes.py and src/lingua_agent/course/phrases.py.
 
+import { apiFetch } from './net'
+import { checkPhrase, loadPack } from './offline-check'
+import { orLocal, orQueue, scoreOf } from './offline'
 export type Register = 'neutral' | 'formal' | 'informal'
 export type PhraseReview = 'pending' | 'approved'
 
@@ -55,7 +58,7 @@ export type PhraseLinks = Record<'writing' | 'talk', Record<string, SetLink[]>>
 export const GAP = '___'
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api/courses${path}`, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) } })
+  const res = await apiFetch(`/api/courses${path}`, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) } })
   if (!res.ok) {
     let detail = res.statusText
     try { detail = (await res.json()).detail ?? detail } catch { /* ignore */ }
@@ -72,12 +75,22 @@ export const phrasesApi = {
   set: (courseId: string, setId: string) => req<PhraseSet>(`/${courseId}/phrases/${setId}`),
   setReview: (courseId: string, setId: string, review: PhraseReview) =>
     post<void>(`/${courseId}/phrases/${setId}/review`, { review }, 'PUT'),
-  check: (courseId: string, setId: string, exercise: string, answer: string) =>
-    post<PhraseCheck>(`/${courseId}/phrases/${setId}/check`, { exercise, answer }),
+  // Offline: checked against the downloaded answer pack; finishing and cards wait in the outbox.
+  check: (courseId: string, setId: string, exercise: string, answer: string) => orLocal(
+    () => post<PhraseCheck>(`/${courseId}/phrases/${setId}/check`, { exercise, answer }),
+    async () => {
+      const pack = await loadPack(courseId)
+      const ex = pack.phrases[setId]?.[exercise]
+      if (!ex) throw new Error('This exercise isn’t in the downloaded course. Download it again in Settings → Offline.')
+      const [correct, note] = checkPhrase(ex, answer, pack.lang)
+      return { correct, answer: ex.answer, note, why: ex.why }
+    }),
   complete: (courseId: string, setId: string, body: { results: { item_id: string; correct: boolean }[]; seconds: number; event_id: string }) =>
-    post<{ score: number }>(`/${courseId}/phrases/${setId}/complete`, body),
+    orQueue<{ score: number }>({ type: 'http', method: 'POST', path: `/courses/${courseId}/phrases/${setId}/complete`, body,
+      kind: 'lab', label: 'Phrase set finished', stamp: 'at' }, () => ({ score: scoreOf(body.results) })),
   addCard: (courseId: string, setId: string, phrase: string) =>
-    post<{ id: string; created: boolean }>(`/${courseId}/phrases/${setId}/cards`, { phrase }),
+    orQueue<{ id: string; created: boolean }>({ type: 'http', method: 'POST', path: `/courses/${courseId}/phrases/${setId}/cards`,
+      body: { phrase }, kind: 'card', label: 'Phrase card added' }, () => ({ id: '', created: true })),
   links: (courseId: string) => req<PhraseLinks>(`/${courseId}/phrase-links`),
 }
 
