@@ -74,7 +74,17 @@ function SyncStatus() {
       {refused.length > 0 && (
         <div className="mt-3 rounded-xl bg-danger-soft px-3 py-2 text-[13.5px]">
           <p className="font-medium">The server didn’t accept {refused.length === 1 ? 'one change' : `${refused.length} changes`}:</p>
-          <ul className="mt-1 space-y-0.5">{refused.map((r, i) => <li key={i}>{when(r.at)} · {r.label}: {r.detail}</li>)}</ul>
+          <ul className="mt-1 space-y-0.5">{refused.map((r, i) => (
+            <li key={i}>
+              {when(r.at)} · {r.label}: {r.detail}
+              {r.text && (
+                <details>
+                  <summary className="cursor-pointer text-accent">Your text</summary>
+                  <p lang="de" className="mt-1 whitespace-pre-wrap rounded-lg bg-surface p-2 text-ink">{r.text}</p>
+                </details>
+              )}
+            </li>
+          ))}</ul>
           <button type="button" className="mt-1 text-accent underline" onClick={() => void clearRefused()}>Dismiss</button>
         </div>
       )}

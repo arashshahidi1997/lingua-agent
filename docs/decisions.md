@@ -70,3 +70,12 @@ comes back soon. (The app still runs SM-2; D6's FSRS swap would keep the same ru
 stages derive their step (reading-help cards seen/recognised by reviews; course, Talk and own-text cards
 recognised, or recalled after two correct recalls in a row), so Persian cards keep their recall drill.
 Code: `srs/stages.py`, `srs/use_it.py`, `api/stage_routes.py`.
+
+## D15 — Offline-first on the tablet: kept reads, an outbox, answers checked on the device (OFF, 2026-12-08)
+For B1 study on the train (infra ADRs 0088/0089). The selected course is downloaded on demand (Settings →
+Offline: reads in IndexedDB, an answer pack, the dictionary entries of its words, optional speech with a
+size estimate); progress and answers wait in an IndexedDB outbox with idempotency keys and the time they
+happened, and sync to the XPS when it can be reached ("n changes waiting to sync"). Lab, phrase, family and
+exam answers are checked on the device with a port of the server checkers, kept in step by
+`tools/offline_check_parity.py`. AI stays online-only with a "needs a connection" state; the sync host is a
+setting, same origin by default. Design, conflict rules and what stays online: [ADR 0001](adr/0001-offline-first.md).

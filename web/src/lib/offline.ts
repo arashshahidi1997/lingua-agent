@@ -34,7 +34,8 @@ export type OpKind = 'review' | 'lesson' | 'lab' | 'exam' | 'writing' | 'card' |
 
 export interface Entry { seq?: number; op: QueuedOp; at: number }
 
-export interface Refused { label: string; detail: string; at: number }
+/** A change the server refused (4xx). `text`: a Schreiben text, kept so it can be copied, not lost. */
+export interface Refused { label: string; detail: string; at: number; text?: string }
 
 // ---- state (memory mirror of the IndexedDB outbox) ----------------------------------------------
 
@@ -130,7 +131,9 @@ async function remove(entry: Entry) {
 }
 
 async function setAside(entry: Entry, detail: string) {
-  refused = [{ label: describe(entry.op), detail, at: entry.at }, ...refused].slice(0, 20)
+  const op = entry.op
+  const text = op.type === 'http' && op.kind === 'writing' ? String(op.body.text ?? '') : undefined
+  refused = [{ label: describe(op), detail, at: entry.at, ...(text ? { text } : {}) }, ...refused].slice(0, 20)
   await idb.put('meta', refused, 'refused').catch(() => undefined)
 }
 

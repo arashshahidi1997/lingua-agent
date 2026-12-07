@@ -74,9 +74,14 @@ A few cross-cutting pieces:
 - **Script display** (Both / Script only / Transliteration): every piece of target-language text goes
   through `components/Text.tsx` (`Target` for short strings, `ItemText` for text + transliteration + gloss);
   the rule itself is `lib/script.ts`.
-- **Offline queue** (`lib/offline.ts`): lesson, quiz and practice completions, card reviews and activity
-  time carry an `event_id`; when the network is down they are kept in localStorage and replayed in order
-  on the `online` event and at app start. Review falls back to the due cards last fetched on this device.
+- **Offline** ([ADR 0001](adr/0001-offline-first.md)): every API call goes through `apiFetch`
+  (`lib/net.ts`: sync host, JSON reads kept in IndexedDB and served when offline, `useOnline()`). Writes
+  that must survive no connection go through `sendOrQueue` / `orQueue` (`lib/offline.ts`, an IndexedDB
+  outbox replayed in order with event ids); server-checked answers use `orLocal` with the downloaded answer
+  pack (`lib/offline-check.ts`; run `PYTHONPATH=src python tools/offline_check_parity.py` after changing a
+  checker on either side). Settings → Offline (`components/OfflineSettings.tsx`, `lib/download.ts`)
+  downloads a course. AI features show `NeedsConnection` when offline. A new screen that reads data works
+  offline once the download fetches its read (add it to `crawl()` in `lib/download.ts`).
 - **Who's signed in** (`lib/me.ts`): owner or guest, from `GET /api/me`; owner-only copy and settings
   check it.
 - **Per-course look** (`lib/look.ts`): the selected course's target language sets `data-course` on
