@@ -207,8 +207,13 @@ def test_skills_from_exam_lab_talk_and_reviews(client):
     msgs = []
     for i in range(12):
         msgs += [TalkMessage(role="user", content="Hallo"), turn("Fix" if i < 3 else None)]
-    JsonRepository(s.data_dir, "talk", TalkSession).save(TalkSession(id="t1", course_id=course.id, target="de",
-                                                                      support="en", messages=msgs))
+    talk = JsonRepository(s.data_dir, "talk", TalkSession)
+    # An exam course counts assessed Sprechen tasks (SPRECH), not the turns-without-a-correction proxy.
+    talk.save(TalkSession(id="t1", course_id=course.id, target="de", support="en", messages=msgs))
+    for i, score in enumerate((0.7, 0.8)):
+        talk.save(TalkSession(id=f"t{i + 2}", course_id=course.id, scenario_id="de-b1-sprechen-1", target="de",
+                              support="en", messages=msgs[:8], ended=True,
+                              summary={"completed": True, "assessment": {"score": score}}))
     card = _card(s, "c1", "die Zeit")
     now = utcnow()
     for i in range(40):
@@ -223,6 +228,7 @@ def test_skills_from_exam_lab_talk_and_reviews(client):
     lab = next(x for x in out["grammatik"].sources if x.source == "grammar")
     assert lab.score == pytest.approx(0.7) and lab.n == 20 and out["grammatik"].enough
     assert out["sprechen"].score == pytest.approx(0.75) and out["sprechen"].enough
+    assert [x.source for x in out["sprechen"].sources] == ["speaking"] and out["sprechen"].exam_score is None
     assert out["wortschatz"].score == pytest.approx(0.75) and out["wortschatz"].enough
     assert out["wortschatz"].trend and out["hoeren"].score is None
     assert out["schreiben"].note.startswith("No self-reviewed")

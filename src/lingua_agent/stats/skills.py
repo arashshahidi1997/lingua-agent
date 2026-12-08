@@ -7,7 +7,8 @@ Each source gives dated points (a score 0–1 and how much evidence it rests on)
 | Lesen      | exam activities: items tagged gist, detail, matching, stance |
 | Hören      | exam activities: items tagged listening-* |
 | Schreiben  | writing tasks: your self-review (met = 2, partly = 1, not yet = 0, over the rubric) |
-| Sprechen   | exam items tagged speaking; Talk: the share of your turns the partner didn't correct |
+| Sprechen   | exam courses: ChatGPT's assessment of finished Sprechen tasks in Talk and of timed rehearsals
+|            | against the B1 criteria (SPRECH); other courses: the share of Talk turns without a correction |
 | Grammatik  | exam items tagged rules, connectors, grammar-production; Grammar Lab topics |
 | Wortschatz | exam items tagged vocabulary; lessons and checkpoints; Redemittel sets; card reviews (Good or better) |
 
@@ -33,6 +34,7 @@ from ..models.srs import ReviewEvent
 from ..storage import JsonRepository
 from ..course import store
 from ..course.models import CourseDef, LessonRecord
+from ..course.sprechen import RehearsalSession
 from ..course.talk import TalkSession
 from ..course import writing as W
 from ..srs.stages import cards_for
@@ -56,6 +58,8 @@ SOURCES: dict[str, tuple[str, str, float]] = {
     "drill": ("Exam drills", "answers", 10),
     "writing": ("Writing tasks, self-reviewed", "tasks", 2),
     "talk": ("Talk, turns without a correction", "turns", 10),
+    "speaking": ("Sprechen tasks in Talk, assessed", "tasks", 2),
+    "rehearsal": ("Timed Sprechen rehearsals, assessed", "parts", 3),
     "grammar": ("Grammar Lab", "answers", 10),
     "lessons": ("Lessons and checkpoints", "answers", 10),
     "phrases": ("Redemittel", "answers", 10),
@@ -97,6 +101,8 @@ class SkillStat(BaseModel):
     score: float | None = None        # all sources, recent
     exam_score: float | None = None   # exam-format activities only
     exam_n: int = 0
+    exam_unit: str = "answers"
+    exam_enough: int = 10             # exam-format evidence before the figure is held against the mark
     enough: bool = False
     recent: bool = True               # False: no points in the last four weeks, older ones used
     note: str = ""
@@ -155,9 +161,15 @@ def _course_points(settings: Settings, course: CourseDef) -> list[Point]:
 
 
 def _talk_points(settings: Settings, course: CourseDef) -> list[Point]:
+    """Exam courses: the assessment of each finished Sprechen task. Others: turns without a correction."""
     out = []
     for sess in JsonRepository(settings.data_dir, "talk", TalkSession).list():
         if sess.target != course.target or (sess.course_id and sess.course_id != course.id):
+            continue
+        if course.exam:
+            score = ((sess.summary or {}).get("assessment") or {}).get("score")
+            if sess.ended and score is not None and sess.course_id == course.id:
+                out.append(Point(sess.updated_at, "sprechen", "speaking", float(score), 1))
             continue
         turns = corrected = 0
         msgs = sess.messages
@@ -174,6 +186,20 @@ def _talk_points(settings: Settings, course: CourseDef) -> list[Point]:
     return out
 
 
+def _rehearsal_points(settings: Settings, course: CourseDef) -> list[Point]:
+    """Each assessed Teil of a finished rehearsal (timer-only runs carry no score)."""
+    out = []
+    for sess in JsonRepository(settings.data_dir, "sprechen", RehearsalSession).list():
+        if sess.course_id != course.id or not sess.finished or not sess.review:
+            continue
+        at = sess.finished_at or sess.updated_at
+        for part in sess.review.get("parts", []):
+            score = (part.get("assessment") or {}).get("score")
+            if score is not None:
+                out.append(Point(at, "sprechen", "rehearsal", float(score), 1))
+    return out
+
+
 def _review_points(settings: Settings, course: CourseDef) -> list[Point]:
     ids = {c.id for c in cards_for(settings, course.target, course.id)}
     per_day: dict[str, list[ReviewEvent]] = defaultdict(list)
@@ -186,7 +212,8 @@ def _review_points(settings: Settings, course: CourseDef) -> list[Point]:
 
 def points(settings: Settings, course: CourseDef) -> list[Point]:
     return [*_exam_points(settings, course), *_writing_points(settings, course), *_course_points(settings, course),
-            *_talk_points(settings, course), *_review_points(settings, course)]
+            *_talk_points(settings, course), *_rehearsal_points(settings, course),
+            *_review_points(settings, course)]
 
 
 # ---- summing up --------------------------------------------------------------------------
@@ -225,9 +252,11 @@ def skill_stats(settings: Settings, course: CourseDef, *, now: datetime | None =
         stat.recent = bool(recent)
         stat.score = _mean(use)
         stat.enough = sum(_weight(p) for p in use) >= 1
-        exam = [p for p in use if p.source == "exam"]
+        exam = [p for p in use if p.source in ("exam", "rehearsal")]
         stat.exam_score = _mean(exam)
         stat.exam_n = int(sum(p.n for p in exam))
+        if key == "sprechen":
+            stat.exam_unit, stat.exam_enough = "rehearsal parts", 6
         per_source: dict[str, list[Point]] = defaultdict(list)
         for p in use:
             per_source[p.source].append(p)
@@ -247,7 +276,8 @@ def skill_stats(settings: Settings, course: CourseDef, *, now: datetime | None =
     exam_course = bool(course.exam)
     note = ("Practice scores, not exam scores. The exam-format figure (Goethe-style activities, without drills) "
             "is the one to hold against the 60% pass mark; drills, the Lab and card reviews run higher. "
-            "Schreiben is your own rating and Sprechen counts Talk's corrections: neither is an examiner's mark."
+            "Schreiben is your own rating and Sprechen is ChatGPT's assessment against the B1 criteria: "
+            "neither is an examiner's mark. For Sprechen, the exam-format figure is the timed rehearsals."
             if exam_course else
             "Practice scores from lessons, the Lab, Talk and card reviews. This course has no exam, so no pass mark.")
     return SkillsOut(pass_mark=PASS_MARK if exam_course else None, skills=out, note=note)
@@ -260,7 +290,8 @@ def _empty_note(skill: str, course: CourseDef) -> str:
         "lesen": "No reading tasks done yet.",
         "hoeren": "No listening tasks done yet.",
         "schreiben": "No self-reviewed writing yet. Rate a task after you write it.",
-        "sprechen": "No Talk conversations yet.",
+        "sprechen": ("No assessed Sprechen yet. Finish a Sprechen task in Talk (at least four turns, then End) "
+                     "or a timed rehearsal on the Path." if course.exam else "No Talk conversations yet."),
         "grammatik": "No Grammar Lab topics or grammar items done yet.",
         "wortschatz": "No lessons or card reviews yet.",
     }[skill]

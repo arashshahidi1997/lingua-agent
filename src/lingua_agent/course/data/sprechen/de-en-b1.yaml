@@ -1,0 +1,282 @@
+# German B1 Sprechen rehearsals (SPRECH): the three Goethe-Zertifikat B1 speaking parts in a row, timed.
+# The format is Goethe's public one (Teil 1 plan something together, Teil 2 present a topic on five slides,
+# Teil 3 react to a partner's presentation and answer questions about your own); every situation, topic,
+# slide line, partner talk and question below is original (CC BY 4.0), not taken from Goethe material.
+# Topics differ from the Talk scenarios in talk/de-en-b1/sprechen.yaml. All `review: pending` until Arash approves.
+course: de-en-b1
+license: CC BY 4.0
+rehearsals:
+  - id: probe-umzug
+    review: pending
+    title: "Help a friend move · Pets in a city flat"
+    teil1:
+      title_target: "Beim Umzug helfen"
+      situation: >-
+        Your friend Tobias moves to a new flat in two weeks. You and Mia, a friend of you both, want to help
+        him. Plan the help together.
+      partner: >-
+        Mia, about 30, a friend. Likes to organise, has a small car, but works on Saturdays until noon.
+        Uses "du".
+      card:
+        - "Wann helfen wir? (Tag, Uhrzeit)"
+        - "Wie transportieren wir die Möbel?"
+        - "Wer hilft noch mit?"
+        - "Essen und Getränke für die Helfer"
+        - "Ein Geschenk für die neue Wohnung"
+      opener: "Hallo! Hast du schon gehört? Tobias zieht in zwei Wochen um. Wollen wir ihm zusammen helfen?"
+      opener_gloss: "Hi! Have you heard? Tobias is moving in two weeks. Shall we help him together?"
+    teil2:
+      topic: "Haustiere in der Stadtwohnung – ja oder nein?"
+      gloss: "Pets in a city flat: yes or no?"
+      slides:
+        - { title: "Haustiere in der Stadtwohnung – ja oder nein?", hint: "Introduce the topic and say how your talk is built." }
+        - { title: "Meine Erfahrungen mit Haustieren", hint: "A pet in your childhood or now? Who looked after it?" }
+        - { title: "Haustiere in meinem Heimatland", hint: "Which pets are common where you come from? In flats or in houses?" }
+        - { title: "Vor- und Nachteile & meine Meinung", hint: "Company, less loneliness, exercise with a dog vs. little space, noise, cost, holidays. Then your view." }
+        - { title: "Abschluss und Dank", hint: "Sum up in one sentence, thank your listeners, invite questions." }
+    teil3:
+      partner: "Mia"
+      partner_topic: "Brauchen Kinder ein eigenes Zimmer?"
+      partner_talk: >-
+        In meiner Präsentation ging es um die Frage, ob Kinder ein eigenes Zimmer brauchen. Ich bin mit zwei
+        Brüdern in einem Zimmer aufgewachsen. Wir hatten viel Spaß, aber auch oft Streit. In meinem Heimatland
+        teilen sich viele Geschwister ein Zimmer, weil die Wohnungen in den Städten teuer sind. Ein eigenes
+        Zimmer ist gut zum Lernen und für die Ruhe, aber man lernt auch viel, wenn man teilen muss. Meiner
+        Meinung nach brauchen Jugendliche ab zwölf Jahren einen eigenen Raum, kleine Kinder aber nicht unbedingt.
+      partner_gloss: >-
+        Mia presented whether children need a room of their own: she shared one with two brothers (fun, but
+        quarrels); in her country siblings often share because city flats are expensive; a room of your own
+        helps with studying and quiet, but sharing teaches a lot; teenagers from twelve need their own room.
+      questions:
+        - { who: "Mia", text: "Welches Haustier passt am besten in eine kleine Wohnung?" }
+        - { who: "Mia", text: "Wer kümmert sich um das Tier, wenn man in Urlaub fährt?" }
+        - { who: "Prüferin", text: "Hätten Sie selbst gern ein Haustier? Warum oder warum nicht?" }
+
+  - id: probe-kochabend
+    review: pending
+    title: "International cooking evening · Car or bus to work?"
+    teil1:
+      title_target: "Einen internationalen Kochabend organisieren"
+      situation: >-
+        Your evening class wants to hold an international cooking evening: everyone brings a dish from their
+        country. You and Karim, from the same class, organise it.
+      partner: >-
+        Karim, about 40, from Morocco, works as a bus driver. Loves cooking, but worries about the cost and
+        about who cleans up. Uses "du".
+      card:
+        - "Wann und wo? (Kursraum, Gemeinschaftsküche, …)"
+        - "Wer kocht was?"
+        - "Getränke, Teller und Besteck"
+        - "Was kostet es? Wer bezahlt?"
+        - "Wer räumt danach auf?"
+      opener: "Hallo! Unsere Kursleiterin hat gefragt, ob wir den Kochabend organisieren. Hast du Lust, das mit mir zu planen?"
+      opener_gloss: "Hi! Our teacher asked whether we'd organise the cooking evening. Do you feel like planning it with me?"
+    teil2:
+      topic: "Mit dem Auto oder mit Bus und Bahn zur Arbeit?"
+      gloss: "To work by car or by public transport?"
+      slides:
+        - { title: "Mit dem Auto oder mit Bus und Bahn zur Arbeit?", hint: "Introduce the topic and say how your talk is built." }
+        - { title: "Wie ich zur Arbeit komme", hint: "How do you get to work or to your course? How long does it take?" }
+        - { title: "Der Weg zur Arbeit in meinem Heimatland", hint: "Do most people drive, take the bus, cycle? Is public transport good?" }
+        - { title: "Vor- und Nachteile & meine Meinung", hint: "Flexible and comfortable vs. traffic jams, parking, cost, the environment. Then your view." }
+        - { title: "Abschluss und Dank", hint: "Sum up in one sentence, thank your listeners, invite questions." }
+    teil3:
+      partner: "Karim"
+      partner_topic: "Sollte man im Urlaub das Handy ausschalten?"
+      partner_talk: >-
+        Ich habe über die Frage gesprochen, ob man im Urlaub das Handy ausschalten sollte. Letzten Sommer habe
+        ich es eine Woche lang probiert, und am Anfang war das ziemlich schwer. In meinem Heimatland sind die
+        meisten Leute auch im Urlaub immer online, besonders wegen der Arbeit. Ohne Handy erholt man sich
+        besser, aber man braucht es auch für Karten, Tickets und im Notfall. Ich finde, man sollte das Handy
+        im Urlaub nur ein- oder zweimal am Tag benutzen.
+      partner_gloss: >-
+        Karim presented whether to switch the phone off on holiday: he tried it for a week, hard at first; at
+        home most people stay online on holiday because of work; you rest better without it, but need it for
+        maps, tickets and emergencies; his view: use it once or twice a day.
+      questions:
+        - { who: "Karim", text: "Und wie kommst du selbst zur Arbeit oder zum Kurs?" }
+        - { who: "Karim", text: "Was müsste die Stadt tun, damit mehr Leute den Bus nehmen?" }
+        - { who: "Prüferin", text: "Ist das Fahrrad für Sie eine gute Lösung?" }
+
+  - id: probe-besuch
+    review: pending
+    title: "A friend visits · Holidays near or far?"
+    teil1:
+      title_target: "Einen Besuch planen"
+      situation: >-
+        Ana, a friend you both know from abroad, visits your town for a weekend next month. You and Felix plan
+        her visit together.
+      partner: >-
+        Felix, about 25, a student. Loves museums and going out at night, but has little money. Uses "du".
+      card:
+        - "Wo schläft Ana?"
+        - "Wer holt sie vom Bahnhof ab?"
+        - "Was zeigen wir ihr am Samstag?"
+        - "Wo essen wir zusammen?"
+        - "Was machen wir, wenn das Wetter schlecht ist?"
+      opener: "Hey, Ana hat mir geschrieben: Sie kommt am übernächsten Wochenende zu Besuch! Wollen wir zusammen überlegen, was wir mit ihr machen?"
+      opener_gloss: "Hey, Ana wrote to me: she's visiting the weekend after next! Shall we think together about what we'll do with her?"
+    teil2:
+      topic: "Urlaub: lieber in der Nähe oder weit weg?"
+      gloss: "Holidays: better close to home or far away?"
+      slides:
+        - { title: "Urlaub: lieber in der Nähe oder weit weg?", hint: "Introduce the topic and say how your talk is built." }
+        - { title: "Meine Urlaube", hint: "Where did you go on your last holidays? How did you travel?" }
+        - { title: "Urlaub in meinem Heimatland", hint: "Where do people go on holiday there? At home, abroad, to family?" }
+        - { title: "Vor- und Nachteile & meine Meinung", hint: "Near: cheaper, less stress, better for the climate. Far: new cultures, sun, adventure. Then your view." }
+        - { title: "Abschluss und Dank", hint: "Sum up in one sentence, thank your listeners, invite questions." }
+    teil3:
+      partner: "Felix"
+      partner_topic: "Ist das Frühstück die wichtigste Mahlzeit des Tages?"
+      partner_talk: >-
+        Mein Thema war das Frühstück. Ich selbst trinke morgens meistens nur einen Kaffee, weil ich keine Zeit
+        habe. In meinem Heimatland frühstücken viele Familien am Wochenende lange und zusammen, aber unter der
+        Woche geht alles schnell. Ein gutes Frühstück gibt Energie für den Vormittag, aber nicht jeder hat
+        morgens Hunger. Ich denke, jeder sollte selbst entscheiden, wann er isst.
+      partner_gloss: >-
+        Felix presented whether breakfast is the most important meal: he only drinks coffee, no time; at home
+        families have long breakfasts at weekends, quick ones during the week; breakfast gives energy, but not
+        everyone is hungry; everyone should decide when to eat.
+      questions:
+        - { who: "Felix", text: "Wohin bist du zuletzt in Urlaub gefahren?" }
+        - { who: "Felix", text: "Fährst du lieber allein oder mit Freunden weg?" }
+        - { who: "Prüferin", text: "Was ist für Sie im Urlaub am wichtigsten?" }
+
+  - id: probe-flohmarkt
+    review: pending
+    title: "A flea market for the kindergarten · Volunteering"
+    teil1:
+      title_target: "Einen Flohmarkt organisieren"
+      situation: >-
+        The kindergarten your children go to needs money for new toys for the garden. You and Petra, another
+        parent, want to organise a flea market.
+      partner: >-
+        Petra, about 38, another mother. Full of energy and ideas, but has little time during the week.
+        Uses "du".
+      card:
+        - "Wann und wo ist der Flohmarkt?"
+        - "Was verkaufen wir?"
+        - "Wie informieren wir die anderen Eltern?"
+        - "Kaffee und Kuchen: wer kümmert sich darum?"
+        - "Was passiert mit den Sachen, die übrig bleiben?"
+      opener: "Hallo! Hast du die Nachricht von der Kita gelesen? Sie brauchen Geld für neue Spielsachen im Garten. Ich hätte eine Idee: ein Flohmarkt! Machst du mit?"
+      opener_gloss: "Hi! Did you read the message from the kindergarten? They need money for new garden toys. I have an idea: a flea market! Are you in?"
+    teil2:
+      topic: "Ehrenamt: Sollte jeder freiwillig helfen?"
+      gloss: "Volunteering: should everyone help without pay?"
+      slides:
+        - { title: "Ehrenamt: Sollte jeder freiwillig helfen?", hint: "Introduce the topic and say how your talk is built." }
+        - { title: "Meine Erfahrungen mit Ehrenamt", hint: "Have you ever helped without pay: a club, neighbours, a charity, a school?" }
+        - { title: "Ehrenamt in meinem Heimatland", hint: "Do many people volunteer there? Where: religion, family, sport?" }
+        - { title: "Vor- und Nachteile & meine Meinung", hint: "You meet people, learn, help others vs. little free time, no pay, the state's job. Then your view." }
+        - { title: "Abschluss und Dank", hint: "Sum up in one sentence, thank your listeners, invite questions." }
+    teil3:
+      partner: "Petra"
+      partner_topic: "Sollen Kinder im Haushalt helfen?"
+      partner_talk: >-
+        Ich habe darüber gesprochen, ob Kinder im Haushalt helfen sollen. Als Kind musste ich jeden Tag den
+        Tisch decken und mein Zimmer aufräumen, und das hat mich manchmal geärgert. In meinem Heimatland helfen
+        Mädchen oft mehr als Jungen, und das finde ich nicht fair. Kinder lernen dabei Verantwortung, aber sie
+        brauchen auch genug Zeit für die Schule und zum Spielen. Meiner Meinung nach sind kleine Aufgaben jeden
+        Tag eine gute Lösung.
+      partner_gloss: >-
+        Petra presented whether children should help at home: she had to set the table and tidy her room every
+        day, which annoyed her; at home girls often help more than boys, which isn't fair; children learn
+        responsibility but need time for school and play; small daily tasks are her answer.
+      questions:
+        - { who: "Petra", text: "Hast du selbst schon einmal ehrenamtlich gearbeitet?" }
+        - { who: "Petra", text: "Wie viele Stunden pro Woche kann man neben der Arbeit helfen?" }
+        - { who: "Prüferin", text: "Sollten Jugendliche in der Schule ein Ehrenamt machen müssen?" }
+
+  - id: probe-sprachcafe
+    review: pending
+    title: "A language café · Learning languages: apps or a course?"
+    teil1:
+      title_target: "Ein Sprachcafé starten"
+      situation: >-
+        You and Jana, who works at the town library, want to start a monthly language café where people meet
+        to practise languages over coffee.
+      partner: >-
+        Jana, about 45, works at the library. She can offer a room, but worries that nobody will come.
+        Uses "du".
+      card:
+        - "Wo und wann treffen wir uns?"
+        - "Welche Sprachen bieten wir an?"
+        - "Wie machen wir Werbung?"
+        - "Kaffee und Kuchen: kostenlos oder mit kleinem Beitrag?"
+        - "Was machen wir beim ersten Treffen?"
+      opener: "Hallo! Ich habe über deine Idee mit dem Sprachcafé nachgedacht. Ich finde sie toll! Sollen wir das zusammen planen?"
+      opener_gloss: "Hi! I've been thinking about your idea for a language café. I think it's great! Shall we plan it together?"
+    teil2:
+      topic: "Sprachen lernen: mit Apps oder im Kurs?"
+      gloss: "Learning languages: with apps or in a course?"
+      slides:
+        - { title: "Sprachen lernen: mit Apps oder im Kurs?", hint: "Introduce the topic and say how your talk is built." }
+        - { title: "Wie ich Sprachen lerne", hint: "How did you learn German so far? Apps, courses, people, films?" }
+        - { title: "Sprachenlernen in meinem Heimatland", hint: "Which languages do people learn there, and how: school, private lessons, online?" }
+        - { title: "Vor- und Nachteile & meine Meinung", hint: "Apps: cheap, any time, short lessons. Courses: a teacher, real conversation, a group that motivates. Then your view." }
+        - { title: "Abschluss und Dank", hint: "Sum up in one sentence, thank your listeners, invite questions." }
+    teil3:
+      partner: "Jana"
+      partner_topic: "Helfen Filme und Serien beim Deutschlernen?"
+      partner_talk: >-
+        In meiner Präsentation ging es darum, ob Filme und Serien beim Deutschlernen helfen. Ich sehe jeden
+        Abend eine Serie auf Deutsch, zuerst mit Untertiteln in meiner Sprache und jetzt mit deutschen
+        Untertiteln. In meinem Heimatland lernen viele junge Leute Englisch fast nur durch Filme und Musik.
+        Man hört dabei echte Sprache, aber am Anfang versteht man wenig und wird schnell müde. Ich empfehle,
+        mit kurzen Folgen und deutschen Untertiteln anzufangen.
+      partner_gloss: >-
+        Jana presented whether films and series help you learn German: she watches a German series every
+        evening, first with subtitles in her language, now German ones; at home young people learn English
+        almost only from films and music; you hear real language but understand little at first and tire
+        quickly; start with short episodes and German subtitles.
+      questions:
+        - { who: "Jana", text: "Welche App hast du selbst schon benutzt?" }
+        - { who: "Jana", text: "Wie lange sollte man jeden Tag lernen?" }
+        - { who: "Prüferin", text: "Was hilft Ihnen am meisten beim Sprechen?" }
+
+  - id: probe-hoffest
+    review: pending
+    title: "A courtyard party · Meat or vegetarian?"
+    teil1:
+      title_target: "Ein Hoffest planen"
+      situation: >-
+        In your building the neighbours hardly know each other. You and your neighbour Herr Becker want to
+        organise a small party in the courtyard. You say "Sie" to each other.
+      partner: >-
+        Herr Becker, about 60, retired, has lived in the building for thirty years. Helpful, but worried
+        about noise and complaints from other neighbours. Uses "Sie".
+      card:
+        - "Wann feiern wir? (Tag, Uhrzeit)"
+        - "Wie laden wir die Nachbarn ein?"
+        - "Essen: Grill, Buffet oder jeder bringt etwas mit?"
+        - "Musik und Lautstärke"
+        - "Was machen wir, wenn es regnet?"
+      opener: "Guten Tag, schön, dass ich Sie treffe! Ich habe gedacht, wir könnten im Sommer ein kleines Fest im Hof machen, damit sich die Nachbarn besser kennenlernen. Was meinen Sie?"
+      opener_gloss: "Hello, nice to run into you! I thought we could have a small party in the courtyard in summer, so the neighbours get to know each other better. What do you think?"
+    teil2:
+      topic: "Fleisch essen oder vegetarisch leben?"
+      gloss: "Eat meat or live vegetarian?"
+      slides:
+        - { title: "Fleisch essen oder vegetarisch leben?", hint: "Introduce the topic and say how your talk is built." }
+        - { title: "Meine Essgewohnheiten", hint: "What do you eat on a normal day? How often meat?" }
+        - { title: "Fleisch und Gemüse in meinem Heimatland", hint: "Is meat part of most meals there? Are there many vegetarians?" }
+        - { title: "Vor- und Nachteile & meine Meinung", hint: "Health, animals, the climate vs. taste, tradition, enough protein. Then your view." }
+        - { title: "Abschluss und Dank", hint: "Sum up in one sentence, thank your listeners, invite questions." }
+    teil3:
+      partner: "Herr Becker"
+      partner_topic: "Gebrauchte Kleidung kaufen – eine gute Idee?"
+      partner_talk: >-
+        Mein Thema war gebrauchte Kleidung. Ich kaufe seit ein paar Jahren viele Sachen auf dem Flohmarkt und
+        im Internet, und ich spare dabei viel Geld. In meinem Heimatland tragen viele Leute nicht gern
+        gebrauchte Kleidung, weil sie Angst haben, dass sie dann arm aussehen. Gebrauchte Kleidung ist billig
+        und gut für die Umwelt, aber man findet nicht immer die richtige Größe. Ich finde, man sollte zuerst
+        gebraucht suchen und erst dann neu kaufen.
+      partner_gloss: >-
+        Herr Becker presented buying second-hand clothes: he has bought many things at flea markets and online
+        for years and saves a lot; where he comes from people don't like to, they fear looking poor; cheap and
+        good for the environment, but sizes are hard to find; look second-hand first, then buy new.
+      questions:
+        - { who: "Herr Becker", text: "Essen Sie selbst Fleisch? Wie oft?" }
+        - { who: "Herr Becker", text: "Sollte jede Kantine jeden Tag ein vegetarisches Essen anbieten?" }
+        - { who: "Prüferin", text: "Was kochen Sie gern ohne Fleisch?" }

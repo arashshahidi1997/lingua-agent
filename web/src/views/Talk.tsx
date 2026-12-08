@@ -1,4 +1,4 @@
-import { Lock, MessageCircle, MessagesSquare } from 'lucide-react'
+import { Lock, MessageCircle, MessagesSquare, Timer } from 'lucide-react'
 import { courseApi } from '../lib/course-api'
 import { useAsync } from '../lib/hooks'
 import { languageName } from '../lib/rtl'
@@ -48,8 +48,16 @@ export default function Talk() {
       {exam.length > 0 && (
         <>
           <SectionLabel className="mt-10">Goethe-Zertifikat B1 · Sprechen</SectionLabel>
-          <p className="mb-2 text-sm text-ink-2">The three exam speaking tasks. Optional: only if you are preparing for the exam.</p>
+          <p className="mb-2 text-sm text-ink-2">The three exam speaking tasks. Optional: only if you are preparing for the exam. A task counts as finished when you end it after at least four turns of your own.</p>
           <ScenarioList scenarios={exam} />
+          <List>
+            <Row
+              icon={<Timer size={18} />}
+              title={<span><ExamTag className="me-1.5" />Timed rehearsal · all three Teile</span>}
+              detail="Preparation, then Teil 1, 2 and 3 with a timer, as in the exam"
+              onClick={() => nav.open({ kind: 'sprechen', courseId: exam[0].course_id })}
+            />
+          </List>
         </>
       )}
     </Page>
@@ -71,7 +79,7 @@ function ScenarioList({ scenarios }: { scenarios: ScenarioSummary[] }) {
               {s.title} <span className="text-ink-3">· <Target text={s.title_target} lang={pair.target} /></span>
             </span>
           }
-          detail={s.unlocked ? s.goal : `Locked · ${s.goal}`}
+          detail={s.unlocked ? `${s.finished ? `Finished ${s.finished}×${s.last_score != null ? ` · ${Math.round(s.last_score * 100)}%` : ''} · ` : ''}${s.goal}` : `Locked · ${s.goal}`}
           onClick={s.unlocked ? () => nav.open({ kind: 'talk', scenarioId: s.id }) : undefined}
         />
       ))}

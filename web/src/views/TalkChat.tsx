@@ -15,6 +15,7 @@ import { Button, ErrorNote, IconButton, Loading, Screen, SectionLabel, Sheet } f
 import { ItemText, Target } from '../components/Text'
 import { PlayButton } from '../components/PlayButton'
 import { PhraseLinks } from '../components/PhraseLinks'
+import { SprechenAssessment } from '../components/SprechenAssessment'
 
 export default function TalkChat({ scenarioId }: { scenarioId: string | null }) {
   const nav = useNav()
@@ -319,7 +320,7 @@ function Chat({ session }: { session: TalkSession }) {
       </div>
 
       {summary && summaryOpen && (
-        <SummarySheet summary={summary} lang={lang} support={session.support} onClose={nav.close} onBack={() => setSummaryOpen(false)} />
+        <SummarySheet summary={summary} lang={lang} support={session.support} courseId={sc?.course_id} onClose={nav.close} onBack={() => setSummaryOpen(false)} />
       )}
     </Screen>
   )
@@ -424,10 +425,11 @@ function Useful({ items, lang, onInsert }: { items: Item[]; lang: string; onInse
   )
 }
 
-function SummarySheet({ summary, lang, support, onClose, onBack }: {
+function SummarySheet({ summary, lang, support, courseId, onClose, onBack }: {
   summary: TalkSummary
   lang: string
   support: string
+  courseId?: string
   onClose: () => void
   onBack: () => void
 }) {
@@ -442,7 +444,14 @@ function SummarySheet({ summary, lang, support, onClose, onBack }: {
         </div>
       }
     >
-      <h2 className="text-[1.4rem] font-semibold tracking-tight">Nice conversation</h2>
+      <h2 className="text-[1.4rem] font-semibold tracking-tight">{summary.completed ? 'Task finished' : 'Nice conversation'}</h2>
+      {summary.assessment && <SprechenAssessment assessment={summary.assessment} lang={lang} courseId={courseId} />}
+      {!!summary.turns_needed && (
+        <p className="mt-3 rounded-xl bg-surface-2 px-3 py-2 text-[14px] text-ink-2">
+          Ended before {summary.turns_needed} turns of your own, so this one isn’t assessed or counted as finished.
+          Next time keep going until the task is done, then tap End.
+        </p>
+      )}
       {summary.went_well && (
         <section className="mt-5">
           <SectionLabel>What went well</SectionLabel>

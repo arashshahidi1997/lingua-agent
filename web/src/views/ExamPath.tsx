@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react'
-import { BookOpen, Check, Compass, Headphones, Lightbulb, MessageCircle, PenLine } from 'lucide-react'
+import { BookOpen, Check, Compass, Headphones, Lightbulb, MessageCircle, PenLine, Timer } from 'lucide-react'
 import { courseApi, type ExamActivitySummary, type ExamOverview, type ExamSignal, type GrammarTopicSummary, type ScenarioSummary } from '../lib/course-api'
 import { errorMessage, useAsync } from '../lib/hooks'
+import { sprechenApi, type RehearsalList } from '../lib/sprechen-api'
 import { useMe } from '../lib/me'
 import { useNav } from '../state/nav'
 import { useSettings } from '../state/settings'
@@ -81,7 +82,7 @@ interface ExamPart {
   title: string
   blurb: string
   steps: RoadStep[]
-  /** All of it walked at least once (Sprechen in Talk is not tracked, so it never is). */
+  /** All of it walked at least once. */
   done: boolean
   extra?: ReactNode
 }
@@ -111,6 +112,10 @@ export default function ExamPath({ courseId, exam, startStep = 0, firstTreat = 0
   // Sprechen tasks live in Talk; the road gets one step per Teil.
   const scenarios = useAsync(`scenarios|${pair.target}|${pair.support}|${nav.dataVersion}`,
     () => courseApi.scenarios(pair.target, pair.support).catch(() => [] as ScenarioSummary[]))
+  // Timed rehearsals of all three Teile (SPRECH); a finished run walks every Teil.
+  const rehearsals = useAsync(`sprechen|${courseId}|${nav.dataVersion}`,
+    () => sprechenApi.list(courseId).catch(() => null as RehearsalList | null))
+  const runs = (rehearsals.data?.rehearsals ?? []).reduce((n, r) => n + r.runs, 0)
   const skip = async () => {
     setBusy(true)
     setError(undefined)
@@ -149,17 +154,32 @@ export default function ExamPath({ courseId, exam, startStep = 0, firstTreat = 0
 
   const sprechen = (scenarios.data ?? []).filter((sc) => sc.exam && sc.course_id === courseId)
   const teile = [...new Set(sprechen.map((sc) => /Teil \d/.exec(sc.title)?.[0] ?? 'Sprechen'))]
+  // A Teil is walked once one of its tasks was finished in Talk (ended after enough turns) or a rehearsal ran.
   const sprechenSteps = teile.map((teil): RoadStep => {
     const tasks = sprechen.filter((sc) => (/Teil \d/.exec(sc.title)?.[0] ?? 'Sprechen') === teil)
+    const finished = tasks.reduce((n, sc) => n + (sc.finished ?? 0), 0)
+    const walked = finished > 0 || runs > 0
+    const next = tasks.find((sc) => !sc.finished) ?? tasks[0]
     return {
       key: `sprechen-${teil}`,
-      state: 'open',
-      icon: <MessageCircle size={20} />,
+      state: walked ? 'done' : 'open',
+      icon: walked ? undefined : <MessageCircle size={20} />,
       title: teil === 'Sprechen' ? 'Sprechen' : `Sprechen ${teil}`,
-      detail: `${tasks.length} task${tasks.length === 1 ? '' : 's'} in Talk`,
-      onClick: () => nav.open({ kind: 'talk', scenarioId: tasks[0].id }),
+      detail: [`${tasks.length} task${tasks.length === 1 ? '' : 's'} in Talk`, finished ? `finished ${finished}×` : null]
+        .filter(Boolean).join(' · '),
+      onClick: () => nav.open({ kind: 'talk', scenarioId: next.id }),
     }
   })
+  if (sprechen.length > 0 && (rehearsals.data?.rehearsals.length ?? 0) > 0) {
+    sprechenSteps.push({
+      key: 'sprechen-probe',
+      state: runs > 0 ? 'done' : 'open',
+      icon: runs > 0 ? undefined : <Timer size={20} />,
+      title: 'Timed rehearsal · all three Teile',
+      detail: [runs > 0 ? `Done ${runs}×` : null, '15 min preparation, about 8 min speaking'].filter(Boolean).join(' · '),
+      onClick: () => nav.open({ kind: 'sprechen', courseId }),
+    })
+  }
 
   const placement = of((a) => a.kind === 'placement').map(step)
   const parts: ExamPart[] = [
@@ -173,8 +193,8 @@ export default function ExamPath({ courseId, exam, startStep = 0, firstTreat = 0
     { key: 'lesen', title: 'Lesen', blurb: 'The five Lesen parts in the exam format, timed, and drills for single parts.', steps: of((a) => a.kind === 'reading' || (a.kind === 'drill' && !isHoeren(a))).map(step), done: false },
     { key: 'hoeren', title: 'Hören', blurb: 'Listen once or twice as in the exam; the transcript comes after.', steps: of(isHoeren).map(step), done: false },
     { key: 'schreiben', title: 'Schreiben', blurb: 'Emails and a forum post, with a word count and pacing.', steps: of((a) => a.kind === 'writing').map(step), done: false },
-    { key: 'sprechen', title: 'Sprechen', blurb: 'Plan together, present a topic, give feedback: practised with the tutor in Talk.', steps: sprechenSteps, done: false },
-  ].filter((p) => p.steps.length > 0).map((p) => ({ ...p, done: p.done || (p.key !== 'sprechen' && allDone(p.steps)) }))
+    { key: 'sprechen', title: 'Sprechen', blurb: 'Plan together, present a topic, give feedback: with the partner in Talk (finish a task: at least four turns, then End) and in a timed rehearsal of all three Teile.', steps: sprechenSteps, done: false },
+  ].filter((p) => p.steps.length > 0).map((p) => ({ ...p, done: p.done || allDone(p.steps) }))
 
   let at = startStep
   let treat = firstTreat

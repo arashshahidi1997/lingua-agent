@@ -34,6 +34,7 @@ import WordFamilyView from './views/WordFamily'
 import VoiceReview from './views/VoiceReview'
 import NewsReader from './views/NewsReader'
 import StatsView from './views/Stats'
+import SprechenRehearsal from './views/SprechenRehearsal'
 import { useTalkEnabled } from './lib/features'
 import { useOnline } from './lib/net'
 import { OnlineOnlyScreen } from './components/NeedsConnection'
@@ -186,6 +187,7 @@ function OverlayView({ overlay }: { overlay: Overlay }) {
     case 'unit': return <UnitReader id={overlay.id} />
     case 'news': return <NewsReader />
     case 'stats': return <StatsView />
+    case 'sprechen': return <SprechenRehearsal courseId={overlay.courseId} rehearsalId={overlay.rehearsalId} />
     case 'talk':
       if (!online) return <OnlineOnlyScreen what="Talk" title="Talk" onClose={close} />
       // Built-in Talk is off until a good enough model is set: role-plays open as prompts for your own chatbot.
