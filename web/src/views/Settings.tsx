@@ -10,6 +10,7 @@ import { useNav } from '../state/nav'
 import { useSettings, type Settings as S } from '../state/settings'
 import { ReadingHelpSettings } from '../components/ReadingHelpSettings'
 import { OfflineSettings } from '../components/OfflineSettings'
+import { AppVersion } from '../components/AppVersion'
 import { Button, ErrorNote, Field, Loading, Screen, SectionLabel, Segmented, Toggle, inputCls } from '../components/ui'
 import { PlayButton } from '../components/PlayButton'
 
@@ -182,6 +183,10 @@ export default function Settings() {
         <Group title="Your data">
           <AnkiExport target={pair.target} />
           <p className="mt-2 text-[13px] text-ink-3">Your settings follow you to every device you sign in on. Offline downloads and the sync server stay with this device.</p>
+        </Group>
+
+        <Group title="App">
+          <AppVersion />
         </Group>
       </div>
     </Screen>
