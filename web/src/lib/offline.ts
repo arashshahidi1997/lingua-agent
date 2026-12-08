@@ -25,12 +25,14 @@ export type QueuedOp =
   /**
    * Any other idempotent write. `kind` groups it for the "waiting to sync" list; `ref` lets a view find
    * its own pending item (a Schreiben task id, an exam activity id); `stamp` names the body field that
-   * gets the time it happened when it is replayed (the server counts minutes and schedules from then).
+   * gets the time it happened when it is replayed (the server counts minutes and schedules from then);
+   * `clock` names a body field that gets this device's clock at sending, live or replayed (the server
+   * corrects the device's clock offset with it: synced settings).
    */
   | { type: 'http'; method: 'POST' | 'PUT'; path: string; body: Record<string, unknown>; kind: OpKind; label: string;
-      ref?: string; stamp?: 'at' | 'reviewed_at' }
+      ref?: string; stamp?: 'at' | 'reviewed_at'; clock?: 'sent_at' }
 
-export type OpKind = 'review' | 'lesson' | 'lab' | 'exam' | 'writing' | 'card' | 'activity' | 'other'
+export type OpKind = 'review' | 'lesson' | 'lab' | 'exam' | 'writing' | 'card' | 'activity' | 'settings' | 'other'
 
 export interface Entry { seq?: number; op: QueuedOp; at: number }
 
@@ -175,8 +177,11 @@ function send(op: QueuedOp, at?: number): Promise<unknown> {
       })
     case 'activity':
       return http('POST', '/activity', { seconds: op.seconds, kind: op.kind, event_id: op.eventId, ...when })
-    case 'http':
-      return http(op.method, op.path, at !== undefined && op.stamp ? { ...op.body, [op.stamp]: iso(at) } : op.body)
+    case 'http': {
+      let body = at !== undefined && op.stamp ? { ...op.body, [op.stamp]: iso(at) } : op.body
+      if (op.clock) body = { ...body, [op.clock]: Date.now() }
+      return http(op.method, op.path, body)
+    }
   }
 }
 

@@ -181,7 +181,7 @@ export default function Settings() {
 
         <Group title="Your data">
           <AnkiExport target={pair.target} />
-          <p className="mt-2 text-[13px] text-ink-3">Settings are stored in this browser.</p>
+          <p className="mt-2 text-[13px] text-ink-3">Your settings follow you to every device you sign in on. Offline downloads and the sync server stay with this device.</p>
         </Group>
       </div>
     </Screen>
