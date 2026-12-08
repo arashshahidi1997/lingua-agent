@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { Check, Undo2, X } from 'lucide-react'
 import { errorMessage, useAsync } from '../lib/hooks'
 import { STAGE_INFO } from '../lib/stages-api'
-import { statsApi, type SkillStat, type Stats, type VocabCheck, type VocabEstimate } from '../lib/stats-api'
+import { latestMockBySkill, mocksApi, statsApi, type MockMark, type SkillStat, type Stats, type VocabCheck, type VocabEstimate } from '../lib/stats-api'
+import { MockDiamond, MocksSection } from './StatsMocks'
 import type { Stage } from '../lib/api'
 import { languageName } from '../lib/rtl'
 import { useNav } from '../state/nav'
@@ -13,6 +14,7 @@ import { Button, ErrorNote, Loading, Page, Panel, Screen, SectionLabel } from '.
  * Stats: where you stand in the current course. Words by stage (and where they came from), an estimate of
  * your vocabulary from a frequency list with an optional yes/no check, and strength per skill against the
  * Goethe B1 pass mark. Opened from Today. Charts are small and every figure is also written out.
+ * For an exam course, official mock exam results (MOCK, StatsMocks.tsx) sit next to the skill bars.
  */
 export default function StatsView() {
   const nav = useNav()
@@ -20,6 +22,8 @@ export default function StatsView() {
   const [checking, setChecking] = useState(false)
   const stats = useAsync(`stats|${pair.target}|${pair.support}|${nav.dataVersion}`,
     () => statsApi.get(pair.target, pair.support))
+  const exam = !!stats.data?.course?.exam
+  const mocks = useAsync(exam ? `mocks|${pair.target}|${nav.dataVersion}` : null, () => mocksApi.get(pair.target))
 
   if (checking) {
     return (
@@ -43,7 +47,8 @@ export default function StatsView() {
             </header>
             <StagesSection stats={d} />
             <VocabSection vocab={d.vocab} language={languageName(pair.target)} onCheck={() => setChecking(true)} />
-            {d.skills && <SkillsSection skills={d.skills} />}
+            {d.skills && <SkillsSection skills={d.skills} marks={exam ? latestMockBySkill(mocks.data) : {}} />}
+            {exam && <MocksSection mocks={mocks.data} error={mocks.error} onRetry={mocks.reload} onChanged={mocks.reload} />}
           </div>
         )}
       </Page>
@@ -311,8 +316,9 @@ function VocabCheckView({ onDone, onCancel }: { onDone: () => void; onCancel: ()
 
 // ---- skills ----------------------------------------------------------------------------
 
-function SkillsSection({ skills }: { skills: NonNullable<Stats['skills']> }) {
+function SkillsSection({ skills, marks }: { skills: NonNullable<Stats['skills']>; marks: Record<string, MockMark> }) {
   const mark = skills.pass_mark
+  const anyMock = Object.keys(marks).length > 0
   return (
     <section aria-labelledby="stats-skills">
       <SectionLabel><span id="stats-skills">Skills</span></SectionLabel>
@@ -321,10 +327,11 @@ function SkillsSection({ skills }: { skills: NonNullable<Stats['skills']> }) {
           <p className="mb-3 flex items-center gap-2 text-[12px] text-ink-3">
             <span className="inline-block h-3 border-s-2 border-dashed border-ink-2" aria-hidden />
             Goethe B1 pass mark: {pct(mark)} in each module
+            {anyMock && <span className="ms-3 inline-flex items-center gap-1.5"><MockDiamond /> your latest official mock</span>}
           </p>
         )}
         <ul className="divide-y divide-line">
-          {skills.skills.map((s) => <SkillRow key={s.skill} s={s} mark={mark} />)}
+          {skills.skills.map((s) => <SkillRow key={s.skill} s={s} mark={mark} mock={marks[s.skill]} />)}
         </ul>
         <p className="mt-3 text-[13px] text-ink-2">{skills.note}</p>
       </Panel>
@@ -332,7 +339,7 @@ function SkillsSection({ skills }: { skills: NonNullable<Stats['skills']> }) {
   )
 }
 
-function SkillRow({ s, mark }: { s: SkillStat; mark: number | null }) {
+function SkillRow({ s, mark, mock }: { s: SkillStat; mark: number | null; mock?: MockMark }) {
   const thin = s.score === null || !s.enough
   return (
     <li className="py-3">
@@ -345,9 +352,20 @@ function SkillRow({ s, mark }: { s: SkillStat; mark: number | null }) {
         </span>
       </div>
       <div className="mt-1.5 flex items-center gap-3">
-        <ScoreBar score={s.score} mark={mark} faint={thin} />
+        <ScoreBar score={s.score} mark={mark} faint={thin} mock={mock?.share} />
         <Sparkline s={s} mark={mark} />
       </div>
+      {mock && (
+        <p className="mt-1 text-[13px] text-ink-2">
+          <MockDiamond className="me-2 align-middle" />
+          Official mock: <span className="font-medium tabular-nums text-ink">{pct(mock.share)}</span>
+          {mark !== null && <> · {mock.share >= mark ? 'at or above' : 'below'} the {pct(mark)} mark</>}
+          <span className="block ps-[1.1rem] text-[12px] text-ink-3">
+            {mock.label !== s.label ? <><span lang="de">{mock.label}</span>, </> : null}<span lang="de">{mock.title}</span>,{' '}
+            {new Date(`${mock.taken_on}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
+          </span>
+        </p>
+      )}
       {s.exam_score !== null && (
         <p className="mt-1 text-[13px] text-ink-2">
           Exam tasks only: <span className="font-medium tabular-nums text-ink">{pct(s.exam_score)}</span> ({s.exam_n} answers)
@@ -373,7 +391,7 @@ function SkillRow({ s, mark }: { s: SkillStat; mark: number | null }) {
   )
 }
 
-function ScoreBar({ score, mark, faint }: { score: number | null; mark: number | null; faint: boolean }) {
+function ScoreBar({ score, mark, faint, mock }: { score: number | null; mark: number | null; faint: boolean; mock?: number }) {
   return (
     <div className="relative h-2.5 min-w-0 flex-1 rounded-full bg-surface-2 ring-1 ring-line ring-inset" aria-hidden>
       {score !== null && (
@@ -384,6 +402,10 @@ function ScoreBar({ score, mark, faint }: { score: number | null; mark: number |
       )}
       {mark !== null && (
         <div className="absolute -top-1 -bottom-1 border-s-2 border-dashed border-ink-2" style={{ insetInlineStart: `${mark * 100}%` }} />
+      )}
+      {mock !== undefined && (
+        <MockDiamond className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2"
+          style={{ insetInlineStart: `${Math.min(1, mock) * 100}%` }} />
       )}
     </div>
   )

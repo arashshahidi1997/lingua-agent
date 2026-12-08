@@ -4,6 +4,9 @@
   estimate and strength per skill.
 - `GET  /api/stats/vocab-check?target=de`: a fresh yes/no check (real words per frequency band + made-up words).
 - `POST /api/stats/vocab-check?target=de`: store the answers; returns the new estimate.
+- `GET  /api/stats/mocks?target=de`: official mock exam results (newest first) with a verdict each, and the
+  formats (modules and default maxima) for the form.
+- `POST /api/stats/mocks?target=de`, `PUT`/`DELETE /api/stats/mocks/{id}?target=de`: log, edit, delete one.
 
 The contract lives in web/src/lib/stats-api.ts; keep the two in step.
 """
@@ -16,6 +19,7 @@ from pydantic import BaseModel, Field
 from ..config import Settings
 from ..course import store
 from ..srs.stages import stage_counts
+from ..stats import mocks as M
 from ..stats import skills as K
 from ..stats import vocab as V
 from .routes import get_settings
@@ -108,3 +112,43 @@ def submit_check(target: str, body: CheckIn, support: str = "en", s: Settings = 
         raise HTTPException(422, str(exc)) from exc
     course = next((c for c in store.load_courses(s) if c.target == target and c.support == support), None)
     return V.estimate(s, target, course.id if course else None)
+
+
+# ---- official mock exams (MOCK) ------------------------------------------------------------
+
+@router.get("/mocks", response_model=M.MocksOut)
+def get_mocks(target: str, s: Settings = Depends(get_settings)) -> M.MocksOut:
+    try:
+        return M.overview(s, target)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@router.post("/mocks", response_model=M.MockOut)
+def add_mock(target: str, body: M.MockIn, s: Settings = Depends(get_settings)) -> M.MockOut:
+    try:
+        return M.describe(M.add(s, target, body))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@router.put("/mocks/{mock_id}", response_model=M.MockOut)
+def edit_mock(target: str, mock_id: str, body: M.MockIn, s: Settings = Depends(get_settings)) -> M.MockOut:
+    try:
+        rec = M.update(s, target, mock_id, body)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    if rec is None:
+        raise HTTPException(404, "No such mock result.")
+    return M.describe(rec)
+
+
+@router.delete("/mocks/{mock_id}")
+def delete_mock(target: str, mock_id: str, s: Settings = Depends(get_settings)) -> dict[str, bool]:
+    try:
+        ok = M.delete(s, target, mock_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    if not ok:
+        raise HTTPException(404, "No such mock result.")
+    return {"ok": True}

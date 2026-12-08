@@ -66,7 +66,11 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await apiFetch(`/api${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
   if (!res.ok) {
     let detail = res.statusText
-    try { detail = (await res.json()).detail ?? detail } catch { /* ignore */ }
+    try {
+      const d = (await res.json()).detail
+      // FastAPI validation errors come as a list; show their messages, not "[object Object]".
+      detail = Array.isArray(d) ? d.map((e: { msg?: string }) => (e.msg ?? '').replace(/^Value error, /, '')).join('; ') : d ?? detail
+    } catch { /* ignore */ }
     throw new Error(`${res.status} ${detail}`)
   }
   return res.json() as Promise<T>
@@ -79,4 +83,79 @@ export const statsApi = {
   submitCheck: (target: string, support: string, answers: { word: string; yes: boolean }[]) =>
     call<VocabEstimate>(`/stats/vocab-check?${new URLSearchParams({ target, support })}`,
       { method: 'POST', body: JSON.stringify({ answers }) }),
+}
+
+// ---- official mock exams (MOCK) — mirrors src/lingua_agent/stats/mocks.py ----
+
+export type MockFormat = 'goethe' | 'telc'
+export type MockKindId = 'goethe-modellsatz' | 'goethe-uebungssatz' | 'telc-uebungstest-1' | 'other'
+
+export interface MockModuleScore { module: string; points: number; max: number }
+
+export interface MockIn {
+  kind: MockKindId
+  name: string
+  format: MockFormat | null
+  taken_on: string            // YYYY-MM-DD
+  modules: MockModuleScore[]
+  timed: boolean
+  note: string
+}
+
+export interface MockModuleOut extends MockModuleScore {
+  label: string
+  english: string
+  skill: string
+  share: number
+  band: 'ready' | 'close' | 'weak'
+  passed: boolean
+}
+
+export interface MockVerdict {
+  level: 'ready' | 'book-later' | 'train'
+  headline: string
+  detail: string
+  weak: string[]
+  missing: string[]
+  pass_rule: string
+}
+
+export interface MockResult extends MockIn {
+  id: string
+  created_at: string
+  title: string
+  results: MockModuleOut[]
+  verdict: MockVerdict
+}
+
+export interface Mocks {
+  kinds: { kind: MockKindId; title: string; format: MockFormat | null }[]
+  formats: Record<MockFormat, { module: string; label: string; english: string; max: number }[]>
+  results: MockResult[]
+  note: string
+}
+
+const mq = (target: string) => `?${new URLSearchParams({ target })}`
+
+export const mocksApi = {
+  get: (target: string) => call<Mocks>(`/stats/mocks${mq(target)}`),
+  add: (target: string, body: MockIn) =>
+    call<MockResult>(`/stats/mocks${mq(target)}`, { method: 'POST', body: JSON.stringify(body) }),
+  update: (target: string, id: string, body: MockIn) =>
+    call<MockResult>(`/stats/mocks/${encodeURIComponent(id)}${mq(target)}`, { method: 'PUT', body: JSON.stringify(body) }),
+  remove: (target: string, id: string) =>
+    call<{ ok: boolean }>(`/stats/mocks/${encodeURIComponent(id)}${mq(target)}`, { method: 'DELETE' }),
+}
+
+/** The newest official mock score per Stats skill (Sprachbausteine counts as Grammatik). */
+export interface MockMark { share: number; title: string; taken_on: string; label: string }
+
+export function latestMockBySkill(mocks: Mocks | undefined): Record<string, MockMark> {
+  const out: Record<string, MockMark> = {}
+  for (const m of mocks?.results ?? []) {       // newest first
+    for (const r of m.results) {
+      if (!out[r.skill]) out[r.skill] = { share: r.share, title: m.title, taken_on: m.taken_on, label: r.label }
+    }
+  }
+  return out
 }
