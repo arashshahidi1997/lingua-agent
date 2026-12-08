@@ -23,6 +23,7 @@ class CourseItem(BaseModel):
     tr: str | None = None
     gloss: str
     note: str | None = None
+    say: str | None = None  # what the audio speaks when it isn't `text` (a letter: its sound in a syllable)
 
 
 class CourseLesson(BaseModel):

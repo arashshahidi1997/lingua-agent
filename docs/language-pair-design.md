@@ -36,6 +36,7 @@
 - Verbal aspect (perfective ↔ imperfective) — every verb taught as a pair.
 - Free-ish word order driven by case + information structure.
 - Mobile stress; vowel reduction depends on stress.
+- Course: `ru-en-a1`, see [plan-ru-a1.md](plan-ru-a1.md). Course text marks the stress with a combining acute (U+0301); Piper reads it, answer checks ignore it.
 
 ### English ↔ Persian (Farsi)
 - Script switch: Perso-Arabic; right-to-left.

@@ -21,7 +21,7 @@ from ..config import Settings
 DEFAULT_VOICES: dict[str, str] = {
     "fa": "fa/fa_IR/amir/medium/fa_IR-amir-medium",
     "en": "en/en_US/lessac/medium/en_US-lessac-medium",
-    "ru": "ru/ru_RU/irina/medium/ru_RU-irina-medium",
+    "ru": "ru/ru_RU/denis/medium/ru_RU-denis-medium",  # CC0, male; irina (female) is an extra voice
     "de": "de/de_DE/thorsten/medium/de_DE-thorsten-medium",
     "it": "it/it_IT/paola/medium/it_IT-paola-medium",
     "nl": "nl/nl_BE/nathalie/medium/nl_BE-nathalie-medium",

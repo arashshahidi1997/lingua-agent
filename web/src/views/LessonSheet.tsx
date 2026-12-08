@@ -1,4 +1,4 @@
-import { courseApi } from '../lib/course-api'
+import { courseApi, sayOf } from '../lib/course-api'
 import { useAsync } from '../lib/hooks'
 import { Markdown } from '../lib/markdown'
 import { dirOf } from '../lib/rtl'
@@ -51,7 +51,7 @@ export default function LessonSheet({ courseId, lessonId, locked }: { courseId: 
                   <Target text={it.text} tr={it.tr} lang={pair.target} stack className="text-lg leading-snug" />
                   <span lang={pair.support} dir={dirOf(pair.support)} className="text-sm text-ink-2">{it.gloss}</span>
                 </div>
-                <PlayButton text={it.text} lang={pair.target} size="sm" />
+                <PlayButton text={sayOf(it)} lang={pair.target} size="sm" />
               </li>
             ))}
           </ul>

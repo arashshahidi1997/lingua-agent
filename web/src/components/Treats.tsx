@@ -1,9 +1,10 @@
 // Milestone treats on the Path: a glass of tea with nabat (saffron rock candy), a pomegranate (anâr) and
 // pistachios (peste). Hand-drawn inline SVG, flat colours; `earned=false` draws them faded. The German
-// treats and souvenirs are drawn in GermanTreats.tsx.
+// treats and souvenirs are drawn in GermanTreats.tsx, the Russian ones in RussianTreats.tsx.
 
 import type { TreatKind } from '../lib/treats'
 import { Bierkrug, Bratwurst, Brezel, Gartenzwerg, Gluehwein, Kirschtorte, Kuckucksuhr, Lebkuchenherz } from './GermanTreats'
+import { Bliny, Matryoshka, Pryanik, Samovar } from './RussianTreats'
 
 export function Treat({ kind, earned, size = 64 }: { kind: TreatKind; earned: boolean; size?: number }) {
   const style = earned ? undefined : { filter: 'grayscale(1)', opacity: 0.38 }
@@ -20,6 +21,10 @@ export function Treat({ kind, earned, size = 64 }: { kind: TreatKind; earned: bo
       {kind === 'gartenzwerg' && <Gartenzwerg />}
       {kind === 'kirschtorte' && <Kirschtorte />}
       {kind === 'gluehwein' && <Gluehwein />}
+      {kind === 'bliny' && <Bliny />}
+      {kind === 'samovar' && <Samovar />}
+      {kind === 'pryanik' && <Pryanik />}
+      {kind === 'matryoshka' && <Matryoshka />}
     </svg>
   )
 }

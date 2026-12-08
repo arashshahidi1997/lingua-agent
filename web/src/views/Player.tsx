@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import {
-  courseApi, type CompleteResponse, type CourseExercise, type ExerciseSession, type ItemResult,
+  courseApi, sayOf, type CompleteResponse, type CourseExercise, type ExerciseSession, type ItemResult,
 } from '../lib/course-api'
 import { errorMessage, friendlyError, isStatus, useAsync } from '../lib/hooks'
 import { PROMPTS, lenientTr, normSentence, orderText } from '../lib/grading'
@@ -152,7 +152,7 @@ function Run({ session, source, onRetry }: { session: ExerciseSession; source: P
   useEffect(() => {
     if (!ex || phase !== 'answer') return
     if ((ex.kind === 'intro' || ex.kind === 'listen') && ex.item) {
-      const t = window.setTimeout(() => { void speak(ex.item!.text, lang) }, 250)
+      const t = window.setTimeout(() => { void speak(sayOf(ex.item!), lang) }, 250)
       return () => window.clearTimeout(t)
     }
   }, [ex, phase, lang])
@@ -310,7 +310,7 @@ function Feedback({ ex, correct, lang, trOf, secondLook = 0 }: {
           </p>
         )}
       </div>
-      {it && <PlayButton text={it.text} lang={lang} size="sm" />}
+      {it && <PlayButton text={sayOf(it)} lang={lang} size="sm" />}
     </div>
   )
 }

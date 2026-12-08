@@ -121,6 +121,54 @@
   }
 }
 
+/* Russian course: embroidery red on linen (вышивка), black stitches, and the ochre of a Khokhloma bowl for the
+ * walked road. Same token names; lib/look.ts sets data-course="ru". */
+:root[data-course="ru"] {
+  --canvas: #efe6d8;  /* linen */
+  --surface: #fffcf7;
+  --surface-2: #f6eee2;
+  --ink: #1f1512;
+  --ink-2: #45352e;
+  --ink-3: #5c4a40;
+  --line: #ddcbb3;
+  --line-strong: #c4a888;
+  --accent: #a3201f;  /* embroidery red */
+  --accent-strong: #7f1716;
+  --accent-ink: #ffffff;
+  --accent-soft: #f8e7e3;
+  --focus: #a3201f;
+  --hover: #e6d9c6;
+  --road: #9a6a12;  /* Khokhloma ochre */
+  --vy-linen: #f3ece0;
+  --vy-red: #a3201f;
+  --vy-black: #2a1d1a;
+  --carpet-opacity: 0.34;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-course="ru"] {
+    --canvas: #1c1210;  /* black lacquer, warm */
+    --surface: #281a17;
+    --surface-2: #31211d;
+    --ink: #f6eee6;
+    --ink-2: #dccbbd;
+    --ink-3: #b8a596;
+    --line: #4a3029;
+    --line-strong: #63413a;
+    --accent: #f08a7e;
+    --accent-strong: #f6aea5;
+    --accent-ink: #1c1210;
+    --accent-soft: #4a1f1b;
+    --focus: #f08a7e;
+    --hover: #3a2621;
+    --road: #e0b04a;
+    --vy-linen: #3a2f28;
+    --vy-red: #8a2a24;
+    --vy-black: #0e0807;
+    --carpet-opacity: 0.55;
+  }
+}
+
 @theme inline {
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
@@ -213,6 +261,12 @@ body {
 /* Drawn stronger than the carpet: at 0.3 the oak turns grey and reads as scaffolding. */
 .fachwerk { opacity: calc(var(--carpet-opacity) * 2); }
 .brezel { opacity: calc(var(--carpet-opacity) * 1.5); }
+
+/* Cross-stitch border for the Russian course (components/Vyshivka.tsx). */
+.vyshivka .vy-ln { fill: var(--vy-linen); }
+.vyshivka .vy-rd { stroke: var(--vy-red); stroke-width: 1.1; stroke-linecap: round; }
+.vyshivka .vy-bk { stroke: var(--vy-black); stroke-width: 1.1; stroke-linecap: round; }
+.vyshivka { opacity: calc(var(--carpet-opacity) * 1.6); }
 
 /* German course: page and section headings in Literata, a book face, for a Goethe-Institut feel. */
 :root[data-course="de"] :where(h1, h2) {

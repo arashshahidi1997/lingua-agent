@@ -16,7 +16,11 @@ export interface Item {
   tr: string | null   // transliteration
   gloss: string       // support-language meaning
   note?: string | null
+  say?: string | null // what the audio speaks when it isn't `text` (a Russian letter: "ба" for Бб)
 }
+
+/** The text to play for an item: its `say` when it has one. */
+export const sayOf = (it: Item): string => it.say || it.text
 
 // ---- courses / Path -------------------------------------------------------
 

@@ -11,10 +11,10 @@ export function lenientTr(s: string): string {
     .replace(/[\p{P}\p{S}\s]/gu, '')
 }
 
-/** Sentence comparison for word-order tiles: collapse spaces, drop ZWNJ and end punctuation. */
+/** Sentence comparison for word-order tiles: collapse spaces, drop ZWNJ, stress marks and end punctuation. */
 export function normSentence(s: string): string {
   return s
-    .replace(/‌/g, '')
+    .replace(/\u200c|\u0301/g, '')
     .replace(/[.!?،؟…:;,"«»]/g, '')
     .replace(/\s+/g, ' ')
     .trim()

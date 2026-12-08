@@ -53,6 +53,8 @@ class VoiceProfile:
 # Extra voices per language (paths in rhasspy/piper-voices), fetched by `voices download <lang> --listening`.
 EXTRA_VOICES: dict[str, list[str]] = {
     "de": ["de/de_DE/kerstin/low/de_DE-kerstin-low"],  # CC0, female, 16 kHz
+    # Female, 22 kHz. Dataset licence "Unknown" on the model card (RHVoice): for Arash's own use until he decides.
+    "ru": ["ru/ru_RU/irina/medium/ru_RU-irina-medium"],
 }
 
 # The female profiles fall back to the male default voice at a raised pitch without the extra voice.

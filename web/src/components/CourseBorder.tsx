@@ -1,5 +1,5 @@
 // The decorative border in the page margins, in the selected course's look: the Persian carpet
-// (Carpet.tsx) or, for German, Blaudruck (Blaudruck.tsx). All tiles are 48 × 72 and repeat without seams.
+// (Carpet.tsx), for German Blaudruck (Blaudruck.tsx), for Russian cross-stitch (Vyshivka.tsx). All tiles are 48 × 72 and repeat without seams.
 // German alternatives under comparison (GermanBorders.tsx) show with localStorage lingua.deBorder set to
 // "fachwerk" or "brezel"; Blaudruck stays the default until Arash picks.
 
@@ -8,6 +8,7 @@ import { useCourseLook } from '../lib/look'
 import { CarpetTile } from './Carpet'
 import { BlaudruckTile } from './Blaudruck'
 import { BrezelTile, FachwerkTile } from './GermanBorders'
+import { VyshivkaTile } from './Vyshivka'
 
 function germanTile(): [ReactNode, string] {
   let pick: string | null = null
@@ -19,7 +20,8 @@ function germanTile(): [ReactNode, string] {
 
 function Band({ id, horizontal = false }: { id: string; horizontal?: boolean }) {
   const look = useCourseLook()
-  const [tile, cls]: [ReactNode, string] = look === 'de' ? germanTile() : [<CarpetTile />, 'carpet']
+  const [tile, cls]: [ReactNode, string] =
+    look === 'de' ? germanTile() : look === 'ru' ? [<VyshivkaTile />, 'vyshivka'] : [<CarpetTile />, 'carpet']
   return (
     <svg aria-hidden focusable="false" className={`${cls} block h-full w-full`} xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -30,7 +32,7 @@ function Band({ id, horizontal = false }: { id: string; horizontal?: boolean }) 
           patternUnits="userSpaceOnUse"
           // The phone band lies the border on its side, small: the carpet at a quarter (12 px band); German
           // at half (24 px), since a quarter-size Blaudruck shrank to beads that read as a kilim strip.
-          patternTransform={horizontal ? `rotate(-90) scale(${look === 'de' ? 0.5 : 0.25})` : undefined}
+          patternTransform={horizontal ? `rotate(-90) scale(${look === 'fa' ? 0.25 : 0.5})` : undefined}
         >
           {tile}
         </pattern>
@@ -56,7 +58,7 @@ export function CourseBand({ className = '' }: { className?: string }) {
   const id = useId().replace(/:/g, '')
   const look = useCourseLook()
   return (
-    <div aria-hidden className={`carpet-band pointer-events-none ${look === 'de' ? 'h-6' : 'h-3'} overflow-hidden rounded-sm ${className}`}>
+    <div aria-hidden className={`carpet-band pointer-events-none ${look === 'fa' ? 'h-3' : 'h-6'} overflow-hidden rounded-sm ${className}`}>
       <Band id={`cb-${id}`} horizontal />
     </div>
   )

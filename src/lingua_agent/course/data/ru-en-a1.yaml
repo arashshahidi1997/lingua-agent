@@ -1,0 +1,25 @@
+# Russian A1 for English speakers: hand-authored course (plan: docs/plan-ru-a1.md).
+# Original material for lingua-agent, CC BY 4.0 (lingua-agent contributors).
+# https://creativecommons.org/licenses/by/4.0/
+#
+# Format (see src/lingua_agent/course/models.py), as in the Persian and German courses:
+#   text   Russian, with the stress marked by a combining acute (U+0301) on the stressed vowel of every word
+#          of two or more syllables: молоко́. Words of one syllable and words with ё are left unmarked.
+#          Piper reads the mark, so the audio follows it.
+#   tr     transliteration (scheme below), stress marked with an accent: molokó
+#   say    what the audio speaks, when it is not `text` (letters: the sound in a syllable, "ба" for Б б)
+#   gloss  English meaning · note: optional short explanation in English (markdown)
+#
+# Transliteration (a learner's BGN/PCGN, letter by letter; pronunciation notes say where speech differs):
+#   а a · б b · в v · г g · д d · е e (ye at the start of a word or after a vowel) · ё yo · ж zh · з z
+#   и i · й y · к k · л l · м m · н n · о o · п p · р r · с s · т t · у u · ф f · х kh · ц ts · ч ch
+#   ш sh · щ shch · ъ " · ы y · ь ' · э e · ю yu · я ya · ending -ый/-ий written -y/-iy
+#
+# Units (lessons, story, role-play, checkpoint) live in units/ru-en-a1/*.yaml, one file per unit.
+id: ru-en-a1
+target: ru
+support: en
+level: A1
+title: Russian · Русский
+description: From Cyrillic to your first conversations. Stress marked on every word, transliteration as a scaffold.
+units: []
