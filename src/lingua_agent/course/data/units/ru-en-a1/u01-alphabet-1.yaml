@@ -1,0 +1,141 @@
+# Russian course, unit 1: the alphabet I. Original material for lingua-agent (CC BY 4.0, lingua-agent contributors).
+# Not yet checked by Arash (`review: pending`). Stress: combining acute (U+0301) after the stressed vowel.
+# Audio: Piper renders every line on demand (/tts), cached; letters speak their `say` syllable.
+
+units:
+  - id: ru-u1
+    title: The alphabet I
+    goal: Read twenty Cyrillic letters (the familiar ones, the false friends and eight new shapes) and sound out your first words.
+    review: pending
+    lessons:
+      - id: ru-u1-l1
+        title: Familiar friends · А К М О Т
+        kind: script
+        note: >
+          Five letters look and sound much like English: **А**, **К**, **М**, **О**, **Т**. Every letter has a capital
+          and a small form; for these five they look alike. With them you can already read **ма́ма** and **кот**.
+          The mark over a vowel (**а́**) shows the stressed syllable. It is a learning aid: Russian books and signs
+          leave it out, but here every word longer than one syllable carries it.
+        items:
+          - {id: ru-a, text: "Аа", tr: "a", say: "а", gloss: "a, as in father"}
+          - {id: ru-k, text: "Кк", tr: "k", say: "ка", gloss: "k, as in kit"}
+          - {id: ru-m, text: "Мм", tr: "m", say: "ма", gloss: "m, as in mum"}
+          - {id: ru-o, text: "Оо", tr: "o", say: "о", gloss: "o, as in more (when stressed)"}
+          - {id: ru-t, text: "Тт", tr: "t", say: "та", gloss: "t, as in top"}
+          - {id: ru-read-mama, text: "ма́ма", tr: "máma", gloss: "mum"}
+          - {id: ru-read-kot, text: "кот", tr: "kot", gloss: "cat (tomcat)"}
+          - {id: ru-read-tam, text: "там", tr: "tam", gloss: "there"}
+          - {id: ru-read-kak, text: "как", tr: "kak", gloss: "how"}
+      - id: ru-u1-l2
+        title: False friends · В Е Н Р С У Х
+        kind: script
+        note: >
+          These seven look like English letters but sound different: **В** is v, **Е** is ye (as in *yes*), **Н** is n,
+          **Р** is a rolled r, **С** is s, **У** is oo and **Х** is kh, as in Scottish *loch*. Read **рестора́н** slowly:
+          you know every letter in it.
+        items:
+          - {id: ru-v, text: "Вв", tr: "v", say: "ва", gloss: "v (looks like B)"}
+          - {id: ru-ye, text: "Ее", tr: "ye", say: "е", gloss: "ye, as in yes (looks like E)"}
+          - {id: ru-n, text: "Нн", tr: "n", say: "на", gloss: "n (looks like H)"}
+          - {id: ru-r, text: "Рр", tr: "r", say: "ра", gloss: "r, rolled (looks like P)"}
+          - {id: ru-s, text: "Сс", tr: "s", say: "са", gloss: "s (looks like C)"}
+          - {id: ru-u, text: "Уу", tr: "u", say: "у", gloss: "oo, as in food (looks like y)"}
+          - {id: ru-kh, text: "Хх", tr: "kh", say: "ха", gloss: "kh, as in loch (looks like X)"}
+          - {id: ru-read-net, text: "нет", tr: "net", gloss: "no"}
+          - {id: ru-read-restoran, text: "рестора́н", tr: "restorán", gloss: "restaurant"}
+          - {id: ru-read-metro, text: "метро́", tr: "metró", gloss: "metro, underground"}
+          - {id: ru-read-sakhar, text: "са́хар", tr: "sákhar", gloss: "sugar"}
+      - id: ru-u1-l3
+        title: New shapes · Б Г Д З
+        kind: script
+        note: >
+          Four letters with no English look-alike: **Б** b (a capital with a flag on top), **Г** g, always hard as in
+          *go*, **Д** d (a little house) and **З** z, which looks like the number 3.
+        items:
+          - {id: ru-b, text: "Бб", tr: "b", say: "ба", gloss: "b, as in book"}
+          - {id: ru-g, text: "Гг", tr: "g", say: "га", gloss: "g, as in go"}
+          - {id: ru-d, text: "Дд", tr: "d", say: "да", gloss: "d, as in dog"}
+          - {id: ru-z, text: "Зз", tr: "z", say: "за", gloss: "z, as in zoo (looks like 3)"}
+          - {id: ru-read-da, text: "да", tr: "da", gloss: "yes"}
+          - {id: ru-read-gde, text: "где", tr: "gde", gloss: "where"}
+          - {id: ru-read-brat, text: "брат", tr: "brat", gloss: "brother"}
+          - {id: ru-read-zavtra, text: "за́втра", tr: "závtra", gloss: "tomorrow"}
+      - id: ru-u1-l4
+        title: New shapes · И Л П Ф
+        kind: script
+        note: >
+          **И** is ee and looks like a backwards N; **Л** is l; **П** is p (the Greek pi); **Ф** is f. Now you can read
+          **спаси́бо**, *thank you*, letter by letter: с-п-а-с-и-б-о.
+        items:
+          - {id: ru-i, text: "Ии", tr: "i", say: "и", gloss: "ee, as in see (looks like a backwards N)"}
+          - {id: ru-l, text: "Лл", tr: "l", say: "ла", gloss: "l, as in lamp"}
+          - {id: ru-p, text: "Пп", tr: "p", say: "па", gloss: "p, as in pen (looks like π)"}
+          - {id: ru-f, text: "Фф", tr: "f", say: "фа", gloss: "f, as in fun"}
+          - {id: ru-read-i, text: "и", tr: "i", gloss: "and"}
+          - {id: ru-read-papa, text: "па́па", tr: "pápa", gloss: "dad"}
+          - {id: ru-read-limon, text: "лимо́н", tr: "limón", gloss: "lemon"}
+          - {id: ru-read-foto, text: "фо́то", tr: "fóto", gloss: "photo"}
+          - {id: ru-read-spasibo, text: "спаси́бо", tr: "spasíbo", gloss: "thank you"}
+      - id: ru-u1-l5
+        title: Stress and the quiet o
+        kind: words
+        note: >
+          One syllable in each word is stressed, and it can be any of them: the accent marks it. Vowels away from the
+          stress are said quickly and change: an unstressed **о** sounds like **a**, so **молоко́** is *malakó* and
+          **вода́** is *vadá*; an unstressed **е** sounds close to **i**. Find the accent first, then read the word.
+        items:
+          - {id: ru-voda, text: "вода́", tr: "vodá", gloss: "water", note: "Said *vadá*."}
+          - {id: ru-moloko, text: "молоко́", tr: "molokó", gloss: "milk", note: "Said *malakó*: only the last o is a real o."}
+          - {id: ru-moskva, text: "Москва́", tr: "Moskvá", gloss: "Moscow", note: "Said *maskvá*."}
+          - {id: ru-gorod, text: "го́род", tr: "górod", gloss: "city, town", note: "Said *górat*: a final д sounds like t."}
+          - {id: ru-okno, text: "окно́", tr: "oknó", gloss: "window", note: "Said *aknó*."}
+          - {id: ru-sestra, text: "сестра́", tr: "sestrá", gloss: "sister", note: "Said *sistrá*."}
+          - {id: ru-doktor, text: "до́ктор", tr: "dóktor", gloss: "doctor", note: "Said *dóktar*."}
+          - {id: ru-khleb, text: "хлеб", tr: "khleb", gloss: "bread", note: "Said *khlep*: a final б sounds like p."}
+    story: s-ru-u1-moloko
+    scenario: t-ru-u1-cafe
+
+stories:
+  - id: s-ru-u1-moloko
+    unit: ru-u1
+    kind: story
+    review: pending
+    title: Где молоко́?
+    title_gloss: Where's the milk?
+    intro: A very short story in the twenty letters of this unit.
+    speakers:
+      narrator: {name: Narrator, voice: female}
+    lines:
+      - {speaker: narrator, text: "Там ма́ма.", tr: "Tam máma.", gloss: "Mum is there."}
+      - {speaker: narrator, text: "Там па́па.", tr: "Tam pápa.", gloss: "Dad is there."}
+      - {speaker: narrator, text: "А где кот?", tr: "A gde kot?", gloss: "And where is the cat?"}
+      - {speaker: narrator, text: "Кот там, у окна́.", tr: "Kot tam, u okná.", gloss: "The cat is over there, by the window."}
+      - {speaker: narrator, text: "Ма́ма: «Молоко́ на столе́!»", tr: "Máma: «Molokó na stolé!»", gloss: "Mum: \"The milk is on the table!\""}
+      - {speaker: narrator, text: "Па́па: «А са́хар? А лимо́н?»", tr: "Pápa: «A sákhar? A limón?»", gloss: "Dad: \"And the sugar? And the lemon?\""}
+      - {speaker: narrator, text: "Ма́ма и па́па: «А где молоко́?»", tr: "Máma i pápa: «A gde molokó?»", gloss: "Mum and dad: \"So where is the milk?\""}
+      - {speaker: narrator, text: "Кот: «Мур!»", tr: "Kot: «Mur!»", gloss: "The cat: \"Purr!\""}
+      - {speaker: narrator, text: "Молока́ нет. Кот рад.", tr: "Moloká net. Kot rad.", gloss: "The milk is gone. The cat is happy.", note: "**Молока́ нет**: after **нет** (there is no …) the noun changes its ending. You will meet this later; for now, read it as a set phrase."}
+
+scenarios:
+  - id: t-ru-u1-cafe
+    unit: ru-u1
+    review: pending
+    title: Reading the café board
+    title_target: Что тут?
+    setting: >
+      You are in a small café in St Petersburg. The menu is a chalk board in Cyrillic. The barista, Masha, sees you
+      sounding out the words and offers to help.
+    persona: >
+      Masha (Ма́ша), about 25, a barista and student, cheerful and patient. Speaks very simple Russian, slowly,
+      points at the board, and praises every word the learner reads.
+    goal: Read a few words on the board (ко́фе, сок, торт, хлеб, молоко́), ask what something is, and order one thing.
+    instructions: |-
+      The learner knows only the letters А Б В Г Д Е З И К Л М Н О П Р С Т У Ф Х. Use one short sentence per turn,
+      mostly words from the board: кофе, чай, сок, торт, хлеб, молоко, сахар, лимон. Ask the learner to read a word
+      ("Читайте!"), say "Да!" or "Отлично!" when they read it right, and gently repeat it when they don't.
+    opener: {text: "Приве́т! Что э́то?", tr: "Privét! Chto éto?", gloss: "Hi! What's this?"}
+    useful:
+      - {text: "Э́то …", tr: "Éto …", gloss: "It's … / This is …"}
+      - {text: "Не зна́ю.", tr: "Ne znáyu.", gloss: "I don't know."}
+      - {text: "Ко́фе, пожа́луйста.", tr: "Kófe, pozháluysta.", gloss: "A coffee, please."}
+      - {text: "Спаси́бо!", tr: "Spasíbo!", gloss: "Thank you!"}

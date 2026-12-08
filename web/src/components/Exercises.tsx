@@ -4,7 +4,7 @@
 
 import { useState } from 'react'
 import { Check } from 'lucide-react'
-import type { CourseExercise, Item } from '../lib/course-api'
+import { sayOf, type CourseExercise, type Item } from '../lib/course-api'
 import { seededShuffle } from '../lib/grading'
 import { dirOf } from '../lib/rtl'
 import { ItemText, Target } from './Text'
@@ -38,7 +38,7 @@ function Intro({ ex, lang, support }: ExerciseProps) {
   return (
     <div className="flex flex-col items-center gap-6 pt-6 text-center">
       <ItemText text={it.text} tr={it.tr} gloss={it.gloss} lang={lang} supportLang={support} size="xl" glossMode="show" align="center" />
-      <PlayButton text={it.text} lang={lang} size="lg" tone="solid" />
+      <PlayButton text={sayOf(it)} lang={lang} size="lg" tone="solid" />
       {it.note && <p className="max-w-sm text-sm text-ink-2">{it.note}</p>}
     </div>
   )
@@ -50,7 +50,7 @@ function ChooseGloss({ ex, lang, support, answer, onAnswer, locked }: ExercisePr
     <div>
       <div className="flex flex-col items-center gap-3 pb-8 pt-4 md:landscape:pb-4 md:landscape:pt-2">
         <ItemText text={it.text} tr={it.tr} lang={lang} size="xl" glossMode="hide" align="center" hideTr={ex.hide_tr} />
-        <PlayButton text={it.text} lang={lang} size="sm" />
+        <PlayButton text={sayOf(it)} lang={lang} size="sm" />
       </div>
       <Choices choices={ex.choices} lang={support} answer={answer} correct={ex.answer} onAnswer={onAnswer} locked={locked} />
     </div>
@@ -73,7 +73,7 @@ function Listen({ ex, lang, answer, onAnswer, locked, trOf }: ExerciseProps) {
   return (
     <div>
       <div className="flex justify-center pb-8 pt-4 md:landscape:pb-4 md:landscape:pt-2">
-        <PlayButton text={it.text} lang={lang} size="lg" tone="solid" label="Play again" />
+        <PlayButton text={sayOf(it)} lang={lang} size="lg" tone="solid" label="Play again" />
       </div>
       <Choices choices={ex.choices} lang={lang} answer={answer} correct={ex.answer} onAnswer={onAnswer} locked={locked}
         target trOf={ex.hide_tr ? undefined : trOf} />
@@ -187,7 +187,7 @@ function TypeTr({ ex, lang, answer, onAnswer, locked }: ExerciseProps) {
     <div>
       <div className="flex flex-col items-center gap-3 pb-8 pt-4">
         <ItemText text={it.text} lang={lang} size="xl" glossMode="hide" align="center" hideTr />
-        <PlayButton text={it.text} lang={lang} size="sm" />
+        <PlayButton text={sayOf(it)} lang={lang} size="sm" />
       </div>
       <input
         autoFocus

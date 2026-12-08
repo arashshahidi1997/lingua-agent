@@ -1,0 +1,111 @@
+# Russian course, unit 2: greetings. Original material for lingua-agent (CC BY 4.0, lingua-agent contributors).
+# Not yet checked by Arash (`review: pending`). Stress: combining acute (U+0301) after the stressed vowel.
+# Audio: Piper renders every line on demand (/tts), cached.
+
+units:
+  - id: ru-u2
+    title: Hello
+    goal: Say hello and goodbye politely and casually, introduce yourself, ask how someone is, and say where you're from.
+    review: pending
+    lessons:
+      - id: ru-u2-l1
+        title: Hello and goodbye
+        kind: phrases
+        note: >
+          **Здра́вствуйте** is the polite hello: for strangers, older people, colleagues and groups. Its first **в**
+          is silent (*zdrástvuyte*). **Приве́т** is the friendly *hi*. **До свида́ния** is the everyday goodbye,
+          **пока́** the casual one. Letters you haven't met yet (**й**, **ы**, **я**, **ч**) are in the next alphabet
+          unit; the transliteration carries you until then.
+        items:
+          - {id: ru-zdravstvuyte, text: "Здра́вствуйте!", tr: "zdrávstvuyte!", gloss: "hello (polite)", note: "Said *zdrástvuyte*: the first в is silent."}
+          - {id: ru-privet, text: "Приве́т!", tr: "privét!", gloss: "hi (informal)"}
+          - {id: ru-dobroe-utro, text: "До́брое у́тро!", tr: "dóbroye útro!", gloss: "good morning"}
+          - {id: ru-dobry-den, text: "До́брый день!", tr: "dóbry den'!", gloss: "good afternoon, hello (daytime)"}
+          - {id: ru-dobry-vecher, text: "До́брый ве́чер!", tr: "dóbry vécher!", gloss: "good evening"}
+          - {id: ru-do-svidaniya, text: "До свида́ния!", tr: "do svidániya!", gloss: "goodbye"}
+          - {id: ru-poka, text: "Пока́!", tr: "poká!", gloss: "bye (informal)"}
+      - id: ru-u2-l2
+        title: How are you?
+        kind: phrases
+        note: >
+          **Как дела́?** (*how are things?*) is the everyday question between friends and colleagues. Russians answer
+          it honestly: **норма́льно** (*fine, OK*) is the most common reply, **хорошо́** is *good* and
+          **отли́чно** *great*. **А у тебя́?** turns the question round to a friend, **А у вас?** to anyone you call
+          **вы**.
+        items:
+          - {id: ru-kak-dela, text: "Как дела́?", tr: "kak delá?", gloss: "how are things?"}
+          - {id: ru-khorosho-spasibo, text: "Хорошо́, спаси́бо.", tr: "khoroshó, spasíbo.", gloss: "good, thanks", note: "Said *kharashó*."}
+          - {id: ru-normalno, text: "Норма́льно.", tr: "normál'no.", gloss: "fine, OK"}
+          - {id: ru-otlichno, text: "Отли́чно!", tr: "otlíchno!", gloss: "great!"}
+          - {id: ru-a-u-tebya, text: "А у тебя́?", tr: "a u tebyá?", gloss: "and you? (informal)"}
+          - {id: ru-a-u-vas, text: "А у вас?", tr: "a u vas?", gloss: "and you? (polite)"}
+          - {id: ru-spasibo, text: "Спаси́бо!", tr: "spasíbo!", gloss: "thank you"}
+      - id: ru-u2-l3
+        title: My name is…
+        kind: phrases
+        note: >
+          **Меня́ зову́т …** is literally *they call me …*. **Ты** is *you* for friends, family and children; **вы** is
+          for everyone else and for more than one person. So **Как тебя́ зову́т?** asks a friend's name and
+          **Как вас зову́т?** a stranger's. **Я из …** (*I'm from …*) changes the country's ending: **из Герма́нии,
+          из Росси́и, из Ира́на**; learn these as they come.
+        items:
+          - {id: ru-menya-zovut, text: "Меня́ зову́т А́нна.", tr: "menyá zovút Ánna.", gloss: "my name is Anna"}
+          - {id: ru-kak-tebya-zovut, text: "Как тебя́ зову́т?", tr: "kak tebyá zovút?", gloss: "what's your name? (informal)"}
+          - {id: ru-kak-vas-zovut, text: "Как вас зову́т?", tr: "kak vas zovút?", gloss: "what's your name? (polite)"}
+          - {id: ru-ochen-priyatno, text: "О́чень прия́тно!", tr: "óchen' priyátno!", gloss: "nice to meet you"}
+          - {id: ru-ya, text: "я", tr: "ya", gloss: "I"}
+          - {id: ru-ty, text: "ты", tr: "ty", gloss: "you (informal)"}
+          - {id: ru-vy, text: "вы", tr: "vy", gloss: "you (polite, or more than one)"}
+          - {id: ru-ya-iz-germanii, text: "Я из Герма́нии.", tr: "ya iz Germánii.", gloss: "I'm from Germany."}
+    story: s-ru-u2-na-ty
+    scenario: t-ru-u2-host
+
+stories:
+  - id: s-ru-u2-na-ty
+    unit: ru-u2
+    kind: dialogue
+    review: pending
+    title: Мо́жно на «ты»?
+    title_gloss: Shall we say "ty"?
+    intro: Anna, from Munich, meets Dima on the first day of a summer course in Moscow.
+    speakers:
+      dima: {name: Dima, voice: male}
+      anna: {name: Anna, voice: female}
+    lines:
+      - {speaker: dima, text: "Здра́вствуйте! Вы А́нна?", tr: "Zdrávstvuyte! Vy Ánna?", gloss: "Hello! Are you Anna?"}
+      - {speaker: anna, text: "Да, я А́нна. А как вас зову́т?", tr: "Da, ya Ánna. A kak vas zovút?", gloss: "Yes, I'm Anna. And what's your name?"}
+      - {speaker: dima, text: "Меня́ зову́т Дми́трий. Мо́жно про́сто Ди́ма.", tr: "Menyá zovút Dmítriy. Mózhno prósto Díma.", gloss: "My name is Dmitry. Just Dima is fine."}
+      - {speaker: anna, text: "О́чень прия́тно, Ди́ма!", tr: "Óchen' priyátno, Díma!", gloss: "Nice to meet you, Dima!"}
+      - {speaker: dima, text: "Мне то́же. Мо́жно на «ты»?", tr: "Mne tózhe. Mózhno na «ty»?", gloss: "Likewise. Shall we say \"ty\"?", note: "**на «ты»**: switching from the polite **вы** to the friendly **ты**. Young people often switch quickly; with older people, wait until they offer."}
+      - {speaker: anna, text: "Коне́чно! Как дела́?", tr: "Konéchno! Kak delá?", gloss: "Of course! How are things?", note: "**Коне́чно** is said *kanéshna*."}
+      - {speaker: dima, text: "Норма́льно. А у тебя́?", tr: "Normál'no. A u tebyá?", gloss: "Fine. And you?"}
+      - {speaker: anna, text: "Отли́чно! Ты отку́да?", tr: "Otlíchno! Ty otkúda?", gloss: "Great! Where are you from?"}
+      - {speaker: dima, text: "Я из Москвы́. А ты?", tr: "Ya iz Moskvý. A ty?", gloss: "I'm from Moscow. And you?"}
+      - {speaker: anna, text: "Я из Герма́нии, из Мю́нхена.", tr: "Ya iz Germánii, iz Myúnkhena.", gloss: "I'm from Germany, from Munich."}
+      - {speaker: dima, text: "Здо́рово! Ну, пока́, А́нна!", tr: "Zdórovo! Nu, poká, Ánna!", gloss: "Cool! Well, bye, Anna!"}
+      - {speaker: anna, text: "Пока́! До за́втра!", tr: "Poká! Do závtra!", gloss: "Bye! See you tomorrow!"}
+
+scenarios:
+  - id: t-ru-u2-host
+    unit: ru-u2
+    review: pending
+    title: Meeting your host
+    title_target: Здра́вствуйте, О́льга Петро́вна!
+    setting: >
+      You arrive at a host family's flat in Kazan for a two-week language course. Your host, Olga Petrovna, opens
+      the door.
+    persona: >
+      Olga Petrovna (О́льга Петро́вна), about 60, a retired teacher. Warm, a little formal: uses **вы** and
+      expects the learner to do the same. Speaks slowly and clearly.
+    goal: Greet her politely, tell her your name and where you're from, ask how she is, thank her, and say good night.
+    instructions: |-
+      The learner is a beginner (A1, second unit). Use very short sentences and only common words: здравствуйте,
+      как вас зовут, очень приятно, откуда вы, как дела, хорошо, спасибо, пожалуйста, спокойной ночи. Use вы.
+      Ask one question at a time. If the learner says "ты", smile and say "Можно на «вы»" once, kindly.
+    opener: {text: "Здра́вствуйте! Как вас зову́т?", tr: "Zdrávstvuyte! Kak vas zovút?", gloss: "Hello! What's your name?"}
+    useful:
+      - {text: "Меня́ зову́т …", tr: "Menyá zovút …", gloss: "My name is …"}
+      - {text: "Я из …", tr: "Ya iz …", gloss: "I'm from …"}
+      - {text: "О́чень прия́тно!", tr: "Óchen' priyátno!", gloss: "Nice to meet you!"}
+      - {text: "Как у вас дела́?", tr: "Kak u vas delá?", gloss: "How are you? (polite)"}
+      - {text: "Споко́йной но́чи!", tr: "Spokóynoy nóchi!", gloss: "Good night!"}

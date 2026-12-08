@@ -1,14 +1,15 @@
 // Per-course look: the colours, border and Path treats follow the language being learned. Persian (and every
-// language without a look of its own) keeps the turquoise carpet; German gets Berliner Blau and Blaudruck.
+// language without a look of its own) keeps the turquoise carpet; German gets Berliner Blau and Blaudruck,
+// Russian embroidery red on linen with a cross-stitch (vyshivka) border.
 // The tokens live in index.css under :root[data-course="…"]; this sets the attribute.
 
 import { useLayoutEffect } from 'react'
 import { useSettings } from '../state/settings'
 
-export type CourseLook = 'fa' | 'de'
+export type CourseLook = 'fa' | 'de' | 'ru'
 
 export function lookFor(target: string): CourseLook {
-  return target === 'de' ? 'de' : 'fa'
+  return target === 'de' || target === 'ru' ? target : 'fa'
 }
 
 export function useCourseLook(): CourseLook {
@@ -19,6 +20,7 @@ export function useCourseLook(): CourseLook {
 const THEME_COLOR: Record<CourseLook, { light: string; dark: string }> = {
   fa: { light: '#c9ece6', dark: '#0b2b2a' },
   de: { light: '#d6e2ec', dark: '#071a29' },
+  ru: { light: '#efe6d8', dark: '#1c1210' },
 }
 
 /** Put the selected course's look on <html>; call once, in the app shell. */

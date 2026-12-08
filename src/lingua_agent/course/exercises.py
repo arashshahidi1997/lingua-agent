@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import random
 import re
+import unicodedata
 from typing import Iterable, Literal
 
 from pydantic import BaseModel, Field
@@ -37,8 +38,8 @@ def words(text: str) -> list[str]:
 
 
 def normalize_tr(s: str) -> str:
-    """Lenient transliteration compare: lowercase, â→a, drop punctuation, spaces, hyphens."""
-    s = s.lower().replace("â", "a").replace("ā", "a")
+    """Lenient transliteration compare: lowercase, accents off (â→a, ó→o), drop punctuation, spaces, hyphens."""
+    s = unicodedata.normalize("NFD", s.lower())
     return re.sub(r"[^a-z]", "", s)
 
 
