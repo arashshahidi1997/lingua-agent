@@ -79,3 +79,12 @@ happened, and sync to the XPS when it can be reached ("n changes waiting to sync
 exam answers are checked on the device with a port of the server checkers, kept in step by
 `tools/offline_check_parity.py`. AI stays online-only with a "needs a connection" state; the sync host is a
 setting, same origin by default. Design, conflict rules and what stays online: [ADR 0001](adr/0001-offline-first.md).
+
+## D16 — Settings follow the learner across devices (PREFS, 2026-12-09)
+How the learner studies (course and language pair, reading help, Explain, auto-add, Talk with ChatGPT,
+word tiles, transliteration, voice and rate, daily goal …) is kept on the server per learner (owner and each
+guest in their own data dir, `prefs.json`), so every device they sign in on shares it. localStorage stays
+the device's copy, so the app starts and works offline. Changes go through OFF's outbox, stamped per setting;
+last write wins per key; on first run a device's older settings never replace the server's. What belongs to
+one device (offline downloads, the sync server, the open tab, drafts) stays on it. Split, rules and parity
+check: [ADR 0002](adr/0002-synced-settings.md).
