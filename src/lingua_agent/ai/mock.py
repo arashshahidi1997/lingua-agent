@@ -147,6 +147,12 @@ class MockProvider:
             return self._talk_turn(text, target_language=target_language)
         if schema_name == "TalkSummaryDraft":
             return self._talk_summary(context, target_language=target_language)
+        if schema_name == "TalkExamSummaryDraft":
+            return {**self._talk_summary(context, target_language=target_language),
+                    "assessment": self._sprechen_assessment(prompt)}
+        if schema_name == "RehearsalAssessmentDraft":
+            return {f"teil{n}": self._sprechen_assessment(prompt) for n in (1, 2, 3)} | {
+                "overall": "[mock] A fair run; keep your turns connected."}
         raise GenerationError(f"mock provider has no template for schema {schema_name!r}")
 
     def _talk_turn(self, text: str, *, target_language: str) -> dict[str, Any]:
@@ -158,6 +164,15 @@ class MockProvider:
             "correction": None,
             "better": None,
         }
+
+    def _sprechen_assessment(self, prompt: str) -> dict[str, Any]:
+        """Fixed mid scores, and the first two Redemittel ids listed in the prompt."""
+        ids = re.findall(r"^- ([a-z0-9-]+): ", prompt, flags=re.M)[:2]
+        crit = {"score": 3, "comment": "[mock] Mostly clear."}
+        return {"task": crit, "coherence": {"score": 2, "comment": "[mock] Few linking words."},
+                "vocabulary": crit, "accuracy": {"score": 2, "comment": "[mock] Verb position."},
+                "pronunciation": None, "summary": "[mock] Close to B1.",
+                "helpful_phrases": [{"id": i, "where": "[mock] When you made a proposal."} for i in ids]}
 
     def _talk_summary(self, context: dict[str, Any], *, target_language: str) -> dict[str, Any]:
         said = [m["content"] for m in context.get("messages", []) if m.get("role") == "user"]

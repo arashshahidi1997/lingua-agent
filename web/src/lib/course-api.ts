@@ -6,6 +6,7 @@ import { apiFetch, syncHost } from './net'
 import { checkGrammar, gradeExam, loadPack } from './offline-check'
 import { orLocal, orQueue, scoreOf } from './offline'
 import type { Card } from './api'
+import type { Assessment } from './sprechen-api'
 
 // ---- shared ---------------------------------------------------------------
 
@@ -343,6 +344,8 @@ export interface ScenarioSummary {
   unlocked: boolean
   exam?: boolean              // an exam task (Goethe B1 Sprechen), labelled "Exam"
   review?: 'pending' | 'approved' | null
+  finished?: number           // Talk conversations ended after enough turns (SPRECH)
+  last_score?: number | null  // the latest finished one's assessment, 0–1
 }
 
 export interface Scenario extends ScenarioSummary {
@@ -389,6 +392,9 @@ export interface TalkSummary {
   mistakes: { you_said: string; better: string; note: string }[]
   new_words: Item[]
   cards_added: number
+  completed?: boolean                 // a Sprechen task ended after enough turns (SPRECH)
+  assessment?: Assessment | null      // its assessment against the B1 criteria
+  turns_needed?: number               // ended too early: the learner turns an assessment needs
 }
 
 // ---- speech, recordings, audio ---------------------------------------------

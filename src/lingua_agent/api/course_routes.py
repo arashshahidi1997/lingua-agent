@@ -36,6 +36,8 @@ from ..ai.base import GenerationError
 from ..course.talk import (TalkMessage, TalkSession, chatbot_prompt, opener_turn, persona_name, prompt_format_note,
                            summarize, take_turn)
 from ..course.talk_provider import talk_allowed, talk_provider
+from ..course import phrases as P
+from ..course import sprechen as S
 from ..ids import make_id, short_hash
 from ..materials import MaterialsError, build_provider
 from ..materials.registry import find_source
@@ -179,6 +181,8 @@ class ScenarioSummary(BaseModel):
     unlocked: bool
     exam: bool = False  # an exam task (Goethe B1 Sprechen), labelled "Exam"
     review: Literal["pending", "approved"] | None = None
+    finished: int = 0                 # Talk conversations ended after enough turns (SPRECH)
+    last_score: float | None = None   # the latest finished one's assessment, 0–1
 
 
 class ScenarioOut(ScenarioSummary):
@@ -236,6 +240,10 @@ class TalkSummaryOut(BaseModel):
     mistakes: list[dict]
     new_words: list[CourseItem]
     cards_added: int
+    # Sprechen tasks (SPRECH): finished = ended after enough learner turns, then assessed.
+    completed: bool = False
+    assessment: S.AssessmentOut | None = None
+    turns_needed: int = 0             # an exam task ended too early: turns it would have needed
 
 
 class SpeechInfo(BaseModel):
@@ -855,6 +863,20 @@ def list_scenarios(target: str, support: str = "en", s: Settings = Depends(get_s
         if c.target == target and c.support == support:
             prog = store.load_progress(s, c.id)
             out += [_scenario_summary(c, prog, sc) for sc in c.scenarios]
+    done = talk_finished(s)
+    for sm in out:
+        if sm.id in done:
+            sm.finished, sm.last_score = done[sm.id]
+    return out
+
+
+def talk_finished(s: Settings) -> dict[str, tuple[int, float | None]]:
+    """Scenario id → (finished conversations, the latest one's assessment score)."""
+    out: dict[str, tuple[int, float | None]] = {}
+    for t in sorted(_talk_repo(s).list(), key=lambda t: t.updated_at):
+        if t.scenario_id and t.ended and (t.summary or {}).get("completed"):
+            score = ((t.summary or {}).get("assessment") or {}).get("score")
+            out[t.scenario_id] = (out.get(t.scenario_id, (0, None))[0] + 1, score)
     return out
 
 
@@ -1065,9 +1087,24 @@ def end_talk(session_id: str, request: Request, s: Settings = Depends(get_settin
     provider = _talk_backend(request, s)
     if any(m.role == "user" for m in sess.messages):
         charge_model_call(request, s)
-    _course, sc = _talk_course(s, sess)
+    course, sc = _talk_course(s, sess)
+    turns = sum(1 for m in sess.messages if m.role == "user")
+    exam_task = bool(sc and sc.exam and course)
+    assessment = None
     try:
-        draft = summarize(provider, sess, sc)
+        if exam_task and turns >= S.MIN_TURNS:
+            teil = S.teil_of(sc)
+            book = P.load(course.id)
+            linked = P.links_of(book)["talk"].get(sc.id, []) if book else []
+            pool = S.phrase_pool(course.id, [teil] if teil else [1, 2, 3], linked)
+            exam_draft = provider.generate_structured(
+                S.talk_exam_prompt(sess.messages, sc, sess.target, sess.support, pool), S.TalkExamSummaryDraft,
+                context={"target_language": sess.target, "source_language": sess.support,
+                         "messages": [m.model_dump(mode="json") for m in sess.messages]})
+            assessment = S.assessment_out(exam_draft.assessment, pool)
+            draft = exam_draft
+        else:
+            draft = summarize(provider, sess, sc)
     except GenerationError as exc:
         raise HTTPException(502, f"No summary from the model: {exc}") from exc
     words = [CourseItem(id=f"{sess.id}-w{i}", text=w.text.strip(), tr=w.tr, gloss=w.gloss.strip())
@@ -1083,7 +1120,9 @@ def end_talk(session_id: str, request: Request, s: Settings = Depends(get_settin
                               level="A1", title="Talk", units=[])
         added = _add_cards(s, talk_deck, fresh, "talk")
     out = TalkSummaryOut(went_well=draft.went_well, mistakes=[m.model_dump() for m in draft.mistakes],
-                         new_words=words, cards_added=added)
+                         new_words=words, cards_added=added, completed=assessment is not None,
+                         assessment=assessment,
+                         turns_needed=S.MIN_TURNS if exam_task and assessment is None else 0)
     sess.ended = True
     sess.summary = out.model_dump(mode="json")
     _talk_repo(s).save(sess)

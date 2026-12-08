@@ -43,6 +43,8 @@ export interface SkillStat {
   score: number | null
   exam_score: number | null
   exam_n: number
+  exam_unit?: string          // "answers"; Sprechen: "rehearsal parts"
+  exam_enough?: number        // exam-format evidence before the figure is held against the mark
   enough: boolean
   recent: boolean
   note: string

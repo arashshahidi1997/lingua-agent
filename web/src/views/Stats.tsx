@@ -341,6 +341,7 @@ function SkillsSection({ skills, marks }: { skills: NonNullable<Stats['skills']>
 
 function SkillRow({ s, mark, mock }: { s: SkillStat; mark: number | null; mock?: MockMark }) {
   const thin = s.score === null || !s.enough
+  const enough = s.exam_enough ?? 10
   return (
     <li className="py-3">
       <div className="flex items-baseline justify-between gap-3">
@@ -368,9 +369,9 @@ function SkillRow({ s, mark, mock }: { s: SkillStat; mark: number | null; mock?:
       )}
       {s.exam_score !== null && (
         <p className="mt-1 text-[13px] text-ink-2">
-          Exam tasks only: <span className="font-medium tabular-nums text-ink">{pct(s.exam_score)}</span> ({s.exam_n} answers)
-          {mark !== null && s.exam_n >= 10 && <> · {s.exam_score >= mark ? 'at or above' : 'below'} the {pct(mark)} mark</>}
-          {s.exam_n < 10 && <> · too few to compare with the mark</>}
+          Exam tasks only: <span className="font-medium tabular-nums text-ink">{pct(s.exam_score)}</span> ({s.exam_n} {s.exam_unit ?? 'answers'})
+          {mark !== null && s.exam_n >= enough && <> · {s.exam_score >= mark ? 'at or above' : 'below'} the {pct(mark)} mark</>}
+          {s.exam_n < enough && <> · too few to compare with the mark</>}
         </p>
       )}
       {s.note && <p className="mt-1 text-[13px] text-ink-3">{s.note}</p>}
