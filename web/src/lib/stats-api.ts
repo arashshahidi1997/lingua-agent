@@ -1,5 +1,6 @@
 // Stats: where you stand. Mirrors src/lingua_agent/api/stats_routes.py and src/lingua_agent/stats/*.py.
 
+import { apiFetch } from './net'
 import type { Stage } from './api'
 
 export interface VocabBand {
@@ -62,7 +63,7 @@ export interface Stats {
 export interface VocabCheck { items: { word: string }[]; per_band: number; pseudo: number }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
+  const res = await apiFetch(`/api${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
   if (!res.ok) {
     let detail = res.statusText
     try { detail = (await res.json()).detail ?? detail } catch { /* ignore */ }

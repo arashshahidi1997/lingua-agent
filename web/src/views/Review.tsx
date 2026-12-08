@@ -3,6 +3,8 @@ import { api, type Card, type ReviewResponse, type Stage } from '../lib/api'
 import { errorMessage, useAsync } from '../lib/hooks'
 import { STAGES, STAGE_INFO, clozeVerdict, stagesApi, type Verdict } from '../lib/stages-api'
 import { newEventId } from '../lib/ids'
+import { keptRead } from '../lib/net'
+import { offlineDuePath } from '../lib/download'
 import { isNetworkError, onSynced, pendingCount, pendingReviewIds, sendOrQueue } from '../lib/offline'
 import { dirOf } from '../lib/rtl'
 import { useNav } from '../state/nav'
@@ -34,10 +36,15 @@ async function loadDue(target: string, stage?: Stage): Promise<{ cards: Card[]; 
   } catch (e) {
     if (!isNetworkError(e)) throw e
     const cached = loadJson<Card[]>(cacheKey(target, stage), [])
+    // The downloaded reserve (Settings → Offline) goes on where the last session's batch ends.
+    const reserve = ((await keptRead<Card[]>(offlineDuePath(target))) ?? []).filter((c) => !stage || c.stage === stage)
+    const seen = new Set<string>()
     const pending = pendingReviewIds()
     const now = Date.now()
     return {
-      cards: (Array.isArray(cached) ? cached : []).filter((c) => !pending.has(c.id) && Date.parse(c.due_at) <= now + 60_000),
+      cards: [...(Array.isArray(cached) ? cached : []), ...reserve]
+        .filter((c) => !seen.has(c.id) && !!seen.add(c.id))
+        .filter((c) => !pending.has(c.id) && Date.parse(c.due_at) <= now + 60_000),
       offline: true,
     }
   }

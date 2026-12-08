@@ -138,6 +138,7 @@ class CompleteRequest(BaseModel):
     results: list[ItemResult] = Field(default_factory=list)
     seconds: int = Field(0, ge=0, le=6 * 3600)
     event_id: str | None = Field(None, max_length=80, description="Idempotency key: a replay is ignored.")
+    at: datetime | None = Field(None, description="When it happened (an offline replay): its minutes go to that day.")
 
 
 class CompleteResponse(BaseModel):
@@ -508,7 +509,7 @@ def complete_lesson(course_id: str, lesson_id: str, req: CompleteRequest,
     store.record(prog.lessons, lesson.id, score, len(req.results) or None)
     prog.updated_at = utcnow()
     store.save_progress(s, prog)
-    store.log_activity(s, req.seconds)
+    store.log_activity(s, req.seconds, today=store.event_day(req.at))
     added = _add_cards(s, course, lesson.items, f"unit:{unit.id}")
     nxt = _next_lesson(course, prog)
     unit_done = all(lesson_.id in prog.lessons for lesson_ in unit.lessons)
@@ -550,7 +551,7 @@ def complete_unit_quiz(course_id: str, unit_id: str, req: CompleteRequest,
             prog.lessons.setdefault(lesson.id, LessonRecord(best_score=score))
     prog.updated_at = utcnow()
     store.save_progress(s, prog)
-    store.log_activity(s, req.seconds)
+    store.log_activity(s, req.seconds, today=store.event_day(req.at))
     added = _add_cards(s, course, [i for lesson in unit.lessons for i in lesson.items], f"unit:{unit.id}") if passed else 0
     nxt = _next_lesson(course, prog)
     return CompleteResponse(score=score, passed=passed, cards_added=added,
@@ -603,7 +604,7 @@ def complete_practice(course_id: str, req: CompleteRequest, s: Settings = Depend
             reviews.save(event)
     prog.updated_at = utcnow()
     store.save_progress(s, prog)
-    store.log_activity(s, req.seconds)
+    store.log_activity(s, req.seconds, today=store.event_day(req.at))
     return CompleteResponse(score=score, passed=True, cards_added=0, unlocked=None)
 
 
@@ -833,7 +834,7 @@ def grammar_complete(course_id: str, topic_id: str, req: CompleteRequest, reques
     store.record(prog.grammar, t.id, score, len(req.results) or None)
     prog.updated_at = utcnow()
     store.save_progress(s, prog)
-    store.log_activity(s, req.seconds)
+    store.log_activity(s, req.seconds, today=store.event_day(req.at))
     return CompleteResponse(score=score, passed=True, cards_added=0, unlocked=None)
 
 
@@ -1095,6 +1096,7 @@ class ActivityRequest(BaseModel):
     seconds: int = Field(ge=0, le=6 * 3600)
     kind: Literal["story", "audio", "review", "other"] = "other"
     event_id: str | None = Field(None, max_length=80)
+    at: datetime | None = None   # when it happened (an offline replay)
 
 
 @router.post("/activity", status_code=204)
@@ -1110,7 +1112,7 @@ def log_activity_endpoint(req: ActivityRequest, s: Settings = Depends(get_settin
             return Response(status_code=204)
         seen_path.write_text(json.dumps([*seen[-499:], req.event_id]), encoding="utf-8")
     if req.seconds:
-        store.log_activity(s, req.seconds)
+        store.log_activity(s, req.seconds, today=store.event_day(req.at))
     return Response(status_code=204)
 
 

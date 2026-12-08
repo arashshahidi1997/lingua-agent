@@ -198,7 +198,7 @@ function Run({ courseId, activity }: { courseId: string; activity: ExamActivity 
     setBusy(true)
     setError(undefined)
     try {
-      setResult(await courseApi.submitExam(courseId, activity.id, body))
+      setResult(await courseApi.submitExam(courseId, activity.id, body, activity.kind === 'reading' ? activity.minutes : undefined))
       clearStored(...['started', 'section', 'answers', 'plays'].map((k) => draft && `${draft}.${k}`))
       nav.bumpData()
     } catch (e) {
@@ -217,7 +217,16 @@ function Run({ courseId, activity }: { courseId: string; activity: ExamActivity 
       <Screen key="result" title={activity.title} onBack={nav.close} backIcon="close">
         <div className="mx-auto max-w-3xl space-y-6 p-4 pb-8">
           <div>
-            <h1 className="text-2xl font-semibold">{result.items.filter((item) => item.correct).length} of {total} correct</h1>
+            {result.unmarked
+              ? <h1 className="text-2xl font-semibold">Answers saved</h1>
+              : <h1 className="text-2xl font-semibold">{result.items.filter((item) => item.correct).length} of {total} correct</h1>}
+            {result.offline && (
+              <p role="status" className="mt-2 rounded-xl bg-surface-2 px-3 py-2 text-sm text-ink-2">
+                {result.unmarked
+                  ? 'No connection, and this activity isn’t in the downloaded course: your answers are kept on this tablet and marked when they sync.'
+                  : 'Marked on this tablet (no connection). Your answers are sent when you’re back online.'}
+              </p>
+            )}
             {result.pacing_seconds !== null && (
               <p className="mt-1 text-sm text-ink-2">{formatTime(result.elapsed_seconds)} elapsed · {formatTime(result.pacing_seconds)} pacing target</p>
             )}

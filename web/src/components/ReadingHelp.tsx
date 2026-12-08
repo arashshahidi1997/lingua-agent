@@ -15,6 +15,7 @@ import { useSettings } from '../state/settings'
 import { PlayButton } from './PlayButton'
 import { OriginPanel, type OriginTarget } from './OriginPanel'
 import { IconButton } from './ui'
+import { useOnline } from '../lib/net'
 
 const SKIP = 'button, a, input, textarea, select, label, summary, [role="button"], [role="switch"], [role="radio"], '
   + '[role="checkbox"], [contenteditable="true"], [contenteditable=""], [data-lookup="off"], [data-reading-help]'
@@ -124,8 +125,9 @@ export function ReadingHelp() {
   const { settings, pair } = useSettings()
   const lang = pair.target
   const status = useAsync(`look-status|${lang}`, () => lookApi.status(lang))
+  const online = useOnline()
   const wordsOn = settings.lookWords && !!status.data?.dictionary
-  const explainOn = settings.lookExplain && !!status.data?.explain
+  const explainOn = settings.lookExplain && !!status.data?.explain && online
   const [look, setLook] = useState<Look | null>(null)
   const [chip, setChip] = useState<Chip | null>(null)
   const [panel, setPanel] = useState<Panel | null>(null)

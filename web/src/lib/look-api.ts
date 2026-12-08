@@ -1,6 +1,9 @@
 // Reading help: dictionary lookup, phrase explainer and reading-help cards.
 // Mirrors src/lingua_agent/api/look_routes.py and src/lingua_agent/dictionary/{lookup,explain}.py.
 
+import { apiFetch, OfflineError } from './net'
+import { offlineLookup } from './offline-dict'
+import { orLocal, orQueue } from './offline'
 export interface LookStatus {
   dictionary: boolean
   entries: number
@@ -113,7 +116,7 @@ export interface WordStory {
 }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api/look${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
+  const res = await apiFetch(`/api/look${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
   if (!res.ok) {
     let detail = res.statusText
     try { detail = (await res.json()).detail ?? detail } catch { /* not JSON */ }
@@ -124,12 +127,20 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const lookApi = {
   status: (lang: string) => call<LookStatus>(`/status?${new URLSearchParams({ lang })}`),
-  word: (lang: string, word: string, context: string) =>
-    call<LookupResult>(`/word?${new URLSearchParams({ lang, word, context: context.slice(0, 600) })}`),
+  // Offline: a word looked up before (kept read), else the course's downloaded dictionary entries.
+  word: (lang: string, word: string, context: string) => orLocal(
+    () => call<LookupResult>(`/word?${new URLSearchParams({ lang, word, context: context.slice(0, 600) })}`),
+    async () => {
+      const r = await offlineLookup(lang, word)
+      if (r === undefined) throw new OfflineError('This word')
+      return r ?? { query: word, entries: [], attribution: '' }
+    }),
   explain: (body: { lang: string; support: string; phrase: string; context: string }) =>
     call<Explanation>('/explain', { method: 'POST', body: JSON.stringify(body) }),
+  // Adding the same word again only adds its sentence, so a replay is harmless: queued when offline.
   addCard: (body: { kind: 'word' | 'phrase'; lang: string; support: string; text: string; meaning: string; sentence: string }) =>
-    call<CardResult>('/cards', { method: 'POST', body: JSON.stringify(body) }),
+    orQueue<CardResult>({ type: 'http', method: 'POST', path: '/look/cards', body, kind: 'card', label: `Card: ${body.text}` },
+      () => ({ id: '', created: true })),
   origin: (lang: string, word: string, pos: string, support: string) =>
     call<Origin>(`/origin?${new URLSearchParams({ lang, word, pos, support })}`),
   savedStory: (lang: string, word: string, pos: string, support: string) =>

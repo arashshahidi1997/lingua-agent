@@ -2,6 +2,7 @@
 // Every endpoint returns JSON; on non-2xx we throw with the response body
 // so the UI can show the backend's actual error message.
 
+import { apiFetch, syncHost } from './net'
 export interface Health {
   status: string
   version: string
@@ -181,7 +182,7 @@ export interface MaterialsSource {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, {
+  const res = await apiFetch(`/api${path}`, {
     headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
     ...init,
   })
@@ -211,7 +212,7 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ rating, event_id: eventId ?? null, seconds: seconds ?? 0, drill: drill ?? null }),
     }),
-  deleteUnit: (id: string) => fetch(`/api/units/${id}`, { method: 'DELETE' }).then((r) => {
+  deleteUnit: (id: string) => apiFetch(`/api/units/${id}`, { method: 'DELETE' }).then((r) => {
     if (!r.ok) throw new Error(`${r.status} ${r.statusText}`)
   }),
   // source_language is the language the pasted text is written in: the learner's own language (the lesson
@@ -226,5 +227,5 @@ export const api = {
     tags?: string[]
   }) => request<IngestSummary>('/ingest/text', { method: 'POST', body: JSON.stringify(body) }),
   materialsSources: () => request<MaterialsSource[]>('/materials/sources'),
-  exportAnkiUrl: (target: string) => `/api/export/anki?target=${encodeURIComponent(target)}`,
+  exportAnkiUrl: (target: string) => `${syncHost()}/api/export/anki?target=${encodeURIComponent(target)}`,
 }

@@ -4,6 +4,7 @@ import { newsApi, DW_SHOW_URL, type Cloze, type Drill, type Episode, type Questi
 import { errorMessage, useAsync } from '../lib/hooks'
 import { useNav } from '../state/nav'
 import { Button, ErrorNote, IconButton, Loading, Screen, SectionLabel, Spinner, inputCls } from '../components/ui'
+import { useOnline } from '../lib/net'
 
 const linkCls = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent underline underline-offset-4'
 
@@ -153,6 +154,7 @@ function PasteText({ episode, initial, onSaved, onCancel }: {
 }
 
 function BuildDrill({ episodeId, onBuilt }: { episodeId: string; onBuilt: (d: Drill) => void }) {
+  const online = useOnline()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string>()
   const build = async () => {
@@ -167,7 +169,8 @@ function BuildDrill({ episodeId, onBuilt }: { episodeId: string; onBuilt: (d: Dr
         ChatGPT picks 8–12 new words (they go into Review), writes a few questions and some gap sentences. About 20 seconds.
       </p>
       <div className="mt-3 flex items-center gap-3">
-        <Button onClick={() => void build()} disabled={busy}>{busy ? 'Building…' : 'Build the drill'}</Button>
+        <Button onClick={() => void build()} disabled={busy || !online}>{busy ? 'Building…' : 'Build the drill'}</Button>
+        {!online && <span className="text-sm text-ink-3">Needs a connection</span>}
         {busy && <Spinner label="Building the drill" />}
       </div>
       <div className="mt-2"><ErrorNote error={error} /></div>

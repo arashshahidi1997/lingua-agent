@@ -127,6 +127,8 @@ class ReviewRequest(BaseModel):
     event_id: str | None = Field(None, max_length=80, description="Idempotency key: a replay is ignored.")
     seconds: int = Field(0, ge=0, le=3600, description="Time spent on the card, for the daily goal.")
     drill: str | None = Field(None, max_length=20, description="What was asked (CardOut.drill); moves the stage.")
+    reviewed_at: datetime | None = Field(None, description="When the card was answered (an offline replay); "
+                                         "the schedule counts from then. Clamped to the last 30 days.")
 
 
 class ReviewResponse(BaseModel):

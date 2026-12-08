@@ -9,6 +9,7 @@ import { languageName } from '../lib/rtl'
 import { useNav } from '../state/nav'
 import { useSettings, type Settings as S } from '../state/settings'
 import { ReadingHelpSettings } from '../components/ReadingHelpSettings'
+import { OfflineSettings } from '../components/OfflineSettings'
 import { Button, ErrorNote, Field, Loading, Screen, SectionLabel, Segmented, Toggle, inputCls } from '../components/ui'
 import { PlayButton } from '../components/PlayButton'
 
@@ -44,6 +45,10 @@ export default function Settings() {
             <LangSelect label="Explanations in" value={pair.support} langs={langs.data} onChange={(v) => setPair({ ...pair, support: v })} />
           </div>
           {pair.source === pair.target && <p className="mt-3 text-[13px] text-danger">Pick a language to learn that’s different from your own.</p>}
+        </Group>
+
+        <Group title="Offline">
+          <OfflineSettings />
         </Group>
 
         <Group title="Reading">

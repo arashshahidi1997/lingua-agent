@@ -8,7 +8,7 @@ course files into `${data_dir}/courses/`. Progress lives in
 from __future__ import annotations
 
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -162,14 +162,37 @@ def load_activity(settings: Settings) -> list[ActivityDay]:
 
 
 def log_activity(settings: Settings, seconds: int, *, today: date | None = None) -> None:
+    """Add time to a day (today by default; an offline replay passes the day it happened, see event_day)."""
     today = today or date.today()
     days = load_activity(settings)
-    if days and days[-1].day == today:
-        days[-1].seconds += max(0, seconds)
-        days[-1].sessions += 1
+    hit = next((d for d in days if d.day == today), None)
+    if hit is not None:
+        hit.seconds += max(0, seconds)
+        hit.sessions += 1
     else:
         days.append(ActivityDay(day=today, seconds=max(0, seconds), sessions=1))
+        days.sort(key=lambda d: d.day)
     _write_json(_activity_path(settings), [d.model_dump(mode="json") for d in days[-400:]])
+
+
+# Offline replays (OFF): how far back a client's own time is believed. Older (or future) times are clamped.
+REPLAY_WINDOW = timedelta(days=30)
+
+
+def clamp_time(at: datetime | None, *, now: datetime | None = None) -> datetime | None:
+    """A client-reported event time, made aware and kept within [now - REPLAY_WINDOW, now]; None stays None."""
+    if at is None:
+        return None
+    now = now or datetime.now(timezone.utc)
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=timezone.utc)
+    return min(max(at, now - REPLAY_WINDOW), now)
+
+
+def event_day(at: datetime | None) -> date | None:
+    """The local day an offline event happened on (None: today, the caller's default)."""
+    at = clamp_time(at)
+    return at.astimezone().date() if at else None
 
 
 def minutes_today(days: list[ActivityDay], *, today: date | None = None) -> int:

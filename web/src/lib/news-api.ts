@@ -1,6 +1,7 @@
 // DW slow news (NEWS): the newest episode from DW's podcast feed, the learner's pasted text, a drill.
 // Mirrors src/lingua_agent/api/news_routes.py and src/lingua_agent/news/{dw,drill}.py.
 
+import { apiFetch } from './net'
 export const DW_SHOW_URL = 'https://www.dw.com/langsamenachrichten'
 
 export interface NewsStatus {
@@ -51,7 +52,7 @@ export interface Drill {
 export interface EpisodeState { reading: Reading | null; drill: Drill | null }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api/news/dw${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
+  const res = await apiFetch(`/api/news/dw${path}`, { headers: { 'Content-Type': 'application/json' }, ...init })
   if (!res.ok) {
     let detail = res.statusText
     try { detail = (await res.json()).detail ?? detail } catch { /* not JSON */ }

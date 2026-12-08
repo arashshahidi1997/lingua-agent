@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
@@ -12,8 +12,9 @@ from fastapi.responses import FileResponse, Response
 from .. import __version__
 from ..ai import get_provider
 from ..config import Settings
-from ..course.store import log_activity
-from ..ids import short_hash
+from ..course.store import clamp_time, event_day, log_activity
+from ..srs.sm2 import _ensure_aware
+from ..ids import make_id, short_hash
 from ..ingest import ingest_text
 from ..languages import list_languages
 from ..materials import MaterialsError, MaterialsSourceConfig, build_provider
@@ -291,15 +292,28 @@ def review_card(card_id: str, req: S.ReviewRequest, request: Request, background
                                 ease_after=card.ease_factor, repetitions_after=card.repetitions)
     # The drill the client was shown; an old client (or queue entry) sends none: what it would have been.
     drill = req.drill if req.drill in ("recognise", "recall", "cloze") else stages.drill_for(card)
+    at = clamp_time(req.reviewed_at)
+    if at is not None and card.repetitions and at < _ensure_aware(card.due_at) - timedelta(days=card.interval, minutes=1):
+        # Conflict rule (docs/adr/0001-offline-first.md): an offline answer older than the card's last
+        # scheduling (e.g. the card was reviewed online since) is kept as history and minutes, but doesn't
+        # move the schedule or the stage backwards.
+        stale = ReviewEvent(id=event_id or make_id("rev", card.id, at.isoformat(), str(req.rating)), card_id=card.id,
+                            rating=req.rating, reviewed_at=at, interval_before=card.interval,
+                            interval_after=card.interval, ease_before=card.ease_factor, ease_after=card.ease_factor,
+                            repetitions_before=card.repetitions, repetitions_after=card.repetitions, drill=drill)
+        reviews_repo.save(stale)
+        log_activity(s, req.seconds, today=event_day(at))
+        return S.ReviewResponse(card=_card_out(card), interval_after=card.interval,
+                                ease_after=card.ease_factor, repetitions_after=card.repetitions)
     sched = SM2Scheduler()
-    card, event = sched.update(card, req.rating)
-    before, after = stages.apply_answer(card, drill, req.rating)
+    card, event = sched.update(card, req.rating, reviewed_at=at)
+    before, after = stages.apply_answer(card, drill, req.rating, now=at)
     event = event.model_copy(update={"drill": drill, "step_before": before, "step_after": after,
                                       "interval_after": card.interval,
                                       **({"id": event_id} if event_id else {})})
     cards_repo.save(card)
     reviews_repo.save(event)
-    log_activity(s, req.seconds)
+    log_activity(s, req.seconds, today=event_day(at))
     if after == "recalled" and before != after and not stages.contexts_for(card):
         # Next comes the cloze: ask ChatGPT for fresh sentences now, while the learner goes on.
         from .stage_routes import can_fill, fill_contexts
