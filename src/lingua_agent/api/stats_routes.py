@@ -6,12 +6,15 @@
 - `POST /api/stats/vocab-check?target=de`: store the answers; returns the new estimate.
 - `GET  /api/stats/mocks?target=de`: official mock exam results (newest first) with a verdict each, and the
   formats (modules and default maxima) for the form.
-- `POST /api/stats/mocks?target=de`, `PUT`/`DELETE /api/stats/mocks/{id}?target=de`: log, edit, delete one.
+- `PUT  /api/stats/mocks/{id}?target=de`: log or edit one (the app makes the id; idempotent for the outbox).
+- `POST /api/stats/mocks/{id}/delete?target=de`: delete one (idempotent).
 
 The contract lives in web/src/lib/stats-api.ts; keep the two in step.
 """
 
 from __future__ import annotations
+
+from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -124,31 +127,27 @@ def get_mocks(target: str, s: Settings = Depends(get_settings)) -> M.MocksOut:
         raise HTTPException(422, str(exc)) from exc
 
 
-@router.post("/mocks", response_model=M.MockOut)
-def add_mock(target: str, body: M.MockIn, s: Settings = Depends(get_settings)) -> M.MockOut:
-    try:
-        return M.describe(M.add(s, target, body))
-    except ValueError as exc:
-        raise HTTPException(422, str(exc)) from exc
-
-
 @router.put("/mocks/{mock_id}", response_model=M.MockOut)
-def edit_mock(target: str, mock_id: str, body: M.MockIn, s: Settings = Depends(get_settings)) -> M.MockOut:
+def save_mock(target: str, mock_id: str, body: M.MockIn, s: Settings = Depends(get_settings)) -> M.MockOut:
+    """Log or edit a result under the app's own id (idempotent; a replay carries `at`)."""
     try:
-        rec = M.update(s, target, mock_id, body)
+        return M.describe(M.upsert(s, target, mock_id, body))
+    except M.Conflict as exc:
+        raise HTTPException(409, str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    if rec is None:
-        raise HTTPException(404, "No such mock result.")
-    return M.describe(rec)
 
 
-@router.delete("/mocks/{mock_id}")
-def delete_mock(target: str, mock_id: str, s: Settings = Depends(get_settings)) -> dict[str, bool]:
+class DeleteIn(BaseModel):
+    at: datetime | None = None
+
+
+@router.post("/mocks/{mock_id}/delete")
+def delete_mock(target: str, mock_id: str, body: DeleteIn | None = None,
+                s: Settings = Depends(get_settings)) -> dict[str, bool]:
+    """Delete a result (POST so the offline outbox can replay it; deleting twice is fine)."""
     try:
-        ok = M.delete(s, target, mock_id)
+        existed = M.delete(s, target, mock_id, body.at if body else None)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    if not ok:
-        raise HTTPException(404, "No such mock result.")
-    return {"ok": True}
+    return {"ok": True, "existed": existed}

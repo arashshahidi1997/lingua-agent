@@ -15,14 +15,20 @@ The verdict per mock, over the modules logged:
 under 60% in any → two weeks on that module, then another mock.
 
 Stored per learner in `<data>/stats/mocks-<lang>.json`; guests get their own data directory.
+
+Offline (OFF, docs/adr/0001-offline-first.md): the app makes the id, so a save is an idempotent upsert
+(`PUT .../mocks/{id}`) and a delete is idempotent too. A replay carries `at`, when it happened. A save older
+than the stored version, or older than the result's deletion, is refused (409) and listed as refused on the
+tablet; deletions are remembered (the last 200) so a late replay can't bring a result back.
+The verdict is mirrored in web/src/lib/mock-verdict.ts for results not yet synced; keep the two in step
+(`PYTHONPATH=src python tools/mock_verdict_parity.py`).
 """
 
 from __future__ import annotations
 
 import json
 import re
-import uuid
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -80,6 +86,7 @@ class MockIn(BaseModel):
     modules: list[ModuleScore] = Field(min_length=1, max_length=5)
     timed: bool = False
     note: str = Field(default="", max_length=500)
+    at: datetime | None = None       # a replay from the outbox: when it happened (not stored)
 
     @field_validator("name", "note")
     @classmethod
@@ -113,6 +120,16 @@ class MockIn(BaseModel):
 class MockRecord(MockIn):
     id: str
     created_at: datetime
+    updated_at: datetime
+
+
+class Store(BaseModel):
+    results: list[MockRecord] = []
+    deleted: dict[str, datetime] = {}     # id → when it was deleted
+
+
+class Conflict(Exception):
+    """A replayed save that a newer edit or a deletion has overtaken."""
 
 
 class ModuleOut(BaseModel):
@@ -170,45 +187,76 @@ def _path(settings: Settings, lang: str) -> Path:
     return settings.data_dir / "stats" / f"mocks-{lang}.json"
 
 
-def load(settings: Settings, lang: str) -> list[MockRecord]:
+ID_RE = re.compile(r"[A-Za-z0-9_-]{6,64}")
+
+
+def _load_store(settings: Settings, lang: str) -> Store:
     path = _path(settings, lang)
     if not path.exists():
-        return []
-    return [MockRecord.model_validate(r) for r in json.loads(path.read_text("utf-8"))]
+        return Store()
+    return Store.model_validate(json.loads(path.read_text("utf-8")))
 
 
-def _save(settings: Settings, lang: str, rows: list[MockRecord]) -> None:
+def load(settings: Settings, lang: str) -> list[MockRecord]:
+    return _load_store(settings, lang).results
+
+
+def _save(settings: Settings, lang: str, store: Store) -> None:
     path = _path(settings, lang)
     path.parent.mkdir(parents=True, exist_ok=True)
+    store.results = store.results[-MAX_RESULTS:]
+    store.deleted = dict(sorted(store.deleted.items(), key=lambda kv: kv[1])[-MAX_RESULTS:])
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps([r.model_dump(mode="json") for r in rows[-MAX_RESULTS:]], ensure_ascii=False,
-                              indent=1), encoding="utf-8")
+    tmp.write_text(json.dumps(store.model_dump(mode="json", exclude={"results": {"__all__": {"at"}}}),
+                              ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(path)
 
 
-def add(settings: Settings, lang: str, body: MockIn) -> MockRecord:
-    rec = MockRecord(**body.model_dump(), id=f"mock_{uuid.uuid4().hex[:12]}", created_at=utcnow())
-    _save(settings, lang, [*load(settings, lang), rec])
+def _when(at: datetime | None) -> datetime:
+    """When a write happened: a replay's own time (not in the future), else now."""
+    now = utcnow()
+    if at is None:
+        return now
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=timezone.utc)
+    return min(at, now)
+
+
+def upsert(settings: Settings, lang: str, mock_id: str, body: MockIn) -> MockRecord:
+    """Create or replace a result under the app's own id. Raises Conflict for a save that came too late."""
+    if not ID_RE.fullmatch(mock_id):
+        raise ValueError("unsafe id")
+    when = _when(body.at)
+    store = _load_store(settings, lang)
+    if (gone := store.deleted.get(mock_id)) and gone >= when:
+        raise Conflict("This mock result was deleted after this change was made.")
+    data = body.model_dump(exclude={"at"})
+    for i, r in enumerate(store.results):
+        if r.id == mock_id:
+            if r.updated_at > when:
+                raise Conflict("A newer edit of this mock result is already saved.")
+            store.results[i] = MockRecord(**data, id=mock_id, created_at=r.created_at, updated_at=when)
+            _save(settings, lang, store)
+            return store.results[i]
+    rec = MockRecord(**data, id=mock_id, created_at=when, updated_at=when)
+    store.results.append(rec)
+    store.deleted.pop(mock_id, None)
+    _save(settings, lang, store)
     return rec
 
 
-def update(settings: Settings, lang: str, mock_id: str, body: MockIn) -> MockRecord | None:
-    rows = load(settings, lang)
-    for i, r in enumerate(rows):
-        if r.id == mock_id:
-            rows[i] = MockRecord(**body.model_dump(), id=r.id, created_at=r.created_at)
-            _save(settings, lang, rows)
-            return rows[i]
-    return None
-
-
-def delete(settings: Settings, lang: str, mock_id: str) -> bool:
-    rows = load(settings, lang)
-    keep = [r for r in rows if r.id != mock_id]
-    if len(keep) == len(rows):
-        return False
-    _save(settings, lang, keep)
-    return True
+def delete(settings: Settings, lang: str, mock_id: str, at: datetime | None = None) -> bool:
+    """Delete a result; deleting one that is already gone is fine (a replay). True if it was there."""
+    if not ID_RE.fullmatch(mock_id):
+        raise ValueError("unsafe id")
+    when = _when(at)
+    store = _load_store(settings, lang)
+    keep = [r for r in store.results if r.id != mock_id]
+    existed = len(keep) != len(store.results)
+    store.results = keep
+    store.deleted[mock_id] = max(when, store.deleted.get(mock_id, when))
+    _save(settings, lang, store)
+    return existed
 
 
 # ---- the verdict ------------------------------------------------------------------------------

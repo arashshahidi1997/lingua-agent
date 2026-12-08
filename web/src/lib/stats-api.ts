@@ -1,7 +1,10 @@
 // Stats: where you stand. Mirrors src/lingua_agent/api/stats_routes.py and src/lingua_agent/stats/*.py.
 
-import { apiFetch } from './net'
 import type { Stage } from './api'
+import { newEventId } from './ids'
+import { describeMock, MOCK_FORMATS, MOCK_KINDS, MOCK_NOTE, type MockIn, type MockResult, type Mocks } from './mock-verdict'
+import { apiFetch, isNetworkError } from './net'
+import { orQueue, pendingEntries } from './offline'
 
 export interface VocabBand {
   lo: number
@@ -86,65 +89,66 @@ export const statsApi = {
 }
 
 // ---- official mock exams (MOCK) — mirrors src/lingua_agent/stats/mocks.py ----
+//
+// Writes go through the offline outbox (OFF): the app makes the id, a save is an idempotent PUT and a delete
+// an idempotent POST, both stamped with when they happened. Until they sync, the list shows them from the
+// outbox, with the verdict worked out on the tablet (lib/mock-verdict.ts).
 
-export type MockFormat = 'goethe' | 'telc'
-export type MockKindId = 'goethe-modellsatz' | 'goethe-uebungssatz' | 'telc-uebungstest-1' | 'other'
-
-export interface MockModuleScore { module: string; points: number; max: number }
-
-export interface MockIn {
-  kind: MockKindId
-  name: string
-  format: MockFormat | null
-  taken_on: string            // YYYY-MM-DD
-  modules: MockModuleScore[]
-  timed: boolean
-  note: string
-}
-
-export interface MockModuleOut extends MockModuleScore {
-  label: string
-  english: string
-  skill: string
-  share: number
-  band: 'ready' | 'close' | 'weak'
-  passed: boolean
-}
-
-export interface MockVerdict {
-  level: 'ready' | 'book-later' | 'train'
-  headline: string
-  detail: string
-  weak: string[]
-  missing: string[]
-  pass_rule: string
-}
-
-export interface MockResult extends MockIn {
-  id: string
-  created_at: string
-  title: string
-  results: MockModuleOut[]
-  verdict: MockVerdict
-}
-
-export interface Mocks {
-  kinds: { kind: MockKindId; title: string; format: MockFormat | null }[]
-  formats: Record<MockFormat, { module: string; label: string; english: string; max: number }[]>
-  results: MockResult[]
-  note: string
-}
+export type { MockFormat, MockIn, MockKindId, MockModuleOut, MockResult, MockVerdict, Mocks } from './mock-verdict'
 
 const mq = (target: string) => `?${new URLSearchParams({ target })}`
+const mockPath = (target: string, id: string) => `/stats/mocks/${encodeURIComponent(id)}${mq(target)}`
+
+/** A new id for a mock result (the server accepts [A-Za-z0-9_-]{6,64}). */
+export const newMockId = () => `mock_${newEventId().replace(/-/g, '').slice(0, 16)}`
+
+/** The server's list with the outbox's waiting saves and deletes for this language laid over it. */
+function withPending(base: Mocks, target: string): Mocks {
+  let results = [...base.results]
+  for (const e of pendingEntries()) {
+    const op = e.op
+    if (op.type !== 'http' || !op.ref?.startsWith('mock:')) continue
+    const u = new URL(op.path, 'http://x')
+    if (u.searchParams.get('target') !== target) continue
+    const id = op.ref.slice('mock:'.length)
+    const old = results.find((r) => r.id === id)
+    results = results.filter((r) => r.id !== id)
+    if (op.method === 'PUT') {
+      const when = new Date(e.at).toISOString()
+      results.push({ ...describeMock({ ...(op.body as unknown as MockIn), id, created_at: old?.created_at ?? when, updated_at: when }), pending: true })
+    }
+  }
+  results.sort((a, b) => (b.taken_on.localeCompare(a.taken_on) || b.created_at.localeCompare(a.created_at)))
+  return { ...base, results }
+}
+
+const offlineBase = (): Mocks => ({ kinds: MOCK_KINDS, formats: MOCK_FORMATS, results: [], note: MOCK_NOTE })
 
 export const mocksApi = {
-  get: (target: string) => call<Mocks>(`/stats/mocks${mq(target)}`),
-  add: (target: string, body: MockIn) =>
-    call<MockResult>(`/stats/mocks${mq(target)}`, { method: 'POST', body: JSON.stringify(body) }),
-  update: (target: string, id: string, body: MockIn) =>
-    call<MockResult>(`/stats/mocks/${encodeURIComponent(id)}${mq(target)}`, { method: 'PUT', body: JSON.stringify(body) }),
+  /** Kept for offline by apiFetch; a never-read list offline starts empty. Waiting changes are laid over it. */
+  get: async (target: string): Promise<Mocks> => {
+    let base: Mocks
+    try {
+      base = await call<Mocks>(`/stats/mocks${mq(target)}`)
+    } catch (e) {
+      if (!isNetworkError(e)) throw e
+      base = offlineBase()
+    }
+    return withPending(base, target)
+  },
+  save: (target: string, id: string, body: MockIn, existing?: MockResult) =>
+    orQueue<MockResult>({
+      type: 'http', method: 'PUT', path: mockPath(target, id), body: { ...body }, kind: 'other',
+      label: `Mock exam result ${existing ? 'edited' : 'logged'}`, ref: `mock:${id}`, stamp: 'at',
+    }, () => {
+      const now = new Date().toISOString()
+      return { ...describeMock({ ...body, id, created_at: existing?.created_at ?? now, updated_at: now }), pending: true }
+    }),
   remove: (target: string, id: string) =>
-    call<{ ok: boolean }>(`/stats/mocks/${encodeURIComponent(id)}${mq(target)}`, { method: 'DELETE' }),
+    orQueue<{ ok: boolean }>({
+      type: 'http', method: 'POST', path: `/stats/mocks/${encodeURIComponent(id)}/delete${mq(target)}`, body: {},
+      kind: 'other', label: 'Mock exam result deleted', ref: `mock:${id}`, stamp: 'at',
+    }, () => ({ ok: true })),
 }
 
 /** The newest official mock score per Stats skill (Sprachbausteine counts as Grammatik). */

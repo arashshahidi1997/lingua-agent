@@ -1,8 +1,8 @@
 import { useState, type CSSProperties } from 'react'
-import { AlertTriangle, CalendarClock, CheckCircle2, Pencil, Plus, Trash2 } from 'lucide-react'
+import { AlertTriangle, CalendarClock, CheckCircle2, CloudOff, Pencil, Plus, Trash2 } from 'lucide-react'
 import { errorMessage } from '../lib/hooks'
 import {
-  mocksApi, type MockFormat, type MockIn, type MockKindId, type MockResult, type Mocks,
+  mocksApi, newMockId, type MockFormat, type MockIn, type MockKindId, type MockResult, type Mocks,
 } from '../lib/stats-api'
 import { useSettings } from '../state/settings'
 import { Button, ErrorNote, Field, Page, Panel, Screen, SectionLabel, Segmented, Toggle, inputCls } from '../components/ui'
@@ -96,6 +96,11 @@ function MockItem({ m, open, onEdit, onDeleted }: { m: MockResult; open: boolean
             <span className="block text-[13px] text-ink-3">
               {day(m.taken_on)} · {m.timed ? 'timed' : 'untimed'} · {m.results.map((r) => `${r.label} ${pct(r.share)}`).join(' · ')}
             </span>
+            {m.pending && (
+              <span className="mt-0.5 flex items-center gap-1 text-[12px] text-ink-3">
+                <CloudOff size={13} aria-hidden /> Saved on this device, waiting to sync
+              </span>
+            )}
           </span>
           <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium ${v.cls}`}>
             <v.icon size={14} aria-hidden />
@@ -225,8 +230,7 @@ function MockForm({ mocks, initial, onDone, onCancel }: {
     }
     setBusy(true); setError(null)
     try {
-      if (initial) await mocksApi.update(pair.target, initial.id, body)
-      else await mocksApi.add(pair.target, body)
+      await mocksApi.save(pair.target, initial?.id ?? newMockId(), body, initial ?? undefined)
       onDone()
     } catch (e) {
       setError(errorMessage(e)); setBusy(false)
