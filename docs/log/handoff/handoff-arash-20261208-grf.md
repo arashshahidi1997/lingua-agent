@@ -54,13 +54,19 @@ mirrored. Fix: the English title has no guillemets ("The one I mean: را"), its
 header, so a Persian word at its end never joins the subtitle. A test forbids «» in topic titles. The «·» in the
 topic header now sits outside the Persian span (it showed on the wrong side).
 
+## Offline checker (OFF landed during this work)
+After rebasing onto main (OFF's offline-first PWA), its offline port of the checker still knew `mode` and
+transliteration. Brought in step: `api/offline_routes.GrammarKey` has no `mode`, `web/src/lib/offline-check.ts`
+checks Persian in script only with the same Latin note (unused `normalizeTr` dropped),
+`tools/offline_check_parity.py` updated (1432 cases, 0 mismatches), ADR 0001 wording adjusted.
+
 ## Decisions for Arash
 - Ezafe practice is choose-with-transliteration plus two typed "written ezafe" tasks. OK, or other forms?
 - New Persian subtitle for topic 6: نشانه‌ی مفعول. Keep, or back to را?
 - Defaults: tiles off, transliteration on. Approval state untouched (grammar_reviews.json not read or written).
 
 ## Checks
-pytest 278 passed, ruff clean; tsc, eslint src, vite build into a scratch outDir. In the app (own dev server
+pytest all green (incl. test_offline), ruff clean, offline parity 1432/0; tsc, eslint src, vite build into a scratch outDir. In the app (own dev server
 :8022 on `.scratch/grf-data`, vite :5182) at 800×1280 and 1280×800: endings examples with and without hints,
 tiles (right and wrong answer, back key), transform with three tiles, ezafe choose with transliteration and the
 "stays on" note, typed transliteration marked wrong, German Konjunktiv II with tiles, Library list titles.
