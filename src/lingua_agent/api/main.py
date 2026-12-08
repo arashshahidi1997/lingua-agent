@@ -26,6 +26,7 @@ from .news_routes import router as news_router
 from .phrase_routes import router as phrase_router
 from .family_routes import router as family_router
 from .offline_routes import router as offline_router
+from .prefs_routes import router as prefs_router
 from .sprechen_routes import router as sprechen_router
 from .routes import get_settings, router
 
@@ -68,6 +69,7 @@ def build_app(settings: Settings | None = None, *, web_dir: Path | None = None,
     app.include_router(family_router)
     app.include_router(offline_router)
     app.include_router(sprechen_router)
+    app.include_router(prefs_router)
 
     # If a built React app exists, mount it at the root. In dev the React
     # server runs separately on :5173, so this branch is skipped silently.

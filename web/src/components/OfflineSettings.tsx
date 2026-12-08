@@ -16,7 +16,7 @@ import { Button, ErrorNote, Field, ProgressLine, inputCls } from './ui'
 const KIND_LABEL: Record<OpKind, [string, string]> = {
   review: ['review', 'reviews'], lesson: ['lesson', 'lessons'], lab: ['Lab set', 'Lab sets'],
   exam: ['exam answer', 'exam answers'], writing: ['Schreiben text', 'Schreiben texts'], card: ['new card', 'new cards'],
-  activity: ['time log', 'time logs'], other: ['change', 'changes'],
+  activity: ['time log', 'time logs'], settings: ['setting', 'settings'], other: ['change', 'changes'],
 }
 
 const when = (ms: number) => new Date(ms).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
