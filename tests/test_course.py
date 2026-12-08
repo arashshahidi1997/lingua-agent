@@ -605,18 +605,29 @@ def test_grammar_topics_and_checks(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     assert gd and len(gd.topics) >= 8
     for t in gd.topics:
         assert 0 <= t.correct < len(t.choices)
+        assert not set("«»") & set(t.title), t.title     # they read as mirrored in a left-to-right list (GRF item 4)
         for task in t.tasks:
             if task.kind == "choose":
                 assert task.answer in task.choices, (t.id, task.prompt)
+                assert task.tiles == []
             else:
-                assert G.check(task, task.answer) or task.mode == "tr", (t.id, task.prompt)
-                assert task.answer_tr is None or G.check(task, task.answer_tr), (t.id, task.prompt)
+                assert G.check(task, task.answer), (t.id, task.prompt)
+                # Script only (GRF item 2): typed transliteration is never marked, so none is listed to accept.
+                assert not any(a.isascii() for a in task.accept), (t.id, task.prompt)
+                assert task.answer_tr is None or not G.check(task, task.answer_tr), (t.id, task.prompt)
+                # The word tiles can build the answer: every answer word is there, plus a few decoys.
+                tiles = [x.w for x in task.tiles]
+                assert all(tiles.count(w) >= task.answer.split().count(w) for w in task.answer.split()), (t.id, task.prompt)
+                assert len(tiles) > len(task.answer.split()), (t.id, task.prompt)
+                assert G.check(task, " ".join(task.answer.split())), (t.id, task.prompt)
     neg = next(t for t in gd.topics if t.id == "g-negation").tasks[0]
     assert G.check(neg, "من قهوه نمیخورم")              # ZWNJ optional
-    assert G.check(neg, "man ghahve nemikhoram")        # transliteration
+    assert G.check_answer(neg, "man ghahve nemikhoram") == (False, G.LATIN_NOTE)   # a hint, not an answer
+    assert G.check_answer(neg, "من قهوه می‌خورم") == (False, None)
     assert not G.check(neg, "من قهوه می‌خورم")
-    ez = next(t for t in gd.topics if t.id == "g-ezafe").tasks[0]
-    assert G.check(ez, "khane-ye bozorg") and not G.check(ez, "خانه بزرگ")   # tr only: ezafe is invisible
+    ez = next(t for t in gd.topics if t.id == "g-ezafe")
+    assert ez.needs_tr and not any(task.kind == "predict" and task.answer == "چای داغ" for task in ez.tasks)
+    assert next(t for t in gd.topics if t.id == "g-ezafe").tasks[3].answer == "خانه‌ی بزرگ"   # ezafe you can see
 
 
 @pytest.mark.parametrize("course_id", ["fa-en-a1", "de-en-b1"])
@@ -630,6 +641,21 @@ def test_grammar_highlights_point_at_one_place(course_id: str):
             assert len(G.resolve_marks(ex.text, ex.hl)) == len(ex.hl), (t.id, ex.text, ex.hl)
             for entry in set(ex.hl):
                 assert len(G.hl_candidates(ex.text, entry)) == ex.hl.count(entry), (t.id, ex.text, entry)
+
+
+def test_grammar_tiles():
+    from lingua_agent.course import grammar as G
+    gd = G.load("fa-en-a1")
+    assert gd
+    endings = next(t for t in gd.topics if t.id == "g-endings")
+    tiles = endings.tasks[0].tiles                          # «هستیم», with the other endings as decoys
+    assert sorted(x.w for x in tiles) == sorted(["هستیم", "هستی", "هستید", "هستم"])
+    assert {x.w: x.tr for x in tiles}["هستیم"] == "hastim"
+    assert [x.w for x in tiles] == [x.w for x in G.make_tiles(endings, 0)]   # the same order every time
+    de = G.load("de-en-b1")
+    assert de and any(task.tiles for t in de.topics for task in t.tasks)  # German answers get tiles too
+    assert G.aligned("رفتن ← رفتم", "raftan → raftam")[2].tr == "raftam"
+    assert G.aligned("دو کتاب", "do")[1].tr is None                   # counts differ: no word hints
 
 
 def test_grammar_highlight_anchors():
@@ -676,8 +702,11 @@ def test_grammar_drafts_are_owner_only(tmp_path: Path, monkeypatch: pytest.Monke
     assert c.get("/api/courses/fa-en-a1/grammar/g-past", headers=guest).status_code == 404
     topic = c.get("/api/courses/fa-en-a1/grammar/g-past").json()
     assert topic["rule"] and topic["tasks"][0]["kind"] == "predict"
-    r = c.post("/api/courses/fa-en-a1/grammar/g-past/check", json={"task": 0, "answer": "didam"}).json()
+    r = c.post("/api/courses/fa-en-a1/grammar/g-past/check", json={"task": 0, "answer": "دیدم"}).json()
     assert r == {"correct": True, "answer": "دیدم", "answer_tr": "didam", "note": None}
+    assert c.post("/api/courses/fa-en-a1/grammar/g-past/check", json={"task": 0, "answer": "didam"}).json()["correct"] is False
+    tiles = c.get("/api/courses/fa-en-a1/grammar/g-past").json()["tasks"][0]["tiles"]
+    assert {"w": "دیدم", "tr": "didam"} in tiles
     done = c.post("/api/courses/fa-en-a1/grammar/g-past/complete",
                   json={"results": [{"item_id": "0", "correct": True}, {"item_id": "1", "correct": False}]}).json()
     assert done["score"] == 0.5

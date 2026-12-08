@@ -72,6 +72,20 @@ export default function Settings() {
             onChange={(v) => update({ showGloss: v })}
           />
           <ReadingHelpSettings />
+          <Toggle
+            label="Grammar lab: word tiles"
+            description="Build answers by tapping words instead of typing."
+            checked={settings.grammarTiles}
+            onChange={(v) => update({ grammarTiles: v })}
+          />
+          {pair.target === 'fa' && (
+            <Toggle
+              label="Grammar lab: transliteration"
+              description="Show how each word sounds, under the word."
+              checked={settings.grammarTr}
+              onChange={(v) => update({ grammarTr: v })}
+            />
+          )}
         </Group>
 
         <Group title="Speech">

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { ArrowRight, Check, Lightbulb, X } from 'lucide-react'
-import { courseApi, type GrammarCheck, type GrammarExample, type GrammarTask, type GrammarTopic } from '../lib/course-api'
+import { ArrowRight, Check, Delete, Lightbulb, X } from 'lucide-react'
+import { courseApi, type GrammarCheck, type GrammarExample, type GrammarTask, type GrammarTile, type GrammarTopic } from '../lib/course-api'
 import { useAsync } from '../lib/hooks'
 import { Markdown } from '../lib/markdown'
 import { newEventId } from '../lib/ids'
@@ -13,12 +13,19 @@ import { PlayButton } from '../components/PlayButton'
 
 // Grammar lab, one topic: discover the pattern from examples (guess first), then the rule card, then
 // practice (predict a new form, transform a sentence, or choose). Answers are checked by the server: Persian
-// in script or transliteration, German with a gentle note for ae/oe/ue/ss and capitals. Target text takes the
-// course's face: Vazirmatn right-to-left for Persian, Literata for German.
+// in script only (transliteration is a hint, never an answer), German with a gentle note for ae/oe/ue/ss and
+// capitals. Target text takes the course's face: Vazirmatn right-to-left for Persian, Literata for German.
+// Two learner toggles, kept with the other settings: word tiles (build the answer by tapping words instead of
+// typing; both languages) and, for Persian, transliteration under each word.
 
 /** Class for target-language text: the Persian face, or the book serif for a left-to-right course. */
 const faceOf = (lang: string) => (dirOf(lang) === 'rtl' ? 'font-fa' : 'font-serif')
-const line = (...parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ')
+
+/** Transliteration hints are on: a Persian topic, and the learner's toggle (or a topic that is only heard). */
+function useTrHints(lang: string, needsTr: boolean): boolean {
+  const { settings } = useSettings()
+  return dirOf(lang) === 'rtl' && (needsTr || settings.grammarTr)
+}
 
 type Step = 'discover' | 'rule' | 'practice' | 'done'
 
@@ -88,15 +95,16 @@ function Lab({ topic }: { topic: GrammarTopic }) {
       </p>
       {me?.owner && <ReviewBar status={status} busy={reviewing} error={reviewErr} onSet={setReview} />}
       <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-        {topic.title} {topic.title_fa && <span lang="fa" dir="rtl" className="font-fa font-normal text-ink-3">· {topic.title_fa}</span>}
+        <bdi>{topic.title}</bdi> {topic.title_fa && <span className="font-normal text-ink-3">· <span lang="fa" dir="rtl" className="font-fa [unicode-bidi:isolate]">{topic.title_fa}</span></span>}
       </h1>
       <Steps step={step} />
+      {(step === 'discover' || step === 'practice') && <LabToggles lang={lang} needsTr={topic.needs_tr} tiles={step === 'practice'} />}
 
       {step === 'discover' && (
         <section className="mt-6">
           {topic.intro && <p className="text-[16px] text-ink-2">{topic.intro}</p>}
           <ul className="mt-4 divide-y divide-line rounded-2xl bg-surface">
-            {topic.examples.map((ex, i) => <ExampleRow key={i} ex={ex} lang={lang} />)}
+            {topic.examples.map((ex, i) => <ExampleRow key={i} ex={ex} lang={lang} needsTr={topic.needs_tr} />)}
           </ul>
           <p className="mt-6 text-[17px] font-medium text-ink">{topic.question}</p>
           <div className="mt-3 grid gap-2">
@@ -180,6 +188,34 @@ function ReviewBar({ status, busy, error, onSet }: {
   )
 }
 
+/** The learner's two switches, remembered with the other settings (Settings → Reading has them too). */
+function LabToggles({ lang, needsTr, tiles }: { lang: string; needsTr: boolean; tiles: boolean }) {
+  const { settings, update } = useSettings()
+  const persian = dirOf(lang) === 'rtl'
+  if (!tiles && !persian) return null
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-2">
+      {tiles && <Chip on={settings.grammarTiles} onClick={() => update({ grammarTiles: !settings.grammarTiles })}>Word tiles</Chip>}
+      {persian && (
+        <Chip on={needsTr || settings.grammarTr} disabled={needsTr} onClick={() => update({ grammarTr: !settings.grammarTr })}>
+          Transliteration
+        </Chip>
+      )}
+      {persian && needsTr && <span className="text-[13px] text-ink-3">stays on here: this pattern is heard, not written</span>}
+    </div>
+  )
+}
+
+function Chip({ on, disabled, onClick, children }: { on: boolean; disabled?: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" aria-pressed={on} disabled={disabled} onClick={onClick}
+      className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3.5 text-[14px] transition-colors disabled:opacity-70 ${
+        on ? 'border-accent bg-accent-soft text-accent' : 'border-line-strong bg-surface text-ink-2 hover:bg-surface-2'}`}>
+      {on && <Check size={15} aria-hidden />}{children}
+    </button>
+  )
+}
+
 function Steps({ step }: { step: Step }) {
   const all: [Step, string][] = [['discover', 'Discover'], ['rule', 'Rule'], ['practice', 'Practice']]
   const at = step === 'done' ? 3 : all.findIndex(([s]) => s === step)
@@ -220,29 +256,122 @@ function Highlighted({ text, marks }: { text: string; marks: [number, number][] 
   return <>{out}</>
 }
 
-function ExampleRow({ ex, lang }: { ex: GrammarExample; lang: string }) {
+/** A target-language sentence. With transliteration hints on and as many transliterated words as written
+ *  ones, each word gets its transliteration underneath; otherwise the transliteration (if on) is one line. */
+function Words({ text, tr, marks = [], lang, hints, size = 'text-[21px]', tone = 'text-ink' }: {
+  text: string; tr: string | null | undefined; marks?: [number, number][]; lang: string; hints: boolean
+  size?: string; tone?: string
+}) {
+  const face = faceOf(lang)
+  const words = [...text.matchAll(/\S+/g)].map((m) => ({ s: m[0], at: m.index }))
+  const trs = tr?.split(/\s+/) ?? []
+  if (!hints || !tr || trs.length !== words.length) {
+    return (
+      <>
+        <p dir={dirOf(lang)} lang={lang} className={`${face} ${size} leading-snug ${tone}`}><Highlighted text={text} marks={marks} /></p>
+        {hints && tr && <p dir="ltr" className="text-[13px] text-ink-3">{tr}</p>}
+      </>
+    )
+  }
+  return (
+    <p dir={dirOf(lang)} lang={lang} className="flex flex-wrap gap-x-3 gap-y-1">
+      {words.map((w, i) => {
+        const end = w.at + w.s.length
+        const own = marks.filter(([a, b]) => a < end && b > w.at).map(([a, b]): [number, number] => [Math.max(a, w.at) - w.at, Math.min(b, end) - w.at])
+        const hint = /^[→←]$/.test(trs[i]) ? '' : trs[i]
+        return (
+          <span key={i} className="inline-flex flex-col items-center">
+            <span className={`${face} ${size} leading-snug ${tone}`}><Highlighted text={w.s} marks={own} /></span>
+            <span dir="ltr" lang={`${lang}-Latn`} className="min-h-[1.25em] text-[12px] leading-tight text-ink-3">{hint}</span>
+          </span>
+        )
+      })}
+    </p>
+  )
+}
+
+function ExampleRow({ ex, lang, needsTr }: { ex: GrammarExample; lang: string; needsTr: boolean }) {
+  const hints = useTrHints(lang, needsTr)
   return (
     <li className="flex items-center gap-3 px-4 py-3">
       <PlayButton text={ex.text.split('←').pop()!.trim()} lang={lang} size="sm" />
       <div className="min-w-0 flex-1">
-        <p dir={dirOf(lang)} lang={lang} className={`${faceOf(lang)} text-[21px] leading-snug text-ink`}><Highlighted text={ex.text} marks={ex.marks ?? []} /></p>
-        <p className="text-[13px] text-ink-3">{line(ex.tr, ex.gloss)}</p>
+        <Words text={ex.text} tr={ex.tr} marks={ex.marks ?? []} lang={lang} hints={hints} />
+        <p className="mt-0.5 text-[13px] text-ink-3">{ex.gloss}</p>
       </div>
     </li>
   )
 }
 
+/** A choice like «چای داغ (chây-e dâgh)»: the script, with its transliteration (part of the choice) under it. */
+function ChoiceLabel({ text, lang }: { text: string; lang: string }) {
+  const m = /^(.*\S)\s*\(([^()]*)\)$/.exec(text)
+  if (!m || /[\u0600-\u06FF]/.test(m[2]) || !/[\u0600-\u06FF]/.test(m[1])) {
+    return <span dir="auto" lang={lang} className={faceOf(lang)}>{text}</span>
+  }
+  return (
+    <span className="flex flex-col items-start">
+      <span dir="rtl" lang={lang} className={`${faceOf(lang)} text-[20px]`}>{m[1]}</span>
+      <span dir="ltr" lang={`${lang}-Latn`} className="text-[14px] text-ink-3">{m[2]}</span>
+    </span>
+  )
+}
+
+/** Build the answer by tapping words: tapped tiles move up into the answer (tap again to take one back). */
+function TileBuilder({ tiles, picked, setPicked, disabled, hints, lang }: {
+  tiles: GrammarTile[]; picked: number[]; setPicked: (p: number[]) => void; disabled: boolean; hints: boolean; lang: string
+}) {
+  const dir = dirOf(lang)
+  const tile = (t: GrammarTile, onClick: () => void, key: number | string) => (
+    <button key={key} type="button" disabled={disabled} onClick={onClick}
+      className="inline-flex min-h-12 flex-col items-center justify-center rounded-xl border border-line-strong bg-surface px-3 py-1 text-ink transition-colors hover:bg-surface-2 disabled:hover:bg-surface">
+      <span lang={lang} className={`${faceOf(lang)} text-[19px] leading-snug`}>{t.w}</span>
+      {hints && t.tr && <span dir="ltr" className="text-[12px] leading-tight text-ink-3">{t.tr}</span>}
+    </button>
+  )
+  return (
+    <div>
+      <div className="flex items-start gap-2">
+        <div dir={dir} aria-label="Your answer" aria-live="polite"
+          className="flex min-h-[3.75rem] min-w-0 flex-1 flex-wrap items-center gap-2 rounded-xl border border-line-strong bg-surface-2 p-2">
+          {picked.length === 0 && <span dir="ltr" className="px-1.5 text-[14px] text-ink-3">Tap the words in order</span>}
+          {picked.map((ti, k) => tile(tiles[ti], () => setPicked(picked.filter((_, j) => j !== k)), `a${k}`))}
+        </div>
+        {!disabled && picked.length > 0 && (
+          <button type="button" aria-label="Take back the last word" onClick={() => setPicked(picked.slice(0, -1))}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-ink-3 hover:bg-surface-2 hover:text-ink">
+            <Delete size={20} aria-hidden className={dir === 'rtl' ? '-scale-x-100' : ''} />
+          </button>
+        )}
+      </div>
+      <div dir={dir} className="mt-3 flex flex-wrap gap-2">
+        {tiles.map((t, ti) => picked.includes(ti)
+          ? <span key={ti} aria-hidden className="inline-flex min-h-12 flex-col items-center justify-center rounded-xl border border-dashed border-line px-3 py-1">
+              <span className={`${faceOf(lang)} invisible text-[19px] leading-snug`}>{t.w}</span>
+              {hints && t.tr && <span className="invisible text-[12px] leading-tight">{t.tr}</span>}
+            </span>
+          : tile(t, () => setPicked([...picked, ti]), ti))}
+      </div>
+    </div>
+  )
+}
+
 function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; onDone: (r: boolean[]) => void }) {
+  const { settings } = useSettings()
+  const hints = useTrHints(lang, topic.needs_tr)
   const [i, setI] = useState(0)
   const [answer, setAnswer] = useState('')
+  const [picked, setPicked] = useState<number[]>([])
   const [checked, setChecked] = useState<GrammarCheck | null>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const [results, setResults] = useState<boolean[]>([])
   const task: GrammarTask = topic.tasks[i]
+  const tiles = settings.grammarTiles && task.kind !== 'choose' && (task.tiles?.length ?? 0) > 0
+  const built = picked.map((ti) => task.tiles[ti].w).join(' ')
 
-  const check = async (value = answer) => {
-    if (!value.trim()) { setErr('Type an answer first.'); return }
+  const check = async (value = tiles ? built : answer) => {
+    if (!value.trim()) { setErr(tiles ? 'Tap the words first.' : 'Type an answer first.'); return }
     setBusy(true); setErr(null)
     try {
       const r = await courseApi.grammarCheck(topic.course_id, topic.id, i, value)
@@ -257,7 +386,7 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
 
   const next = () => {
     if (i + 1 >= topic.tasks.length) { onDone(results); return }
-    setAnswer(''); setChecked(null); setErr(null)
+    setAnswer(''); setPicked([]); setChecked(null); setErr(null)
     setI(i + 1)
   }
 
@@ -270,8 +399,8 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
 
       {task.from && (
         <div className="mt-3 rounded-2xl bg-surface px-4 py-3">
-          <p dir={dir} lang={lang} className={`${face} text-[21px] text-ink`}>{task.from.text}</p>
-          <p className="text-[13px] text-ink-3">{line(task.from.tr, task.from.gloss)}</p>
+          <Words text={task.from.text} tr={task.from.tr} lang={lang} hints={hints} />
+          {task.from.gloss && <p className="mt-0.5 text-[13px] text-ink-3">{task.from.gloss}</p>}
         </div>
       )}
       {task.given && task.kind !== 'transform' && (
@@ -286,11 +415,17 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
             return (
               <button key={c} type="button" disabled={!!checked || busy} onClick={() => { setAnswer(c); void check(c) }}
                 className={`rounded-2xl border px-4 py-3 text-start text-[18px] text-ink ${tone}`}>
-                <span dir="auto" lang={lang} className={face}>{c}</span>
+                <ChoiceLabel text={c} lang={lang} />
               </button>
             )
           })}
         </div>
+      ) : tiles ? (
+        <form className="mt-4" onSubmit={(e) => { e.preventDefault(); if (checked) next(); else void check() }}>
+          <TileBuilder tiles={task.tiles} picked={picked} setPicked={(p) => { setPicked(p); setErr(null) }}
+            disabled={!!checked || busy} hints={hints} lang={lang} />
+          {!checked && <Button type="submit" className="mt-3" disabled={busy || picked.length === 0}>Check</Button>}
+        </form>
       ) : (
         <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (checked) next(); else void check() }}>
           <input
@@ -301,7 +436,7 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
             lang={lang}
             autoComplete="off" autoCapitalize="off" spellCheck={false}
             aria-label="Your answer"
-            placeholder={lang !== 'fa' ? `in ${languageName(lang)}` : task.mode === 'tr' ? 'in transliteration' : 'in Persian or transliteration'}
+            placeholder={`in ${languageName(lang)}${dirOf(lang) === 'rtl' ? ' script' : ''}`}
             className={`h-12 min-w-0 flex-1 rounded-xl border border-line-strong bg-surface px-3 ${face} text-[18px] text-ink outline-none focus:border-accent`}
           />
           {!checked && <Button type="submit" disabled={busy}>Check</Button>}
@@ -317,7 +452,7 @@ function Practice({ topic, lang, onDone }: { topic: GrammarTopic; lang: string; 
           </p>
           {!checked.correct && (
             <p className="mt-1"><span lang={lang} dir="auto" className={`${face} text-[19px] text-ink`}>{checked.answer}</span>
-              {checked.answer_tr && <span className="text-[14px] text-ink-3"> · {checked.answer_tr}</span>}</p>
+              {hints && checked.answer_tr && <span className="text-[14px] text-ink-3"> · {checked.answer_tr}</span>}</p>
           )}
           {checked.note && <p className="mt-1 text-[14px] text-ink-2">{checked.note}</p>}
           <Button className="mt-3" onClick={next}>{i + 1 < topic.tasks.length ? 'Next' : 'Finish'} <ArrowRight size={16} aria-hidden /></Button>
