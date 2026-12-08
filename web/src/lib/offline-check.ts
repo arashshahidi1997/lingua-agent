@@ -9,7 +9,7 @@ import type { ExamAttempt, ExamKey, ExamSubmission } from './course-api'
 import { idb } from './idb'
 import { OfflineError } from './net'
 
-export interface GrammarKey { kind: string; answer: string; answer_tr: string | null; accept: string[]; mode: string }
+export interface GrammarKey { kind: string; answer: string; answer_tr: string | null; accept: string[] }
 export interface PhraseKey { kind: string; answer: string; accept: string[]; choices: string[]; why: string }
 export interface DrillKey { answer: string; gloss: string; why: string }
 export interface OfflineKeys {
@@ -48,11 +48,6 @@ export function normFa(text: string): string {
   return text.replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ـ/g, '')
     .replace(/[\u064B-\u0670]|\u200C|\u200D|\u200E|\u200F/g, '')
     .replace(/\s+/g, '')
-}
-
-/** exercises.normalize_tr: lowercase, â/ā → a, letters only. */
-export function normalizeTr(s: string): string {
-  return s.toLowerCase().replace(/[âā]/g, 'a').replace(/[^a-z]/g, '')
 }
 
 const QUOTES: Record<string, string> = {
@@ -105,7 +100,8 @@ function checkLatin(answer: string, accept: string[], given: string, lang: strin
   return [false, null]
 }
 
-const isAscii = (s: string) => [...s].every((c) => c.charCodeAt(0) < 128)
+/** grammar.LATIN_NOTE */
+const LATIN_NOTE = 'Answers are marked in Persian script. No Persian keyboard? Turn on Word tiles and tap the words.'
 
 /** grammar.check_answer */
 export function checkGrammar(task: GrammarKey, given: string, lang: string): [boolean, string | null] {
@@ -113,10 +109,10 @@ export function checkGrammar(task: GrammarKey, given: string, lang: string): [bo
   if (!g) return [false, null]
   if (task.kind === 'choose') return [g === task.answer, null]
   if (lang === 'fa') {
-    const script = [task.answer, ...task.accept.filter((a) => !isAscii(a))]
-    const tr = [task.answer_tr, ...task.accept.filter(isAscii)].filter((t): t is string => !!t)
-    if (task.mode !== 'tr' && script.some((s) => normFa(g) === normFa(s))) return [true, null]
-    return [tr.some((t) => normalizeTr(g) === normalizeTr(t)), null]
+    // Script only: transliteration is a hint, never an answer (GRF).
+    if ([task.answer, ...task.accept].some((s) => normFa(g) === normFa(s))) return [true, null]
+    const latin = /[A-Za-z]/.test(g) && !/[\u0600-\u06FF]/.test(g)
+    return [false, latin ? LATIN_NOTE : null]
   }
   return checkLatin(task.answer, task.accept, g, lang)
 }
@@ -128,7 +124,7 @@ export function checkPhrase(ex: PhraseKey, given: string, lang: string): [boolea
   const g = squash(given)
   if (!g) return [false, null]
   if (ex.kind === 'order' || ex.choices.length) return [g === squash(ex.answer), null]
-  return checkGrammar({ kind: 'predict', answer: ex.answer, answer_tr: null, accept: ex.accept, mode: 'any' }, g, lang)
+  return checkGrammar({ kind: 'predict', answer: ex.answer, answer_tr: null, accept: ex.accept }, g, lang)
 }
 
 /** families.check */
