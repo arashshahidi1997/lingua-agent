@@ -475,8 +475,10 @@ export interface GrammarTask {
   answer: string
   answer_tr: string | null
   choices: string[]
-  mode: 'any' | 'tr'         // tr: answer in transliteration
+  tiles: GrammarTile[]       // the answer's words and a few look-alikes, shuffled (empty for choose)
 }
+/** A word tile to build an answer from; `tr` when the source gives one. */
+export interface GrammarTile { w: string; tr: string | null }
 
 /** `note`: what was let pass, e.g. ae for ä or a missing capital (German). */
 export interface GrammarCheck { correct: boolean; answer: string; answer_tr: string | null; note: string | null }
@@ -491,6 +493,7 @@ export interface GrammarTopic extends GrammarTopicSummary {
   why: string
   rule: string               // markdown, shown after the learner's guess
   tasks: GrammarTask[]
+  needs_tr: boolean          // the pattern is heard, not seen (ezafe): transliteration stays on
 }
 
 // ---- reviewing the native voice (owner) --------------------------------------

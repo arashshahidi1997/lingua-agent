@@ -22,6 +22,8 @@ export interface Settings {
   lookAutoAdd: boolean    // reading help: looked-up words and explained phrases go into Review by themselves
   talkChatgpt: boolean    // owner: Talk with ChatGPT (when the server offers it); off by default
   tutorNotes: boolean     // Talk: show the correction note under each reply
+  grammarTiles: boolean   // Grammar lab: build answers from word tiles instead of typing
+  grammarTr: boolean      // Grammar lab: transliteration under each word (Persian)
 }
 
 export const DEFAULT_PAIR: Pair = { source: 'en', target: 'fa', support: 'en' }
@@ -39,6 +41,8 @@ export const DEFAULT_SETTINGS: Settings = {
   lookAutoAdd: false,
   talkChatgpt: false,
   tutorNotes: true,
+  grammarTiles: false,
+  grammarTr: true,
 }
 
 export interface SettingsCtx {

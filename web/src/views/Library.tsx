@@ -72,7 +72,7 @@ function Grammar() {
           <Row
             key={t.id}
             icon={t.done ? <Check size={18} /> : <Lightbulb size={18} />}
-            title={<span>{t.title} {t.title_fa && <span className="text-ink-3">· <Target text={t.title_fa} lang={pair.target} /></span>}</span>}
+            title={<span><bdi>{t.title}</bdi> {t.title_fa && <span className="text-ink-3">· <Target text={t.title_fa} lang={pair.target} /></span>}</span>}
             detail={`${t.status === 'draft' ? 'Draft for your review · ' : ''}${t.task_count} tasks${t.best_score !== null ? ` · best ${Math.round(t.best_score * 100)}%` : ''}`}
             onClick={() => nav.open({ kind: 'grammar', courseId: courseId!, topicId: t.id })}
           />

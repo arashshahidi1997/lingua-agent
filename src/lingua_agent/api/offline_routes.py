@@ -30,7 +30,6 @@ class GrammarKey(BaseModel):
     answer: str
     answer_tr: str | None = None
     accept: list[str] = Field(default_factory=list)
-    mode: str = "any"
 
 
 class PhraseKey(BaseModel):
@@ -79,7 +78,7 @@ def keys(course_id: str, request: Request, s: Settings = Depends(get_settings)) 
         for t in gd.topics:
             if owner or reviewed.get(t.id, t.status) == "reviewed":
                 out.grammar[t.id] = [GrammarKey(kind=k.kind, answer=k.answer, answer_tr=k.answer_tr,
-                                                accept=k.accept, mode=k.mode) for k in t.tasks]
+                                                accept=k.accept) for k in t.tasks]
 
     book = phrases.load(course_id)
     if book is not None:

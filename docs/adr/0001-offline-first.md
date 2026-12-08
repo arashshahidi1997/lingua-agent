@@ -52,7 +52,7 @@ The server checks Lab, phrase and Wortfamilien answers, and marks exam answers, 
 page before the learner commits. Offline, the app checks against an **answer pack**
 (`GET /api/offline/keys/{course}`: only what this learner can open) kept in IndexedDB, not in the page,
 with a TypeScript port of the server checkers (`lib/offline-check.ts`: German leniencies with their notes,
-Persian script/transliteration normalisation, exact choices). `tools/offline_check_parity.py` runs both
+Persian script normalisation (script only since GRF: transliteration is a hint, never an answer), exact choices). `tools/offline_check_parity.py` runs both
 implementations on ~1,400 cases from the German and Persian courses and fails on any difference; run it
 whenever a checker changes. An exam submitted offline is marked on the tablet from the pack and the result
 says so; the server marks the same submission (same id) the same way when it syncs.

@@ -42,7 +42,7 @@ def cases() -> list[dict]:
             for t in gd.topics:
                 for task in t.tasks:
                     key = {"kind": task.kind, "answer": task.answer, "answer_tr": task.answer_tr,
-                           "accept": task.accept, "mode": task.mode}
+                           "accept": task.accept}
                     for g in variants(task.answer, task.answer_tr) | set(task.accept) | set(task.choices):
                         ok, note = G.check_answer(task, g, lang)
                         out.append({"k": "g", "lang": lang, "task": key, "given": g, "ok": ok, "note": note})

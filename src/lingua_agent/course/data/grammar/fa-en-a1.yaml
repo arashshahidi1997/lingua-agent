@@ -5,9 +5,12 @@
 #   predict   — make a form you haven't seen from the rule
 #   transform — change a sentence (negative, past, another person, …)
 #   choose    — pick the right option
-# Answers are checked in script (ZWNJ and diacritics optional) or transliteration; `answer_tr` is the
-# transliteration; `accept` lists other correct answers. `mode: tr` asks for transliteration only (ezafe is
-# invisible in script).
+# Answers are typed (or built from word tiles) in Persian script and checked in script only, ZWNJ and diacritics
+# optional: there is no standard transliteration to mark typed Latin against. `answer_tr` is the transliteration,
+# shown as a hint and with the answer; `accept` lists other correct answers, in script. A pattern you only hear
+# (ezafe) is practised with choose tasks whose options carry the transliteration; `needs_tr: true` keeps the
+# topic's transliteration visible even with the learner's hints off. Word tiles (the answer's words plus look-alikes
+# from the topic) are made by the server; `decoys` puts a wrong tile in first (خانه next to خانه‌ی).
 #
 # status: draft topics are shown to the owner only, for review; set `status: reviewed` to show them to all.
 
@@ -22,11 +25,11 @@ topics:
       Six sentences, all "to be tired". Only one thing changes from sentence to sentence. Find it.
     examples:
       - {text: "من خسته هستم", tr: "man khaste hastam", gloss: "I am tired", hl: ["هست|م"]}
-      - {text: "تو خسته هستی", tr: "to khaste hasti", gloss: "you are tired", hl: ["ی"]}
-      - {text: "ما خسته هستیم", tr: "mâ khaste hastim", gloss: "we are tired", hl: ["یم"]}
-      - {text: "شما خسته هستید", tr: "shomâ khaste hastid", gloss: "you (polite / plural) are tired", hl: ["ید"]}
-      - {text: "آنها خسته هستند", tr: "ânhâ khaste hastand", gloss: "they are tired", hl: ["ند"]}
-      - {text: "خسته هستم", tr: "khaste hastam", gloss: "I am tired", hl: ["م"]}
+      - {text: "تو خسته هستی", tr: "to khaste hasti", gloss: "you are tired", hl: ["هست|ی"]}
+      - {text: "ما خسته هستیم", tr: "mâ khaste hastim", gloss: "we are tired", hl: ["هست|یم"]}
+      - {text: "شما خسته هستید", tr: "shomâ khaste hastid", gloss: "you (polite / plural) are tired", hl: ["هست|ید"]}
+      - {text: "آنها خسته هستند", tr: "ânhâ khaste hastand", gloss: "they are tired", hl: ["هست|ند"]}
+      - {text: "خسته هستم", tr: "khaste hastam", gloss: "I am tired", hl: ["هست|م"]}
     question: What tells you who is tired?
     choices:
       - The ending after هست (-am, -i, -im, -id, -and)
@@ -56,7 +59,7 @@ topics:
       - {kind: predict, prompt: "Are you Iranian? (polite)", given: "شما ایرانی ___؟", answer: "هستید", answer_tr: "hastid"}
       - {kind: transform, prompt: "Say it about us instead.", from: {text: "من معلم هستم", tr: "man mo'allem hastam", gloss: "I am a teacher"}, answer: "ما معلم هستیم", answer_tr: "mâ mo'allem hastim"}
       - {kind: transform, prompt: "Say it about them.", from: {text: "تو دانشجو هستی", tr: "to dâneshju hasti", gloss: "you are a student"}, answer: "آنها دانشجو هستند", answer_tr: "ânhâ dâneshju hastand"}
-      - {kind: transform, prompt: "Leave out the pronoun.", from: {text: "من خسته هستم", tr: "man khaste hastam", gloss: "I am tired"}, answer: "خسته هستم", answer_tr: "khaste hastam", accept: ["خسته‌ام", "khasteam"]}
+      - {kind: transform, prompt: "Leave out the pronoun.", from: {text: "من خسته هستم", tr: "man khaste hastam", gloss: "I am tired"}, answer: "خسته هستم", answer_tr: "khaste hastam", accept: ["خسته‌ام"]}
 
   - id: g-present
     title: The present tense
@@ -140,7 +143,7 @@ topics:
       - {kind: transform, prompt: "Make it negative.", from: {text: "او معلم است", tr: "u mo'allem ast", gloss: "he is a teacher"}, answer: "او معلم نیست", answer_tr: "u mo'allem nist"}
       - {kind: transform, prompt: "Make it negative.", from: {text: "ما ماشین داریم", tr: "mâ mâshin dârim", gloss: "we have a car"}, answer: "ما ماشین نداریم", answer_tr: "mâ mâshin nadârim"}
       - {kind: transform, prompt: "Make it negative.", from: {text: "آنها ایرانی هستند", tr: "ânhâ irâni hastand", gloss: "they are Iranian"}, answer: "آنها ایرانی نیستند", answer_tr: "ânhâ irâni nistand"}
-      - {kind: predict, prompt: "I don't go (رفتن, stem رو)", given: "من ___", answer: "نمی‌روم", answer_tr: "nemiravam", accept: ["نمی‌رم", "nemiram"]}
+      - {kind: predict, prompt: "I don't go (رفتن, stem رو)", given: "من ___", answer: "نمی‌روم", answer_tr: "nemiravam", accept: ["نمی‌رم"]}
 
   - id: g-past
     title: The past tense
@@ -193,6 +196,7 @@ topics:
     title_fa: کسره‌ی اضافه
     unit: u6
     status: draft
+    needs_tr: true
     intro: >
       Read the transliterations. Something appears between the two words that you can't see in the Persian
       script.
@@ -220,15 +224,17 @@ topics:
       - It chains: کتاب بزرگ سارا *ketâb-e bozorg-e Sârâ* — Sara's big book.
       - Not between a number and a noun: یک فنجان چای *yek fenjân chây* (no ‎-e after a measure word).
     tasks:
-      - {kind: predict, mode: tr, prompt: "Write in transliteration: a big house (خانه، بزرگ)", given: "___", answer: "خانه‌ی بزرگ", answer_tr: "khâne-ye bozorg"}
-      - {kind: predict, mode: tr, prompt: "Write in transliteration: hot tea (چای، داغ)", given: "___", answer: "چای داغ", answer_tr: "chây-e dâgh"}
-      - {kind: predict, mode: tr, prompt: "Write in transliteration: my brother (برادر، من)", given: "___", answer: "برادر من", answer_tr: "barâdar-e man"}
-      - {kind: predict, mode: tr, prompt: "Write in transliteration: Ali's car (ماشین، علی)", given: "___", answer: "ماشین علی", answer_tr: "mâshin-e Ali"}
+      - {kind: choose, prompt: "hot tea (چای، داغ): which one do you say?", choices: ["داغ چای (dâgh-e chây)", "چای داغ (chây-e dâgh)", "چای داغ (chây dâgh)"], answer: "چای داغ (chây-e dâgh)"}
+      - {kind: choose, prompt: "my brother (برادر، من)", choices: ["برادر من (barâdar man)", "من برادر (man-e barâdar)", "برادر من (barâdar-e man)"], answer: "برادر من (barâdar-e man)"}
+      - {kind: choose, prompt: "Ali's car (ماشین، علی)", choices: ["ماشین علی (mâshin-e Ali)", "علی ماشین (Ali-ye mâshin)", "ماشین علی (mâshin Ali)"], answer: "ماشین علی (mâshin-e Ali)"}
+      - {kind: predict, prompt: "a big house (خانه، بزرگ). After a vowel the link is written: ی", given: "___", answer: "خانه‌ی بزرگ", answer_tr: "khâne-ye bozorg", decoys: ["خانه"]}
+      - {kind: predict, prompt: "a good student (دانشجو، خوب). After a vowel the link is written: ی", given: "___", answer: "دانشجوی خوب", answer_tr: "dâneshju-ye khub", decoys: ["دانشجو"]}
       - {kind: choose, prompt: "a cup of tea", choices: ["یک فنجان چای (yek fenjân chây)", "یک فنجان‌ِ چای (yek fenjân-e chây)"], answer: "یک فنجان چای (yek fenjân chây)"}
 
   - id: g-ra
-    title: «را» — the one I mean
-    title_fa: را
+    # No «» in the English title: in a left-to-right line next to a Persian word they read as mirrored (GRF item 4).
+    title: "The one I mean: را"
+    title_fa: نشانه‌ی مفعول
     unit: u7
     status: draft
     intro: >

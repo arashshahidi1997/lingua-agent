@@ -6,7 +6,8 @@ normalisation: Persian in script (ZWNJ and diacritics optional) or transliterati
 ae/oe/ue/ss for ä/ö/ü/ß and a missing final full stop accepted with a gentle note; wrong capitals count as wrong,
 with a note saying only the capitals were off.
 
-Highlights (`hl`) are resolved here too, each to exactly one place in the example: see `marks`.
+Highlights (`hl`) are resolved here too, each to exactly one place in the example: see `marks`. So are the
+word tiles a learner may build an answer from instead of typing (`Task.tiles`): see `make_tiles`.
 """
 
 from __future__ import annotations
@@ -15,14 +16,15 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+import difflib
+import random
 import re
 import unicodedata
 
 import yaml
-from pydantic import BaseModel, Field, computed_field
+from pydantic import BaseModel, Field, computed_field, model_validator
 
 from .cloze import norm_fa
-from .exercises import normalize_tr
 
 DATA = Path(__file__).parent / "data" / "grammar"
 
@@ -87,6 +89,18 @@ def resolve_marks(text: str, hl: list[str]) -> list[tuple[int, int]]:
     return sorted(taken)
 
 
+class Tile(BaseModel):
+    """A word to tap when building an answer, with its transliteration when the source gives one."""
+    w: str
+    tr: str | None = None
+
+
+def aligned(text: str, tr: str | None) -> list[Tile]:
+    """The words of `text`, each with its transliteration if `tr` has as many words."""
+    words, trs = text.split(), (tr or "").split()
+    return [Tile(w=w, tr=trs[i] if len(trs) == len(words) else None) for i, w in enumerate(words)]
+
+
 class Sentence(BaseModel):
     text: str
     tr: str | None = None
@@ -102,7 +116,10 @@ class Task(BaseModel):
     answer_tr: str | None = None
     accept: list[str] = Field(default_factory=list)
     choices: list[str] = Field(default_factory=list)
-    mode: Literal["any", "tr"] = "any"   # tr: answer in transliteration (e.g. ezafe, invisible in script)
+    # The answer's words and a few look-alikes from the topic's other tasks, shuffled (filled in by the topic;
+    # empty for choose tasks). Built answers are joined with spaces and checked like typed ones.
+    tiles: list[Tile] = Field(default_factory=list)
+    decoys: list[str] = Field(default_factory=list, exclude=True)   # wrong tiles to offer first (خانه for خانه‌ی)
 
     model_config = {"populate_by_name": True}
 
@@ -121,6 +138,53 @@ class Topic(BaseModel):
     why: str = ""
     rule: str
     tasks: list[Task]
+    # The pattern is only heard, not seen (ezafe): the transliteration stays on whatever the learner's hint toggle.
+    needs_tr: bool = False
+
+    @model_validator(mode="after")
+    def _tiles(self) -> Topic:
+        for i, task in enumerate(self.tasks):
+            if task.kind != "choose" and not task.tiles:
+                task.tiles = make_tiles(self, i)
+        return self
+
+
+N_DECOYS = 3
+
+
+def _key(word: str) -> str:
+    return norm_fa(word) if any("\u0600" <= ch <= "\u06ff" for ch in word) else word.casefold()
+
+
+def make_tiles(topic: Topic, index: int) -> list[Tile]:
+    """The answer's words plus up to N_DECOYS words from the topic's other answers, sentences and examples, the ones that
+    look most like the answer's words first (هستند next to هستیم), shuffled the same way every time."""
+    task = topic.tasks[index]
+    words = aligned(task.answer, task.answer_tr)
+    own = {_key(t.w) for t in words}
+    source: list[Tile] = []
+    for j, other in enumerate(topic.tasks):
+        if j != index and other.kind != "choose":
+            source += aligned(other.answer, other.answer_tr)
+        if other.from_:
+            source += aligned(other.from_.text, other.from_.tr)
+    for ex in topic.examples:
+        source += aligned(ex.text, ex.tr)
+    pool: dict[str, Tile] = {}
+    forced = [Tile(w=w) for w in task.decoys]
+    for t in source:
+        if _key(t.w) not in own and any(ch.isalpha() for ch in t.w):
+            pool.setdefault(_key(t.w), t)
+
+    def likeness(t: Tile) -> float:
+        return max(difflib.SequenceMatcher(None, _key(t.w), w).ratio() for w in own)
+
+    forced_keys = {_key(t.w) for t in forced}
+    rest = [t for t in pool.values() if _key(t.w) not in forced_keys]
+    decoys = (forced + sorted(rest, key=lambda t: (-likeness(t), t.w)))[:max(N_DECOYS, len(forced))]
+    tiles = words + decoys
+    random.Random(f"{topic.id}:{index}").shuffle(tiles)
+    return tiles
 
 
 class GrammarDef(BaseModel):
@@ -183,17 +247,19 @@ def check_answer(task: Task, given: str, lang: str = "fa") -> tuple[bool, str | 
     if task.kind == "choose":
         return given == task.answer, None
     if lang == "fa":
-        return _check_fa(task, given), None
+        if _check_fa(task, given):
+            return True, None
+        latin = any(ch.isascii() and ch.isalpha() for ch in given) and not any("\u0600" <= ch <= "\u06ff" for ch in given)
+        return False, (LATIN_NOTE if latin else None)
     return _check_latin(task, given, lang)
 
 
+LATIN_NOTE = "Answers are marked in Persian script. No Persian keyboard? Turn on Word tiles and tap the words."
+
+
 def _check_fa(task: Task, given: str) -> bool:
-    """Right if it matches the answer (or an accepted one) in script or transliteration."""
-    script = [task.answer, *[a for a in task.accept if not a.isascii()]]
-    translit = [t for t in [task.answer_tr, *[a for a in task.accept if a.isascii()]] if t]
-    if task.mode != "tr" and any(norm_fa(given) == norm_fa(s) for s in script):
-        return True
-    return any(normalize_tr(given) == normalize_tr(t) for t in translit)
+    """Right if it matches the answer (or an accepted one) in Persian script; typed Latin is never marked right."""
+    return any(norm_fa(given) == norm_fa(s) for s in [task.answer, *task.accept])
 
 
 _QUOTES = str.maketrans({"’": "'", "‘": "'", "‚": "'", "„": '"', "“": '"', "”": '"', "«": '"', "»": '"',
