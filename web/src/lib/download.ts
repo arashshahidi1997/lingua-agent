@@ -16,7 +16,7 @@ import { savePack, dropPack, type OfflineKeys } from './offline-check'
 import { dictKey } from './offline-dict'
 import { phrasesApi, type PhraseSet } from './phrases-api'
 import { stagesApi } from './stages-api'
-import { statsApi } from './stats-api'
+import { mocksApi, statsApi } from './stats-api'
 
 export const AUDIO_CACHE = 'lingua-audio'
 export const EXAM_AUDIO_CACHE = 'lingua-exam-audio'
@@ -122,7 +122,7 @@ async function crawl(course: Course, col: Collector, c: Counter) {
   const { id, target, support } = course
   const units = course.units
   const lessons = units.flatMap((u) => u.lessons.map((l) => ({ u, l })))
-  set({ total: 16 + lessons.length * 2 + units.length })
+  set({ total: 17 + lessons.length * 2 + units.length })
 
   // Shell: what every screen asks for.
   await step(c, () => api.health())
@@ -135,6 +135,7 @@ async function crawl(course: Course, col: Collector, c: Counter) {
   await step(c, () => lookApi.status(target))
   await step(c, () => stagesApi.counts(target))
   await step(c, () => statsApi.get(target, support))
+  await step(c, () => mocksApi.get(target))
   await step(c, () => courseApi.practice(id))
   await step(c, () => phrasesApi.links(id))
 

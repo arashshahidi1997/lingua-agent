@@ -4,11 +4,17 @@
   estimate and strength per skill.
 - `GET  /api/stats/vocab-check?target=de`: a fresh yes/no check (real words per frequency band + made-up words).
 - `POST /api/stats/vocab-check?target=de`: store the answers; returns the new estimate.
+- `GET  /api/stats/mocks?target=de`: official mock exam results (newest first) with a verdict each, and the
+  formats (modules and default maxima) for the form.
+- `PUT  /api/stats/mocks/{id}?target=de`: log or edit one (the app makes the id; idempotent for the outbox).
+- `POST /api/stats/mocks/{id}/delete?target=de`: delete one (idempotent).
 
 The contract lives in web/src/lib/stats-api.ts; keep the two in step.
 """
 
 from __future__ import annotations
+
+from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -16,6 +22,7 @@ from pydantic import BaseModel, Field
 from ..config import Settings
 from ..course import store
 from ..srs.stages import stage_counts
+from ..stats import mocks as M
 from ..stats import skills as K
 from ..stats import vocab as V
 from .routes import get_settings
@@ -108,3 +115,39 @@ def submit_check(target: str, body: CheckIn, support: str = "en", s: Settings = 
         raise HTTPException(422, str(exc)) from exc
     course = next((c for c in store.load_courses(s) if c.target == target and c.support == support), None)
     return V.estimate(s, target, course.id if course else None)
+
+
+# ---- official mock exams (MOCK) ------------------------------------------------------------
+
+@router.get("/mocks", response_model=M.MocksOut)
+def get_mocks(target: str, s: Settings = Depends(get_settings)) -> M.MocksOut:
+    try:
+        return M.overview(s, target)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@router.put("/mocks/{mock_id}", response_model=M.MockOut)
+def save_mock(target: str, mock_id: str, body: M.MockIn, s: Settings = Depends(get_settings)) -> M.MockOut:
+    """Log or edit a result under the app's own id (idempotent; a replay carries `at`)."""
+    try:
+        return M.describe(M.upsert(s, target, mock_id, body))
+    except M.Conflict as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+class DeleteIn(BaseModel):
+    at: datetime | None = None
+
+
+@router.post("/mocks/{mock_id}/delete")
+def delete_mock(target: str, mock_id: str, body: DeleteIn | None = None,
+                s: Settings = Depends(get_settings)) -> dict[str, bool]:
+    """Delete a result (POST so the offline outbox can replay it; deleting twice is fine)."""
+    try:
+        existed = M.delete(s, target, mock_id, body.at if body else None)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {"ok": True, "existed": existed}
